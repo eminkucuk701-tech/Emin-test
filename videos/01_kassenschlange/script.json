@@ -1,0 +1,206 @@
+{
+ "title": "Warum du IMMER in der falschen Schlange stehst",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Warum stehst du eigentlich immer in der falschen Schlange?",
+   "keys": [
+    "falschen",
+    "Schlange?"
+   ],
+   "gap": 0.1
+  },
+  {
+   "id": "l02",
+   "text": "Und das ist kein Pech. Das ist Mathe.",
+   "keys": [
+    "Pech.",
+    "Mathe."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l03",
+   "text": "Schau: Drei Kassen, drei Schlangen. Du nimmst die mittlere.",
+   "keys": [
+    "Drei",
+    "mittlere."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Wie groß ist die Chance, dass genau deine am schnellsten ist?",
+   "keys": [
+    "Chance,",
+    "schnellsten"
+   ],
+   "gap": 0.12
+  },
+  {
+   "id": "l05",
+   "text": "Nur ein Drittel. Also gerade mal dreiunddreißig Prozent.",
+   "keys": [
+    "Drittel.",
+    "dreiunddreißig",
+    "Prozent."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Heißt: In zwei von drei Fällen ist eine andere Schlange schneller als deine.",
+   "keys": [
+    "zwei",
+    "drei",
+    "schneller"
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Bei fünf Kassen verlierst du sogar in vier von fünf Fällen.",
+   "keys": [
+    "fünf",
+    "vier",
+    "fünf"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l08",
+   "text": "Und jetzt kommt dein Gehirn ins Spiel.",
+   "keys": [
+    "Gehirn"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Wenn du gewinnst, merkst du es gar nicht.",
+   "keys": [
+    "gewinnst,",
+    "gar",
+    "nicht."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Aber wenn die Schlange daneben an dir vorbeizieht, ärgerst du dich. Und genau das bleibt hängen.",
+   "keys": [
+    "vorbeizieht,",
+    "ärgerst",
+    "hängen."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Also wechselst du. Und plötzlich: Preis fehlt, Karte geht nicht, jemand sucht Kleingeld.",
+   "keys": [
+    "wechselst",
+    "plötzlich:"
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Wechseln ändert an deiner Chance nichts. Es bleibt ein Drittel.",
+   "keys": [
+    "nichts.",
+    "Drittel."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l13",
+   "text": "Aber es gibt einen echten Trick.",
+   "keys": [
+    "echten",
+    "Trick."
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l14",
+   "text": "Ein Mathelehrer aus den USA hat echte Kassendaten ausgewertet.",
+   "keys": [
+    "Mathelehrer",
+    "Kassendaten"
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Jedes Teil auf dem Band kostet etwa drei Sekunden.",
+   "keys": [
+    "drei",
+    "Sekunden."
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Jede Person aber fast fünfzig Sekunden. Begrüßen, bezahlen, einpacken.",
+   "keys": [
+    "fünfzig",
+    "Sekunden."
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Eine Person mehr kostet also so viel Zeit wie siebzehn Teile auf dem Band.",
+   "keys": [
+    "Person",
+    "siebzehn",
+    "Teile"
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Ein voller Wagen ist oft schneller als vier Leute mit je ein paar Teilen.",
+   "keys": [
+    "voller",
+    "Wagen",
+    "schneller"
+   ],
+   "gap": 0.18
+  },
+  {
+   "id": "l19",
+   "text": "Also: Lieber weniger Leute als weniger Teile.",
+   "keys": [
+    "Leute",
+    "Teile."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l20",
+   "text": "Und am allerbesten ist eine einzige Schlange für alle Kassen.",
+   "keys": [
+    "einzige",
+    "Schlange"
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Keiner überholt, keiner hat Pech. Und im Schnitt geht es sogar schneller.",
+   "keys": [
+    "überholt,",
+    "Pech.",
+    "schneller."
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "Genau deshalb machen Flughäfen und viele Postfilialen das so.",
+   "keys": [
+    "Flughäfen",
+    "Postfilialen"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l23",
+   "text": "Schick das der Person, die an der Kasse immer die Schlange wechselt.",
+   "keys": [
+    "Schick",
+    "Schlange",
+    "wechselt."
+   ]
+  }
+ ]
+}
