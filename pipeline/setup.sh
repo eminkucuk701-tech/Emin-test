@@ -18,4 +18,10 @@ cd /home/user/models
 [ -f de_DE-thorsten-high.onnx ] || curl -sL -o de_DE-thorsten-high.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
 [ -f de_DE-thorsten-high.onnx.json ] || curl -sL -o de_DE-thorsten-high.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
 uv pip install -q -p "$VENV/bin/python" piper-tts
+# HyperFrames (HeyGen, Apache 2.0): CLI + Claude Code plugin (skills: hyperframes, media-use, style-sampling, ...)
+npm i -g -s hyperframes && hyperframes telemetry disable >/dev/null 2>&1 || true
+if command -v claude >/dev/null; then
+  claude plugin marketplace add heygen-com/hyperframes >/dev/null 2>&1 || true
+  claude plugin install hyperframes@hyperframes >/dev/null 2>&1 || true
+fi
 echo SETUP_DONE
