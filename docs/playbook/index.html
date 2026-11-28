@@ -1,0 +1,437 @@
+<title>Alltag Simuliert Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column, a phone-frame preview beside the thesis, sections as numbered-free bands with a sticky chapter nav */
+:root{
+  --bg:#F5F6FA; --surface:#FFFFFF; --ink:#14213D; --muted:#56617D; --line:#DDE2EE;
+  --accent:#FFD60A; --accent-ink:#14213D; --good:#1C8F4E; --bad:#C9362C; --chip:#EEF1F8;
+  --display:"Poppins", "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1020; --surface:#131A2E; --ink:#EDF0F8; --muted:#9AA5C3; --line:#26304B;
+  --accent:#FFD60A; --accent-ink:#14213D; --good:#3CCB6E; --bad:#FF6F63; --chip:#1B2440; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1020; --surface:#131A2E; --ink:#EDF0F8; --muted:#9AA5C3; --line:#26304B;
+  --accent:#FFD60A; --accent-ink:#14213D; --good:#3CCB6E; --bad:#FF6F63; --chip:#1B2440; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);font-weight:800}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+.hl{background:linear-gradient(transparent 58%, var(--accent) 58%);padding:0 .1em}
+.eyebrow{font:700 .74rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+a{color:inherit;text-underline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:36px;align-items:center;padding-block:12px 28px}
+.hero p.lead{font-size:1.12rem;color:var(--muted);margin-top:16px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.92rem}
+.fact b{font-family:var(--display)}
+.phone{justify-self:center;width:min(270px,100%);aspect-ratio:9/16;border-radius:30px;padding:8px;background:#0A0F1F;box-shadow:0 18px 40px rgba(10,15,31,.28);max-width:100%}
+.phone video{width:100%;height:100%;border-radius:23px;display:block;object-fit:cover;background:#0A0F1F}
+.phone-cap{text-align:center;margin-top:10px;font-size:.85rem;color:var(--muted)}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-block:8px 6px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+nav.toc ul{display:flex;gap:4px;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+nav.toc a{display:block;white-space:nowrap;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:var(--muted)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip);color:var(--ink);outline:none}
+
+section{padding-block:40px 8px;scroll-margin-top:60px}
+section > header{display:grid;gap:8px;margin-bottom:20px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-width:0}
+.box p+p{margin-top:8px}
+.big{font:900 2rem/1 var(--display)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.94rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr:last-child td{border-bottom:0}
+tr.pick td{background:color-mix(in srgb, var(--accent) 16%, transparent)}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.p-good{background:color-mix(in srgb, var(--good) 16%, transparent);color:var(--good)}
+.p-mid{background:color-mix(in srgb, var(--accent) 28%, transparent);color:var(--ink)}
+.p-bad{background:color-mix(in srgb, var(--bad) 15%, transparent);color:var(--bad)}
+
+/* formula */
+.formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;counter-reset:f}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;position:relative}
+.step::before{counter-increment:f;content:counter(f);position:absolute;top:14px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:800 .9rem/28px var(--display);text-align:center}
+.step h3{padding-right:36px}
+.step .t{font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.step p{font-size:.94rem}
+
+/* checklist */
+.progress{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bar{flex:1;height:10px;border-radius:99px;background:var(--chip);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.phase{margin-top:18px}
+.phase h3{margin-bottom:8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);background:var(--surface);border-radius:12px;margin-top:8px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink);flex:none}
+.check span{min-width:0}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:6px;align-content:start}
+.topic .tag{justify-self:start}
+.topic .hook{font-weight:700}
+.topic .sim{font-size:.9rem;color:var(--muted)}
+.topic.done{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+
+/* hooks */
+.hooks{display:grid;gap:10px}
+.hookrow{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.hookrow q{flex:1;min-width:0;quotes:none;font-weight:600}
+.hookrow small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+button{font:inherit;cursor:pointer}
+.copy{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem}
+.copy:hover,.copy:focus-visible{border-color:var(--ink);outline:none}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{font-weight:600}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.out{font:900 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display)}
+.levers{display:grid;gap:10px;margin-top:6px}
+.lever{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.lever:last-child{border-bottom:0}
+
+/* activation */
+.act{display:grid;gap:12px}
+.actrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.status{font:800 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:8px;height:max-content}
+.s-ok{background:color-mix(in srgb, var(--good) 16%, transparent);color:var(--good)}
+.s-do{background:var(--accent);color:var(--accent-ink)}
+.s-opt{background:var(--chip);color:var(--muted)}
+.actrow p{margin-top:4px;font-size:.95rem}
+.actrow code{background:var(--chip);padding:1px 6px;border-radius:6px;font-size:.88rem}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.rule .mk{flex:none;font:900 1.1rem/1 var(--display)}
+.rule.yes .mk{color:var(--good)} .rule.no .mk{color:var(--bad)}
+ol.src{padding-left:1.2em;margin:0;display:grid;gap:6px;font-size:.92rem}
+footer{margin-top:40px;color:var(--muted);font-size:.86rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr}
+  .phone{width:min(240px,70vw)}
+  .grid2,.grid3,.calc,.rules{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">TikTok-Wachstumsplan · Stand 28. November 2026</p>
+      <h1 style="margin-top:12px">Original-Simulationen statt <span class="hl">KI-Slop</span>: der schnellste Weg zu Reichweite, die bezahlt wird.</h1>
+      <p class="lead">Kanal-Konzept „Alltag Simuliert“: Jede Folge beantwortet eine Alltagsfrage mit einer animierten Simulation, 60–90 Sekunden lang, gebaut zum Teilen und Speichern. Die Pipeline läuft kostenlos in der Cloud, Folge 1 ist fertig.</p>
+      <div class="facts">
+        <span class="fact"><b class="num">10.000</b> Follower</span>
+        <span class="fact"><b class="num">100.000</b> Aufrufe in 30 Tagen</span>
+        <span class="fact">Videos <b>über 1 Minute</b></span>
+        <span class="fact">= Creator Rewards</span>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><video src="folge1.mp4" poster="folge1.jpg" controls playsinline preload="metadata"></video></div>
+      <p class="phone-cap">Folge 1 · „Warum du IMMER in der falschen Schlange stehst“ · 85 s</p>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Kapitel"><ul>
+    <li><a href="#markt">Markt</a></li><li><a href="#strategie">Strategie</a></li><li><a href="#plan">30 Tage</a></li>
+    <li><a href="#themen">Themen</a></li><li><a href="#hooks">Hooks</a></li><li><a href="#geld">Geld</a></li>
+    <li><a href="#regeln">Regeln</a></li><li><a href="#freischalten">Freischalten</a></li><li><a href="#quellen">Quellen</a></li>
+  </ul></nav>
+
+  <section id="markt">
+    <header>
+      <p class="eyebrow">Marktanalyse</p>
+      <h2>Was bei KI-Videos gerade wirklich viral geht</h2>
+      <p class="muted">KI-Inhalte sind überall: Laut AI Forensics sind knapp 60 % der Videos, die neue Nutzer sehen, KI-generiert. Gleichzeitig hat TikTok über 3 Milliarden Videos als KI gelabelt, und Nutzer können KI-Inhalte per Regler seltener anzeigen lassen. Wer gewinnt, ist nicht „KI“, sondern Originalität, die man teilen will.</p>
+    </header>
+    <div class="grid3">
+      <div class="box"><p class="eyebrow">Größter KI-Hit 2026</p><p class="big num">~300 Mio.</p><p>Aufrufe für „Fruit Love Island“, eine KI-Mikrodrama-Serie mit Obst-Figuren (20 Folgen, 10–15 Mio. pro Folge). Der Macher hat nach Belästigung und Einnahmeverlusten aufgehört.</p></div>
+      <div class="box"><p class="eyebrow">Was im Schnitt am besten läuft</p><p class="big num">182K · 155K · 147K</p><p>Median-Aufrufe für Challenges, Comedy und Tiere in einer Auswertung von 176.367 TikToks (Anbieterdaten von Revid).</p></div>
+      <div class="box"><p class="eyebrow">Was der Algorithmus belohnt</p><p class="big">Watchtime</p><p>Wiedergabedauer und Durchschauquote zuerst, dann Shares und Saves (wichtiger als Likes). Creator Rewards bewertet zusätzlich Originalität und Suchwert.</p></div>
+    </div>
+    <div class="tablewrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Format</th><th>Reichweite</th><th>Bringt Geld (Creator Rewards)</th><th>Aufwand mit unserer Pipeline</th><th>Risiko</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td><b>Alltag-Simulation</b> (unser Kernformat)<br><span class="muted">„Warum stehst du immer in der falschen Schlange?“</span></td><td><span class="pill p-good">hoch</span></td><td><span class="pill p-good">ja</span> über 1 Min., original, hoher Suchwert</td><td><span class="pill p-good">gering</span> ~15 Min. Rechenzeit</td><td><span class="pill p-good">gering</span></td></tr>
+          <tr class="pick"><td><b>„Was passiert, wenn …“</b>-Gedankenexperiment</td><td><span class="pill p-good">hoch</span></td><td><span class="pill p-good">ja</span></td><td><span class="pill p-good">gering</span></td><td><span class="pill p-good">gering</span></td></tr>
+          <tr><td><b>Sprechende Gegenstände</b> (POV: „Ich bin dein Handy-Akku“)</td><td><span class="pill p-good">hoch</span></td><td><span class="pill p-good">ja</span></td><td><span class="pill p-mid">mittel</span></td><td><span class="pill p-good">gering</span></td></tr>
+          <tr><td><b>KI-Mikrodrama</b> mit Figuren (Fruit-Love-Island-Stil)</td><td><span class="pill p-good">sehr hoch</span></td><td><span class="pill p-mid">unsicher</span> oft unter 1 Min., Originalität wird geprüft</td><td><span class="pill p-bad">hoch</span> braucht bezahlte Video-KI</td><td><span class="pill p-mid">mittel</span> Hate, Kopiervorwürfe</td></tr>
+          <tr><td><b>KI-Tier- und Baby-Clips</b>, Template-Trends</td><td><span class="pill p-good">hoch</span></td><td><span class="pill p-bad">kaum</span> kurz, austauschbar</td><td><span class="pill p-bad">hoch</span> braucht Video-KI</td><td><span class="pill p-bad">hoch</span> KI-Filter der Nutzer</td></tr>
+          <tr><td><b>Fake-News, erfundene Gesetze, KI-Straßenumfragen</b></td><td><span class="pill p-mid">kurzfristig</span></td><td><span class="pill p-bad">nein</span></td><td>–</td><td><span class="pill p-bad">Sperre</span> wird in DE aktiv entlarvt</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="strategie">
+    <header>
+      <p class="eyebrow">Strategie</p>
+      <h2>Die Formel für jedes Video</h2>
+      <p class="muted">Ein wiedererkennbarer Kanal: gleiche Farbwelt, gleiche Stimme, die gelbe „DU“-Figur als Hauptdarsteller, Serien-Tag „Alltag Simuliert“. Wiedererkennung macht aus einem viralen Video Follower.</p>
+    </header>
+    <div class="formula">
+      <div class="step"><p class="t">0–1 s</p><h3>Hook als Frage</h3><p>Ein Ärgernis, das jeder kennt. Bild bewegt sich ab Frame 1.</p></div>
+      <div class="step"><p class="t">1–4 s</p><h3>Twist</h3><p>„Das ist kein Pech. Das ist Mathe.“ Erwartung brechen, Neugier öffnen.</p></div>
+      <div class="step"><p class="t">4–30 s</p><h3>Simulation</h3><p>Zeigen statt erzählen. Alle 0,5–1 s passiert etwas Neues.</p></div>
+      <div class="step"><p class="t">30–45 s</p><h3>Psychologie</h3><p>„Und jetzt kommt dein Gehirn ins Spiel.“ Macht das Thema persönlich.</p></div>
+      <div class="step"><p class="t">45–70 s</p><h3>Der Trick</h3><p>Echter Nutzwert. Das ist der Grund zum Speichern.</p></div>
+      <div class="step"><p class="t">überall</p><h3>Eine krasse Zahl</h3><p>„1 Person = 17 Teile.“ Sorgt für Kommentare und Diskussion.</p></div>
+      <div class="step"><p class="t">Ende</p><h3>Share-CTA</h3><p>„Schick das der Person, die …“ Shares sind das stärkste Signal.</p></div>
+    </div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="box"><h3>Länge</h3><p>62–90 Sekunden. Unter 60 s gibt es kein Geld aus Creator Rewards.</p></div>
+      <div class="box"><h3>Volumen</h3><p>1–2 Videos pro Tag in den ersten 30 Tagen. Jedes Video ist ein neuer Versuch im Algorithmus.</p></div>
+      <div class="box"><h3>Dreifach posten</h3><p>Dieselbe Datei auch auf YouTube Shorts und Instagram Reels. Dreimal Reichweite, gleicher Aufwand.</p></div>
+    </div>
+  </section>
+
+  <section id="plan">
+    <header>
+      <p class="eyebrow">30-Tage-Plan</p>
+      <h2>Abhaken, was erledigt ist</h2>
+      <p class="muted">Dein Fortschritt wird in diesem Browser gespeichert.</p>
+    </header>
+    <div class="progress"><div class="bar"><i id="pbar"></i></div><span class="num" id="ptext">0 / 0</span></div>
+    <div id="plan-list"></div>
+  </section>
+
+  <section id="themen">
+    <header>
+      <p class="eyebrow">Themenbank</p>
+      <h2>15 Folgen, die als Simulation funktionieren</h2>
+      <p class="muted">Jedes Thema hat einen echten, überprüfbaren Kern. Sag mir einfach die Nummer, dann produziere ich die Folge.</p>
+    </header>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <section id="hooks">
+    <header>
+      <p class="eyebrow">Hook-Bank</p>
+      <h2>Erste Sätze, die Daumen stoppen</h2>
+    </header>
+    <div class="hooks" id="hooklist"></div>
+  </section>
+
+  <section id="geld">
+    <header>
+      <p class="eyebrow">Monetarisierung</p>
+      <h2>Was die Aufrufe ungefähr bringen</h2>
+      <p class="muted">TikTok veröffentlicht keinen festen Betrag. Drittanbieter schätzen 0,40–1,00 $ pro 1.000 qualifizierten Aufrufen; manche nennen für Deutschland 4–8 $, das ist aber nicht belegt. Dein echter Wert steht später im Creator-Rewards-Dashboard.</p>
+    </header>
+    <div class="calc">
+      <div class="box" style="display:grid;gap:14px">
+        <div>
+          <label for="views">Qualifizierte Aufrufe pro Monat: <span class="num" id="vout">1.000.000</span></label>
+          <input type="range" id="views" min="100000" max="20000000" step="100000" value="1000000">
+        </div>
+        <div>
+          <label for="rpm">Angenommener RPM pro 1.000 Aufrufe: <span class="num" id="rout">0,70 $</span></label>
+          <input type="range" id="rpm" min="0.3" max="8" step="0.1" value="0.7">
+        </div>
+        <div><p class="eyebrow">Creator Rewards pro Monat</p><p class="out num" id="money">≈ 700 $</p><p class="muted" id="range" style="font-size:.9rem">Spanne bei 0,40–1,00 $: 400–1.000 $</p></div>
+      </div>
+      <div class="box">
+        <h3>Die größeren Geldhebel</h3>
+        <div class="levers" style="margin-top:10px">
+          <div class="lever"><span>Markendeals (TikTok One, direkt per Mail)</span><span class="pill p-good">ab ~10–50K Follower</span></div>
+          <div class="lever"><span>YouTube-Shorts-Partnerprogramm (1.000 Abos + 10 Mio. Shorts-Aufrufe in 90 Tagen)</span><span class="pill p-mid">parallel</span></div>
+          <div class="lever"><span>TikTok Shop Affiliate (passende Produkte, z. B. Gadgets, Haushalt)</span><span class="pill p-mid">optional</span></div>
+          <div class="lever"><span>Creator Rewards</span><span class="pill p-mid">Basis</span></div>
+        </div>
+        <p class="muted" style="margin-top:12px;font-size:.9rem">Wissens-Kanäle sind für Marken attraktiv, weil das Publikum zuhört. Ein einziger Deal bringt oft mehr als eine Million Aufrufe über Creator Rewards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="regeln">
+    <header>
+      <p class="eyebrow">Regeln</p>
+      <h2>So bleibt der Kanal sicher und monetarisierbar</h2>
+    </header>
+    <div class="rules">
+      <div class="rule yes"><span class="mk">✓</span><p><b>Eigene Skripte, eigene Animation.</b> Keine Reuploads, keine fremden Clips. Originalität zählt direkt in die Auszahlung.</p></div>
+      <div class="rule yes"><span class="mk">✓</span><p><b>Fakten prüfen und belegen.</b> Jede Folge bekommt Quellen für die Kommentare (siehe POST.md im Repo).</p></div>
+      <div class="rule yes"><span class="mk">✓</span><p><b>Realistische KI immer labeln</b>: Menschen, Stimmen echter Personen, nachrichtenähnliche Szenen.</p></div>
+      <div class="rule yes"><span class="mk">✓</span><p><b>Nur freie Musik</b>: CC0, eigene oder die Commercial Music Library von TikTok.</p></div>
+      <div class="rule no"><span class="mk">✗</span><p><b>Keine Fake-News, erfundene Gesetze oder Politiker-Deepfakes.</b> Führt zu Sperren und wird in Deutschland aktiv entlarvt.</p></div>
+      <div class="rule no"><span class="mk">✗</span><p><b>Keine gekauften Follower oder Views.</b> Bot-Aufrufe zählen nicht als qualifiziert und gefährden die Teilnahme.</p></div>
+    </div>
+  </section>
+
+  <section id="freischalten">
+    <header>
+      <p class="eyebrow">Freischalten</p>
+      <h2>Was du für mich aktivieren kannst</h2>
+      <p class="muted">Für Videos wie Folge 1 brauche ich nichts mehr. Diese Punkte machen mich schneller oder öffnen neue Formate.</p>
+    </header>
+    <div class="act">
+      <div class="actrow"><span class="status s-ok">Läuft</span><div><h3>Kostenlose Video-Pipeline</h3><p>Stimme, Animation, Soundeffekte, Musik, Untertitel, Cover. Alles Open Source oder CC0, gespeichert im Repo unter <code>pipeline/</code>.</p></div></div>
+      <div class="actrow"><span class="status s-do">Empfohlen</span><div><h3>TikTok-Werbekonto im verbundenen TikTok-for-Business-Connector</h3><p>Der Connector ist da, aber ohne Werbekonto. Ein kostenloses Konto bei ads.tiktok.com (Zahlungsdaten erst nötig, wenn du Werbung schaltest) gibt mir die <b>Top-200-Trend-Hashtags in Deutschland</b> und die Top-Videos pro Hashtag. Damit wähle ich Themen nach echten Daten statt nach Gefühl.</p></div></div>
+      <div class="actrow"><span class="status s-do">Empfohlen</span><div><h3>Dein TikTok-Kanalname und erste Zahlen</h3><p>Schick mir nach 48 Stunden pro Video: Aufrufe, durchschnittliche Wiedergabedauer, Anteil „ganz angesehen“, Shares. Daraus baue ich die nächsten Folgen.</p></div></div>
+      <div class="actrow"><span class="status s-opt">Optional · kostet</span><div><h3>Video-KI-Schlüssel (Google Gemini/Veo oder fal.ai)</h3><p>Für fotorealistische KI-Clips und Mikrodramen mit Figuren. Abrechnung pro Sekunde Video. Wenn du willst, frage ich den Schlüssel über ein sicheres Formular an; du tippst ihn nie in den Chat.</p></div></div>
+      <div class="actrow"><span class="status s-opt">Optional · kostet</span><div><h3>Premium-Stimme (z. B. ElevenLabs)</h3><p>Noch natürlicher als die kostenlose Stimme. Für den Start nicht nötig.</p></div></div>
+    </div>
+  </section>
+
+  <section id="quellen">
+    <header><p class="eyebrow">Quellen</p><h2>Woher die Zahlen kommen</h2></header>
+    <ol class="src">
+      <li><a href="https://newsroom.tiktok.com/das-neue-creator-rewards-programm?lang=de-DE" target="_blank" rel="noopener">TikTok Newsroom: Das neue Creator Rewards Programm</a> (Voraussetzungen)</li>
+      <li><a href="https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content" target="_blank" rel="noopener">TikTok Support: About AI-generated content</a> (Label-Pflicht)</li>
+      <li><a href="https://newsroom.tiktok.com/helping-people-spot-and-understand-ai-generated-content-on-tiktok?lang=en-GB" target="_blank" rel="noopener">TikTok Newsroom, Juli 2026: über 3 Mrd. KI-Videos gelabelt</a></li>
+      <li><a href="https://techcrunch.com/2025/11/18/tiktok-now-lets-you-choose-how-much-ai-generated-content-you-want-to-see/" target="_blank" rel="noopener">TechCrunch: KI-Regler im For-You-Feed</a></li>
+      <li><a href="https://news.designrush.com/tiktok-series-fruit-love-island-ai-format-risk" target="_blank" rel="noopener">DesignRush: Fruit Love Island, ~300 Mio. Aufrufe</a> · <a href="https://gizmodo.com/whatever-just-happened-with-fruit-love-island-nobody-won-2000739498" target="_blank" rel="noopener">Gizmodo: Ende der Serie</a></li>
+      <li><a href="https://www.revid.ai/blog/funny-ai-videos" target="_blank" rel="noopener">Revid: Auswertung von 176.367 TikToks</a> (Anbieterdaten)</li>
+      <li><a href="https://t3n.de/news/?p=1748024" target="_blank" rel="noopener">t3n: KI-Inhalte auf TikTok, AI-Forensics-Studie</a></li>
+      <li><a href="https://www.mimikama.org/tiktok-ki-fake-news-fabrik/" target="_blank" rel="noopener">Mimikama: KI als Fake-News-Fabrik</a></li>
+      <li><a href="https://dev.to/stklen/tiktok-algorithm-2026-why-shares-and-saves-matter-more-than-likes-2gb4" target="_blank" rel="noopener">TikTok-Algorithmus 2026: Shares und Saves</a> · <a href="https://www.socialpilot.co/de/blog/tiktok-algorithm" target="_blank" rel="noopener">SocialPilot</a></li>
+      <li><a href="https://www.soundstripe.com/blogs/how-much-does-tiktok-pay-per-view" target="_blank" rel="noopener">Soundstripe: RPM-Schätzungen 2026</a> · <a href="https://www.lilachbullock.com/tiktok-pay-per-1000-views-germany/" target="_blank" rel="noopener">Lilach Bullock: Deutschland</a></li>
+      <li><a href="https://www.cbc.ca/news/business/former-teacher-uses-math-skills-to-find-fastest-checkout-line-1.3765237" target="_blank" rel="noopener">CBC: Dan Meyers Kassen-Analyse</a> (Fakten für Folge 1)</li>
+    </ol>
+  </section>
+
+  <footer>Erstellt mit der Pipeline im Repo eminkucuk701-tech/emin-test, Branch claude/sleepy-pasteur-8cbzo7. Zahlen von Drittanbietern sind als solche gekennzeichnet.</footer>
+</div>
+
+<script>
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+const PLAN = [
+  ["Tag 1", ["TikTok-Konto auf Creator-Konto umstellen, Name z. B. „Alltag Simuliert“, Profilbild: die gelbe DU-Figur",
+             "Bio: „Alltag in 60 Sekunden simuliert. Jeden Tag eine Folge.“",
+             "Folge 1 posten (Datei, Cover und Caption liegen bereit), danach 30 Min. Kommentare beantworten",
+             "Dieselbe Datei auf YouTube Shorts und Instagram Reels hochladen"]],
+  ["Tag 2–7", ["Jeden Tag eine neue Folge aus der Themenbank posten (ich produziere sie)",
+               "Immer zur gleichen Zeit posten: 18–20 Uhr",
+               "Nach 48 h pro Video notieren: Aufrufe, Ø-Wiedergabedauer, % ganz angesehen, Shares",
+               "Angepinnter Kommentar mit Frage unter jedem Video"]],
+  ["Tag 8–14", ["Gewinner-Thema finden: das Video mit den meisten Shares pro 1.000 Aufrufe",
+                "Drei Folgen zum Gewinner-Thema nachlegen („Teil 2“, „Teil 3“)",
+                "Testen: zwei Videos pro Tag (12 und 19 Uhr)",
+                "TikTok-Werbekonto anlegen, damit ich Trend-Hashtags abrufen kann"]],
+  ["Tag 15–30", ["Feste Serie etablieren, z. B. „Mathe im Alltag“ montags und donnerstags",
+                 "Auf Kommentare mit Video antworten (ein Kommentar = eine neue Folge)",
+                 "Bei 10.000 Followern und 100.000 Aufrufen in 30 Tagen: Creator Rewards in TikTok Studio beantragen",
+                 "Ab 10.000 Followern: Kanal im TikTok-One-Marktplatz für Markendeals freischalten"]]
+];
+const TOPICS = [
+  ["Mathe", "Warum der Aufzug immer in die falsche Richtung fährt", "Gamow-Stern-Paradox: Aufzug-Simulation im Hochhaus"],
+  ["Verkehr", "Warum der Bus immer zu dritt kommt", "Bus-Bunching: Busse holen sich gegenseitig ein"],
+  ["Verkehr", "Stau aus dem Nichts", "Phantomstau: ein Bremser, 200 Autos, Welle läuft rückwärts"],
+  ["Mathe", "23 Leute, und zwei haben am selben Tag Geburtstag", "Geburtstagsparadox mit Kalender-Simulation"],
+  ["Psychologie", "Warum deine Freunde mehr Freunde haben als du", "Freundschaftsparadox im Netzwerk"],
+  ["Geld", "Was passiert, wenn du ab heute 5 € am Tag anlegst", "Zinseszins-Simulation über 10, 20, 30 Jahre"],
+  ["Geld", "Warum Lotto sich (fast) nie lohnt", "1 : 140 Millionen, sichtbar gemacht"],
+  ["Physik", "Warum Toast auf die Butterseite fällt", "Tischhöhe und Drehung: echte Studie"],
+  ["Reisen", "Warum Boarding im Flugzeug so lange dauert", "Vier Boarding-Methoden im Rennen"],
+  ["Alltag", "Rolltreppe: stehen oder laufen?", "Beidseitig stehen ist schneller: Londoner U-Bahn-Test"],
+  ["Psychologie", "Warum „-50 %“ dich dümmer kaufen lässt", "Ankereffekt im Supermarkt"],
+  ["Logistik", "Warum Paketdienste kaum links abbiegen", "UPS-Routen ohne Linksabbiegen: Zeit und Sprit"],
+  ["Verkehr", "Warum die andere Spur immer schneller ist", "Spurwechsel-Illusion, Gegenstück zu Folge 1"],
+  ["Psychologie", "Warum Schere-Stein-Papier kein Zufall ist", "Muster, die fast alle Menschen spielen"],
+  ["Alltag", "Warum die Ampel rot wird, wenn du kommst", "Grüne Welle und Wahrnehmung"]
+];
+const HOOKS = [
+  ["Warum [Alltagsding] immer [Ärgernis]? Kein Pech. Mathe.", "Frage + Twist, wie Folge 1"],
+  ["Du machst [Ding] seit Jahren falsch.", "Provokation, sofort persönlich"],
+  ["Was passiert, wenn ab heute alle [Handlung]?", "Gedankenexperiment, starke Neugier"],
+  ["Ich habe [Situation] 1.000-mal simuliert. Das Ergebnis ist absurd.", "Simulation als Beweis"],
+  ["[A] oder [B]? Fast jeder liegt falsch.", "Treibt Kommentare"],
+  ["Dieser Trick spart dir jede Woche [X] Minuten.", "Nutzwert, wird gespeichert"],
+  ["Das passiert in [Ort/Gerät], während du [Alltagshandlung].", "Blick hinter die Kulissen"],
+  ["Schick das der Person, die immer [Verhalten].", "Share-CTA am Ende"]
+];
+
+// plan
+const done = store.get("plan-done", {});
+const planEl = document.getElementById("plan-list");
+let total = 0;
+PLAN.forEach(([phase, items], pi) => {
+  const wrap = document.createElement("div"); wrap.className = "phase";
+  const h = document.createElement("h3"); h.textContent = phase; wrap.appendChild(h);
+  items.forEach((txt, ii) => {
+    const id = `p${pi}-${ii}`; total++;
+    const lab = document.createElement("label"); lab.className = "check"; lab.htmlFor = id;
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.id = id; cb.checked = !!done[id];
+    const sp = document.createElement("span"); sp.textContent = txt;
+    cb.addEventListener("change", () => { done[id] = cb.checked; store.set("plan-done", done); updateProgress(); });
+    lab.append(cb, sp); wrap.appendChild(lab);
+  });
+  planEl.appendChild(wrap);
+});
+function updateProgress(){
+  const n = Object.values(done).filter(Boolean).length;
+  document.getElementById("pbar").style.width = (100 * n / total) + "%";
+  document.getElementById("ptext").textContent = `${n} / ${total}`;
+}
+updateProgress();
+
+// topics
+const tEl = document.getElementById("topics");
+TOPICS.forEach(([tag, hook, sim], i) => {
+  const d = document.createElement("div"); d.className = "topic";
+  d.innerHTML = `<span class="pill p-mid tag"></span><p class="hook"></p><p class="sim"></p>`;
+  d.querySelector(".tag").textContent = `#${i + 2} · ${tag}`;
+  d.querySelector(".hook").textContent = hook;
+  d.querySelector(".sim").textContent = sim;
+  tEl.appendChild(d);
+});
+
+// hooks
+const hEl = document.getElementById("hooklist");
+HOOKS.forEach(([h, why]) => {
+  const row = document.createElement("div"); row.className = "hookrow";
+  const q = document.createElement("q"); q.textContent = h;
+  const s = document.createElement("small"); s.textContent = why; q.appendChild(s);
+  const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Kopieren";
+  b.addEventListener("click", () => {
+    const done = () => { b.textContent = "Kopiert"; setTimeout(() => b.textContent = "Kopieren", 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(h).then(done).catch(() => selectText(q));
+    } else selectText(q);
+  });
+  row.append(q, b); hEl.appendChild(row);
+});
+function selectText(el){ const r = document.createRange(); r.selectNodeContents(el.firstChild); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+
+// calculator
+const fmt = n => n.toLocaleString("de-DE", {maximumFractionDigits: 0});
+const v = document.getElementById("views"), r = document.getElementById("rpm");
+function calc(){
+  const views = +v.value, rpm = +r.value;
+  document.getElementById("vout").textContent = fmt(views);
+  document.getElementById("rout").textContent = rpm.toLocaleString("de-DE", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + " $";
+  document.getElementById("money").textContent = "≈ " + fmt(views / 1000 * rpm) + " $";
+  document.getElementById("range").textContent = `Spanne bei 0,40–1,00 $: ${fmt(views / 1000 * 0.4)}–${fmt(views / 1000)} $`;
+}
+v.addEventListener("input", calc); r.addEventListener("input", calc); calc();
+</script>
