@@ -293,7 +293,7 @@ function ecg(t) {
   ctx.restore();
 }
 function punch(t) { let p = 0; for (const kt of KEYS) { const d = t - kt; if (d < 0) break; if (d < 0.3) p = Math.max(p, d < 0.05 ? d / 0.05 : 1 - (d - 0.05) / 0.25); } return p; }
-function glitchAmt(t, cam) { let g = 0; const din = t - SHOTS[cam.i].s; if (cam.i > 0 && din < 0.16) g = 1 - din / 0.16; for (const gt of GLITCHES) { const d = t - gt; if (d >= 0 && d < 0.22) g = Math.max(g, 1 - d / 0.22); } if (cam.v === "cold" && t < K.wut && t > 0.15) g = Math.max(g, 0.25 + 0.2 * Math.sin(t * 9)); return g; }
+function glitchAmt(t, cam) { if (typeof COVER !== "undefined" && COVER) return 0; let g = 0; const din = t - SHOTS[cam.i].s; if (cam.i > 0 && din < 0.16) g = 1 - din / 0.16; for (const gt of GLITCHES) { const d = t - gt; if (d >= 0 && d < 0.22) g = Math.max(g, 1 - d / 0.22); } if (cam.v === "cold" && t < K.wut && t > 0.15) g = Math.max(g, 0.25 + 0.2 * Math.sin(t * 9)); return g; }
 function shockwaves(t) { for (const [st, x, y] of IMPACTS) { const d = t - st; if (d < 0 || d > 0.55) continue; const u = d / 0.55, r = 80 + 900 * eout(u); ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - u)})`; ctx.lineWidth = 18 * (1 - u) + 2; circle(x, y, r); ctx.stroke(); ctx.restore(); } }
 function rageVignette(t) { const bpm = bpmAt(t); if (bpm < 140) return; const k = clamp((bpm - 140) / 60), beat = Math.pow(Math.max(0, Math.sin(t * bpm / 60 * Math.PI)), 6); const g = ctx.createRadialGradient(540, 760, 320, 540, 760, 1200); g.addColorStop(0, "rgba(140,0,10,0)"); g.addColorStop(1, `rgba(170,0,20,${(0.25 + 0.35 * beat) * k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 function rewindFx(t) { const a0 = K.wut + 0.35, a1 = K.l02 - 0.1; if (t < a0 || t > a1) return; const u = (t - a0) / (a1 - a0);
