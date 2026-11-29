@@ -39,24 +39,24 @@
     tl.fromTo("#r-track", {width:140, height:900, x:0, y:0, borderRadius:70}, {width:580, height:580, borderRadius:290, duration:0.7, ease:"power3.out"}, 0);
     tl.fromTo("#r-svg", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 0.62);
     tl.set("#r-track", {opacity:0}, 0.8);
-    tl.fromTo("#r-orbit", {rotation:90}, {rotation:2152.3, duration:13.749, ease:"none"}, 0);
+    tl.fromTo("#r-orbit", {rotation:90}, {rotation:2136.5, duration:13.643, ease:"none"}, 0);
     tl.fromTo("#r-orbit", {opacity:0}, {opacity:1, duration:0.2}, 0.7);
-    tl.fromTo("#r-lab-top", {opacity:0, y:-20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 1.190);
+    tl.fromTo("#r-lab-top", {opacity:0, y:-20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 1.257);
     tl.fromTo("#r-du1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 0.750);
-    tl.fromTo("#r-arc-up", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.1, ease:"power2.inOut"}, 2.810);
-    tl.fromTo("#r-arc-dn", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"303.7 1822.1"}, duration:0.5, ease:"power2.inOut"}, 3.810);
-    tl.fromTo("#r-56", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 4.488);
+    tl.fromTo("#r-arc-up", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.1, ease:"power2.inOut"}, 2.744);
+    tl.fromTo("#r-arc-dn", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"303.7 1822.1"}, duration:0.5, ease:"power2.inOut"}, 3.744);
+    tl.fromTo("#r-56", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 4.861);
     const pct = {v:0};
-    tl.fromTo(pct, {v:0}, {v:83, duration:0.8, ease:"power2.out", onUpdate:() => { const e = document.querySelector("#r-pct"); if (e) e.textContent = Math.round(pct.v) + " %"; }}, 6.698);
-    tl.fromTo("#r-pctwrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 6.698);
-    tl.to("#r-56", {opacity:0, duration:0.15}, 6.678);
+    tl.fromTo(pct, {v:0}, {v:83, duration:0.8, ease:"power2.out", onUpdate:() => { const e = document.querySelector("#r-pct"); if (e) e.textContent = Math.round(pct.v) + " %"; }}, 6.796);
+    tl.fromTo("#r-pctwrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 6.796);
+    tl.to("#r-56", {opacity:0, duration:0.15}, 6.776);
     // Stern: flip to the 5th floor
-    tl.to(["#r-arc-up","#r-arc-dn","#r-du1","#r-lab-top"], {opacity:0, duration:0.25, ease:"power2.in"}, 8.043);
-    tl.to("#r-pctwrap", {opacity:0, duration:0.2}, 8.043);
-    tl.fromTo("#r-du5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.193);
-    tl.fromTo("#r-arc-s", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.0, ease:"power2.inOut"}, 10.263);
-    tl.fromTo("#r-lab-bot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 10.363);
-    tl.fromTo("#r-pct2wrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 12.643);
+    tl.to(["#r-arc-up","#r-arc-dn","#r-du1","#r-lab-top"], {opacity:0, duration:0.25, ease:"power2.in"}, 8.671);
+    tl.to("#r-pctwrap", {opacity:0, duration:0.2}, 8.671);
+    tl.fromTo("#r-du5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.821);
+    tl.fromTo("#r-arc-s", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.0, ease:"power2.inOut"}, 10.150);
+    tl.fromTo("#r-lab-bot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 10.250);
+    tl.fromTo("#r-pct2wrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 12.240);
     
     window.__timelines["ring"] = tl;
   </script>

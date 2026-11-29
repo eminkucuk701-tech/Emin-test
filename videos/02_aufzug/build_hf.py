@@ -635,7 +635,7 @@ def caption_groups():
         if w["line"] == "l16":  # the moral scene is its own kinetic caption
             continue
         if cur and (len(cur) >= 3 or cur[-1]["line"] != w["line"] or cur[-1]["w"][-1] in ".?!:,"
-                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 16
+                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 14
                     or w["t0"] - cur[-1]["t1"] > 0.15):
             groups.append(cur); cur = []
         cur.append(w)
@@ -664,8 +664,8 @@ def captions_file():
     return f"""<template>
   <style>
   #root{{position:absolute;inset:0;pointer-events:none}}
-  .cg{{position:absolute;left:120px;top:1060px;width:660px;height:188px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:22px;
-      font:900 84px/1.06 "Poppins",sans-serif;color:#FFFFFF;-webkit-text-stroke:14px #000000;paint-order:stroke fill;opacity:0;overflow:visible;transform-origin:50% 50%}}
+  .cg{{position:absolute;left:136px;top:1046px;width:628px;height:188px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:22px;
+      font:900 80px/1.08 "Poppins",sans-serif;color:#FFFFFF;-webkit-text-stroke:13px #000000;paint-order:stroke fill;opacity:0;overflow:visible;transform-origin:50% 50%}}
   .cg .k{{color:{YEL}}}
   </style>
   <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
