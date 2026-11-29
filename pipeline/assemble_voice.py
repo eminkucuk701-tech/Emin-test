@@ -65,7 +65,7 @@ run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(odir, "voice_raw.w
 
 # 3) word timings per line with whisper, aligned to script tokens
 from faster_whisper import WhisperModel
-asr = WhisperModel("small", device="cpu", compute_type="int8")
+asr = WhisperModel(os.environ.get("ASR_MODEL", "medium"), device="cpu", compute_type="int8")
 voice, _ = sf.read(os.path.join(odir, "voice.wav"), dtype="float32")
 words_out = []
 for ln, m in zip(lines, meta):
@@ -95,12 +95,15 @@ for ln, m in zip(lines, meta):
             d = (tb - s0) * L / tot
             times[k] = (cur, cur + d); cur += d
     keys = set(ln.get("keys", []))
-    for tok, (t0, t1) in zip(toks, times):
-        bare = re.sub(r"[^\wäöüÄÖÜß]", "", tok)
-        disp = tok
+    show = ln.get("show", ln["text"]).split()
+    if len(show) != len(toks):
+        show = toks
+    for tok, shw, (t0, t1) in zip(toks, show, times):
+        bare = re.sub(r"[^\wäöüÄÖÜß]", "", shw)
+        disp = shw
         if bare.lower() in NUM and bare not in DISPLAY_KEEP:
             disp = tok.replace(bare, NUM[bare.lower()])
-        words_out.append({"w": disp, "src": tok, "t0": round(t0, 3), "t1": round(t1, 3), "key": tok in keys, "line": ln["id"]})
+        words_out.append({"w": disp, "src": tok, "t0": round(t0, 3), "t1": round(t1, 3), "key": (tok in keys or shw in keys), "line": ln["id"]})
     m["heard"] = " ".join(x[0] for x in hw)
 
 json.dump({"duration": len(raw) / SR, "lines": meta, "words": words_out},

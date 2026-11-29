@@ -1,0 +1,44 @@
+<template>
+  <style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#BFE0F0;font-family:"Poppins",sans-serif}
+  .sh{position:absolute;left:410px;top:470px;width:80px;height:580px;background:#3A4250;border-radius:10px}
+  .cb{position:absolute;left:8px;top:500px;width:64px;height:72px;background:#C3CBD3;border:5px solid #8E98A3;box-sizing:border-box}
+  .pc{position:absolute;left:120px;top:300px;width:660px;text-align:center}
+  .pc b{display:block;font:900 130px/1 "Poppins",sans-serif;color:#14213D}
+  .pc span{display:block;font:800 40px/1.4 "Poppins",sans-serif;color:#3A4250}
+  #mu-ok{position:absolute;left:600px;top:300px;width:120px;height:120px;border-radius:50%;background:#1FA65A;color:#fff;font:900 76px/120px "Poppins",sans-serif;text-align:center}
+  #mu-floor{position:absolute;left:120px;top:1052px;width:660px;height:12px;background:#7A9A55;border-radius:6px}
+  </style>
+  <div id="root" data-composition-id="multi" data-width="1080" data-height="1920">
+    <div id="mu-s0" class="sh" style="opacity:1"><div id="mu-c0" class="cb"></div></div><div id="mu-s1" class="sh" style="opacity:0"><div id="mu-c1" class="cb"></div></div><div id="mu-s2" class="sh" style="opacity:0"><div id="mu-c2" class="cb"></div></div><div id="mu-s3" class="sh" style="opacity:0"><div id="mu-c3" class="cb"></div></div><div id="mu-s4" class="sh" style="opacity:0"><div id="mu-c4" class="cb"></div></div><div id="mu-s5" class="sh" style="opacity:0"><div id="mu-c5" class="cb"></div></div>
+    <div id="mu-floor"></div>
+    <div id="mu-p1" class="pc" style="opacity:0"><b>83 %</b><span>1 Aufzug</span></div>
+    <div id="mu-p2" class="pc" style="opacity:0"><b>72 %</b><span>2 Aufzüge</span></div>
+    <div id="mu-p3" class="pc" style="opacity:0"><b>&gt; 50 %</b><span>viele Aufzüge</span></div>
+    <div id="mu-ok" style="opacity:0">✓</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to("#mu-s0", {x:-70, opacity:1, duration:0.45, ease:"power2.inOut"}, 0.680);
+    tl.to("#mu-s1", {x:70, opacity:1, duration:0.45, ease:"power2.inOut"}, 0.680);
+    tl.to("#mu-s0", {x:-255, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.to("#mu-s1", {x:-150, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.to("#mu-s2", {x:-45, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.to("#mu-s3", {x:60, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.to("#mu-s4", {x:165, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.to("#mu-s5", {x:270, opacity:1, duration:0.45, ease:"power2.inOut"}, 1.770);
+    tl.fromTo("#mu-c0", {y:-0}, {y:-560, duration:1.400, ease:"none", yoyo:true, repeat:4}, 0);
+    tl.fromTo("#mu-c1", {y:-252}, {y:-560, duration:1.100, ease:"none", yoyo:true, repeat:5}, 0);
+    tl.fromTo("#mu-c2", {y:-112}, {y:-560, duration:1.600, ease:"none", yoyo:true, repeat:4}, 0);
+    tl.fromTo("#mu-c3", {y:-392}, {y:-560, duration:1.250, ease:"none", yoyo:true, repeat:5}, 0);
+    tl.fromTo("#mu-c4", {y:-185}, {y:-560, duration:1.500, ease:"none", yoyo:true, repeat:4}, 0);
+    tl.fromTo("#mu-c5", {y:-325}, {y:-560, duration:1.200, ease:"none", yoyo:true, repeat:5}, 0);
+    tl.fromTo("#mu-p1", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 0.05);
+    tl.to("#mu-p1", {opacity:0, duration:0.15}, 0.660);
+    tl.fromTo("#mu-p2", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 0.780);
+    tl.to("#mu-p2", {opacity:0, duration:0.15}, 1.800);
+    tl.fromTo("#mu-p3", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 1.920);
+    tl.fromTo("#mu-ok", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 3.330);
+    window.__timelines["multi"] = tl;
+  </script>
+</template>

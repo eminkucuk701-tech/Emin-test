@@ -1,0 +1,37 @@
+<template>
+  <style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#FFD60A;font-family:"Poppins",sans-serif}
+  #m-text{position:absolute;left:120px;top:330px;width:660px}
+  .mrow{margin:0 0 36px 0;font:900 84px/1.08 "Poppins",sans-serif;color:#14213D}
+  .mrow.r1{font-size:96px}
+  .mw.key{color:#FFFFFF;-webkit-text-stroke:8px #14213D;paint-order:stroke fill}
+  #m-shaft{position:absolute;left:820px;top:330px;width:70px;height:760px;background:#3A4250;border-radius:12px}
+  #m-car{position:absolute;left:827px;top:350px;width:56px;height:80px;background:#C3CBD3;border:5px solid #8E98A3;box-sizing:border-box}
+  #m-du{position:absolute;left:720px;top:1000px;width:80px;height:50px;border-radius:14px;background:#FFFFFF;color:#111;font:900 26px/50px "Poppins",sans-serif;text-align:center}
+  </style>
+  <div id="root" data-composition-id="moral" data-width="1080" data-height="1920">
+    <div id="m-text"><p class="mrow r0"><span id="m-w0" class="mw">Also:</span> <span id="m-w1" class="mw">Der</span> <span id="m-w2" class="mw">Aufzug</span> <span id="m-w3" class="mw key">hasst</span> <span id="m-w4" class="mw">dich</span> <span id="m-w5" class="mw">nicht.</span></p><p class="mrow r1"><span id="m-w6" class="mw">Er</span> <span id="m-w7" class="mw">ist</span> <span id="m-w8" class="mw">nur</span> <span id="m-w9" class="mw">meistens</span> <span id="m-w10" class="mw">da,</span> <span id="m-w11" class="mw">wo</span> <span id="m-w12" class="mw">du</span> <span id="m-w13" class="mw key">nicht</span> <span id="m-w14" class="mw key">bist.</span></p></div>
+    <div id="m-shaft"></div><div id="m-car"></div><div id="m-du">DU</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", {clipPath:"circle(0% at 450px 700px)"}, {clipPath:"circle(150% at 450px 700px)", duration:0.45, ease:"power2.inOut"}, 0);
+    tl.fromTo("#m-car", {y:600}, {y:0, duration:0.9, ease:"power2.inOut"}, 0.3);
+    tl.fromTo("#m-w0", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 0.100);
+    tl.fromTo("#m-w1", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 0.720);
+    tl.fromTo("#m-w2", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 0.880);
+    tl.fromTo("#m-w3", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 1.340);
+    tl.fromTo("#m-w4", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 1.780);
+    tl.fromTo("#m-w5", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 1.900);
+    tl.fromTo("#m-w6", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 2.580);
+    tl.fromTo("#m-w7", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 2.700);
+    tl.fromTo("#m-w8", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 2.960);
+    tl.fromTo("#m-w9", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 3.140);
+    tl.fromTo("#m-w10", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 3.540);
+    tl.fromTo("#m-w11", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 3.820);
+    tl.fromTo("#m-w12", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 4.020);
+    tl.fromTo("#m-w13", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 4.080);
+    tl.fromTo("#m-w14", {opacity:0.18}, {opacity:1, duration:0.12, ease:"power2.out"}, 4.240);
+    window.__timelines["moral"] = tl;
+  </script>
+</template>

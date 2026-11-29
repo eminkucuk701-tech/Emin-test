@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+videos/*/.hyperframes/
+videos/*/renders/
+node_modules/

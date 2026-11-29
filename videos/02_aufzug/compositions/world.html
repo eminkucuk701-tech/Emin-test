@@ -1,0 +1,289 @@
+<template>
+  <style>
+#root{position:absolute;inset:0;overflow:hidden;background:#BFE0F0;font-family:"Poppins",sans-serif}
+#w-cam{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.abs{position:absolute}
+.cloud{position:absolute;background:#FFFFFF;border-radius:40px;opacity:.85}
+.room{background:#F4EEE3}
+.slab{background:#A79F95}
+.win{background:#D6ECF7;border:4px solid #8C857C}
+.door{background:#AEB7C0;border-right:2px solid #8E98A3}
+.flabel{width:104px;height:104px;border-radius:50%;background:#14213D;color:#FFFFFF;font:900 52px/104px "Poppins",sans-serif;text-align:center;opacity:0}
+.panel{width:44px;height:84px;background:#B9C1C9;border:3px solid #8E98A3;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly}
+.btn{width:24px;height:24px;border-radius:50%;background:#E9EDF1;border:3px solid #7D8792}
+.lantern{width:84px;height:56px;background:#1E232C;border-radius:8px}
+.arrow{width:84px;height:56px;font:900 40px/56px "Poppins",sans-serif;text-align:center}
+.arrow.dn{color:#E5372C} .arrow.up{color:#1FA65A}
+.odoor{width:96px;height:150px;background:#9C6B43;border:5px solid #6F4A2C}
+.plate{width:156px;height:38px;background:#FFFFFF;border:3px solid #6F4A2C;color:#14213D;font:800 17px/32px "Poppins",sans-serif;text-align:center;opacity:0}
+.eye{width:9px;height:9px;border-radius:50%;background:#1B1B1B}
+.dutag{width:80px;height:50px;border-radius:14px;background:#FFD60A;color:#111;font:900 30px/50px "Poppins",sans-serif;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hudrow{display:flex;gap:14px;align-items:center}
+.tchip{width:84px;height:84px;border-radius:20px;background:#E5372C;color:#fff;font:900 48px/84px "Poppins",sans-serif;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.tlabel{font:900 46px/1 "Poppins",sans-serif;color:#14213D;margin-left:8px}
+.bigarrow{width:240px;height:240px;font:900 220px/240px "Poppins",sans-serif;text-align:center;-webkit-text-stroke:10px #14213D;paint-order:stroke fill}
+.namechip{background:#FFFFFF;border-radius:24px;padding:18px 28px;box-shadow:0 8px 0 rgba(0,0,0,.18);display:flex;flex-direction:column}
+.namechip b{font:900 46px/1.1 "Poppins",sans-serif;color:#14213D}
+.namechip span{font:800 34px/1.3 "Poppins",sans-serif;color:#56617D}
+.bookchip{background:#14213D;color:#FFFFFF;border-radius:18px;padding:12px 22px;font:800 34px/1.2 "Poppins",sans-serif}
+.pech{font:900 96px/1 "Poppins",sans-serif;color:#FFFFFF;-webkit-text-stroke:10px #14213D;paint-order:stroke fill;transform-origin:50% 50%}
+#w-pech-x{position:absolute;left:-10px;top:46px;width:330px;height:16px;background:#E5372C;border-radius:8px}
+.sidechip{border-radius:20px;padding:12px 20px;display:flex;flex-direction:column;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+.sidechip b{font:900 38px/1.05 "Poppins",sans-serif;white-space:nowrap} .sidechip span{font:800 28px/1.2 "Poppins",sans-serif;white-space:nowrap}
+.sidechip.yl{background:#FFD60A;color:#111} .sidechip.gy{background:#5B6577;color:#fff}
+</style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <div id="w-cam" data-layout-allow-overflow>
+<div id="w-cloud1" class="cloud" style="left:150px;top:60px;width:260px;height:70px"></div>
+<div id="w-cloud2" class="cloud" style="left:700px;top:120px;width:200px;height:56px"></div>
+<div class="abs" style="left:-600px;top:1724px;width:2400px;height:44px;background:#7A9A55"></div>
+<div class="abs" style="left:-600px;top:1768px;width:2400px;height:2600px;background:#8B7B65"></div>
+<div class="abs" style="left:110px;top:230px;width:860px;height:1494px;background:#8C857C"></div>
+<div class="abs room" style="left:124px;top:1514px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:1554px;width:70px;height:96px"></div>
+<div class="abs win" style="left:236px;top:1554px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:1554px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:1554px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:1304px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:1344px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:1344px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:1344px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:1094px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:1134px;width:70px;height:96px"></div>
+<div class="abs win" style="left:236px;top:1134px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:1134px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:1134px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:884px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:924px;width:70px;height:96px"></div>
+<div class="abs win" style="left:236px;top:924px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:924px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:924px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:674px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:714px;width:70px;height:96px"></div>
+<div class="abs win" style="left:236px;top:714px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:714px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:714px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:464px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:504px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:504px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:504px;width:62px;height:96px"></div>
+<div class="abs room" style="left:124px;top:254px;width:832px;height:186px"></div>
+<div class="abs win" style="left:150px;top:294px;width:70px;height:96px"></div>
+<div class="abs win" style="left:236px;top:294px;width:70px;height:96px"></div>
+<div class="abs win" style="left:780px;top:294px;width:62px;height:96px"></div>
+<div class="abs win" style="left:870px;top:294px;width:62px;height:96px"></div>
+<div class="abs slab" style="left:110px;top:1700px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:1490px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:1280px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:1070px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:860px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:650px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:440px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:110px;top:230px;width:860px;height:24px"></div>
+<div class="abs slab" style="left:96px;top:200px;width:888px;height:34px"></div>
+<div class="abs" style="left:590px;top:120px;width:160px;height:84px;background:#8C857C"></div>
+<div class="abs" style="left:606px;top:136px;width:128px;height:52px;background:#5B6577"></div>
+<div class="abs" style="left:600px;top:204px;width:140px;height:1520px;background:#3A4250"></div>
+<div class="abs" style="left:606px;top:204px;width:6px;height:1520px;background:#5B6577"></div>
+<div class="abs" style="left:728px;top:204px;width:6px;height:1520px;background:#5B6577"></div>
+<div id="w-hl-up" class="abs" style="left:600px;top:254px;width:140px;height:1236px;background:#FFD60A;opacity:0"></div>
+<div id="w-hl-dn" class="abs" style="left:600px;top:1490px;width:140px;height:234px;background:#9AA3AE;opacity:0"></div>
+<div id="w-cable" class="abs" style="left:668px;top:240px;width:4px;height:1288px;background:#1E232C"></div>
+<div id="w-car" class="abs" style="left:610px;top:1528px;width:120px;height:170px">
+      <div class="abs" style="inset:0;background:#C3CBD3;border:5px solid #8E98A3"></div>
+      <div class="abs" style="left:12px;top:12px;width:96px;height:146px;background:#FFE58A"></div>
+      <div class="abs" style="left:12px;top:12px;width:96px;height:146px;overflow:hidden">
+        <div id="w-door-l" class="abs door" style="left:0;top:0;width:47px;height:146px"></div>
+        <div id="w-door-r" class="abs door" style="left:49px;top:0;width:47px;height:146px"></div>
+      </div></div>
+<div id="w-fl0" class="abs flabel" style="left:116px;top:1555px">EG</div>
+<div id="w-fl1" class="abs flabel" style="left:116px;top:1345px">1</div>
+<div id="w-fl2" class="abs flabel" style="left:116px;top:1135px">2</div>
+<div id="w-fl3" class="abs flabel" style="left:116px;top:925px">3</div>
+<div id="w-fl4" class="abs flabel" style="left:116px;top:715px">4</div>
+<div id="w-fl5" class="abs flabel" style="left:116px;top:505px">5</div>
+<div id="w-fl6" class="abs flabel" style="left:116px;top:295px">6</div>
+<div class="abs panel" style="left:540px;top:1358px">
+          <div id="w-btn-up1" class="btn"></div><div class="btn"></div></div>
+<div class="abs lantern" style="left:520px;top:1290px"></div>
+<div id="w-arr-dn1" class="abs arrow dn" style="left:520px;top:1290px">▼</div>
+<div id="w-arr-up1" class="abs arrow up" style="left:520px;top:1290px">▲</div>
+<div class="abs odoor" style="left:290px;top:1340px"></div>
+<div id="w-plate1" class="abs plate" data-layout-ignore style="left:260px;top:1294px">Prof. G. Gamow</div>
+<div class="abs panel" style="left:540px;top:518px">
+          <div id="w-btn-up5" class="btn"></div><div class="btn"></div></div>
+<div class="abs lantern" style="left:520px;top:450px"></div>
+<div id="w-arr-dn5" class="abs arrow dn" style="left:520px;top:450px">▼</div>
+<div id="w-arr-up5" class="abs arrow up" style="left:520px;top:450px">▲</div>
+<div class="abs odoor" style="left:290px;top:500px"></div>
+<div id="w-plate5" class="abs plate" data-layout-ignore style="left:260px;top:454px">Prof. M. Stern</div>
+<div id="w-du" class="abs" style="left:430px;top:1318px;width:84px;height:172px">
+      <div class="abs" style="left:4px;top:162px;width:76px;height:16px;border-radius:50%;background:rgba(0,0,0,.22)"></div>
+      <div class="abs" style="left:8px;top:74px;width:68px;height:94px;border-radius:30px;background:#FFD60A"></div>
+      <div id="w-du-arm" class="abs" style="left:58px;top:92px;width:46px;height:16px;border-radius:8px;background:#E8C200"></div>
+      <div class="abs" style="left:12px;top:8px;width:60px;height:60px;border-radius:50%;background:#FFD9B5"></div>
+      <div class="abs" style="left:12px;top:2px;width:60px;height:30px;border-radius:30px 30px 6px 6px;background:#5A3B22"></div>
+      <div id="w-du-eyes" class="abs" style="left:26px;top:34px;width:34px;height:10px">
+        <div class="abs eye" style="left:0;top:0"></div><div class="abs eye" style="left:24px;top:0"></div></div>
+      <div id="w-du-m-n" class="abs" style="left:34px;top:52px;width:16px;height:4px;border-radius:2px;background:#1B1B1B"></div>
+      <div id="w-du-m-a" class="abs" style="left:32px;top:50px;width:20px;height:10px;border:4px solid #1B1B1B;border-bottom:0;border-radius:12px 12px 0 0;opacity:0"></div>
+      <div id="w-du-brow" class="abs" style="left:24px;top:24px;width:38px;height:6px;opacity:0">
+        <div class="abs" style="left:0;top:0;width:14px;height:4px;background:#1B1B1B;transform:rotate(18deg)"></div>
+        <div class="abs" style="left:24px;top:0;width:14px;height:4px;background:#1B1B1B;transform:rotate(-18deg)"></div></div>
+      <div id="w-du-tag" class="abs dutag" style="left:2px;top:-66px">DU</div>
+    </div>
+    </div>
+
+    <div id="w-tally" class="abs hudrow" style="left:120px;top:340px;width:660px;opacity:0">
+      <span class="tchip">▼</span><span class="tchip">▼</span><span class="tchip">▼</span><span class="tlabel">jedes Mal</span></div>
+    <div id="w-stamp-dn" class="abs bigarrow" style="left:560px;top:340px;color:#E5372C;opacity:0">▼</div>
+    <div id="w-stamp-up" class="abs bigarrow" style="left:560px;top:340px;color:#1FA65A;opacity:0">▲</div>
+    <div id="w-chip-g" class="abs namechip" style="left:120px;top:340px;opacity:0"><b>Prof. George Gamow</b><span>Büro: 1. Stock</span></div>
+    <div id="w-chip-book" class="abs bookchip" style="left:120px;top:478px;opacity:0">„Puzzle-Math“ · 1958</div>
+    <div id="w-chip-s" class="abs namechip" style="left:120px;top:340px;opacity:0"><b>Prof. Marvin Stern</b><span>Büro: 5. Stock</span></div>
+    <div id="w-pech" class="abs pech" style="left:420px;top:330px;opacity:0">PECH?<i id="w-pech-x"></i></div>
+    <div id="w-lab-up" class="abs sidechip yl" style="left:662px;top:430px;opacity:0"><b>5 Etagen</b><span>über dir</span></div>
+    <div id="w-lab-dn" class="abs sidechip gy" style="left:662px;top:690px;opacity:0"><b>1 Etage</b><span>unter dir</span></div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set("#w-cam", {transformOrigin:"0 0", x:-475.6, y:-1774.2, scale:1.78});
+    tl.to("#w-cam", {x:-382.0, y:-1524.0, scale:1.6, duration:0.9, ease:"expo.out"}, 0.05);
+    tl.to("#w-cam", {x:97.6, y:126.0, scale:0.56, duration:1.000, ease:"power2.inOut"}, 6.217);
+    tl.to("#w-cam", {x:-382.0, y:-1524.0, scale:1.6, duration:0.800, ease:"power2.inOut"}, 9.668);
+    tl.to("#w-cam", {x:-158.0, y:-1524.0, scale:1.6, duration:0.700, ease:"power2.inOut"}, 15.940);
+    tl.to("#w-cam", {x:-382.0, y:-180.0, scale:1.6, duration:0.900, ease:"power2.inOut"}, 21.219);
+    tl.to("#w-cam", {x:97.6, y:126.0, scale:0.56, duration:1.000, ease:"power2.inOut"}, 26.894);
+    tl.to("#w-cam", {x:-200.0, y:-1007.5, scale:1.25, duration:1.400, ease:"power2.inOut"}, 42.528);
+    tl.fromTo("#w-cloud1", {x:0}, {x:120, duration:74.670, ease:"none"}, 0);
+    tl.fromTo("#w-cloud2", {x:0}, {x:-90, duration:74.670, ease:"none"}, 0);
+    gsap.set("#w-car", {y:-546.0});
+    gsap.set("#w-cable", {transformOrigin:"50% 0%", scaleY:0.5761});
+    tl.to("#w-car", {y:-210.0, duration:0.550, ease:"none"}, 0.000);
+    tl.to("#w-cable", {scaleY:0.8370, duration:0.550, ease:"none"}, 0.000);
+    tl.to("#w-car", {y:0.0, duration:1.100, ease:"none"}, 6.767);
+    tl.to("#w-cable", {scaleY:1.0000, duration:1.100, ease:"none"}, 6.767);
+    tl.to("#w-car", {y:-1050.0, duration:1.451, ease:"none"}, 8.467);
+    tl.to("#w-cable", {scaleY:0.1848, duration:1.451, ease:"none"}, 8.467);
+    tl.to("#w-car", {y:-210.0, duration:0.900, ease:"none"}, 12.885);
+    tl.to("#w-cable", {scaleY:0.8370, duration:0.900, ease:"none"}, 12.885);
+    tl.to("#w-car", {y:0.0, duration:0.850, ease:"none"}, 15.705);
+    tl.to("#w-cable", {scaleY:1.0000, duration:0.850, ease:"none"}, 15.705);
+    tl.to("#w-car", {y:-420.0, duration:0.200, ease:"none"}, 23.499);
+    tl.to("#w-cable", {scaleY:0.6739, duration:0.200, ease:"none"}, 23.499);
+    tl.to("#w-car", {y:-1050.0, duration:1.100, ease:"none"}, 23.699);
+    tl.to("#w-cable", {scaleY:0.1848, duration:1.100, ease:"none"}, 23.699);
+    tl.to("#w-car", {y:0.0, duration:4.907, ease:"none"}, 27.344);
+    tl.to("#w-cable", {scaleY:1.0000, duration:4.907, ease:"none"}, 27.344);
+    tl.to("#w-car", {y:-1260.0, duration:1.360, ease:"none"}, 32.251);
+    tl.to("#w-cable", {scaleY:0.0217, duration:1.360, ease:"none"}, 32.251);
+    tl.to("#w-car", {y:0.0, duration:1.250, ease:"none"}, 33.611);
+    tl.to("#w-cable", {scaleY:1.0000, duration:1.250, ease:"none"}, 33.611);
+    tl.to("#w-car", {y:-1260.0, duration:1.250, ease:"none"}, 34.861);
+    tl.to("#w-cable", {scaleY:0.0217, duration:1.250, ease:"none"}, 34.861);
+    tl.to("#w-car", {y:0.0, duration:1.250, ease:"none"}, 36.111);
+    tl.to("#w-cable", {scaleY:1.0000, duration:1.250, ease:"none"}, 36.111);
+    tl.to("#w-car", {y:-1260.0, duration:1.250, ease:"none"}, 37.361);
+    tl.to("#w-cable", {scaleY:0.0217, duration:1.250, ease:"none"}, 37.361);
+    tl.to("#w-car", {y:0.0, duration:1.250, ease:"none"}, 38.611);
+    tl.to("#w-cable", {scaleY:1.0000, duration:1.250, ease:"none"}, 38.611);
+    tl.to("#w-car", {y:-1260.0, duration:1.250, ease:"none"}, 39.861);
+    tl.to("#w-cable", {scaleY:0.0217, duration:1.250, ease:"none"}, 39.861);
+    tl.to("#w-car", {y:-210.0, duration:2.757, ease:"none"}, 41.111);
+    tl.to("#w-cable", {scaleY:0.8370, duration:2.757, ease:"none"}, 41.111);
+    gsap.set(["#w-door-l","#w-door-r"], {x:0});
+    tl.to("#w-door-l", {x:-44, duration:0.35, ease:"power2.out"}, 0.750);
+    tl.to("#w-door-r", {x:44, duration:0.35, ease:"power2.out"}, 0.750);
+    tl.to(["#w-door-l","#w-door-r"], {x:0, duration:0.3, ease:"power2.in"}, 6.617);
+    tl.to("#w-door-l", {x:-44, duration:0.35, ease:"power2.out"}, 14.175);
+    tl.to("#w-door-r", {x:44, duration:0.35, ease:"power2.out"}, 14.175);
+    tl.to(["#w-door-l","#w-door-r"], {x:0, duration:0.3, ease:"power2.in"}, 15.605);
+    tl.to("#w-door-l", {x:-44, duration:0.35, ease:"power2.out"}, 24.949);
+    tl.to("#w-door-r", {x:44, duration:0.35, ease:"power2.out"}, 24.949);
+    tl.to(["#w-door-l","#w-door-r"], {x:0, duration:0.3, ease:"power2.in"}, 27.194);
+    tl.to("#w-door-l", {x:-44, duration:0.35, ease:"power2.out"}, 44.018);
+    tl.to("#w-door-r", {x:44, duration:0.35, ease:"power2.out"}, 44.018);
+    tl.to(["#w-door-l","#w-door-r"], {x:0, duration:0.3, ease:"power2.in"}, 46.718);
+    gsap.set(["#w-arr-up1","#w-arr-dn5","#w-arr-up5"], {opacity:0}); gsap.set("#w-arr-dn1", {opacity:1});
+    tl.set("#w-arr-dn1", {opacity:1}, 0.000); tl.set("#w-arr-dn1", {opacity:0.25}, 0.180);
+    tl.set("#w-arr-dn1", {opacity:1}, 0.360); tl.set("#w-arr-dn1", {opacity:0.25}, 0.540);
+    tl.set("#w-arr-dn1", {opacity:1}, 0.720); tl.set("#w-arr-dn1", {opacity:0.25}, 0.900);
+    tl.set("#w-arr-dn1", {opacity:1}, 1.080); tl.set("#w-arr-dn1", {opacity:0.25}, 1.260);
+    tl.set("#w-arr-dn1", {opacity:1}, 1.450); tl.set("#w-arr-dn1", {opacity:0}, 6.667);
+    tl.set("#w-arr-dn1", {opacity:1}, 13.185); tl.set("#w-arr-dn1", {opacity:0}, 15.755);
+    tl.set("#w-arr-up5", {opacity:1}, 23.999); tl.set("#w-arr-up5", {opacity:0}, 27.244);
+    tl.set("#w-arr-dn1", {opacity:1}, 43.118);
+    tl.fromTo("#w-du-arm", {rotation:0, transformOrigin:"0% 50%"}, {rotation:-38, duration:0.18, ease:"power2.out"}, 11.938);
+    tl.to("#w-du-arm", {rotation:0, duration:0.25, ease:"power2.inOut"}, 12.388);
+    tl.set("#w-btn-up1", {backgroundColor:"#1FA65A"}, 12.118);
+    tl.set("#w-btn-up1", {backgroundColor:"#E9EDF1"}, 15.655);
+    tl.set("#w-du-m-n", {opacity:0}, 0.900); tl.set("#w-du-m-a", {opacity:1}, 0.900); tl.set("#w-du-brow", {opacity:1}, 0.900);
+    tl.set("#w-du-m-n", {opacity:1}, 6.567); tl.set("#w-du-m-a", {opacity:0}, 6.567); tl.set("#w-du-brow", {opacity:0}, 6.567);
+    tl.set("#w-du-m-n", {opacity:0}, 14.275); tl.set("#w-du-m-a", {opacity:1}, 14.275); tl.set("#w-du-brow", {opacity:1}, 14.275);
+    tl.set("#w-du-m-n", {opacity:1}, 15.990); tl.set("#w-du-m-a", {opacity:0}, 15.990); tl.set("#w-du-brow", {opacity:0}, 15.990);
+    tl.set("#w-du-m-n", {opacity:0}, 44.118); tl.set("#w-du-m-a", {opacity:1}, 44.118); tl.set("#w-du-brow", {opacity:1}, 44.118);
+    tl.set("#w-du-m-n", {opacity:1}, 74.670); tl.set("#w-du-m-a", {opacity:0}, 74.670); tl.set("#w-du-brow", {opacity:0}, 74.670);
+    tl.fromTo("#w-du-eyes", {y:0}, {y:-6, duration:0.25, ease:"power2.out"}, 41.489);
+    tl.to("#w-du-eyes", {y:0, duration:0.25, ease:"power2.out"}, 42.578);
+    tl.fromTo("#w-fl0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 7.517);
+    tl.fromTo("#w-fl1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 7.802);
+    tl.fromTo("#w-fl2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.087);
+    tl.fromTo("#w-fl3", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.372);
+    tl.fromTo("#w-fl4", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.657);
+    tl.fromTo("#w-fl5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.942);
+    tl.fromTo("#w-fl6", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 9.227);
+    tl.to("#w-fl0", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl0", {opacity:1, duration:0.3, ease:"power2.out"}, 27.294);
+    tl.to("#w-fl0", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl1", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl1", {opacity:1, duration:0.3, ease:"power2.out"}, 27.334);
+    tl.to("#w-fl1", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl2", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl2", {opacity:1, duration:0.3, ease:"power2.out"}, 27.374);
+    tl.to("#w-fl2", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl3", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl3", {opacity:1, duration:0.3, ease:"power2.out"}, 27.414);
+    tl.to("#w-fl3", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl4", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl4", {opacity:1, duration:0.3, ease:"power2.out"}, 27.454);
+    tl.to("#w-fl4", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl5", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl5", {opacity:1, duration:0.3, ease:"power2.out"}, 27.494);
+    tl.to("#w-fl5", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    tl.to("#w-fl6", {opacity:0, duration:0.2, ease:"power2.in"}, 9.668);
+    tl.to("#w-fl6", {opacity:1, duration:0.3, ease:"power2.out"}, 27.534);
+    tl.to("#w-fl6", {opacity:0, duration:0.2, ease:"power2.in"}, 42.528);
+    gsap.set("#w-du-tag", {transformOrigin:"50% 100%"});
+    tl.to("#w-du-tag", {scale:1.7, duration:0.8, ease:"power2.inOut"}, 6.217);
+    tl.to("#w-du-tag", {scale:1.0, duration:0.8, ease:"power2.inOut"}, 9.668);
+    tl.to("#w-du-tag", {scale:1.7, duration:0.8, ease:"power2.inOut"}, 26.894);
+    tl.to("#w-du-tag", {scale:1.15, duration:0.8, ease:"power2.inOut"}, 42.528);
+    tl.fromTo("#w-plate1", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 17.840);
+    tl.fromTo("#w-plate5", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 21.769);
+    tl.fromTo("#w-hl-up", {scaleY:0, opacity:1, transformOrigin:"50% 100%"}, {scaleY:1, opacity:1, duration:0.9, ease:"power2.out"}, 38.127);
+    tl.fromTo("#w-hl-dn", {opacity:0}, {opacity:1, duration:0.3, ease:"power2.out"}, 38.947);
+    tl.to(["#w-hl-up","#w-hl-dn"], {opacity:0, duration:0.3, ease:"power2.in"}, 43.178);
+    tl.fromTo("#w-tally", {y:-20, opacity:0}, {y:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 12.805);
+    tl.to("#w-tally", {opacity:0, duration:0.2, ease:"power2.in"}, 15.255);
+    tl.fromTo("#w-stamp-dn", {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 15.335);
+    tl.to("#w-stamp-dn", {opacity:0, duration:0.2, ease:"power2.in"}, 15.840);
+    tl.fromTo("#w-chip-g", {x:-30, opacity:0}, {x:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 17.840);
+    tl.to("#w-chip-g", {opacity:0, duration:0.2, ease:"power2.in"}, 21.219);
+    tl.fromTo("#w-chip-book", {x:-30, opacity:0}, {x:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 18.110);
+    tl.to("#w-chip-book", {opacity:0, duration:0.2, ease:"power2.in"}, 21.219);
+    tl.fromTo("#w-chip-s", {x:-30, opacity:0}, {x:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 21.769);
+    tl.to("#w-chip-s", {opacity:0, duration:0.2, ease:"power2.in"}, 26.844);
+    tl.fromTo("#w-stamp-up", {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 25.939);
+    tl.to("#w-stamp-up", {opacity:0, duration:0.2, ease:"power2.in"}, 26.844);
+    tl.fromTo("#w-pech", {scale:1.8, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 27.294);
+    tl.to("#w-pech", {opacity:0, duration:0.2, ease:"power2.in"}, 30.831);
+    tl.fromTo("#w-pech-x", {scaleX:0, transformOrigin:"0% 50%"}, {scaleX:1, duration:0.2, ease:"power2.out"}, 27.944);
+    tl.fromTo("#w-lab-up", {x:30, opacity:0}, {x:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 38.597);
+    tl.to("#w-lab-up", {opacity:0, duration:0.2, ease:"power2.in"}, 42.978);
+    tl.fromTo("#w-lab-dn", {x:30, opacity:0}, {x:0, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 39.017);
+    tl.to("#w-lab-dn", {opacity:0, duration:0.2, ease:"power2.in"}, 42.978);
+    tl.fromTo("#w-stamp-dn", {scale:2.2, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)", immediateRender:false}, 45.078);
+    window.__timelines["world"] = tl;
+  </script>
+</template>

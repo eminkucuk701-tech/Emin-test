@@ -1,0 +1,1903 @@
+{
+ "duration": 74.673,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Warum fährt der Aufzug eigentlich immer in die falsche Richtung?",
+   "t0": 0.35,
+   "t1": 3.6545833333333335,
+   "tempo": 1.22,
+   "heard": "Warum fährt der Aufzug eigentlich immer in die falsche Richtung?"
+  },
+  {
+   "id": "l02",
+   "text": "Und nein, das bildest du dir nicht ein.",
+   "t0": 3.7945833333333336,
+   "t1": 5.967125,
+   "tempo": 1.22,
+   "heard": "Und nein, das bildest du dir nicht ein."
+  },
+  {
+   "id": "l03",
+   "text": "Stell dir ein Haus vor: Erdgeschoss und sechs Stockwerke.",
+   "t0": 6.267125,
+   "t1": 9.577833333333334,
+   "tempo": 1.22,
+   "heard": "Stell dir ein Haus vor Erdgeschoss und sechs Stockwerke."
+  },
+  {
+   "id": "l04",
+   "text": "Im ersten Stock wartest du und willst nach oben.",
+   "t0": 9.717833333333335,
+   "t1": 12.435125000000001,
+   "tempo": 1.22,
+   "heard": "Im ersten Stock wartest du und willst nach oben."
+  },
+  {
+   "id": "l05",
+   "text": "Aber jedes Mal, wenn die Tür aufgeht, fährt er nach unten.",
+   "t0": 12.575125000000002,
+   "t1": 15.689708333333336,
+   "tempo": 1.22,
+   "heard": "Aber jedes Mal, wenn die Tür aufgeht, fährt er nach unten."
+  },
+  {
+   "id": "l06",
+   "text": "Genau das ist dem Forscher Dschordsch Gamov aufgefallen. Sein Büro lag im ersten Stock.",
+   "t0": 15.989708333333336,
+   "t1": 20.618750000000002,
+   "tempo": 1.22,
+   "heard": "Genau das ist dem Forscher Dschordsch Gamov aufgefallen. Sein Büro lag im ersten Stock."
+  },
+  {
+   "id": "l07",
+   "text": "Sein Kollege Marvin Stern saß im fünften Stock. Und bei ihm kam der Aufzug fast immer von unten.",
+   "t0": 20.758750000000003,
+   "t1": 26.644250000000003,
+   "tempo": 1.22,
+   "heard": "Sein Kollege Marvin Stern saß im fünften Stock. Und bei ihm kam der Aufzug fast immer von unten."
+  },
+  {
+   "id": "l08",
+   "text": "Ist das Pech? Nein. Schau mal, wo der Aufzug die meiste Zeit ist.",
+   "t0": 26.944250000000004,
+   "t1": 30.791375000000002,
+   "tempo": 1.22,
+   "heard": "Ist das Pech? Nein. Schau mal, wo der Aufzug die meiste Zeit ist."
+  },
+  {
+   "id": "l09",
+   "text": "Er pendelt ständig vom Erdgeschoss bis ganz nach oben. Und wieder zurück.",
+   "t0": 30.931375000000003,
+   "t1": 35.52725,
+   "tempo": 1.22,
+   "heard": "Er pendelt ständig vom Erdgeschoss bis ganz nach oben. Und wieder zurück."
+  },
+  {
+   "id": "l10",
+   "text": "Von deinem ersten Stock aus liegt fast die ganze Strecke über dir.",
+   "t0": 35.66725,
+   "t1": 39.149,
+   "tempo": 1.22,
+   "heard": "Von deinem ersten Stock aus liegt fast die ganze Strecke über dir."
+  },
+  {
+   "id": "l11",
+   "text": "Also ist der Aufzug meistens irgendwo oberhalb von dir.",
+   "t0": 39.289,
+   "t1": 42.4375,
+   "tempo": 1.22,
+   "heard": "Also ist der Aufzug meistens irgendwo oberhalb von dir."
+  },
+  {
+   "id": "l12",
+   "text": "Und wenn er von oben kommt, fährt er natürlich nach unten.",
+   "t0": 42.5775,
+   "t1": 45.417500000000004,
+   "tempo": 1.22,
+   "heard": "Und wenn er von oben kommt, fährt er natürlich nach unten."
+  },
+  {
+   "id": "l13",
+   "text": "Rechnen wir: Von sechs Etagen Strecke liegen fünf über dir.",
+   "t0": 45.7175,
+   "t1": 49.26591666666667,
+   "tempo": 1.22,
+   "heard": "Rechnen wir, von sechs Etagen Strecke liegen fünf über dir."
+  },
+  {
+   "id": "l14",
+   "text": "Heißt: In fünf von sechs Fällen kommt er von oben. Dreiundachtzig Prozent.",
+   "t0": 49.40591666666667,
+   "t1": 53.31070833333334,
+   "tempo": 1.22,
+   "heard": "Heißt in fünf von sechs Fällen kommt er von oben. Dreiundachtzig Prozent."
+  },
+  {
+   "id": "l15",
+   "text": "Und bei Stern im fünften Stock? Genau umgekehrt. Fünf von sechs Mal kommt er von unten.",
+   "t0": 53.610708333333335,
+   "t1": 58.616708333333335,
+   "tempo": 1.22,
+   "heard": "Und bei Stern im fünften Stock? Genau umgekehrt. Fünf von sechs Mal kommt er von unten."
+  },
+  {
+   "id": "l16",
+   "text": "Also: Der Aufzug hasst dich nicht. Er ist nur meistens da, wo du nicht bist.",
+   "t0": 58.91670833333333,
+   "t1": 63.339625,
+   "tempo": 1.22,
+   "heard": "Also, der Aufzug hasst dich nicht. Er ist nur meistens da, wo du nicht bist."
+  },
+  {
+   "id": "l17",
+   "text": "Bei vielen Aufzügen wird der Effekt schwächer. Aber er bleibt.",
+   "t0": 63.639624999999995,
+   "t1": 67.25083333333333,
+   "tempo": 1.22,
+   "heard": "Bei vielen Aufzügen wird der Effekt schwächer. Aber er bleibt."
+  },
+  {
+   "id": "l18",
+   "text": "Und zehnmal auf den Knopf drücken? Bringt übrigens gar nichts.",
+   "t0": 67.50083333333333,
+   "t1": 70.78620833333333,
+   "tempo": 1.22,
+   "heard": "Und zehnmal auf den Knopf drücken? Bringt übrigens gar nichts."
+  },
+  {
+   "id": "l19",
+   "text": "Schick das der Person, die trotzdem immer dreimal drückt.",
+   "t0": 70.98620833333334,
+   "t1": 73.933,
+   "tempo": 1.22,
+   "heard": "Schick das der Person, die trotzdem immer dreimal drückt."
+  }
+ ],
+ "words": [
+  {
+   "w": "Warum",
+   "src": "Warum",
+   "t0": 0.05,
+   "t1": 0.73,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "fährt",
+   "src": "fährt",
+   "t0": 0.73,
+   "t1": 1.03,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 1.03,
+   "t1": 1.29,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Aufzug",
+   "src": "Aufzug",
+   "t0": 1.29,
+   "t1": 1.83,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "eigentlich",
+   "src": "eigentlich",
+   "t0": 1.83,
+   "t1": 2.33,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "immer",
+   "src": "immer",
+   "t0": 2.33,
+   "t1": 2.65,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 2.65,
+   "t1": 2.85,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 2.85,
+   "t1": 3.01,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "falsche",
+   "src": "falsche",
+   "t0": 3.01,
+   "t1": 3.29,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Richtung?",
+   "src": "Richtung?",
+   "t0": 3.29,
+   "t1": 3.53,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 3.495,
+   "t1": 4.035,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "nein,",
+   "src": "nein,",
+   "t0": 4.035,
+   "t1": 4.455,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 4.795,
+   "t1": 4.955,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "bildest",
+   "src": "bildest",
+   "t0": 4.955,
+   "t1": 5.235,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 5.235,
+   "t1": 5.375,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 5.375,
+   "t1": 5.455,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 5.455,
+   "t1": 5.695,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "ein.",
+   "src": "ein.",
+   "t0": 5.695,
+   "t1": 5.915,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Stell",
+   "src": "Stell",
+   "t0": 5.967,
+   "t1": 6.587,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 6.587,
+   "t1": 6.767,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 6.767,
+   "t1": 6.947,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Haus",
+   "src": "Haus",
+   "t0": 6.947,
+   "t1": 7.207,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "vor:",
+   "src": "vor:",
+   "t0": 7.207,
+   "t1": 7.567,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Erdgeschoss",
+   "src": "Erdgeschoss",
+   "t0": 7.567,
+   "t1": 8.487,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 8.487,
+   "t1": 8.787,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 8.787,
+   "t1": 9.027,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Stockwerke.",
+   "src": "Stockwerke.",
+   "t0": 9.027,
+   "t1": 9.567,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 9.418,
+   "t1": 9.938,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "ersten",
+   "src": "ersten",
+   "t0": 9.938,
+   "t1": 10.298,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Stock",
+   "src": "Stock",
+   "t0": 10.298,
+   "t1": 10.598,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "wartest",
+   "src": "wartest",
+   "t0": 10.598,
+   "t1": 11.078,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 11.078,
+   "t1": 11.298,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 11.298,
+   "t1": 11.598,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "willst",
+   "src": "willst",
+   "t0": 11.598,
+   "t1": 11.838,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 11.838,
+   "t1": 12.138,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "oben.",
+   "src": "oben.",
+   "t0": 12.138,
+   "t1": 12.318,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 12.275,
+   "t1": 12.855,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "jedes",
+   "src": "jedes",
+   "t0": 12.855,
+   "t1": 13.215,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Mal,",
+   "src": "Mal,",
+   "t0": 13.215,
+   "t1": 13.635,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "wenn",
+   "src": "wenn",
+   "t0": 13.675,
+   "t1": 13.815,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 13.815,
+   "t1": 14.035,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Tür",
+   "src": "Tür",
+   "t0": 14.035,
+   "t1": 14.175,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "aufgeht,",
+   "src": "aufgeht,",
+   "t0": 14.175,
+   "t1": 14.795,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "fährt",
+   "src": "fährt",
+   "t0": 14.995,
+   "t1": 15.035,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 15.035,
+   "t1": 15.175,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 15.175,
+   "t1": 15.355,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 15.355,
+   "t1": 15.555,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Genau",
+   "src": "Genau",
+   "t0": 15.69,
+   "t1": 16.37,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 16.37,
+   "t1": 16.71,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 16.71,
+   "t1": 16.91,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 16.91,
+   "t1": 17.07,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Forscher",
+   "src": "Forscher",
+   "t0": 17.07,
+   "t1": 17.51,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "George",
+   "src": "Dschordsch",
+   "t0": 17.51,
+   "t1": 17.89,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Gamow",
+   "src": "Gamov",
+   "t0": 17.89,
+   "t1": 18.11,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "aufgefallen.",
+   "src": "aufgefallen.",
+   "t0": 18.11,
+   "t1": 18.71,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sein",
+   "src": "Sein",
+   "t0": 19.15,
+   "t1": 19.27,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Büro",
+   "src": "Büro",
+   "t0": 19.27,
+   "t1": 19.65,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "lag",
+   "src": "lag",
+   "t0": 19.65,
+   "t1": 19.89,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 19.89,
+   "t1": 20.13,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "ersten",
+   "src": "ersten",
+   "t0": 20.13,
+   "t1": 20.37,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Stock.",
+   "src": "Stock.",
+   "t0": 20.37,
+   "t1": 20.57,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sein",
+   "src": "Sein",
+   "t0": 20.459,
+   "t1": 21.079,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Kollege",
+   "src": "Kollege",
+   "t0": 21.079,
+   "t1": 21.419,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Marvin",
+   "src": "Marvin",
+   "t0": 21.419,
+   "t1": 21.819,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Stern",
+   "src": "Stern",
+   "t0": 21.819,
+   "t1": 22.219,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "saß",
+   "src": "saß",
+   "t0": 22.219,
+   "t1": 22.639,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 22.639,
+   "t1": 22.879,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "fünften",
+   "src": "fünften",
+   "t0": 22.879,
+   "t1": 23.219,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Stock.",
+   "src": "Stock.",
+   "t0": 23.219,
+   "t1": 23.439,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 23.939,
+   "t1": 24.019,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 24.019,
+   "t1": 24.139,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "ihm",
+   "src": "ihm",
+   "t0": 24.139,
+   "t1": 24.419,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "kam",
+   "src": "kam",
+   "t0": 24.419,
+   "t1": 24.639,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 24.639,
+   "t1": 24.799,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Aufzug",
+   "src": "Aufzug",
+   "t0": 24.799,
+   "t1": 25.259,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "fast",
+   "src": "fast",
+   "t0": 25.259,
+   "t1": 25.519,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "immer",
+   "src": "immer",
+   "t0": 25.519,
+   "t1": 25.739,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 25.739,
+   "t1": 25.959,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 25.959,
+   "t1": 26.219,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Ist",
+   "src": "Ist",
+   "t0": 26.644,
+   "t1": 27.124,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 27.124,
+   "t1": 27.344,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Pech?",
+   "src": "Pech?",
+   "t0": 27.344,
+   "t1": 27.804,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Nein.",
+   "src": "Nein.",
+   "t0": 27.944,
+   "t1": 28.184,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Schau",
+   "src": "Schau",
+   "t0": 28.424,
+   "t1": 28.604,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "mal,",
+   "src": "mal,",
+   "t0": 28.604,
+   "t1": 28.864,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "wo",
+   "src": "wo",
+   "t0": 28.964,
+   "t1": 29.064,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 29.064,
+   "t1": 29.244,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Aufzug",
+   "src": "Aufzug",
+   "t0": 29.244,
+   "t1": 29.644,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 29.644,
+   "t1": 29.864,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "meiste",
+   "src": "meiste",
+   "t0": 29.864,
+   "t1": 30.164,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Zeit",
+   "src": "Zeit",
+   "t0": 30.164,
+   "t1": 30.384,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "ist.",
+   "src": "ist.",
+   "t0": 30.384,
+   "t1": 30.624,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 30.631,
+   "t1": 31.151,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "pendelt",
+   "src": "pendelt",
+   "t0": 31.151,
+   "t1": 31.651,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "ständig",
+   "src": "ständig",
+   "t0": 31.651,
+   "t1": 32.071,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "vom",
+   "src": "vom",
+   "t0": 32.071,
+   "t1": 32.251,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Erdgeschoss",
+   "src": "Erdgeschoss",
+   "t0": 32.251,
+   "t1": 32.911,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 32.911,
+   "t1": 33.131,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "ganz",
+   "src": "ganz",
+   "t0": 33.131,
+   "t1": 33.351,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 33.351,
+   "t1": 33.611,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "oben.",
+   "src": "oben.",
+   "t0": 33.611,
+   "t1": 33.871,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 34.231,
+   "t1": 34.471,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 34.471,
+   "t1": 34.651,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "zurück.",
+   "src": "zurück.",
+   "t0": 34.651,
+   "t1": 34.971,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 35.367,
+   "t1": 35.887,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 35.887,
+   "t1": 36.207,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "ersten",
+   "src": "ersten",
+   "t0": 36.207,
+   "t1": 36.547,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Stock",
+   "src": "Stock",
+   "t0": 36.547,
+   "t1": 36.787,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 36.787,
+   "t1": 37.227,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "liegt",
+   "src": "liegt",
+   "t0": 37.227,
+   "t1": 37.467,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "fast",
+   "src": "fast",
+   "t0": 37.467,
+   "t1": 37.847,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 37.847,
+   "t1": 38.027,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "ganze",
+   "src": "ganze",
+   "t0": 38.027,
+   "t1": 38.327,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Strecke",
+   "src": "Strecke",
+   "t0": 38.327,
+   "t1": 38.647,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 38.647,
+   "t1": 38.867,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "dir.",
+   "src": "dir.",
+   "t0": 38.867,
+   "t1": 39.067,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 38.989,
+   "t1": 39.589,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 39.589,
+   "t1": 39.809,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 39.809,
+   "t1": 39.989,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Aufzug",
+   "src": "Aufzug",
+   "t0": 39.989,
+   "t1": 40.529,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "meistens",
+   "src": "meistens",
+   "t0": 40.529,
+   "t1": 41.229,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "irgendwo",
+   "src": "irgendwo",
+   "t0": 41.229,
+   "t1": 41.589,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "oberhalb",
+   "src": "oberhalb",
+   "t0": 41.589,
+   "t1": 41.989,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 41.989,
+   "t1": 42.249,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "dir.",
+   "src": "dir.",
+   "t0": 42.249,
+   "t1": 42.349,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 42.278,
+   "t1": 42.758,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "wenn",
+   "src": "wenn",
+   "t0": 42.758,
+   "t1": 42.938,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 42.938,
+   "t1": 43.098,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 43.098,
+   "t1": 43.278,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "oben",
+   "src": "oben",
+   "t0": 43.278,
+   "t1": 43.518,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "kommt,",
+   "src": "kommt,",
+   "t0": 43.518,
+   "t1": 43.998,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "fährt",
+   "src": "fährt",
+   "t0": 44.158,
+   "t1": 44.378,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 44.378,
+   "t1": 44.578,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "natürlich",
+   "src": "natürlich",
+   "t0": 44.578,
+   "t1": 44.898,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 44.898,
+   "t1": 45.098,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 45.098,
+   "t1": 45.318,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Rechnen",
+   "src": "Rechnen",
+   "t0": 45.418,
+   "t1": 46.218,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "wir:",
+   "src": "wir:",
+   "t0": 46.218,
+   "t1": 46.458,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 46.778,
+   "t1": 46.858,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 46.858,
+   "t1": 47.178,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Etagen",
+   "src": "Etagen",
+   "t0": 47.178,
+   "t1": 47.638,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Strecke",
+   "src": "Strecke",
+   "t0": 47.638,
+   "t1": 48.178,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "liegen",
+   "src": "liegen",
+   "t0": 48.178,
+   "t1": 48.478,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "5",
+   "src": "fünf",
+   "t0": 48.478,
+   "t1": 48.778,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 48.778,
+   "t1": 48.998,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "dir.",
+   "src": "dir.",
+   "t0": 48.998,
+   "t1": 49.178,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Heißt:",
+   "src": "Heißt:",
+   "t0": 49.106,
+   "t1": 49.826,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 49.826,
+   "t1": 50.106,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "5",
+   "src": "fünf",
+   "t0": 50.106,
+   "t1": 50.386,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 50.386,
+   "t1": 50.546,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 50.546,
+   "t1": 50.826,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Fällen",
+   "src": "Fällen",
+   "t0": 50.826,
+   "t1": 51.246,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 51.246,
+   "t1": 51.526,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 51.526,
+   "t1": 51.686,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 51.686,
+   "t1": 51.846,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "oben.",
+   "src": "oben.",
+   "t0": 51.846,
+   "t1": 52.106,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Dreiundachtzig",
+   "src": "Dreiundachtzig",
+   "t0": 52.366,
+   "t1": 52.926,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Prozent.",
+   "src": "Prozent.",
+   "t0": 52.926,
+   "t1": 53.226,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 53.311,
+   "t1": 53.851,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 53.851,
+   "t1": 54.091,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Stern",
+   "src": "Stern",
+   "t0": 54.091,
+   "t1": 54.411,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 54.411,
+   "t1": 54.671,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "fünften",
+   "src": "fünften",
+   "t0": 54.671,
+   "t1": 55.051,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Stock?",
+   "src": "Stock?",
+   "t0": 55.051,
+   "t1": 55.331,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Genau",
+   "src": "Genau",
+   "t0": 55.531,
+   "t1": 55.931,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "umgekehrt.",
+   "src": "umgekehrt.",
+   "t0": 55.931,
+   "t1": 56.731,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "5",
+   "src": "Fünf",
+   "t0": 56.791,
+   "t1": 57.031,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 57.031,
+   "t1": 57.191,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 57.191,
+   "t1": 57.451,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Mal",
+   "src": "Mal",
+   "t0": 57.451,
+   "t1": 57.691,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 57.691,
+   "t1": 57.951,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 57.951,
+   "t1": 58.091,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 58.091,
+   "t1": 58.311,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 58.311,
+   "t1": 58.511,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Also:",
+   "src": "Also:",
+   "t0": 58.617,
+   "t1": 59.297,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 59.517,
+   "t1": 59.677,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Aufzug",
+   "src": "Aufzug",
+   "t0": 59.677,
+   "t1": 60.137,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "hasst",
+   "src": "hasst",
+   "t0": 60.137,
+   "t1": 60.577,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "dich",
+   "src": "dich",
+   "t0": 60.577,
+   "t1": 60.697,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "nicht.",
+   "src": "nicht.",
+   "t0": 60.697,
+   "t1": 61.037,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 61.377,
+   "t1": 61.497,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 61.497,
+   "t1": 61.757,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 61.757,
+   "t1": 61.937,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "meistens",
+   "src": "meistens",
+   "t0": 61.937,
+   "t1": 62.337,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "da,",
+   "src": "da,",
+   "t0": 62.337,
+   "t1": 62.577,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "wo",
+   "src": "wo",
+   "t0": 62.617,
+   "t1": 62.817,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 62.817,
+   "t1": 62.877,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 62.877,
+   "t1": 63.037,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "bist.",
+   "src": "bist.",
+   "t0": 63.037,
+   "t1": 63.237,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Bei",
+   "src": "Bei",
+   "t0": 63.34,
+   "t1": 63.9,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "vielen",
+   "src": "vielen",
+   "t0": 63.9,
+   "t1": 64.3,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Aufzügen",
+   "src": "Aufzügen",
+   "t0": 64.3,
+   "t1": 64.98,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 64.98,
+   "t1": 65.24,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 65.24,
+   "t1": 65.44,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Effekt",
+   "src": "Effekt",
+   "t0": 65.44,
+   "t1": 65.76,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "schwächer.",
+   "src": "schwächer.",
+   "t0": 65.76,
+   "t1": 66.3,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 66.62,
+   "t1": 66.72,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 66.72,
+   "t1": 66.9,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "bleibt.",
+   "src": "bleibt.",
+   "t0": 66.9,
+   "t1": 67.18,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 67.201,
+   "t1": 67.901,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "zehnmal",
+   "src": "zehnmal",
+   "t0": 67.901,
+   "t1": 68.421,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 68.421,
+   "t1": 68.601,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 68.601,
+   "t1": 68.801,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Knopf",
+   "src": "Knopf",
+   "t0": 68.801,
+   "t1": 69.081,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "drücken?",
+   "src": "drücken?",
+   "t0": 69.081,
+   "t1": 69.601,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Bringt",
+   "src": "Bringt",
+   "t0": 69.721,
+   "t1": 70.021,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "übrigens",
+   "src": "übrigens",
+   "t0": 70.021,
+   "t1": 70.321,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "gar",
+   "src": "gar",
+   "t0": 70.321,
+   "t1": 70.521,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "nichts.",
+   "src": "nichts.",
+   "t0": 70.521,
+   "t1": 70.701,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Schick",
+   "src": "Schick",
+   "t0": 70.686,
+   "t1": 71.266,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 71.266,
+   "t1": 71.466,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 71.466,
+   "t1": 71.686,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Person,",
+   "src": "Person,",
+   "t0": 71.686,
+   "t1": 72.066,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 72.246,
+   "t1": 72.446,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "trotzdem",
+   "src": "trotzdem",
+   "t0": 72.446,
+   "t1": 72.906,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "immer",
+   "src": "immer",
+   "t0": 72.906,
+   "t1": 73.286,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "dreimal",
+   "src": "dreimal",
+   "t0": 73.286,
+   "t1": 73.606,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "drückt.",
+   "src": "drückt.",
+   "t0": 73.606,
+   "t1": 73.866,
+   "key": false,
+   "line": "l19"
+  }
+ ]
+}

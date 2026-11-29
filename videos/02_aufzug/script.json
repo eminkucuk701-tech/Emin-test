@@ -1,0 +1,166 @@
+{
+ "title": "Warum der Aufzug immer in die falsche Richtung fährt",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Warum fährt der Aufzug eigentlich immer in die falsche Richtung?",
+   "keys": [
+    "falsche",
+    "Richtung?"
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Und nein, das bildest du dir nicht ein.",
+   "keys": [
+    "nicht"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l03",
+   "text": "Stell dir ein Haus vor: Erdgeschoss und sechs Stockwerke.",
+   "keys": [
+    "sechs"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Im ersten Stock wartest du und willst nach oben.",
+   "keys": [
+    "ersten",
+    "oben."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Aber jedes Mal, wenn die Tür aufgeht, fährt er nach unten.",
+   "keys": [
+    "unten."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l06",
+   "text": "Genau das ist dem Forscher Dschordsch Gamov aufgefallen. Sein Büro lag im ersten Stock.",
+   "show": "Genau das ist dem Forscher George Gamow aufgefallen. Sein Büro lag im ersten Stock.",
+   "check": "Genau das ist dem Forscher George Gamow aufgefallen. Sein Büro lag im ersten Stock.",
+   "keys": [
+    "Gamow",
+    "ersten"
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Sein Kollege Marvin Stern saß im fünften Stock. Und bei ihm kam der Aufzug fast immer von unten.",
+   "keys": [
+    "fünften",
+    "unten."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l08",
+   "text": "Ist das Pech? Nein. Schau mal, wo der Aufzug die meiste Zeit ist.",
+   "keys": [
+    "Pech?",
+    "Zeit"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Er pendelt ständig vom Erdgeschoss bis ganz nach oben. Und wieder zurück.",
+   "keys": [
+    "pendelt"
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Von deinem ersten Stock aus liegt fast die ganze Strecke über dir.",
+   "keys": [
+    "über",
+    "dir."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Also ist der Aufzug meistens irgendwo oberhalb von dir.",
+   "keys": [
+    "oberhalb"
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Und wenn er von oben kommt, fährt er natürlich nach unten.",
+   "keys": [
+    "unten."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l13",
+   "text": "Rechnen wir: Von sechs Etagen Strecke liegen fünf über dir.",
+   "keys": [
+    "sechs",
+    "fünf"
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Heißt: In fünf von sechs Fällen kommt er von oben. Dreiundachtzig Prozent.",
+   "keys": [
+    "fünf",
+    "sechs",
+    "Dreiundachtzig",
+    "Prozent."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l15",
+   "text": "Und bei Stern im fünften Stock? Genau umgekehrt. Fünf von sechs Mal kommt er von unten.",
+   "keys": [
+    "umgekehrt.",
+    "unten."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l16",
+   "text": "Also: Der Aufzug hasst dich nicht. Er ist nur meistens da, wo du nicht bist.",
+   "keys": [
+    "hasst",
+    "nicht",
+    "bist."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l17",
+   "text": "Bei vielen Aufzügen wird der Effekt schwächer. Aber er bleibt.",
+   "keys": [
+    "vielen",
+    "schwächer.",
+    "bleibt."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l18",
+   "text": "Und zehnmal auf den Knopf drücken? Bringt übrigens gar nichts.",
+   "keys": [
+    "zehnmal",
+    "nichts."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l19",
+   "text": "Schick das der Person, die trotzdem immer dreimal drückt.",
+   "keys": [
+    "Schick",
+    "dreimal"
+   ]
+  }
+ ]
+}

@@ -16,6 +16,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("script"); ap.add_argument("outdir"); ap.add_argument("ref")
 ap.add_argument("--takes", type=int, default=3)
 ap.add_argument("--only", default="")
+ap.add_argument("--min-sim", type=float, default=0.93)
 args = ap.parse_args()
 
 import torch
@@ -71,7 +72,7 @@ for ln in lines:
         print(f"{ln['id']} take{t}: sim={sim:.2f} first={first_ok} dur={len(w)/sr:.1f}s | {hyp}", flush=True)
         if best is None or score > best[0]:
             best = (score, w, hyp, sim, first_ok)
-        if sim >= 0.93 and first_ok and dur_ok:
+        if sim >= args.min_sim and first_ok and dur_ok:
             break
     sf.write(os.path.join(args.outdir, f"{ln['id']}.wav"), best[1], tts.sr)
     report[ln["id"]] = {"text": ln["text"], "heard": best[2], "sim": round(best[3], 3), "first_ok": best[4]}
