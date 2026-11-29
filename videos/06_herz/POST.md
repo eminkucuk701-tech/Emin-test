@@ -1,12 +1,14 @@
 # Folge 6 – „Bau dir ein Herz“
 
-**Datei:** `out/06_herz_final.mp4` (1080×1920, 30 fps, ≈ 58 s, −14 LUFS) · **Cover:** `out/06_herz_cover.png`
+**Datei:** `out/06_herz_final.mp4` (1080×1920, 30 fps, ≈ 59 s, −14 LUFS, Version 2) · **Cover:** `out/06_herz_cover.png`
 
-Format übernommen vom Referenzvideo „Bau dir ein Knie“: Bauteil für Bauteil, jeweils „Aber …“ (Problem) → „Also …“ (Lösung) → Name → ein Fakt. Neu: das Herz statt des Knies, dunkle Hologramm-Optik statt Hellblau, Bauplan-Fortschrittsbalken bis 100 %, laufendes EKG, Herzschlag als Rhythmus, Teaser im ersten Bild.
+Format übernommen vom Referenzvideo „Bau dir ein Knie“: Bauteil für Bauteil, jeweils „Aber …“ (Problem) → „Also …“ (Lösung) → Name → ein Fakt. Neu: das Herz statt des Knies, dunkle Hologramm-Optik statt Hellblau, laufendes EKG, Herzschlag als Rhythmus.
+
+Version 2: Hook mit fertigem Herz + Titel im ersten Bild, Countdown-Stoppuhr ab 1:00, Explosion in 8 nummerierte Teile mit offener Frage „Achte auf Teil sechs“ (aufgelöst beim Herzinfarkt), Teil-Zähler, Kamerafahrten mit Bewegungsunschärfe, Zoom-Impulse auf Schlüsselwörtern, Herzschlag-Ringe, Loop-Ende ohne Abblende. Ton: Stimme immer vorne (Hintergrund gedämpft, mindestens 12 dB unter der Stimme).
 
 ## Caption (kopieren)
 
-Bau dir ein Herz – in unter einer Minute ❤️ Vom Muskelsack bis zum Herzbeutel. Bei welchem Teil hättest du aufgegeben? 👇
+Bau dir ein Herz – in unter einer Minute ❤️ Hast du auf Teil 6 geachtet? 😳 Bei welchem Teil hättest du aufgegeben? 👇
 
 #herz #anatomie #körper #wissen #medizin #lernenmittiktok #alltagsimuliert #fyp
 
