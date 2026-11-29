@@ -235,9 +235,9 @@ function sceneSand(t) {
   ctx.fillStyle = "#FFE6A0"; circle(860, 360, 70); ctx.fill();
   const dl = clamp((t - K.zappelt + 0.2) / 1.6), flail = t > K.zappelt - 0.2;
   personQS(290, 1000, 0.2 + 0.8 * eio(dl), flail, t, false); personQS(800, 1000, t > K.ruhig - 0.2 ? lerp(0.2, 0.45, eio((t - K.ruhig + 0.2) / 1.2)) : 0.2, false, t, true);
-  smallChip("ZAPPELN", 290, 690, on(t, K.zappelt - 0.1, 0.25), "#FF4438"); smallChip("RUHIG", 800, 690, on(t, K.ruhig - 0.1, 0.25), "#2FBF6A");
+  smallChip("ZAPPELN", 475, 770, on(t, K.zappelt - 0.1, 0.25), "#FF4438"); smallChip("RUHIG", 955, 770, on(t, K.ruhig - 0.1, 0.25), "#2FBF6A");
   if (t > K.huefte - 0.2) { const a = on(t, K.huefte - 0.2, 0.3); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "#2FBF6A"; ctx.lineWidth = 5; ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.moveTo(600, 900); ctx.lineTo(1000, 900); ctx.stroke(); ctx.restore(); txt("MAX. HÜFTE", 800, 862, LG(40), "#2FBF6A", { alpha: a }); }
-  if (t > K.fester - 0.1) { const a = on(t, K.fester - 0.1, 0.3); txt("FESTGESAUGT", 290, 760, LG(48), "#FF4438", { alpha: a, stroke: 8, strokeColor: "#FFF3D8" }); }
+  if (t > K.fester - 0.1) { const a = on(t, K.fester - 0.1, 0.3); txt("FESTGESAUGT", 475, 840, LG(48), "#FF4438", { alpha: a, stroke: 8, strokeColor: "#FFF3D8" }); }
 }
 function sceneRoad(t) {
   const tail = t > K.dicht - 0.2 ? eio((t - K.dicht + 0.2) / 0.6) : 0, out = t > K.steigst - 0.1;
