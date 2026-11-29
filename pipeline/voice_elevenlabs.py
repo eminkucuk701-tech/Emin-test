@@ -23,7 +23,7 @@ NUM = {"null": "0", "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf":
        "dreißig": "30", "dreiunddreißig": "33", "vierzig": "40", "fünfzig": "50", "dreiundachtzig": "83",
        "hundert": "100", "zehnmal": "10-mal", "dreimal": "3-mal", "fünfzehn": "15", "sechzig": "60",
        "sechsunddreißig": "36", "achthundertvierundsechzig": "864", "zwölfhundert": "1.200", "dreihundert": "300",
-       "siebzig": "70", "achtmal": "8-mal", "viermal": "4-mal"}
+       "siebzig": "70", "achtmal": "8-mal", "viermal": "4-mal", "eins": "1", "sechs": "6"}
 
 
 def req(method, path, body=None, query=None):
