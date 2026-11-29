@@ -392,7 +392,7 @@ function coverOverlay() {
 }
 
 function hookCounter(t) {
-  if (t > K.l00x + 0.1) return; const a = clamp((K.l00x + 0.1 - t) / 0.15), n = Math.floor(264 * eout(t / 1.65)), pop = 1 + 0.12 * Math.max(0, Math.sin(t * 22)) * (t < 1.65 ? 1 : 0);
+  if (t > K.l00x + 0.1) return; const a = clamp((K.l00x + 0.1 - t) / 0.15), n = (typeof COVER !== "undefined" && COVER) ? 264 : Math.floor(264 * eout(t / 1.65)), pop = 1 + 0.12 * Math.max(0, Math.sin(t * 22)) * (t < 1.65 ? 1 : 0);
   ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 360); ctx.scale(pop, pop);
   ctx.fillStyle = "rgba(10,4,6,.82)"; rr(-300, -90, 600, 180, 22); ctx.fill(); ctx.strokeStyle = "#FF3B30"; ctx.lineWidth = 5; rr(-300, -90, 600, 180, 22); ctx.stroke();
   txt("WACH SEIT", 0, -52, OS(30, 700), "#FFB0A8", { ls: 6 }); txt(`${String(n).padStart(3, "0")} STUNDEN`, 0, 22, LG(118), "#FFFFFF", { ls: 4, glow: "#FF2A1A", glowR: 30 });
