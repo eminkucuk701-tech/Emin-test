@@ -16,7 +16,7 @@ In welchem Stock wohnst du? Dann sag ich dir, wie oft dein Aufzug „falsch“ k
 ## Einstellungen
 
 - Titelbild: `02_aufzug_cover.png`
-- Kein KI-Label nötig (Grafik-Animation, keine realistischen KI-Menschen; Stimme synthetisch, Label optional)
+- KI-Label: Die Stimme ist eine realistische KI-Stimme, deshalb das Label „KI-generiert“ setzen (laut TikTok kein Reichweitenverlust).
 - Postzeit: 18–20 Uhr, danach 30 Min. Kommentare beantworten. Zahl im Kommentar ausrechnen: Stock k von n Etagen → Anteil „von oben“ = (n − k) / n.
 
 ## Fakten (für Nachfragen)
@@ -28,4 +28,4 @@ In welchem Stock wohnst du? Dann sag ich dir, wie oft dein Aufzug „falsch“ k
 
 ## Lizenzen
 
-Stimme: Chatterbox (MIT), Referenz Thorsten-Voice (CC0) · Musik: Freesound CC0 („Tropicorp Advertisement“) · Aufzug-Gong: Freesound CC0 · Whoosh/Pop/Klick/Riser/Impact: HyperFrames-SFX (Pixabay-Lizenz) und Freesound CC0 · Hand- und Handy-Emoji: Microsoft Fluent Emoji (MIT) · Schrift: Poppins (OFL) · Render: HyperFrames (Apache 2.0)
+Stimme: ElevenLabs „Alexander – Deep TV Narrator“ (Voice Library, eleven_multilingual_v2, Speed 1.15; kommerzielle Nutzung nur mit bezahltem ElevenLabs-Plan) · Musik: Freesound CC0 („Tropicorp Advertisement“) · Aufzug-Gong: Freesound CC0 · Whoosh/Pop/Klick/Riser/Impact: HyperFrames-SFX (Pixabay-Lizenz) und Freesound CC0 · Hand- und Handy-Emoji: Microsoft Fluent Emoji (MIT) · Schrift: Poppins (OFL) · Render: HyperFrames (Apache 2.0)

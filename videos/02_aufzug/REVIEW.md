@@ -18,3 +18,7 @@
 ## Schwächster Shot / mit mehr Zeit
 - Die Totale des Hauses lässt unten viel Erdreich leer; mit mehr Zeit: Keller mit Schachtgrube und Leuten, die im EG warten.
 - Die Mehrfach-Aufzug-Szene ist eher Diagramm als Welt; besser wären drei echte Schächte im selben Haus.
+
+## Update 29.11.2026
+- Stimme auf ElevenLabs „Alexander“ umgestellt (Nutzerwunsch). 7 Stimmen verglichen (Ben, Mark, Otto, Alexander, Christian Plasa, Marc, Lars): alle 100 % verständlich; Alexander gewählt (tief, größte Tonhöhen-Spanne, viel genutzt). Wort-Timings kommen jetzt direkt aus der ElevenLabs-Ausrichtung.
+- Untertitel-Gruppen auf max. 14 Zeichen, Band 1046–1234 px, damit auch Reels/Shorts-Sicherheitszonen passen.
