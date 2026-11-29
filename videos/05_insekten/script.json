@@ -1,0 +1,149 @@
+{
+ "title": "Was passiert, wenn alle Insekten verschwinden?",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "In dieser Sekunde verschwinden alle Insekten der Erde.",
+   "keys": [
+    "verschwinden",
+    "Insekten"
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Rund zehn Trillionen Tiere. Einfach weg.",
+   "keys": [
+    "zehn",
+    "Trillionen",
+    "weg."
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "l03",
+   "text": "Tag eins: Keine Mücken mehr. Klingt super, oder?",
+   "keys": [
+    "Mücken",
+    "super,"
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l04",
+   "text": "Tag zwei: Stille. Kein Summen. Kein Zirpen.",
+   "keys": [
+    "Stille.",
+    "Summen.",
+    "Zirpen."
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l05",
+   "text": "Woche eins: Fast alle Singvögel füttern ihre Küken mit Insekten.",
+   "keys": [
+    "Singvögel",
+    "Küken"
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Die Nester bleiben leer.",
+   "keys": [
+    "leer."
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l07",
+   "text": "Woche drei: Kot und Kadaver bleiben viel länger liegen. Es stinkt.",
+   "keys": [
+    "Kot",
+    "Kadaver",
+    "stinkt."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l08",
+   "text": "Frühling: Die Apfelbäume blühen. Aber keine einzige Biene kommt.",
+   "keys": [
+    "blühen.",
+    "Biene"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Bauern klettern in die Bäume und bestäuben jede Blüte von Hand.",
+   "keys": [
+    "Bauern",
+    "Hand."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "In Teilen Chinas passiert das schon.",
+   "keys": [
+    "Chinas",
+    "schon."
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l11",
+   "text": "Drei von vier wichtigen Nutzpflanzen brauchen Bestäuber, ganz oder teilweise.",
+   "keys": [
+    "Drei",
+    "vier",
+    "Bestäuber,"
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Und Kakao? Wird vor allem von winzigen Mücken bestäubt.",
+   "keys": [
+    "Kakao?",
+    "Mücken"
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Keine Mücken, kaum noch Schokolade.",
+   "keys": [
+    "Mücken,",
+    "Schokolade."
+   ],
+   "gap": 0.28
+  },
+  {
+   "id": "l14",
+   "text": "Und das Krasseste: Es hat schon angefangen.",
+   "keys": [
+    "Krasseste:",
+    "angefangen."
+   ],
+   "gap": 0.22
+  },
+  {
+   "id": "l15",
+   "text": "In deutschen Schutzgebieten verschwanden in siebenundzwanzig Jahren drei Viertel der fliegenden Insekten.",
+   "keys": [
+    "siebenundzwanzig",
+    "drei",
+    "Viertel"
+   ],
+   "keep": [
+    "drei"
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Also, bevor du die nächste Mücke erschlägst:",
+   "keys": [
+    "Mücke",
+    "erschlägst:"
+   ],
+   "gap": 0.1
+  }
+ ]
+}

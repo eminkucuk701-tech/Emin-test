@@ -7,3 +7,6 @@ node_modules/
 /.env
 .env
 .env.*
+# Folge 5+: intermediate cut-outs and raw downloads (prepared images live in assets/img, credits in assets/raw/credits.json)
+videos/*/work/
+videos/*/assets/raw/*.jpg

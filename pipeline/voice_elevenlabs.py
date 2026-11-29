@@ -23,7 +23,8 @@ NUM = {"null": "0", "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf":
        "dreißig": "30", "dreiunddreißig": "33", "vierzig": "40", "fünfzig": "50", "dreiundachtzig": "83",
        "hundert": "100", "zehnmal": "10-mal", "dreimal": "3-mal", "fünfzehn": "15", "sechzig": "60",
        "sechsunddreißig": "36", "achthundertvierundsechzig": "864", "zwölfhundert": "1.200", "dreihundert": "300",
-       "siebzig": "70", "achtmal": "8-mal", "viermal": "4-mal", "eins": "1", "sechs": "6"}
+       "siebzig": "70", "achtmal": "8-mal", "viermal": "4-mal", "eins": "1", "sechs": "6",
+       "siebenundzwanzig": "27"}
 
 
 def req(method, path, body=None, query=None):
@@ -231,7 +232,8 @@ def cmd_assemble(a):
             w1 = t0 + (ws1 - st) / tempo
             shw = show[k]
             bare = re.sub(r"[^\wäöüÄÖÜß]", "", shw)
-            disp = shw.replace(bare, NUM[bare.lower()]) if bare.lower() in NUM and bare not in keep else shw
+            lkeep = keep | set(ln.get("keep", []))
+            disp = shw.replace(bare, NUM[bare.lower()]) if bare.lower() in NUM and bare not in lkeep else shw
             words_out.append({"w": disp, "src": src[k], "t0": round(w0, 3), "t1": round(w1, 3),
                               "key": (tok in keys or shw in keys or src[k] in keys), "line": ln["id"]})
         pieces.append(w); t += len(w) / SR

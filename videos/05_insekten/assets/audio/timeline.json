@@ -1,0 +1,1143 @@
+{
+ "duration": 51.091,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "In dieser Sekunde verschwinden alle Insekten der Erde.",
+   "t0": 0.35,
+   "t1": 2.724
+  },
+  {
+   "id": "l02",
+   "text": "Rund zehn Trillionen Tiere. Einfach weg.",
+   "t0": 2.865,
+   "t1": 5.234
+  },
+  {
+   "id": "l03",
+   "text": "Tag eins: Keine Mücken mehr. Klingt super, oder?",
+   "t0": 5.514,
+   "t1": 8.39
+  },
+  {
+   "id": "l04",
+   "text": "Tag zwei: Stille. Kein Summen. Kein Zirpen.",
+   "t0": 8.61,
+   "t1": 11.655
+  },
+  {
+   "id": "l05",
+   "text": "Woche eins: Fast alle Singvögel füttern ihre Küken mit Insekten.",
+   "t0": 11.875,
+   "t1": 15.821
+  },
+  {
+   "id": "l06",
+   "text": "Die Nester bleiben leer.",
+   "t0": 15.961,
+   "t1": 17.304
+  },
+  {
+   "id": "l07",
+   "text": "Woche drei: Kot und Kadaver bleiben viel länger liegen. Es stinkt.",
+   "t0": 17.524,
+   "t1": 21.364
+  },
+  {
+   "id": "l08",
+   "text": "Frühling: Die Apfelbäume blühen. Aber keine einzige Biene kommt.",
+   "t0": 21.614,
+   "t1": 25.251
+  },
+  {
+   "id": "l09",
+   "text": "Bauern klettern in die Bäume und bestäuben jede Blüte von Hand.",
+   "t0": 25.391,
+   "t1": 28.735
+  },
+  {
+   "id": "l10",
+   "text": "In Teilen Chinas passiert das schon.",
+   "t0": 28.875,
+   "t1": 30.74
+  },
+  {
+   "id": "l11",
+   "text": "Drei von vier wichtigen Nutzpflanzen brauchen Bestäuber, ganz oder teilweise.",
+   "t0": 30.96,
+   "t1": 35.065
+  },
+  {
+   "id": "l12",
+   "text": "Und Kakao? Wird vor allem von winzigen Mücken bestäubt.",
+   "t0": 35.205,
+   "t1": 38.429
+  },
+  {
+   "id": "l13",
+   "text": "Keine Mücken, kaum noch Schokolade.",
+   "t0": 38.569,
+   "t1": 40.684
+  },
+  {
+   "id": "l14",
+   "text": "Und das Krasseste: Es hat schon angefangen.",
+   "t0": 40.964,
+   "t1": 43.387
+  },
+  {
+   "id": "l15",
+   "text": "In deutschen Schutzgebieten verschwanden in siebenundzwanzig Jahren drei Viertel der fliegenden Insekten.",
+   "t0": 43.607,
+   "t1": 48.131
+  },
+  {
+   "id": "l16",
+   "text": "Also, bevor du die nächste Mücke erschlägst:",
+   "t0": 48.271,
+   "t1": 50.391
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 0.35,
+   "t1": 0.455,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "dieser",
+   "src": "dieser",
+   "t0": 0.487,
+   "t1": 0.688,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Sekunde",
+   "src": "Sekunde",
+   "t0": 0.719,
+   "t1": 1.025,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "verschwinden",
+   "src": "verschwinden",
+   "t0": 1.057,
+   "t1": 1.437,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "alle",
+   "src": "alle",
+   "t0": 1.49,
+   "t1": 1.627,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Insekten",
+   "src": "Insekten",
+   "t0": 1.659,
+   "t1": 2.007,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 2.039,
+   "t1": 2.123,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Erde.",
+   "src": "Erde.",
+   "t0": 2.176,
+   "t1": 2.715,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Rund",
+   "src": "Rund",
+   "t0": 2.865,
+   "t1": 3.044,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 3.096,
+   "t1": 3.297,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Trillionen",
+   "src": "Trillionen",
+   "t0": 3.361,
+   "t1": 3.804,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Tiere.",
+   "src": "Tiere.",
+   "t0": 3.846,
+   "t1": 4.279,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Einfach",
+   "src": "Einfach",
+   "t0": 4.501,
+   "t1": 4.806,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "weg.",
+   "src": "weg.",
+   "t0": 4.838,
+   "t1": 5.229,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 5.514,
+   "t1": 5.735,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "1:",
+   "src": "eins:",
+   "t0": 5.788,
+   "t1": 6.157,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Keine",
+   "src": "Keine",
+   "t0": 6.231,
+   "t1": 6.453,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Mücken",
+   "src": "Mücken",
+   "t0": 6.485,
+   "t1": 6.695,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "mehr.",
+   "src": "mehr.",
+   "t0": 6.727,
+   "t1": 7.023,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Klingt",
+   "src": "Klingt",
+   "t0": 7.276,
+   "t1": 7.498,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "super,",
+   "src": "super,",
+   "t0": 7.53,
+   "t1": 7.794,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "oder?",
+   "src": "oder?",
+   "t0": 7.825,
+   "t1": 8.385,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 8.61,
+   "t1": 8.885,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "2:",
+   "src": "zwei:",
+   "t0": 8.937,
+   "t1": 9.37,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Stille.",
+   "src": "Stille.",
+   "t0": 9.539,
+   "t1": 9.919,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 10.087,
+   "t1": 10.299,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Summen.",
+   "src": "Summen.",
+   "t0": 10.341,
+   "t1": 10.647,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 10.753,
+   "t1": 10.975,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Zirpen.",
+   "src": "Zirpen.",
+   "t0": 11.037,
+   "t1": 11.65,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Woche",
+   "src": "Woche",
+   "t0": 11.875,
+   "t1": 12.15,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "1:",
+   "src": "eins:",
+   "t0": 12.214,
+   "t1": 12.709,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Fast",
+   "src": "Fast",
+   "t0": 12.963,
+   "t1": 13.226,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "alle",
+   "src": "alle",
+   "t0": 13.29,
+   "t1": 13.48,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Singvögel",
+   "src": "Singvögel",
+   "t0": 13.522,
+   "t1": 14.05,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "füttern",
+   "src": "füttern",
+   "t0": 14.103,
+   "t1": 14.377,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "ihre",
+   "src": "ihre",
+   "t0": 14.451,
+   "t1": 14.598,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Küken",
+   "src": "Küken",
+   "t0": 14.651,
+   "t1": 14.915,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 14.947,
+   "t1": 15.063,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Insekten.",
+   "src": "Insekten.",
+   "t0": 15.115,
+   "t1": 15.802,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 15.961,
+   "t1": 16.066,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Nester",
+   "src": "Nester",
+   "t0": 16.098,
+   "t1": 16.352,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "bleiben",
+   "src": "bleiben",
+   "t0": 16.372,
+   "t1": 16.615,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "leer.",
+   "src": "leer.",
+   "t0": 16.647,
+   "t1": 17.312,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Woche",
+   "src": "Woche",
+   "t0": 17.524,
+   "t1": 17.767,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "3:",
+   "src": "drei:",
+   "t0": 17.798,
+   "t1": 18.241,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Kot",
+   "src": "Kot",
+   "t0": 18.463,
+   "t1": 18.727,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 18.801,
+   "t1": 18.907,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Kadaver",
+   "src": "Kadaver",
+   "t0": 18.97,
+   "t1": 19.371,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "bleiben",
+   "src": "bleiben",
+   "t0": 19.403,
+   "t1": 19.624,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "viel",
+   "src": "viel",
+   "t0": 19.667,
+   "t1": 19.804,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "länger",
+   "src": "länger",
+   "t0": 19.836,
+   "t1": 20.015,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "liegen.",
+   "src": "liegen.",
+   "t0": 20.047,
+   "t1": 20.352,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Es",
+   "src": "Es",
+   "t0": 20.416,
+   "t1": 20.553,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "stinkt.",
+   "src": "stinkt.",
+   "t0": 20.617,
+   "t1": 21.366,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Frühling:",
+   "src": "Frühling:",
+   "t0": 21.614,
+   "t1": 22.195,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 22.447,
+   "t1": 22.553,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Apfelbäume",
+   "src": "Apfelbäume",
+   "t0": 22.616,
+   "t1": 23.134,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "blühen.",
+   "src": "blühen.",
+   "t0": 23.166,
+   "t1": 23.535,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 23.725,
+   "t1": 23.915,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 23.946,
+   "t1": 24.126,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "einzige",
+   "src": "einzige",
+   "t0": 24.157,
+   "t1": 24.453,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Biene",
+   "src": "Biene",
+   "t0": 24.496,
+   "t1": 24.664,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "kommt.",
+   "src": "kommt.",
+   "t0": 24.706,
+   "t1": 25.245,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Bauern",
+   "src": "Bauern",
+   "t0": 25.391,
+   "t1": 25.729,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "klettern",
+   "src": "klettern",
+   "t0": 25.782,
+   "t1": 26.067,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 26.108,
+   "t1": 26.162,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 26.193,
+   "t1": 26.267,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Bäume",
+   "src": "Bäume",
+   "t0": 26.298,
+   "t1": 26.563,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 26.616,
+   "t1": 26.742,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "bestäuben",
+   "src": "bestäuben",
+   "t0": 26.837,
+   "t1": 27.323,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "jede",
+   "src": "jede",
+   "t0": 27.386,
+   "t1": 27.597,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Blüte",
+   "src": "Blüte",
+   "t0": 27.628,
+   "t1": 27.829,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 27.861,
+   "t1": 27.998,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Hand.",
+   "src": "Hand.",
+   "t0": 28.04,
+   "t1": 28.727,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 28.875,
+   "t1": 29.012,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Teilen",
+   "src": "Teilen",
+   "t0": 29.065,
+   "t1": 29.328,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Chinas",
+   "src": "Chinas",
+   "t0": 29.381,
+   "t1": 29.74,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "passiert",
+   "src": "passiert",
+   "t0": 29.793,
+   "t1": 30.078,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 30.099,
+   "t1": 30.194,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "schon.",
+   "src": "schon.",
+   "t0": 30.215,
+   "t1": 30.732,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "3",
+   "src": "Drei",
+   "t0": 30.96,
+   "t1": 31.224,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 31.276,
+   "t1": 31.404,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "4",
+   "src": "vier",
+   "t0": 31.466,
+   "t1": 31.677,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "wichtigen",
+   "src": "wichtigen",
+   "t0": 31.72,
+   "t1": 32.047,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Nutzpflanzen",
+   "src": "Nutzpflanzen",
+   "t0": 32.079,
+   "t1": 32.533,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "brauchen",
+   "src": "brauchen",
+   "t0": 32.565,
+   "t1": 32.849,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Bestäuber,",
+   "src": "Bestäuber,",
+   "t0": 32.892,
+   "t1": 33.472,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "ganz",
+   "src": "ganz",
+   "t0": 33.641,
+   "t1": 33.925,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 33.989,
+   "t1": 34.179,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "teilweise.",
+   "src": "teilweise.",
+   "t0": 34.211,
+   "t1": 35.055,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 35.205,
+   "t1": 35.436,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Kakao?",
+   "src": "Kakao?",
+   "t0": 35.532,
+   "t1": 36.059,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Wird",
+   "src": "Wird",
+   "t0": 36.196,
+   "t1": 36.355,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "vor",
+   "src": "vor",
+   "t0": 36.397,
+   "t1": 36.503,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "allem",
+   "src": "allem",
+   "t0": 36.545,
+   "t1": 36.746,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 36.819,
+   "t1": 36.977,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "winzigen",
+   "src": "winzigen",
+   "t0": 37.02,
+   "t1": 37.389,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Mücken",
+   "src": "Mücken",
+   "t0": 37.432,
+   "t1": 37.643,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "bestäubt.",
+   "src": "bestäubt.",
+   "t0": 37.675,
+   "t1": 38.413,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Keine",
+   "src": "Keine",
+   "t0": 38.569,
+   "t1": 38.844,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Mücken,",
+   "src": "Mücken,",
+   "t0": 38.886,
+   "t1": 39.224,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "kaum",
+   "src": "kaum",
+   "t0": 39.361,
+   "t1": 39.572,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 39.614,
+   "t1": 39.73,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Schokolade.",
+   "src": "Schokolade.",
+   "t0": 39.762,
+   "t1": 40.68,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 40.964,
+   "t1": 41.154,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 41.248,
+   "t1": 41.407,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Krasseste:",
+   "src": "Krasseste:",
+   "t0": 41.481,
+   "t1": 42.008,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Es",
+   "src": "Es",
+   "t0": 42.04,
+   "t1": 42.167,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 42.209,
+   "t1": 42.315,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 42.336,
+   "t1": 42.484,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "angefangen.",
+   "src": "angefangen.",
+   "t0": 42.557,
+   "t1": 43.37,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 43.607,
+   "t1": 43.755,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "deutschen",
+   "src": "deutschen",
+   "t0": 43.797,
+   "t1": 44.113,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Schutzgebieten",
+   "src": "Schutzgebieten",
+   "t0": 44.145,
+   "t1": 44.715,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "verschwanden",
+   "src": "verschwanden",
+   "t0": 44.747,
+   "t1": 45.232,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 45.274,
+   "t1": 45.337,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "27",
+   "src": "siebenundzwanzig",
+   "t0": 45.379,
+   "t1": 45.96,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Jahren",
+   "src": "Jahren",
+   "t0": 45.981,
+   "t1": 46.256,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "drei",
+   "src": "drei",
+   "t0": 46.298,
+   "t1": 46.477,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Viertel",
+   "src": "Viertel",
+   "t0": 46.572,
+   "t1": 46.815,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 46.847,
+   "t1": 46.942,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "fliegenden",
+   "src": "fliegenden",
+   "t0": 46.974,
+   "t1": 47.3,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Insekten.",
+   "src": "Insekten.",
+   "t0": 47.343,
+   "t1": 48.124,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Also,",
+   "src": "Also,",
+   "t0": 48.271,
+   "t1": 48.693,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "bevor",
+   "src": "bevor",
+   "t0": 48.788,
+   "t1": 48.978,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 49.01,
+   "t1": 49.063,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 49.095,
+   "t1": 49.168,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "nächste",
+   "src": "nächste",
+   "t0": 49.2,
+   "t1": 49.464,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Mücke",
+   "src": "Mücke",
+   "t0": 49.506,
+   "t1": 49.675,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "erschlägst:",
+   "src": "erschlägst:",
+   "t0": 49.706,
+   "t1": 50.382,
+   "key": true,
+   "line": "l16"
+  }
+ ]
+}

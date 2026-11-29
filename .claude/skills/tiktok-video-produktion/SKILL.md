@@ -5,7 +5,7 @@ description: Produziert fertige deutsche faceless TikTok-Videos (9:16, 60–90 s
 
 # TikTok-Video-Produktion (Alltag Simuliert)
 
-Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX).
+Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX), `videos/05_insekten` (51 s, echte Fotos + freigestellte Insekten, Zerfall-Effekt, Karten, 96 SFX).
 
 ## 0. Setup (neue Session)
 1. `bash pipeline/setup.sh` (uv-venv `/home/user/venvs/cb` mit faster-whisper, pycairo, HyperFrames-CLI + Plugin).
@@ -14,7 +14,7 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 
 ## 1. Thema und Skript
 - Format, das hält: einfache Regel, die eskaliert, laufender Zähler, alle 2–4 s ein neues Bild, offene Schleife im Hook, echter Wissenschafts-Twist, Share-CTA, Loop-Ende (letzter Satz führt zum ersten Bild).
-- 200–250 Wörter, Sätze ≤ 12 Wörter, Zahlen ausgeschrieben (Untertitel zeigen Ziffern automatisch). Jede Zahl nachrechnen, jeden Fakt per Websuche prüfen; Schwaches mit „sollen“ markieren oder streichen.
+- 200–250 Wörter für 75–90 s, 120–135 Wörter für 45–55 s (der Nutzer wünscht inzwischen auch kurze, extrem dichte Folgen), Sätze ≤ 12 Wörter, Zahlen ausgeschrieben (Untertitel zeigen Ziffern automatisch). Jede Zahl nachrechnen, jeden Fakt per Websuche prüfen; Schwaches mit „sollen“ markieren oder streichen.
 - `videos/<nr>_<thema>/script.json`: Zeilen mit `id`, `text`, `keys` (gelbe Wörter), optional `show` (Anzeigetext), `gap`.
 
 ## 2. Stimme (ElevenLabs „Alexander – Deep TV Narrator“)
@@ -25,7 +25,9 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 ## 3. Bild (HyperFrames + eine Canvas-Welt)
 - Struktur: `world.js` (alle Szenen als Funktion von t), `build_hf.py` schreibt `compositions/world.html` (Konstanten K, Szenenliste, Zähler-Keyframes injiziert), `compositions/captions.html`, `index.html` mit Audio-Spuren.
 - Canvas über GSAP-Tween-`onUpdate` rendern; Timeline erst registrieren, wenn Bilder und Fonts geladen sind. Zufall nur über die Integer-Hash-Funktion `rnd()` (Math.imul) – die alte Gleitkomma-Hash-Variante liefert bei großen Zahlen immer 1.
-- Echte Bilder: NASA Image API (`images-api.nasa.gov`, Assets per `curl -L`), ESO (CC BY 4.0). Für „Lichter gehen aus“: Lichtmaske per PIL abtrennen (`*_dark.jpg` + `*_lights.webp`), Welle per `destination-out`-Verlauf, Flackern deterministisch. eoimages.gsfc.nasa.gov, Pixabay, Pexels sind hier nicht erreichbar.
+- Echte Bilder: NASA Image API (`images-api.nasa.gov`, Assets per `curl -L`), ESO (CC BY 4.0), Wikimedia Commons (`pipeline/commons.py` → Kontaktbogen, nur PD/CC0/CC BY) und Openverse (`pipeline/openverse.py`). Download mit `openverse.py get … --width 1920|3840` holt Commons-Thumbnails über die imageinfo-API (Originale werden gedrosselt); Credits landen in `credits.json`. USGS-Bee-Lab-Makros (gemeinfrei) sind ideale Insekten-Freisteller. Für „Lichter gehen aus“: Lichtmaske per PIL abtrennen (`*_dark.jpg` + `*_lights.webp`), Welle per `destination-out`-Verlauf, Flackern deterministisch. eoimages.gsfc.nasa.gov, Pixabay, Pexels sind hier nicht erreichbar.
+- Freisteller: `plugin-cli.mjs remove-background in.jpg -o out.png` (einmalig `npm install onnxruntime-node@1.21.1 --onnxruntime-node-install-cuda=skip --prefix ~/.cache/hyperframes/optional/onnxruntime-node@1.21.1`). Für Insekten im Foto: Farbmaske + Pull-Push-Füllung → `*_plate.jpg` + `*_bug.webp` (`videos/05_insekten/prep_assets.py`); im Canvas zerfällt der Bug per Schwellwert-Rauschfeld mit Glutkante + Staubpartikeln (`drawDissolve`).
+- Schwere Vorberechnung im Canvas: `window.__hf.buildReady["world"] = Promise` setzen und nach dem Registrieren der Timeline auflösen – sonst zeigen parallele Render-Worker manchmal das erste Bild statt des gewünschten Zeitpunkts.
 - Props: Microsoft Fluent Emoji (Color-SVG gestochen scharf, 3D-PNG für Icons).
 - Retention-Werkzeuge: Zeitstempel-Karten mit RGB-Split, Zoom-Punch + Dip auf jedem Schnitt, Wackeln auf Einschlägen, Filmkorn + Vignette, laufender HUD-Zähler oben (y 300–370).
 - Layout: Text im Safe-Bereich y 288–1248, x 120–888 (unter y 840 nur bis 780). Untertitel-Box 136–764 / 1046–1234, lange Wörter verkleinern die Schrift automatisch. Nichts Wichtiges unter dem HUD.
