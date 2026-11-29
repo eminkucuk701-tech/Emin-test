@@ -1,0 +1,170 @@
+{
+ "title": "Wenn es 60 Grad heiß wird",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Wenn es in Deutschland jemals sechzig Grad heiß wird, dann setz dich bloß nicht in dein Auto.",
+   "keys": [
+    "sechzig",
+    "Auto."
+   ],
+   "red": [
+    "Auto."
+   ],
+   "gap": 0.12
+  },
+  {
+   "id": "l01",
+   "text": "Asphalt wird weich wie Kaugummi, Handys schalten sich ab, und Bahngleise verbiegen sich.",
+   "keys": [
+    "Kaugummi,",
+    "ab,",
+    "verbiegen"
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Das ist die Geschichte einer Frau, die überlebte, weil sie eine Sache nicht tat.",
+   "keys": [
+    "überlebte,",
+    "Sache",
+    "nicht"
+   ],
+   "gap": 0.95
+  },
+  {
+   "id": "l03",
+   "text": "Morgens: einundvierzig Grad. Mittags: zweiundfünfzig. Um drei: sechzig.",
+   "keys": [
+    "einundvierzig",
+    "zweiundfünfzig.",
+    "sechzig."
+   ],
+   "keep": [
+    "drei"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Lenas Nachbar wollte nur schnell zum Supermarkt fahren. Ein gewaltiger Fehler.",
+   "keys": [
+    "Supermarkt",
+    "Fehler."
+   ],
+   "red": [
+    "Fehler."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Im Auto: über siebzig Grad. Das Lenkrad brannte, das Handy schaltete sich ab.",
+   "keys": [
+    "siebzig",
+    "brannte,",
+    "ab."
+   ],
+   "red": [
+    "brannte,"
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Zwei Minuten später wurde ihm schwarz vor Augen.",
+   "keys": [
+    "schwarz"
+   ],
+   "red": [
+    "schwarz"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l07",
+   "text": "Denn wenn die Luft heißer ist als dein Körper, heizt sie dich auf.",
+   "keys": [
+    "heißer",
+    "Körper,",
+    "heizt"
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Lena machte es anders: Sie öffnete kein einziges Fenster.",
+   "keys": [
+    "kein",
+    "Fenster."
+   ],
+   "cool": [
+    "kein",
+    "Fenster."
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Schritt eins: Rollos runter, Fenster zu.",
+   "keys": [
+    "Rollos",
+    "zu."
+   ],
+   "cool": [
+    "Rollos",
+    "zu."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Schritt zwei: ab in den Keller. Unterm Dach: achtundvierzig Grad. Im Keller: vierundzwanzig.",
+   "keys": [
+    "Keller.",
+    "achtundvierzig",
+    "vierundzwanzig."
+   ],
+   "cool": [
+    "Keller.",
+    "vierundzwanzig."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Schritt drei: alle fünfzehn Minuten Wasser trinken, ein nasses Tuch in den Nacken.",
+   "keys": [
+    "Wasser",
+    "Tuch"
+   ],
+   "cool": [
+    "Wasser",
+    "Tuch"
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Das Schlimmste schien überstanden. Doch um vier Uhr ging das Licht aus.",
+   "keys": [
+    "vier",
+    "aus."
+   ],
+   "red": [
+    "aus."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Und aus dem Wasserhahn kam kein einziger Tropfen mehr.",
+   "keys": [
+    "Tropfen"
+   ],
+   "red": [
+    "Tropfen"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "l14",
+   "text": "Soll ich Teil zwei machen? Schreib es in die Kommentare.",
+   "keys": [
+    "zwei",
+    "Kommentare."
+   ]
+  }
+ ]
+}

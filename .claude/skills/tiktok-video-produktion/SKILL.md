@@ -5,7 +5,7 @@ description: Produziert fertige deutsche faceless TikTok-Videos (9:16, 60–90 s
 
 # TikTok-Video-Produktion (Alltag Simuliert)
 
-Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX), `videos/05_insekten` (51 s, echte Fotos + freigestellte Insekten, Zerfall-Effekt, Karten, 96 SFX), `videos/06_herz` (Format „Bau dir ein …“ nach Nutzer-Referenz: Aber/Also-Schritte, komplett gezeichnetes Glanz-3D-Herz, Bauplan-Fortschrittsbalken, EKG, Herzschlag-Spur sample-genau per numpy in `build_hf.py` gemischt, Teaser-Bild am Anfang).
+Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX), `videos/05_insekten` (51 s, echte Fotos + freigestellte Insekten, Zerfall-Effekt, Karten, 96 SFX), `videos/06_herz` (Format „Bau dir ein …“ nach Nutzer-Referenz: Aber/Also-Schritte, komplett gezeichnetes Glanz-3D-Herz, Bauplan-Fortschrittsbalken, EKG, Herzschlag-Spur sample-genau per numpy in `build_hf.py` gemischt, Teaser-Bild am Anfang), `videos/07_auge` (heller Studio-Look, echte Fotos mit live animierter Pupille), `videos/08_hitze` (Format „Überlebensgeschichte“ nach Nutzer-Referenz „minus 100 Grad“: flache Vektor-Szenen mit Figuren, Temperatur-Zähler oben, Warn-Tag, Kapitel-Karte, Nachbar macht den Fehler, Info-Karten, goldene Schritt-Kärtchen, Gebäude-Querschnitt, Cliffhanger + „Teil 2?“; Hitzeflimmern per Streifen-Versatz beim Compositing; Untertitel in League Gothic, Großbuchstaben, Schlüsselwörter je Bedeutung orange/rot/cyan über `red`/`cool` im Skript; Cover per `build_hf.py --cover`).
 
 ## 0. Setup (neue Session)
 1. `bash pipeline/setup.sh` (uv-venv `/home/user/venvs/cb` mit faster-whisper, pycairo, HyperFrames-CLI + Plugin).
@@ -24,6 +24,10 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 - Alle 1–3 s etwas Neues: Kamerafahrten zwischen Einstellungen (0,4 s, stark abbremsend, Bewegungsunschärfe auf der Weltebene), Zoom-Impuls (+4,5 %) auf jedem gelben Schlüsselwort, Herzschlag-/Takt-Ringe, kurze Mini-Dramen (Stillstand → Neustart, Alarm).
 - Explosionszeichnung/„Teile fliegen auseinander“ als Musterbruch im Hook, danach Aufbau von null.
 - Loop: letztes Bild ≈ erstes Bild (fertiges Objekt), kein Abblenden ins Schwarz.
+
+### Format „Überlebensgeschichte“ (Folge 8)
+- Ablauf in 60 s: extremes „Wenn …, dann tu bloß nicht X“ (0–4 s) → drei krasse Physik-Folgen (4–9 s) → „Das ist die Geschichte von … die überlebte, weil sie eine Sache nicht tat“ (offene Frage) → Kapitel-Karte (1 s Stille + Impact) → Eskalation mit Uhrzeit/Zähler → Nebenfigur macht den Fehler (Info-Karten mit Zahlen) → Regel/Erklärung → Auflösung der offenen Frage → Schritt 1–3 → „Das Schlimmste schien überstanden. Doch …“ → Cliffhanger → „Soll ich Teil 2 machen?“.
+- 170–180 Wörter, Tempo 1.12 ergeben ≈ 59 s. Lange Referenzvideos (4–5 min) auf die Kernbeats kürzen, nicht nur schneller sprechen.
 
 ## 2. Stimme (ElevenLabs „Alexander – Deep TV Narrator“)
 - `voice_elevenlabs.py lines script.json OUT --voice kkJxCnlRCckmfFvzDW5Q --speed 1.15 --stability 0.4 --style 0.35 --takes 2 --min-sim 0.8` (Whisper-Check pro Zeile; niedrige Werte durch Ziffern sind normal).
