@@ -1,12 +1,14 @@
 # Folge 9 – „Stell dir vor, du kannst nie wieder schlafen“
 
-**Datei:** `out/09_wach_final.mp4` (1080×1920, 30 fps, ≈ 59 s, −14 LUFS) · **Cover:** `out/09_wach_cover.png`
+**Datei:** `out/09_wach_final.mp4` (1080×1920, 30 fps, ≈ 59,5 s, Version 2, −14 LUFS) · **Cover:** `out/09_wach_cover.png`
+
+**Version 2 (Nutzerwunsch: viel spannender, Dopamin direkt am Anfang, mehr Effekte, Wow-Effekt):** Cold Open mit Extrem-Nahaufnahme eines blutunterlaufenen Auges und einem Zähler, der in 1,6 s auf „264 STUNDEN WACH“ rast; Blitz-Montage der krassesten Momente (Gegenverkehr, Gehirn voller Müll, Schattengestalt, Rekord-Zeitung); offene Frage „Und warte, bis du siehst, was am dritten Tag passiert“ mit Schattengestalt, die auf dich zuspringt, dann VHS-Rücklauf „ZURÜCK ZU TAG 1“. Durchgehend: Zoom-Impuls auf jedem Schlüsselwort, RGB-Glitch auf Schnitten, Schockwellen und Funken auf den Zeitsprung-Karten, Lichtschlieren bei Übergängen, leerlaufender AKKU-Balken (lädt beim 14-Stunden-Schlaf wieder auf), Untertitel mit Wort-für-Wort-Pop. Neue Momente: Beinahe-Crash mit Gegenverkehr nach dem Sekundenschlaf, „SPEICHER VOLL“-Meldung im Gehirn, Essensregen beim Heißhunger, Schattengestalten springen bei „Gestalten“ auf dich zu, Zeitung dreht sich ins Bild mit Blitzlicht, Ende auf dem roten Auge mit „TEIL 2“.
 
 Format übernommen vom Nutzer-Referenzvideo („Stell dir vor, du wachst auf und hast 1000 Jahre verschlafen“): gleicher Einstieg („Stell dir vor … Klingt erholsam/praktisch, oder? … Na gut, einen Haken gibt es doch“), Zeit-Chips oben (links Tag, rechts „WACH: x STUNDEN“ statt „VERSCHLAFEN“), große Zeitsprung-Karten (17 Stunden, 24 Stunden, 2 Tage, 3 Tage, 11 Tage), Running Gag mit Haustier (Katze statt Dackel Bruno), Ende mit „Teil 2“. Neu: das Gegenstück als Thema (nie wieder schlafen statt 1000 Jahre schlafen), echte Schlafforschung statt Zukunfts-Szenario, auf 1 Minute verdichtet statt 3:28.
 
 ## Caption (kopieren)
 
-Stell dir vor, du kannst nie wieder schlafen 😳 Bis zu welchem Tag hättest du durchgehalten? 👇 #schlaf #wissen #körper #waswärewenn #sekundenschlaf #lernenmittiktok #alltagsimuliert #fyp
+Stell dir vor, du kannst nie wieder schlafen 😳 Hast du bis Tag 3 durchgehalten? 👀 Bis zu welchem Tag würdest du es schaffen? 👇 #schlaf #wissen #körper #waswärewenn #sekundenschlaf #lernenmittiktok #alltagsimuliert #fyp
 
 ## Angepinnter Kommentar
 

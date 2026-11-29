@@ -3,16 +3,28 @@
  "lines": [
   {
    "id": "l00",
-   "text": "Stell dir vor, du legst dich heute ins Bett und kannst nie wieder einschlafen.",
+   "text": "Stell dir vor, du kannst ab heute nie wieder schlafen.",
    "keys": [
     "nie",
-    "einschlafen."
+    "schlafen."
    ],
-   "gap": 0.12
+   "gap": 0.1
+  },
+  {
+   "id": "l00x",
+   "text": "Und warte, bis du siehst, was am dritten Tag passiert.",
+   "keys": [
+    "dritten",
+    "passiert."
+   ],
+   "red": [
+    "dritten"
+   ],
+   "gap": 0.25
   },
   {
    "id": "l01",
-   "text": "Klingt praktisch, oder? Acht Stunden mehr am Tag. Vier Monate mehr im Jahr.",
+   "text": "Klingt erstmal praktisch, oder? Acht Stunden mehr am Tag. Vier Monate mehr im Jahr.",
    "keys": [
     "praktisch,",
     "Acht",
@@ -21,20 +33,6 @@
    "cool": [
     "Acht",
     "Vier"
-   ]
-  },
-  {
-   "id": "l02",
-   "text": "Mehr Zeit zum Zocken, für Serien, für alles.",
-   "keys": [
-    "Zocken,",
-    "Serien,",
-    "alles."
-   ],
-   "cool": [
-    "Zocken,",
-    "Serien,",
-    "alles."
    ]
   },
   {
@@ -123,14 +121,16 @@
   },
   {
    "id": "l09",
-   "text": "Nach drei Tagen siehst du Dinge, die gar nicht da sind.",
+   "text": "Nach drei Tagen siehst du Dinge, die gar nicht da sind. Schatten werden zu Gestalten.",
    "keys": [
     "drei",
     "Dinge,",
-    "nicht"
+    "nicht",
+    "Gestalten."
    ],
    "red": [
-    "nicht"
+    "nicht",
+    "Gestalten."
    ]
   },
   {

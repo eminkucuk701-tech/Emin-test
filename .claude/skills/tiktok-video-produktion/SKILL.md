@@ -25,6 +25,12 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 - Explosionszeichnung/„Teile fliegen auseinander“ als Musterbruch im Hook, danach Aufbau von null.
 - Loop: letztes Bild ≈ erstes Bild (fertiges Objekt), kein Abblenden ins Schwarz.
 
+### Wow-Paket (Folge 9 v2, nach Nutzer-Feedback „viel spannender, mehr Effekte, Wow-Effekt“)
+- Cold Open: Bild 0 = extremes Detail (z. B. blutunterlaufenes Auge) + Zähler, der in 1,5 s hochrast; dann 4 Schnitte à 0,29 s aus den stärksten späteren Momenten (Szene-Funktionen mit Fremd-Zeit aufrufen), jeder mit Blitz + RGB-Split + Swish/Impact.
+- Satz 2 = offene Frage („Und warte, bis du siehst, was am dritten Tag passiert“) mit Teaser-Bild, dann VHS-Rücklauf zum Anfang der Geschichte.
+- RGB-Split im Canvas: Bild in zwei Offscreen-Canvases kopieren, mit Rot bzw. Cyan multiplizieren, auf Schwarz mit `lighter` versetzt zusammensetzen; bei starkem Glitch ein paar horizontale Streifen versetzen. Nur in Glitch-Fenstern (Schnitte, Schlagwörter) rechnen.
+- Weitere Bausteine: Zoom-Impuls (+5 %) auf jedem Schlüsselwort, Schockwellen-Ring + Funken auf Zeitsprung-Karten, Lichtschliere bei jedem Schnitt, ein „Akku“-Balken, der über das Video leerläuft (und beim Happy End auflädt), Herzschlag-Vignette in dunklen Szenen, Untertitel mit Wort-Pop (Skalierung 1.1, Spaltenabstand 30 px, sonst überlappen die Wörter).
+
 ### Format „Überlebensgeschichte“ (Folge 8)
 - Ablauf in 60 s: extremes „Wenn …, dann tu bloß nicht X“ (0–4 s) → drei krasse Physik-Folgen (4–9 s) → „Das ist die Geschichte von … die überlebte, weil sie eine Sache nicht tat“ (offene Frage) → Kapitel-Karte (1 s Stille + Impact) → Eskalation mit Uhrzeit/Zähler → Nebenfigur macht den Fehler (Info-Karten mit Zahlen) → Regel/Erklärung → Auflösung der offenen Frage → Schritt 1–3 → „Das Schlimmste schien überstanden. Doch …“ → Cliffhanger → „Soll ich Teil 2 machen?“.
 - 170–180 Wörter, Tempo 1.12 ergeben ≈ 59 s. Lange Referenzvideos (4–5 min) auf die Kernbeats kürzen, nicht nur schneller sprechen.
