@@ -344,7 +344,7 @@ def world_file():
 
 # ------------------------------------------------------------------ ring.html (l13-l15)
 RING_START = L0("l13") - 0.15
-RING_END = L0("l16") - 0.12
+RING_END = L0("l16") + 0.4
 def ring_file():
     t = lambda x: F(x - RING_START)
     cx, cy, r = 450, 700, 290
@@ -483,7 +483,7 @@ def moral_file():
 
 # ------------------------------------------------------------------ multi.html (l17)
 MULTI_START = L0("l17") - 0.12
-MULTI_END = L0("l18") - 0.1
+MULTI_END = L0("l18") + 0.35
 def multi_file():
     t = lambda x: F(x - MULTI_START)
     tm = wt("l17", "Aufzügen"); ts = wt("l17", "Effekt"); tb = wt("l17", "bleibt")
@@ -530,7 +530,7 @@ def multi_file():
   .pc{{position:absolute;left:120px;top:300px;width:660px;text-align:center}}
   .pc b{{display:block;font:900 130px/1 "Poppins",sans-serif;color:{INK}}}
   .pc span{{display:block;font:800 40px/1.4 "Poppins",sans-serif;color:#3A4250}}
-  #mu-ok{{position:absolute;left:600px;top:300px;width:120px;height:120px;border-radius:50%;background:{GRN};color:#fff;font:900 76px/120px "Poppins",sans-serif;text-align:center}}
+  #mu-ok{{position:absolute;left:650px;top:300px;width:120px;height:120px;border-radius:50%;background:{GRN};color:#fff;font:900 76px/120px "Poppins",sans-serif;text-align:center}}
   #mu-floor{{position:absolute;left:120px;top:1052px;width:660px;height:12px;background:#7A9A55;border-radius:6px}}
   </style>
   <div id="root" data-composition-id="multi" data-width="1080" data-height="1920">
@@ -715,17 +715,17 @@ def plan_sfx():
 # ------------------------------------------------------------------ index.html
 def index_file():
     hosts = [
-        ("world", 0, RING_START + 0.1, 1), ("ring", RING_START, RING_END - RING_START, 2), ("moral", MORAL_START, MORAL_END - MORAL_START, 2),
-        ("multi", MULTI_START, MULTI_END - MULTI_START, 2), ("button", BTN_START, DUR - BTN_START, 2),
+        ("world", 0, RING_START + 0.1, 1), ("ring", RING_START, RING_END - RING_START, 2), ("moral", MORAL_START, MORAL_END - MORAL_START, 3),
+        ("multi", MULTI_START, MULTI_END - MULTI_START, 2), ("button", BTN_START, DUR - BTN_START, 3),
     ]
     hs = []
     z = 1
     for (cid, st, d, tr) in hosts:
         hs.append(f'''      <div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{F(st)}" data-duration="{F(d)}" data-track-index="{tr}" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:{z}"></div>''')
         z += 1
-    hs.append(f'''      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{F(DUR)}" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>''')
-    au = [f'      <audio id="a-voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="4" data-volume="1"></audio>',
-          f'      <audio id="a-music" class="clip" src="assets/audio/music.mp3" data-start="0" data-duration="{F(DUR)}" data-track-index="5" data-volume="0.16" data-fade-in="0.3" data-fade-out="1.5"></audio>']
+    hs.append(f'''      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="{F(DUR)}" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>''')
+    au = [f'      <audio id="a-voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="5" data-volume="1"></audio>',
+          f'      <audio id="a-music" class="clip" src="assets/audio/music.mp3" data-start="0" data-duration="{F(DUR)}" data-track-index="6" data-volume="0.16" data-fade-in="0.3" data-fade-out="1.5"></audio>']
     # sfx lanes: avoid overlaps per lane
     lanes = []
     for (sid, f, st, vol) in sorted(SFX, key=lambda s: s[2]):
@@ -734,7 +734,7 @@ def index_file():
         if lane is None:
             lanes.append(0); lane = len(lanes) - 1
         lanes[lane] = st + dur
-        au.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{F(st)}" data-duration="{F(dur)}" data-track-index="{6 + lane}" data-volume="{vol}"></audio>')
+        au.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{F(st)}" data-duration="{F(dur)}" data-track-index="{7 + lane}" data-volume="{vol}"></audio>')
     return f"""<!doctype html>
 <html lang="de">
   <head>
