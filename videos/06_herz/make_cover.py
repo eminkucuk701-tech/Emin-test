@@ -10,15 +10,14 @@ im = Image.open(frame).convert("RGBA").resize((1080, 1920), Image.LANCZOS)
 bg = E.pil_to_surface(im)
 
 def draw(ctx, t):
-    ctx.set_source_surface(bg, 0, 0); ctx.paint()
-    g = cairo.LinearGradient(0, 0, 0, 1920)
-    g.add_color_stop_rgba(0.0, 0, 0, 0, 0.9); g.add_color_stop_rgba(0.27, 0, 0, 0, 0.6); g.add_color_stop_rgba(0.36, 0, 0, 0, 0.0)
-    g.add_color_stop_rgba(0.85, 0, 0, 0, 0.0); g.add_color_stop_rgba(1.0, 0, 0, 0, 0.6)
+    ctx.set_source_surface(bg, 0, 0); ctx.paint()      # frame 0.3 s already carries the 3D title "BAU DIR EIN HERZ"
+    g = cairo.LinearGradient(0, 1250, 0, 1920)
+    g.add_color_stop_rgba(0.0, 0, 0, 0, 0.0); g.add_color_stop_rgba(0.35, 0, 0, 0, 0.55); g.add_color_stop_rgba(1.0, 0, 0, 0, 0.75)
     ctx.set_source(g); ctx.paint()
-    E.text(ctx, "BAU DIR EIN", 504, 330, 84, "black", "#FFFFFF")
-    E.text(ctx, "HERZ", 504, 470, 190, "black", "#FF4D7E", stroke=10, stroke_fill="#2A0410")
-    E.rrect(ctx, 205, 1470, 500, 110, 55, "#FFD60A", shadow=0.4)
-    E.text(ctx, "in 58 Sekunden", 455, 1525, 56, "black", "#14213D", shadow=0)
+    E.rrect(ctx, 150, 1385, 600, 112, 56, "#FFD60A", shadow=0.4)
+    E.text(ctx, "in unter 1 Minute", 450, 1441, 56, "black", "#14213D", shadow=0)
+    E.rrect(ctx, 220, 1520, 460, 92, 46, "#FF2D4A", shadow=0.4)
+    E.text(ctx, "Achte auf Teil 6!", 450, 1566, 44, "black", "#FFFFFF", shadow=0)
 
 E.still(draw, 0, out)
 print("cover", out)

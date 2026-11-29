@@ -276,7 +276,8 @@ def mix_bed():
     peak = float(np.max(np.abs(bed))) or 1
     if peak > 0.95: bed *= 0.95 / peak
     sf.write(os.path.join(HERE, "assets", "audio", "bed.wav"), np.stack([bed, bed], 1), SR)
-    print("  speech gap:", MB.speech_gap_report(voice, bed))
+    ondisk, _ = sf.read(os.path.join(HERE, "assets", "audio", "bed.wav"), dtype="float32")
+    print("  speech gap (bed.wav vs voice):", MB.speech_gap_report(voice, ondisk.mean(1)))
     # report: loud broadband effects sitting on words
     words = [(w["t0"], w["t1"]) for w in WORDS]
     for (sid, f, st, vol, dur, fade) in SFX:
