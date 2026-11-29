@@ -1,0 +1,17 @@
+{
+ "title": "What if the Moon came 1,000 km closer every day?",
+ "lines": [
+  {"id": "l00", "text": "In one year, Earth will have rings. And the Moon will be gone.", "keys": ["rings.", "gone."], "red": ["gone."], "gap": 0.1},
+  {"id": "l01", "text": "This is what happens if the Moon comes 1,000 kilometers closer. Every single day.", "keys": ["1,000", "closer.", "day."], "gap": 0.25},
+  {"id": "l02", "text": "Day 1. The Moon is 384,000 kilometers away. A normal night.", "keys": ["1.", "384,000"], "cool": ["384,000"]},
+  {"id": "l03", "text": "Day 100. The Moon looks a third bigger, and the tides are two and a half times higher.", "keys": ["100.", "bigger,", "higher."]},
+  {"id": "l04", "text": "Day 200. The Moon is twice as wide. The tides are nine times stronger, and the harbor floods every day.", "keys": ["200.", "wide.", "nine", "floods"], "red": ["floods"]},
+  {"id": "l05", "text": "Even the solid ground now rises and falls by three meters, twice a day.", "keys": ["ground", "three"]},
+  {"id": "l06", "text": "Day 300. The tides are almost a hundred times higher. Every night, the ocean marches through the streets.", "keys": ["300.", "hundred", "ocean"], "red": ["ocean"]},
+  {"id": "l07", "text": "Day 366. The Moon is twenty times wider than today. And then, it cracks.", "keys": ["366.", "twenty", "cracks."], "red": ["cracks."], "gap": 0.2},
+  {"id": "l08", "text": "Earth's gravity is ripping it apart. Scientists call this the Roche limit.", "keys": ["ripping", "Roche"], "red": ["ripping"]},
+  {"id": "l09", "text": "Day 375. Billions of rocks spread into a glowing ring around our planet.", "keys": ["375.", "Billions", "ring"], "cool": ["ring"]},
+  {"id": "l10", "text": "For years, meteors rain down. But the nights are never dark again.", "keys": ["meteors", "never"], "red": ["meteors"]},
+  {"id": "l11", "text": "Earth has rings, like Saturn. Would you still live here?", "keys": ["rings,", "Saturn.", "here?"], "cool": ["Saturn."]}
+ ]
+}

@@ -18,6 +18,7 @@ import argparse, base64, json, os, re, subprocess, sys, urllib.parse, urllib.req
 
 API = "https://api.elevenlabs.io"
 SR = 48000
+LANG = os.environ.get("VOICE_LANG", "de")  # "en" for English episodes (TTS language hint + whisper check)
 NUM = {"null": "0", "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5", "sechs": "6", "sieben": "7",
        "acht": "8", "neun": "9", "zehn": "10", "elf": "11", "zwölf": "12", "siebzehn": "17", "zwanzig": "20",
        "dreißig": "30", "dreiunddreißig": "33", "vierzig": "40", "fünfzig": "50", "dreiundachtzig": "83",
@@ -82,7 +83,7 @@ def whisper():
 
 
 def transcribe(model, path):
-    segs, _ = model.transcribe(path, language="de", beam_size=5)
+    segs, _ = model.transcribe(path, language=LANG, beam_size=5)
     return " ".join(s.text.strip() for s in segs)
 
 
@@ -126,7 +127,7 @@ def cmd_sample(a):
     for spec in a.voices:
         vid, _, name = spec.partition(":")
         name = name or vid
-        audio, al = tts_line(vid, a.text, a.model, settings_from(a), lang="de")
+        audio, al = tts_line(vid, a.text, a.model, settings_from(a), lang=LANG)
         mp3 = os.path.join(a.outdir, f"{name}.mp3")
         open(mp3, "wb").write(audio)
         heard = transcribe(asr, mp3)
@@ -161,7 +162,7 @@ def cmd_lines(a):
         next_t = tts_text(lines[i + 1]) if i + 1 < len(lines) else None
         best = None
         for take in range(a.takes):
-            audio, al = tts_line(a.voice, text, a.model, settings_from(a), prev_t, next_t, "de")
+            audio, al = tts_line(a.voice, text, a.model, settings_from(a), prev_t, next_t, LANG)
             mp3 = os.path.join(a.outdir, f"{ln['id']}.take{take}.mp3")
             open(mp3, "wb").write(audio)
             sim, heard = 1.0, ""
