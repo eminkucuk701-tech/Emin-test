@@ -5,7 +5,7 @@ description: Produziert fertige deutsche faceless TikTok-Videos (9:16, 60–90 s
 
 # TikTok-Video-Produktion (Alltag Simuliert)
 
-Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX), `videos/05_insekten` (51 s, echte Fotos + freigestellte Insekten, Zerfall-Effekt, Karten, 96 SFX).
+Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX), `videos/05_insekten` (51 s, echte Fotos + freigestellte Insekten, Zerfall-Effekt, Karten, 96 SFX), `videos/06_herz` (Format „Bau dir ein …“ nach Nutzer-Referenz: Aber/Also-Schritte, komplett gezeichnetes Glanz-3D-Herz, Bauplan-Fortschrittsbalken, EKG, Herzschlag-Spur sample-genau per numpy in `build_hf.py` gemischt, Teaser-Bild am Anfang).
 
 ## 0. Setup (neue Session)
 1. `bash pipeline/setup.sh` (uv-venv `/home/user/venvs/cb` mit faster-whisper, pycairo, HyperFrames-CLI + Plugin).

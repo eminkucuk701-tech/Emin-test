@@ -1,0 +1,1499 @@
+{
+ "duration": 58.374,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Roll einen Muskel zu einem hohlen Sack. Fertig ist dein Herz.",
+   "t0": 0.35,
+   "t1": 4.238
+  },
+  {
+   "id": "l02",
+   "text": "Drückst du zu, schießt Blut raus. Aber es fließt sofort zurück.",
+   "t0": 4.378,
+   "t1": 7.827
+  },
+  {
+   "id": "l03",
+   "text": "Also baust du Ventile ein, die nur in eine Richtung aufgehen.",
+   "t0": 7.967,
+   "t1": 10.855
+  },
+  {
+   "id": "l04",
+   "text": "Die Herzklappen. Ihr Zuschlagen hörst du als Herzschlag.",
+   "t0": 10.995,
+   "t1": 13.839
+  },
+  {
+   "id": "l05",
+   "text": "Aber das Blut muss in die Lunge und in den Körper.",
+   "t0": 14.089,
+   "t1": 16.503
+  },
+  {
+   "id": "l06",
+   "text": "Also teilst du den Sack mit einer Wand in zwei Pumpen.",
+   "t0": 16.643,
+   "t1": 19.237
+  },
+  {
+   "id": "l07",
+   "text": "Die linke drückt viel stärker. Ihre Wand ist etwa dreimal so dick.",
+   "t0": 19.377,
+   "t1": 22.608
+  },
+  {
+   "id": "l08",
+   "text": "Damit die Kammern richtig voll werden, setzt du oben zwei Vorkammern drauf. Die Vorhöfe.",
+   "t0": 22.858,
+   "t1": 27.424
+  },
+  {
+   "id": "l09",
+   "text": "Jetzt fehlt der Taktgeber.",
+   "t0": 27.674,
+   "t1": 28.751
+  },
+  {
+   "id": "l10",
+   "text": "Also baust du oben rechts einen Stromgenerator ein. Der Sinusknoten.",
+   "t0": 28.891,
+   "t1": 32.895
+  },
+  {
+   "id": "l11",
+   "text": "Er zündet rund hunderttausend Mal am Tag.",
+   "t0": 33.035,
+   "t1": 35.323
+  },
+  {
+   "id": "l12",
+   "text": "Aber der Herzmuskel selbst verhungert.",
+   "t0": 35.573,
+   "t1": 37.776
+  },
+  {
+   "id": "l13",
+   "text": "Also legst du ihm eigene Adern um, wie eine Krone. Die Herzkranzgefäße.",
+   "t0": 37.916,
+   "t1": 41.792
+  },
+  {
+   "id": "l14",
+   "text": "Verstopft eine davon, ist das ein Herzinfarkt.",
+   "t0": 41.932,
+   "t1": 44.09
+  },
+  {
+   "id": "l15",
+   "text": "Aber bei jedem Schlag reibt das Herz an der Lunge.",
+   "t0": 44.39,
+   "t1": 46.892
+  },
+  {
+   "id": "l16",
+   "text": "Also packst du es in einen Beutel mit etwas Flüssigkeit. Der Herzbeutel.",
+   "t0": 47.032,
+   "t1": 51.339
+  },
+  {
+   "id": "l17",
+   "text": "Adern anschließen. Glückwunsch: Du hast ein Herz gebaut.",
+   "t0": 51.589,
+   "t1": 54.6
+  },
+  {
+   "id": "l18",
+   "text": "Es wird rund drei Milliarden Mal schlagen. Ohne Pause.",
+   "t0": 54.74,
+   "t1": 57.674
+  }
+ ],
+ "words": [
+  {
+   "w": "Roll",
+   "src": "Roll",
+   "t0": 0.35,
+   "t1": 0.619,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 0.716,
+   "t1": 0.952,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Muskel",
+   "src": "Muskel",
+   "t0": 1.006,
+   "t1": 1.329,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 1.404,
+   "t1": 1.511,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 1.576,
+   "t1": 1.78,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "hohlen",
+   "src": "hohlen",
+   "t0": 1.877,
+   "t1": 2.167,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Sack.",
+   "src": "Sack.",
+   "t0": 2.22,
+   "t1": 2.575,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Fertig",
+   "src": "Fertig",
+   "t0": 2.769,
+   "t1": 3.177,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 3.231,
+   "t1": 3.36,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 3.381,
+   "t1": 3.51,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Herz.",
+   "src": "Herz.",
+   "t0": 3.575,
+   "t1": 4.22,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Drückst",
+   "src": "Drückst",
+   "t0": 4.378,
+   "t1": 4.614,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 4.636,
+   "t1": 4.7,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "zu,",
+   "src": "zu,",
+   "t0": 4.797,
+   "t1": 5.131,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "schießt",
+   "src": "schießt",
+   "t0": 5.173,
+   "t1": 5.42,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Blut",
+   "src": "Blut",
+   "t0": 5.453,
+   "t1": 5.635,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "raus.",
+   "src": "raus.",
+   "t0": 5.668,
+   "t1": 6.044,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 6.399,
+   "t1": 6.614,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 6.646,
+   "t1": 6.7,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "fließt",
+   "src": "fließt",
+   "t0": 6.732,
+   "t1": 6.936,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "sofort",
+   "src": "sofort",
+   "t0": 6.969,
+   "t1": 7.248,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "zurück.",
+   "src": "zurück.",
+   "t0": 7.269,
+   "t1": 7.818,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 7.967,
+   "t1": 8.139,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "baust",
+   "src": "baust",
+   "t0": 8.182,
+   "t1": 8.375,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 8.397,
+   "t1": 8.45,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Ventile",
+   "src": "Ventile",
+   "t0": 8.494,
+   "t1": 8.891,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "ein,",
+   "src": "ein,",
+   "t0": 8.935,
+   "t1": 9.224,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 9.322,
+   "t1": 9.408,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 9.44,
+   "t1": 9.547,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 9.569,
+   "t1": 9.622,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 9.676,
+   "t1": 9.837,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Richtung",
+   "src": "Richtung",
+   "t0": 9.87,
+   "t1": 10.128,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "aufgehen.",
+   "src": "aufgehen.",
+   "t0": 10.171,
+   "t1": 10.847,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 10.995,
+   "t1": 11.156,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Herzklappen.",
+   "src": "Herzklappen.",
+   "t0": 11.199,
+   "t1": 11.769,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Ihr",
+   "src": "Ihr",
+   "t0": 11.941,
+   "t1": 12.059,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Zuschlagen",
+   "src": "Zuschlagen",
+   "t0": 12.091,
+   "t1": 12.586,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "hörst",
+   "src": "hörst",
+   "t0": 12.629,
+   "t1": 12.844,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 12.865,
+   "t1": 12.919,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 12.973,
+   "t1": 13.08,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Herzschlag.",
+   "src": "Herzschlag.",
+   "t0": 13.124,
+   "t1": 13.833,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 14.089,
+   "t1": 14.39,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 14.509,
+   "t1": 14.67,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Blut",
+   "src": "Blut",
+   "t0": 14.712,
+   "t1": 14.928,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "muss",
+   "src": "muss",
+   "t0": 14.982,
+   "t1": 15.099,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 15.143,
+   "t1": 15.197,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 15.229,
+   "t1": 15.304,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Lunge",
+   "src": "Lunge",
+   "t0": 15.336,
+   "t1": 15.53,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 15.584,
+   "t1": 15.68,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 15.734,
+   "t1": 15.787,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 15.81,
+   "t1": 15.906,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Körper.",
+   "src": "Körper.",
+   "t0": 15.949,
+   "t1": 16.497,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 16.643,
+   "t1": 16.879,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "teilst",
+   "src": "teilst",
+   "t0": 16.944,
+   "t1": 17.18,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 17.202,
+   "t1": 17.256,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 17.288,
+   "t1": 17.384,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sack",
+   "src": "Sack",
+   "t0": 17.428,
+   "t1": 17.567,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 17.61,
+   "t1": 17.707,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "einer",
+   "src": "einer",
+   "t0": 17.75,
+   "t1": 17.9,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Wand",
+   "src": "Wand",
+   "t0": 17.932,
+   "t1": 18.094,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 18.158,
+   "t1": 18.233,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 18.298,
+   "t1": 18.513,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Pumpen.",
+   "src": "Pumpen.",
+   "t0": 18.557,
+   "t1": 19.222,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 19.377,
+   "t1": 19.517,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "linke",
+   "src": "linke",
+   "t0": 19.57,
+   "t1": 19.775,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "drückt",
+   "src": "drückt",
+   "t0": 19.806,
+   "t1": 20.0,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "viel",
+   "src": "viel",
+   "t0": 20.044,
+   "t1": 20.194,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "stärker.",
+   "src": "stärker.",
+   "t0": 20.258,
+   "t1": 20.699,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Ihre",
+   "src": "Ihre",
+   "t0": 20.764,
+   "t1": 20.935,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Wand",
+   "src": "Wand",
+   "t0": 20.968,
+   "t1": 21.14,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 21.205,
+   "t1": 21.333,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "etwa",
+   "src": "etwa",
+   "t0": 21.366,
+   "t1": 21.538,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "3-mal",
+   "src": "dreimal",
+   "t0": 21.581,
+   "t1": 21.979,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 22.021,
+   "t1": 22.119,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "dick.",
+   "src": "dick.",
+   "t0": 22.161,
+   "t1": 22.602,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Damit",
+   "src": "Damit",
+   "t0": 22.858,
+   "t1": 23.105,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 23.137,
+   "t1": 23.212,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Kammern",
+   "src": "Kammern",
+   "t0": 23.266,
+   "t1": 23.524,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "richtig",
+   "src": "richtig",
+   "t0": 23.578,
+   "t1": 23.825,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "voll",
+   "src": "voll",
+   "t0": 23.858,
+   "t1": 24.008,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "werden,",
+   "src": "werden,",
+   "t0": 24.051,
+   "t1": 24.385,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "setzt",
+   "src": "setzt",
+   "t0": 24.46,
+   "t1": 24.674,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 24.696,
+   "t1": 24.772,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "oben",
+   "src": "oben",
+   "t0": 24.868,
+   "t1": 25.083,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 25.115,
+   "t1": 25.287,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Vorkammern",
+   "src": "Vorkammern",
+   "t0": 25.362,
+   "t1": 25.803,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "drauf.",
+   "src": "drauf.",
+   "t0": 25.825,
+   "t1": 26.212,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 26.47,
+   "t1": 26.577,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Vorhöfe.",
+   "src": "Vorhöfe.",
+   "t0": 26.652,
+   "t1": 27.416,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Jetzt",
+   "src": "Jetzt",
+   "t0": 27.674,
+   "t1": 27.888,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "fehlt",
+   "src": "fehlt",
+   "t0": 27.921,
+   "t1": 28.082,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 28.103,
+   "t1": 28.189,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Taktgeber.",
+   "src": "Taktgeber.",
+   "t0": 28.233,
+   "t1": 28.749,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 28.891,
+   "t1": 29.128,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "baust",
+   "src": "baust",
+   "t0": 29.16,
+   "t1": 29.321,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 29.343,
+   "t1": 29.407,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "oben",
+   "src": "oben",
+   "t0": 29.504,
+   "t1": 29.654,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "rechts",
+   "src": "rechts",
+   "t0": 29.687,
+   "t1": 29.88,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 29.913,
+   "t1": 30.085,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Stromgenerator",
+   "src": "Stromgenerator",
+   "t0": 30.117,
+   "t1": 30.913,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "ein.",
+   "src": "ein.",
+   "t0": 30.945,
+   "t1": 31.256,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 31.611,
+   "t1": 31.804,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Sinusknoten.",
+   "src": "Sinusknoten.",
+   "t0": 31.869,
+   "t1": 32.89,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 33.035,
+   "t1": 33.164,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "zündet",
+   "src": "zündet",
+   "t0": 33.207,
+   "t1": 33.465,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "rund",
+   "src": "rund",
+   "t0": 33.497,
+   "t1": 33.637,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "100.000",
+   "src": "hunderttausend",
+   "t0": 33.681,
+   "t1": 34.271,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Mal",
+   "src": "Mal",
+   "t0": 34.346,
+   "t1": 34.508,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 34.562,
+   "t1": 34.626,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Tag.",
+   "src": "Tag.",
+   "t0": 34.68,
+   "t1": 35.314,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 35.573,
+   "t1": 35.874,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 35.992,
+   "t1": 36.11,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Herzmuskel",
+   "src": "Herzmuskel",
+   "t0": 36.153,
+   "t1": 36.648,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "selbst",
+   "src": "selbst",
+   "t0": 36.68,
+   "t1": 36.895,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "verhungert.",
+   "src": "verhungert.",
+   "t0": 36.928,
+   "t1": 37.765,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 37.916,
+   "t1": 38.217,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "legst",
+   "src": "legst",
+   "t0": 38.26,
+   "t1": 38.464,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 38.485,
+   "t1": 38.539,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "ihm",
+   "src": "ihm",
+   "t0": 38.615,
+   "t1": 38.733,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "eigene",
+   "src": "eigene",
+   "t0": 38.83,
+   "t1": 39.066,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Adern",
+   "src": "Adern",
+   "t0": 39.12,
+   "t1": 39.357,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "um,",
+   "src": "um,",
+   "t0": 39.41,
+   "t1": 39.593,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 39.658,
+   "t1": 39.786,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 39.819,
+   "t1": 39.98,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Krone.",
+   "src": "Krone.",
+   "t0": 40.034,
+   "t1": 40.41,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 40.603,
+   "t1": 40.7,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Herzkranzgefäße.",
+   "src": "Herzkranzgefäße.",
+   "t0": 40.733,
+   "t1": 41.786,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Verstopft",
+   "src": "Verstopft",
+   "t0": 41.932,
+   "t1": 42.362,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 42.405,
+   "t1": 42.534,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "davon,",
+   "src": "davon,",
+   "t0": 42.566,
+   "t1": 42.792,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 42.825,
+   "t1": 42.921,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 42.942,
+   "t1": 43.061,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 43.136,
+   "t1": 43.233,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Herzinfarkt.",
+   "src": "Herzinfarkt.",
+   "t0": 43.297,
+   "t1": 44.082,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 44.39,
+   "t1": 44.735,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 44.81,
+   "t1": 44.927,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "jedem",
+   "src": "jedem",
+   "t0": 44.971,
+   "t1": 45.207,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Schlag",
+   "src": "Schlag",
+   "t0": 45.239,
+   "t1": 45.53,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "reibt",
+   "src": "reibt",
+   "t0": 45.584,
+   "t1": 45.745,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 45.766,
+   "t1": 45.863,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Herz",
+   "src": "Herz",
+   "t0": 45.906,
+   "t1": 46.067,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 46.121,
+   "t1": 46.175,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 46.207,
+   "t1": 46.282,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Lunge.",
+   "src": "Lunge.",
+   "t0": 46.314,
+   "t1": 46.885,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 47.032,
+   "t1": 47.408,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "packst",
+   "src": "packst",
+   "t0": 47.602,
+   "t1": 47.871,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 47.892,
+   "t1": 47.967,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 48.021,
+   "t1": 48.096,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 48.161,
+   "t1": 48.226,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 48.279,
+   "t1": 48.462,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Beutel",
+   "src": "Beutel",
+   "t0": 48.505,
+   "t1": 48.849,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 49.021,
+   "t1": 49.171,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "etwas",
+   "src": "etwas",
+   "t0": 49.215,
+   "t1": 49.408,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Flüssigkeit.",
+   "src": "Flüssigkeit.",
+   "t0": 49.451,
+   "t1": 50.096,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 50.268,
+   "t1": 50.386,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Herzbeutel.",
+   "src": "Herzbeutel.",
+   "t0": 50.44,
+   "t1": 51.332,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Adern",
+   "src": "Adern",
+   "t0": 51.589,
+   "t1": 51.923,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "anschließen.",
+   "src": "anschließen.",
+   "t0": 51.976,
+   "t1": 52.524,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Glückwunsch:",
+   "src": "Glückwunsch:",
+   "t0": 52.664,
+   "t1": 53.224,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 53.277,
+   "t1": 53.374,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 53.427,
+   "t1": 53.578,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 53.621,
+   "t1": 53.718,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Herz",
+   "src": "Herz",
+   "t0": 53.793,
+   "t1": 54.019,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "gebaut.",
+   "src": "gebaut.",
+   "t0": 54.073,
+   "t1": 54.599,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Es",
+   "src": "Es",
+   "t0": 54.74,
+   "t1": 54.902,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 54.945,
+   "t1": 55.063,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "rund",
+   "src": "rund",
+   "t0": 55.095,
+   "t1": 55.246,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 55.289,
+   "t1": 55.515,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Milliarden",
+   "src": "Milliarden",
+   "t0": 55.568,
+   "t1": 55.998,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Mal",
+   "src": "Mal",
+   "t0": 56.041,
+   "t1": 56.17,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "schlagen.",
+   "src": "schlagen.",
+   "t0": 56.203,
+   "t1": 56.59,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 56.848,
+   "t1": 57.063,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Pause.",
+   "src": "Pause.",
+   "t0": 57.105,
+   "t1": 57.665,
+   "key": true,
+   "line": "l18"
+  }
+ ]
+}
