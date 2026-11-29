@@ -21,7 +21,9 @@ SR = 48000
 NUM = {"null": "0", "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf": "5", "sechs": "6", "sieben": "7",
        "acht": "8", "neun": "9", "zehn": "10", "elf": "11", "zwölf": "12", "siebzehn": "17", "zwanzig": "20",
        "dreißig": "30", "dreiunddreißig": "33", "vierzig": "40", "fünfzig": "50", "dreiundachtzig": "83",
-       "hundert": "100", "zehnmal": "10-mal", "dreimal": "3-mal"}
+       "hundert": "100", "zehnmal": "10-mal", "dreimal": "3-mal", "fünfzehn": "15", "sechzig": "60",
+       "sechsunddreißig": "36", "achthundertvierundsechzig": "864", "zwölfhundert": "1.200", "dreihundert": "300",
+       "siebzig": "70", "achtmal": "8-mal", "viermal": "4-mal"}
 
 
 def req(method, path, body=None, query=None):
