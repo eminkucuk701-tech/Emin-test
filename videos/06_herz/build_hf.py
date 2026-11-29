@@ -4,6 +4,8 @@ Run with the uv venv (numpy, soundfile):  /home/user/venvs/cb/bin/python build_h
 import json, os, sys, html, subprocess
 import numpy as np
 import soundfile as sf
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pipeline"))
+import mixbed as MB  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TL = json.load(open(os.path.join(HERE, "assets", "audio", "timeline.json")))
@@ -22,6 +24,7 @@ def wt(lid, sub, nth=0):
     return round(hits[nth]["t0"], 3)
 
 K = dict(
+    minute=wt("l00", "Minute"), teil=wt("l00", "Teil"),
     roll=wt("l01", "Roll"), muskel=wt("l01", "Muskel"), sack=wt("l01", "Sack"), herz=wt("l01", "Herz"),
     druck=wt("l02", "Drückst"), schiesst=wt("l02", "schießt"), zurueck=wt("l02", "zurück"),
     ventile=wt("l03", "Ventile"), richtung=wt("l03", "Richtung"),
@@ -39,13 +42,12 @@ K = dict(
     beutel=wt("l16", "Beutel"), herzbeutel=wt("l16", "Herzbeutel"),
     anschliessen=wt("l17", "Adern"), glueck=wt("l17", "Glückwunsch"), gebaut=wt("l17", "gebaut"),
     drei=wt("l18", "drei"), pause=wt("l18", "Pause"),
-    hudOn=0.8, teaser=0.42,
 )
 DUR = round(L1("l18") + 0.45, 2)
 
 # heartbeats: first beat when the sack becomes a heart, a manual squeeze, valve demo, then 70 bpm with a pause
 P = 0.857
-BEATS = [K["herz"] + 0.05, K["schiesst"] - 0.12, K["ventile"] + 0.55, K["richtung"] + 0.1, K["herzklappen"] + 0.55, K["zuschlagen"] - 0.3]
+BEATS = [0.05, 0.907, 1.764, 2.62, K["herz"] + 0.05, K["schiesst"] - 0.12, K["ventile"] + 0.55, K["richtung"] + 0.1, K["herzklappen"] + 0.55, K["zuschlagen"] - 0.3]
 t = K["herzschlagW"] - 0.05
 while t < K["taktfehlt"] - 0.2:
     BEATS.append(round(t, 3)); t += P
@@ -59,11 +61,16 @@ BEATS = sorted(round(b, 3) for b in BEATS)
 
 PROGRESS = [[K["herz"], 10], [K["herzklappen"], 22], [K["pumpen"], 36], [K["vorhoefe"], 48], [K["sinus"], 62],
             [K["kranz"], 76], [K["herzbeutel"], 90], [K["glueck"], 100]]
-SHAKES = [[K["zurueck"], 0.3, 8], [K["zuschlagen"] + 0.03, 0.3, 10], [K["herzschlagW"], 0.3, 8], [K["sinus"], 0.5, 18],
+PARTS = [[K["herz"], 1], [K["herzklappen"], 2], [K["pumpen"], 3], [K["vorhoefe"], 4], [K["sinus"], 5], [K["kranz"], 6],
+         [K["herzbeutel"], 7], [K["glueck"], 8]]
+KEYS = sorted(round(w["t0"], 3) for w in WORDS if w["key"] and not (K["herzklappen"] - 0.3 < w["t0"] < K["lungeA"]))
+SHAKES = [[K["teil"] + 0.05, 0.5, 16], [K["zurueck"], 0.3, 8], [K["zuschlagen"] + 0.03, 0.3, 10], [K["herzschlagW"], 0.3, 8], [K["sinus"], 0.5, 18],
           [K["verstopft"], 0.4, 10], [K["infarkt"], 0.5, 16], [K["glueck"], 0.4, 10], [K["pause"], 0.4, 10]]
 X0 = 450
 SHOTS = [
-    dict(s=0, x=X0, y=720, k=1.1),
+    dict(s=0, x=X0, y=880, k=1.18, dy=-20),
+    dict(s=K["teil"] - 0.02, x=X0, y=860, k=0.72),
+    dict(s=K["roll"] - 0.05, x=X0, y=720, k=1.1),
     dict(s=L0("l02") - 0.05, x=X0, y=740, k=1.1),
     dict(s=L0("l03") - 0.05, x=X0 + 20, y=930, k=1.55),
     dict(s=L0("l04") - 0.05, x=X0, y=800, k=1.0),
@@ -98,6 +105,7 @@ LABELS = [
     dict(s="SINUSKNOTEN", x=450, y=580, t=K["sinus"] + 0.3, d=1.25, c="cyan", size=70),
     dict(s="KEIN SAUERSTOFF", x=450, y=540, t=K["verhungert"], d=1.6, c="red", size=58),
     dict(s="HERZKRANZGEFÄSSE", x=450, y=540, t=K["kranz"], d=1.1, c="gold", size=56),
+    dict(s="TEIL 6!", x=450, y=470, t=K["verstopft"] - 0.05, d=1.1, c="red", size=70),
     dict(s="HERZINFARKT!", x=450, y=560, t=K["infarkt"], d=1.0, c="red", size=72),
     dict(s="REIBUNG!", x=450, y=540, t=K["reibt"], d=1.1, c="pink"),
     dict(s="HERZBEUTEL", x=450, y=540, t=K["herzbeutel"], d=1.1, c="cyan", size=72),
@@ -107,7 +115,7 @@ LABELS = [
 def world_file():
     js = open(os.path.join(HERE, "world.js")).read()
     consts = (f"const K = {json.dumps(K)};\nconst SHOTS = {json.dumps(SHOTS)};\nconst LABELS = {json.dumps(LABELS, ensure_ascii=False)};\n"
-              f"const BEATS = {json.dumps(BEATS)};\nconst PROGRESS = {json.dumps(PROGRESS)};\nconst SHAKES = {json.dumps(SHAKES)};\nconst DUR = {DUR};\n")
+              f"const BEATS = {json.dumps(BEATS)};\nconst PROGRESS = {json.dumps(PROGRESS)};\nconst PARTS = {json.dumps(PARTS)};\nconst KEYS = {json.dumps(KEYS)};\nconst SHAKES = {json.dumps(SHAKES)};\nconst DUR = {DUR};\n")
     return f"""<template>
   <style>
   #root{{position:absolute;inset:0;overflow:hidden;background:#05040F;font-family:"Poppins",sans-serif}}
@@ -195,8 +203,11 @@ def sfx(f, t0, vol=0.4, dur=None, fade=0.0):
 
 def plan_sfx():
     # muscle sheet rolls into a sack
-    sfx("lubdub", 0, 0.6); sfx("glitch", K["teaser"] - 0.12, 0.45); sfx("whoosh3", K["teaser"] - 0.1, 0.35)
-    sfx("elastic", K["roll"] + 0.1, 0.35); sfx("slime", K["roll"] + 0.5, 0.4); sfx("squish", K["sack"], 0.5)
+    sfx("impact-bass-1", 0, 0.4); sfx("sparkle", 0.02, 0.15)
+    sfx("pop", K["minute"] - 0.1, 0.28); sfx("tick", K["minute"], 0.12, 1.1, 0.4)
+    sfx("impact-bass-2", K["teil"] + 0.05, 0.4); sfx("sparkle", K["teil"] + 0.1, 0.12)
+    sfx("whoosh2", L1("l00") - 0.02, 0.4)
+    sfx("elastic", K["roll"] + 0.1, 0.2); sfx("slime", K["roll"] + 0.5, 0.22); sfx("squish", K["sack"], 0.35)
     for L in LABELS:
         sfx("pop", L["t"] - 0.02, 0.3)
     sfx("sparkle", K["herz"], 0.25)
@@ -236,24 +247,48 @@ def plan_sfx():
     sfx("chime", K["glueck"], 0.55); sfx("cheer", K["glueck"] + 0.05, 0.35); sfx("pop", K["glueck"] + 0.1, 0.35)
     sfx("riserhit", K["drei"] - 0.25, 0.35); sfx("impact-bass-1", K["pause"], 0.35)
 
-def index_file(dur_sfx):
+BEATS_GAIN = 0.22
+FX_GAIN = 0.75
+
+def mix_bed():
+    """Everything except the voice in one file: music + SFX + heartbeat track, ducked under the voice."""
+    voice = load(os.path.join(HERE, "assets", "audio", "voice.wav"))
+    n = int((DUR + 0.5) * SR)
+    music = np.zeros(n, np.float32); fx = np.zeros(n, np.float32)
+    m = load(os.path.join(HERE, "assets", "audio", "music.mp3"))
     stop, resume = K["taktfehlt"] + 0.05, K["sinus"] - 0.05
-    au = [f'      <audio id="a-voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="3" data-volume="1"></audio>',
-          f'      <audio id="a-beats" class="clip" src="assets/audio/beats.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="4" data-volume="0.55"></audio>',
-          f'      <audio id="a-music1" class="clip" src="assets/audio/music.mp3" data-start="0" data-duration="{F(stop)}" data-track-index="5" data-volume="0.13" data-fade-in="0.8" data-fade-out="0.3"></audio>',
-          f'      <audio id="a-music2" class="clip" src="assets/audio/music.mp3" data-start="{F(resume)}" data-media-start="{F(resume)}" data-duration="{F(DUR - resume)}" data-track-index="5" data-volume="0.13" data-fade-in="0.3" data-fade-out="0.4"></audio>']
-    lanes = []
-    for (sid, f, st, vol, dur, fade) in sorted(SFX, key=lambda s: s[2]):
-        d = dur_sfx.get(f, 1.0) if dur is None else min(dur, dur_sfx.get(f, 1.0) * 3)
-        d = min(d, round(dur_sfx.get(f, 1.0) - 0.05, 3), round(DUR - st - 0.01, 3))
-        if d <= 0.02:
-            continue
-        lane = next((i for i, e in enumerate(lanes) if e <= st), None)
-        if lane is None:
-            lanes.append(0); lane = len(lanes) - 1
-        lanes[lane] = st + d
-        fa = f' data-fade-out="{fade}"' if fade else ''
-        au.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{F(st)}" data-duration="{F(d)}" data-track-index="{6 + lane}" data-volume="{vol}"{fa}></audio>')
+    def seg(dst, src, t0, t1, off, g, fin=0.6, fout=0.4):
+        i0, i1 = int(t0 * SR), min(n, int(t1 * SR)); s0 = int(off * SR); L = min(i1 - i0, len(src) - s0)
+        if L <= 0: return
+        env = np.ones(L, np.float32); fi, fo = int(fin * SR), int(fout * SR)
+        env[:fi] *= np.linspace(0, 1, min(fi, L)); env[-fo:] *= np.linspace(1, 0, min(fo, L))
+        dst[i0:i0 + L] += g * src[s0:s0 + L] * env
+    seg(music, m, 0, stop, 0, 0.13, 0.05, 0.3); seg(music, m, resume, DUR, resume, 0.13, 0.3, 0.4)
+    cache = {}
+    for (sid, f, st, vol, dur, fade) in SFX:
+        if f not in cache:
+            cache[f] = load(os.path.join(HERE, "assets", "sfx", f + ".mp3"))
+        MB.place(fx, cache[f], st, vol, dur, fade)
+    beats = load(os.path.join(HERE, "assets", "audio", "beats.wav")); fx[:min(n, len(beats))] += BEATS_GAIN * beats[:n]
+    env = MB.voice_activity(voice, n)                                     # attack 40 ms, release 350 ms
+    bed = MB.duck(music, env, 0.6) + FX_GAIN * MB.duck(fx, env, 0.4)       # music about -8 dB, effects about -4 dB under the voice
+    bed = MB.protect_dialogue(bed, voice, gap_db=12.0)                     # bed at least 12 dB under the voice on every 20 ms frame
+    peak = float(np.max(np.abs(bed))) or 1
+    if peak > 0.95: bed *= 0.95 / peak
+    sf.write(os.path.join(HERE, "assets", "audio", "bed.wav"), np.stack([bed, bed], 1), SR)
+    print("  speech gap:", MB.speech_gap_report(voice, bed))
+    # report: loud broadband effects sitting on words
+    words = [(w["t0"], w["t1"]) for w in WORDS]
+    for (sid, f, st, vol, dur, fade) in SFX:
+        if vol >= 0.3 and f not in ("impact-bass-1", "impact-bass-2", "pop", "click"):
+            hit = [round(a0, 2) for a0, a1 in words if st < a1 and st + 0.3 > a0]
+            if hit: print(f"  note: {f}@{st} vol {vol} overlaps words at {hit[:3]}")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", os.path.join(HERE, "assets", "audio", "voice.wav"), "-af",
+                    "equalizer=f=3000:t=q:w=1.2:g=2.5,equalizer=f=180:t=q:w=1:g=-1.5", os.path.join(HERE, "assets", "audio", "voice_eq.wav")], check=True)
+
+def index_file(dur_sfx):
+    au = [f'      <audio id="a-voice" class="clip" src="assets/audio/voice_eq.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="3" data-volume="1"></audio>',
+          f'      <audio id="a-bed" class="clip" src="assets/audio/bed.wav" data-start="0" data-duration="{F(DUR)}" data-track-index="4" data-volume="1"></audio>']
     return f"""<!doctype html>
 <html lang="de">
   <head>
@@ -292,6 +327,7 @@ if __name__ == "__main__":
     if missing:
         raise SystemExit(f"missing sfx: {missing}")
     beats_track()
+    mix_bed()
     os.makedirs(os.path.join(HERE, "compositions"), exist_ok=True)
     open(os.path.join(HERE, "compositions", "world.html"), "w").write(world_file())
     open(os.path.join(HERE, "compositions", "captions.html"), "w").write(captions_file())

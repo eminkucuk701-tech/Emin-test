@@ -2,7 +2,9 @@
 // Injected by build_hf.py: K (anchor times), SHOTS (camera framing per beat), LABELS, BEATS, PROGRESS, DUR.
 const W = 1080, H = 1920;
 const cv = document.getElementById("w-canvas");
-const ctx = cv.getContext("2d");
+const MAIN = cv.getContext("2d");
+const WC = document.createElement("canvas"); WC.width = 1080; WC.height = 1920; const WCTX = WC.getContext("2d");
+let ctx = MAIN;   // drawing target: the world layer is drawn off-screen, then composited (camera blur on fast moves)
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
 let markReady; window.__hf.buildReady["world"] = new Promise((r) => { markReady = r; });
 
@@ -198,22 +200,34 @@ function ecgStrip(t, a) {
   ctx.restore();
 }
 function hud(t) {
-  const a = on(t, K.hudOn, 0.4); if (a <= 0.01) return;
+  const a = on(t, K.minute - 0.1, 0.35); if (a <= 0.01) return;
   let p = 0, lastT = -9; for (const [pt, val] of PROGRESS) if (t >= pt) { p = val; lastT = pt; }
   let prev = 0; for (const [pt, val] of PROGRESS) if (pt < lastT) prev = val;
   const shown = lerp(prev, p, eout((t - lastT) / 0.5));
-  ctx.save(); ctx.globalAlpha = a;
-  ctx.fillStyle = "rgba(6,8,22,.78)"; rr(120, 296, 660, 74, 37); ctx.fill();
-  ctx.strokeStyle = "rgba(124,231,255,.35)"; ctx.lineWidth = 2; rr(120, 296, 660, 74, 37); ctx.stroke();
-  txt("BAUPLAN HERZ", 150, 333, 26, "#7CE7FF", { align: "left", weight: 900 });
-  const bx = 382, bw = 290; ctx.fillStyle = "rgba(255,255,255,.12)"; rr(bx, 322, bw, 22, 11); ctx.fill();
+  let part = 0; for (const [pt, n] of PARTS) if (t >= pt) part = n;
+  const done = t >= K.glueck;
+  const remain = Math.max(0, 60 - ((done ? K.glueck : t) - K.minute));
+  const pop = backOut((t - K.minute + 0.1) / 0.4);
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(450, 333); ctx.scale(pop, pop); ctx.translate(-450, -333);
+  ctx.fillStyle = "rgba(6,8,22,.82)"; rr(120, 294, 660, 78, 39); ctx.fill();
+  ctx.strokeStyle = done ? "rgba(124,255,77,.7)" : "rgba(124,231,255,.35)"; ctx.lineWidth = 2; rr(120, 294, 660, 78, 39); ctx.stroke();
+  // stopwatch
+  const low = remain < 10 && !done, tick = (t * 2) % 1 < 0.5;
+  const col = done ? "#7CFF4D" : low && tick ? "#FF4D5E" : "#FFFFFF";
+  ctx.save(); ctx.translate(166, 334); ctx.strokeStyle = col; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 2, 20, 0, 7); ctx.stroke();
+  ctx.fillStyle = col; ctx.fillRect(-5, -26, 10, 7); ctx.rotate(-Math.PI / 2 + (remain / 60) * 2 * Math.PI); ctx.beginPath(); ctx.moveTo(0, 2); ctx.lineTo(13, 2); ctx.stroke(); ctx.restore();
+  const mm = Math.floor(remain / 60), ss = Math.floor(remain % 60);
+  txt(`${mm}:${String(ss).padStart(2, "0")}`, 200, 334, 38, col, { align: "left", weight: 900 });
+  // progress bar
+  const bx = 318, bw = 280; ctx.fillStyle = "rgba(255,255,255,.12)"; rr(bx, 322, bw, 22, 11); ctx.fill();
   const g = ctx.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, "#FF4D7E"); g.addColorStop(1, "#FFB800");
   ctx.fillStyle = g; rr(bx, 322, Math.max(22, bw * shown / 100), 22, 11); ctx.fill();
-  const flash = clamp(1 - (t - lastT) / 0.4); if (flash > 0) { ctx.globalAlpha = a * flash; ctx.shadowColor = "#FFD60A"; ctx.shadowBlur = 30; ctx.fillStyle = "#FFF3B0"; rr(bx, 322, bw * shown / 100, 22, 11); ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = a; }
-  txt(`${Math.round(shown)} %`, 760, 333, 28, shown >= 100 ? "#7CFF4D" : "#FFFFFF", { align: "right", weight: 900 });
+  const flash = clamp(1 - (t - lastT) / 0.45);
+  if (flash > 0) { ctx.globalAlpha = a * flash; ctx.shadowColor = "#FFD60A"; ctx.shadowBlur = 30; ctx.fillStyle = "#FFF3B0"; rr(bx, 322, bw * shown / 100, 22, 11); ctx.fill(); ctx.shadowBlur = 0; ctx.globalAlpha = a;
+    txt(`+${Math.round(p - prev)} %`, bx + bw * shown / 100, 300 - 30 * (1 - flash), 28, "#FFD60A", { alpha: flash, stroke: 6, strokeColor: "#000" }); }
+  txt(part ? `TEIL ${part}/8` : "TEIL 0/8", 760, 334, 28, part === 6 ? "#FF4D5E" : done ? "#7CFF4D" : "#7CE7FF", { align: "right", weight: 900 });
   ctx.restore();
 }
-
 // ---------------------------------------------------------------- the heart at time t (in heart space)
 function heart(t) {
   const c = vbeat(t), ca = abeat(t);
@@ -415,47 +429,114 @@ function counter(t) {
   }
 }
 
+// ---------------------------------------------------------------- hook: the finished heart flies apart into its 8 numbered parts
+function badge(n, x, y, a, hot) {
+  if (a <= 0.01) return; const sc = backOut(a);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  ctx.fillStyle = hot ? "#FF2D4A" : "#FFFFFF"; ctx.shadowColor = hot ? "rgba(255,40,70,.9)" : "rgba(255,255,255,.6)"; ctx.shadowBlur = hot ? 40 : 18;
+  ctx.beginPath(); ctx.arc(0, 0, hot ? 70 : 50, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = hot ? "#FFFFFF" : "#14213D"; ctx.font = `900 ${hot ? 84 : 58}px Poppins`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(String(n), 0, 3);
+  if (hot) { ctx.font = "900 96px Poppins"; ctx.lineWidth = 12; ctx.strokeStyle = "#000"; ctx.strokeText("?", 100, -40); ctx.fillStyle = "#FFD60A"; ctx.fillText("?", 100, -40); }
+  ctx.restore();
+}
+function exploded(t, e, fade) {
+  const c = vbeat(t), sx = 1 - 0.075 * c, sy = 1 - 0.05 * c;
+  const outline = VENT.map(([x, y]) => [x * sx, (y + 100) * sy - 100]);
+  const Ef = eout(e), E = Ef * 1.3, sp = 1 + 0.15 * E;
+  ctx.save(); ctx.globalAlpha = fade;
+  // lungs slide out
+  ctx.save(); ctx.globalAlpha = fade * (1 - Ef); ctx.translate(-420 * E, 0); lung(LUNGL, t, -1); ctx.restore();
+  ctx.save(); ctx.globalAlpha = fade * (1 - Ef); ctx.translate(420 * E, 0); lung(LUNGR, t, 1); ctx.restore();
+  // 8 vessels fly up
+  ctx.save(); ctx.translate(40 * E, -330 * E); ctx.rotate(0.25 * E); tube(CAVA, 54, "#3456D8", "#6C8BFF", 1, null, t); tube(PULM, 58, "#3B5BE0", "#7A96FF", 1, null, t); tube(PULM2, 40, "#3B5BE0", "#7A96FF", 1, null, t); tube(AORTA, 70, "#D41A3A", "#FF6B80", 1, null, t); ctx.restore();
+  // 4 atria fly to the top corners
+  for (const key of ["l", "r"]) { const A = ATR[key], dx = key === "r" ? -150 : 190; ctx.save(); ctx.translate(dx * E, -230 * E); ctx.rotate((key === "r" ? -0.4 : 0.4) * E);
+    atriumPath(A, 0); const g = ctx.createRadialGradient(A[0] - 30, A[1] - 30, 10, A[0], A[1], A[2] * 1.3); g.addColorStop(0, "#FF8FA0"); g.addColorStop(1, "#8A1230"); ctx.fillStyle = g; ctx.shadowColor = "rgba(255,40,90,.45)"; ctx.shadowBlur = 40; ctx.fill(); ctx.restore(); }
+  // 1 muscle body drops a little
+  ctx.save(); ctx.translate(0, 70 * E); shade(outline, t); ctx.restore();
+  // 3 septum slides out to the right
+  ctx.save(); ctx.translate(330 * E, 60 * E); ctx.rotate(0.3 * E); const spt = SEPT; linePath(spt, 1); ctx.lineCap = "round"; ctx.lineWidth = 46; ctx.strokeStyle = "#C3223F"; ctx.stroke(); linePath(spt, 1); ctx.lineWidth = 14; ctx.strokeStyle = "rgba(255,150,170,.6)"; ctx.stroke(); ctx.restore();
+  // 2 valves pop off
+  ctx.save(); ctx.translate(-300 * E, 120 * E); ctx.rotate(-0.6 * E); valveIcon(-46, -130, -0.1, false, 0.95); valveIcon(30, -134, 0.1, false, 0.95); ctx.restore();
+  // 6 coronaries lift off as a crown
+  ctx.save(); ctx.translate(0, -60 * E); ctx.scale(sp, sp);
+  for (const C of COR) { ctx.save(); ctx.lineCap = "round"; ctx.shadowColor = "rgba(255,180,60,.8)"; ctx.shadowBlur = 18; linePath(C.p, 1); ctx.lineWidth = C.w + 6; ctx.strokeStyle = "#6E1A10"; ctx.stroke(); linePath(C.p, 1); ctx.lineWidth = C.w; ctx.strokeStyle = "#FF8A3D"; ctx.stroke(); ctx.shadowBlur = 0; linePath(C.p, 1); ctx.lineWidth = C.w * 0.35; ctx.strokeStyle = "#FFE0A0"; ctx.stroke(); ctx.restore(); }
+  ctx.restore();
+  // 5 sinus node shoots off
+  ctx.save(); ctx.translate(-232 - 120 * E, -228 - 260 * E); const rg = ctx.createRadialGradient(0, 0, 2, 0, 0, 50); rg.addColorStop(0, "rgba(230,255,255,1)"); rg.addColorStop(0.35, "rgba(80,230,255,.8)"); rg.addColorStop(1, "rgba(80,230,255,0)"); ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fill(); ctx.restore();
+  // 7 pericardium bubble balloons and fades
+  ctx.save(); const ps = 1 + 0.5 * Ef; ctx.scale(ps, ps); ctx.globalAlpha = fade * clamp(1 - Ef * 1.6) * 0.9; ctx.beginPath(); ctx.ellipse(0, 10, 310, 400, -0.18, 0, 7); ctx.fillStyle = "rgba(170,215,255,.14)"; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = "rgba(210,235,255,.65)"; ctx.stroke(); ctx.restore();
+  // number badges
+  const ba = (i) => clamp((e - 0.25 - i * 0.05) / 0.25);
+  badge(1, 0, 150 + 70 * E, ba(0), false);
+  badge(2, -300 * E - 8, -132 + 120 * E, ba(1), false);
+  badge(3, 330 * E + 20, 80 + 60 * E, ba(2), false);
+  badge(4, -150 * E - 165, -168 - 230 * E, ba(3), false);
+  badge(5, -232 - 120 * E + 70, -228 - 260 * E - 40, ba(4), false);
+  badge(6, 160 * sp, -60 * E - 40, ba(5), true);
+  badge(7, -280 * (1 + 0.3 * Ef), 250, ba(6) * (1 - Ef * 0.4), false);
+  badge(8, 170 + 40 * E, -330 * E - 190, ba(7), false);
+  ctx.restore();
+}
+function beatRings(t, cx, cy, k) {
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (const b of BEATS) { const d = t - b; if (d < 0) break; if (d > 0.9) continue;
+    const r = (230 + d * 620) * k, a = 0.32 * (1 - d / 0.9);
+    const g = ctx.createRadialGradient(cx, cy, r * 0.82, cx, cy, r); g.addColorStop(0, "rgba(255,60,110,0)"); g.addColorStop(0.85, `rgba(255,80,130,${a})`); g.addColorStop(1, "rgba(255,60,110,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+
 // ---------------------------------------------------------------- frame
-function camAt(t) {   // piecewise camera from SHOTS: {s, x, y, k, rot}
-  let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].s) i++;
+const TR = 0.42;   // camera transition: fast eased move between framings, blurred while it moves
+function shotState(i, t) {
   const A = SHOTS[i], B = SHOTS[i + 1];
   const drift = B ? clamp((t - A.s) / (B.s - A.s)) : clamp((t - A.s) / 3);
-  const k = A.k * (1 + 0.04 * drift), x = A.x + (A.dx || 0) * drift, y = A.y + (A.dy || 0) * drift;
-  return { i, x, y, k, rot: A.rot || 0, torso: A.torso || 0, u: t - A.s };
+  return { x: A.x + (A.dx || 0) * drift, y: A.y + (A.dy || 0) * drift, k: A.k * (1 + 0.035 * drift), rot: A.rot || 0, torso: A.torso || 0 };
 }
-function render(t) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.filter = "none";
-  const cam = camAt(t);
-  let sx = 0, sy = 0; for (const [st, dd, amp] of SHAKES) { const s = shake(t, st, dd, amp); sx += s[0]; sy += s[1]; }
-  const punch = cam.i > 0 ? lerp(1.08, 1, eout(cam.u / 0.3)) : 1;
-  const camP = { ...cam, x: cam.x + sx, y: cam.y + sy, k: cam.k * punch };
-  const teaser = t < K.teaser;
-  background(t, teaser ? { x: 450, y: 900, k: 0.62, torso: 1 } : camP);
-  ctx.save();
-  if (teaser) { const z = lerp(0.6, 0.66, t / K.teaser); ctx.translate(450 + sx, 900 + sy); ctx.scale(z, z); heart(DUR - 1.2 + t); }
-  else { ctx.translate(camP.x, camP.y); ctx.rotate(cam.rot); ctx.scale(camP.k, camP.k); heart(t); bloodJet(t); }
-  ctx.restore();
-  if (t > K.teaser - 0.14 && t < K.teaser + 0.12) {   // rewind glitch
-    const g = 1 - Math.abs(t - K.teaser) / 0.14;
-    ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.5 * g;
-    for (let k = 0; k < 9; k++) { const y = Math.floor(rnd(k + Math.floor(t * 60) * 13) * H), h = 20 + rnd(k * 7) * 90; ctx.fillStyle = k % 2 ? "#00E5FF" : "#FF2D6E"; ctx.fillRect(0, y, W, h); }
-    ctx.restore(); ctx.fillStyle = `rgba(255,255,255,${0.35 * g})`; ctx.fillRect(0, 0, W, H);
+function camAt(t) {
+  let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].s) i++;
+  const cur = shotState(i, t), u = t - SHOTS[i].s;
+  if (i > 0 && u < TR) {
+    const prev = shotState(i - 1, SHOTS[i].s), m = 1 - Math.pow(1 - u / TR, 4);
+    const v = 4 * Math.pow(1 - u / TR, 3) / TR;   // derivative of the ease, for blur
+    return { i, u, x: lerp(prev.x, cur.x, m), y: lerp(prev.y, cur.y, m), k: lerp(prev.k, cur.k, m), rot: lerp(prev.rot, cur.rot, m), torso: cur.torso, blur: clamp(v * 0.05) * 16 * (Math.abs(prev.k - cur.k) + Math.hypot(prev.x - cur.x, prev.y - cur.y) / 400 > 0.15 ? 1 : 0.3) };
   }
-  // valve close-up insert
+  return { i, u, ...cur, blur: 0 };
+}
+function punch(t) { let p = 0; for (const kt of KEYS) { const d = t - kt; if (d < 0) break; if (d < 0.32) p = Math.max(p, d < 0.06 ? d / 0.06 : 1 - (d - 0.06) / 0.26); } return p; }
+function render(t) {
+  const cam = camAt(t);
+  let sx = 0, sy = 0; for (const [st, dd, amp] of SHAKES) { const s2 = shake(t, st, dd, amp); sx += s2[0]; sy += s2[1]; }
+  const bump = 1 + 0.018 * vbeat(t) + 0.045 * punch(t);
+  const camP = { ...cam, x: cam.x + sx, y: cam.y + sy, k: cam.k * bump };
+  // world layer (off-screen)
+  ctx = WCTX; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; ctx.filter = "none";
+  background(t, camP);
+  beatRings(t, camP.x, camP.y + 40 * camP.k, camP.k);
+  ctx.save(); ctx.translate(camP.x, camP.y); ctx.rotate(cam.rot); ctx.scale(camP.k, camP.k);
+  if (t < K.roll) {
+    const e = clamp((t - K.teil + 0.05) / 0.7), fade = 1 - clamp((t - K.roll + 0.35) / 0.3);
+    if (e <= 0) heart(DUR - 0.9 + t); else exploded(DUR - 0.9 + t, e, fade);
+  } else { heart(t); bloodJet(t); }
+  ctx.restore();
+  // composite with motion blur on camera moves
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+  ctx.filter = cam.blur > 0.4 ? `blur(${cam.blur.toFixed(1)}px)` : "none"; ctx.drawImage(WC, 0, 0); ctx.filter = "none";
   valveCloseup(t, t > K.herzklappen - 0.25 && t < K.lungeA - 0.1 ? clamp((t - K.herzklappen + 0.25) / 0.3) * (1 - clamp((t - K.lungeA + 0.4) / 0.3)) : 0);
-  // red alarm flash during the infarct
   if (t > K.verstopft && t < K.recover) { const f = 0.5 + 0.5 * Math.sin(t * 18); ctx.fillStyle = `rgba(255,0,40,${0.16 * f})`; ctx.fillRect(0, 0, W, H); }
   if (t > K.taktfehlt && t < K.sinus) { ctx.fillStyle = `rgba(0,0,10,${0.35 * on(t, K.taktfehlt, 0.4)})`; ctx.fillRect(0, 0, W, H); }
   if (t >= K.sinus && t < K.sinus + 0.12) { ctx.fillStyle = `rgba(160,245,255,${0.7 * (1 - (t - K.sinus) / 0.12)})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= K.teil + 0.05 && t < K.teil + 0.17) { ctx.fillStyle = `rgba(255,255,255,${0.6 * (1 - (t - K.teil - 0.05) / 0.12)})`; ctx.fillRect(0, 0, W, H); }
   counter(t);
-  if (t < K.teaser) label3d("FERTIG?", 450, 560, t, -0.36, K.teaser + 0.36, COL.lime, 84, -0.06);
+  // hook title, visible from frame 0
+  if (t < K.teil + 0.1) label3d("BAU DIR EIN", 450, 470, t, -0.5, K.teil + 0.6, COL.white, 70, -0.04);
+  if (t < K.teil + 0.1) label3d("HERZ", 450, 590, t, -0.45, K.teil + 0.55, COL.pink, 150, -0.04);
   for (const L of LABELS) label3d(L.s, L.x, L.y, t, L.t, L.d, COL[L.c], L.size || 78, L.rot ?? -0.05);
   confetti(t, K.glueck);
   ecgStrip(t, t > K.taktfehlt - 0.1 ? on(t, K.taktfehlt - 0.1, 0.3) : 0);
   hud(t);
-  if (cam.i > 0 && cam.u < 0.08) { ctx.fillStyle = `rgba(0,0,0,${0.5 * (1 - cam.u / 0.08)})`; ctx.fillRect(0, 0, W, H); }
   const vg = ctx.createRadialGradient(W / 2, H * 0.42, 380, W / 2, H * 0.42, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.6)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-  if (t > DUR - 0.25) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.25) / 0.2)})`; ctx.fillRect(0, 0, W, H); }
 }
 
 Promise.all([document.fonts.load("900 40px Poppins"), document.fonts.load("800 40px Poppins"), document.fonts.load("700 40px Poppins")]).then(() => {

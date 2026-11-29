@@ -17,6 +17,14 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 - 200–250 Wörter für 75–90 s, 120–135 Wörter für 45–55 s (der Nutzer wünscht inzwischen auch kurze, extrem dichte Folgen), Sätze ≤ 12 Wörter, Zahlen ausgeschrieben (Untertitel zeigen Ziffern automatisch). Jede Zahl nachrechnen, jeden Fakt per Websuche prüfen; Schwaches mit „sollen“ markieren oder streichen.
 - `videos/<nr>_<thema>/script.json`: Zeilen mit `id`, `text`, `keys` (gelbe Wörter), optional `show` (Anzeigetext), `gap`.
 
+### Hook und Bindung (recherchiert und erprobt, Folge 6 v2)
+- Bild 0 = Thumbnail: das fertige Ergebnis in Bewegung + großer Titel im Bild (viele schauen ohne Ton). Nie schwarz, nie leer.
+- Satz 1 = Versprechen + offene Schleife, z. B. „Bau ein Herz in unter einer Minute. Und achte auf Teil sechs.“ Die Schleife wird erst spät aufgelöst (Teil 6 = Herzinfarkt).
+- Sichtbarer Fortschritt: Countdown-Stoppuhr + Prozentbalken + „TEIL n/8“, jede neue Stufe mit „+x %“-Blitz und Pop.
+- Alle 1–3 s etwas Neues: Kamerafahrten zwischen Einstellungen (0,4 s, stark abbremsend, Bewegungsunschärfe auf der Weltebene), Zoom-Impuls (+4,5 %) auf jedem gelben Schlüsselwort, Herzschlag-/Takt-Ringe, kurze Mini-Dramen (Stillstand → Neustart, Alarm).
+- Explosionszeichnung/„Teile fliegen auseinander“ als Musterbruch im Hook, danach Aufbau von null.
+- Loop: letztes Bild ≈ erstes Bild (fertiges Objekt), kein Abblenden ins Schwarz.
+
 ## 2. Stimme (ElevenLabs „Alexander – Deep TV Narrator“)
 - `voice_elevenlabs.py lines script.json OUT --voice kkJxCnlRCckmfFvzDW5Q --speed 1.15 --stability 0.4 --style 0.35 --takes 2 --min-sim 0.8` (Whisper-Check pro Zeile; niedrige Werte durch Ziffern sind normal).
 - `voice_elevenlabs.py assemble script.json OUT WORK --tempo 1.05..1.1` → `voice.wav` + `timeline.json` mit Wortzeiten aus der ElevenLabs-Ausrichtung. Ziel 75–90 s; zu lang → Zeilen streichen, nicht Tempo > 1.12.
@@ -33,6 +41,8 @@ Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_str
 - Layout: Text im Safe-Bereich y 288–1248, x 120–888 (unter y 840 nur bis 780). Untertitel-Box 136–764 / 1046–1234, lange Wörter verkleinern die Schrift automatisch. Nichts Wichtiges unter dem HUD.
 
 ## 4. Ton
+- **Stimme zuerst.** Alles außer der Stimme in EINE Bed-Datei mischen (`pipeline/mixbed.py`): Ducking per Stimm-Hüllkurve (Musik ≈ −8 dB, Effekte ≈ −4 dB) + Dialogschutz-Limiter (Bed mindestens 12 dB unter der Stimme, 60 ms Vorschau). Messen: `speech_gap_report` → Median ≥ 15 dB, 5. Perzentil ≥ 8 dB. Stimme mit Präsenz-EQ (+2,5 dB bei 3 kHz). Folge 6 v1 hatte im Hook nur 3–4 dB Abstand – der Nutzer hörte die Stimme „übertönt“.
+- Keine breitbandigen Effekte (Woosh, Glitch, Splash) auf den ersten Wörtern oder auf Schlüsselwörtern; tiefe Bässe dürfen unter Wörtern liegen. `build_hf.py` druckt Überlappungen als Hinweis.
 - Musik leise (Drone 0.13 + Puls 0.07), Stimme 1.0. Pro sichtbarer Aktion ein Effekt (Freesound CC0 über `pipeline/freesound.py`, HyperFrames-SFX). Effekte nie auf Schlüsselwörter, Zeitstempel = Impact + Glitch, Stille + Grillen für Nacht.
 - Nach dem Render Lautheit auf −14 LUFS: zweistufiges ffmpeg-`loudnorm`, Video kopieren; danach mit CRF 21 neu kodieren (Filmkorn bläht die Datei sonst auf 90 MB auf).
 

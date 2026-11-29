@@ -1,23 +1,166 @@
 {
  "title": "Bau dir ein Herz",
  "lines": [
-  {"id": "l01", "text": "Roll einen Muskel zu einem hohlen Sack. Fertig ist dein Herz.", "keys": ["Muskel", "Sack.", "Herz."]},
-  {"id": "l02", "text": "Drückst du zu, schießt Blut raus. Aber es fließt sofort zurück.", "keys": ["Blut", "zurück."]},
-  {"id": "l03", "text": "Also baust du Ventile ein, die nur in eine Richtung aufgehen.", "keys": ["Ventile", "Richtung"]},
-  {"id": "l04", "text": "Die Herzklappen. Ihr Zuschlagen hörst du als Herzschlag.", "keys": ["Herzklappen.", "Herzschlag."], "gap": 0.25},
-  {"id": "l05", "text": "Aber das Blut muss in die Lunge und in den Körper.", "keys": ["Lunge", "Körper."]},
-  {"id": "l06", "text": "Also teilst du den Sack mit einer Wand in zwei Pumpen.", "keys": ["Wand", "Pumpen."]},
-  {"id": "l07", "text": "Die linke drückt viel stärker. Ihre Wand ist etwa dreimal so dick.", "keys": ["linke", "dreimal"], "gap": 0.25},
-  {"id": "l08", "text": "Damit die Kammern richtig voll werden, setzt du oben zwei Vorkammern drauf. Die Vorhöfe.", "keys": ["voll", "Vorhöfe."], "gap": 0.25},
-  {"id": "l09", "text": "Jetzt fehlt der Taktgeber.", "keys": ["Taktgeber."]},
-  {"id": "l10", "text": "Also baust du oben rechts einen Stromgenerator ein. Der Sinusknoten.", "keys": ["Stromgenerator", "Sinusknoten."]},
-  {"id": "l11", "text": "Er zündet rund hunderttausend Mal am Tag.", "keys": ["hunderttausend"], "gap": 0.25},
-  {"id": "l12", "text": "Aber der Herzmuskel selbst verhungert.", "keys": ["verhungert."]},
-  {"id": "l13", "text": "Also legst du ihm eigene Adern um, wie eine Krone. Die Herzkranzgefäße.", "keys": ["Krone.", "Herzkranzgefäße."]},
-  {"id": "l14", "text": "Verstopft eine davon, ist das ein Herzinfarkt.", "keys": ["Verstopft", "Herzinfarkt."], "gap": 0.3},
-  {"id": "l15", "text": "Aber bei jedem Schlag reibt das Herz an der Lunge.", "keys": ["reibt", "Lunge."]},
-  {"id": "l16", "text": "Also packst du es in einen Beutel mit etwas Flüssigkeit. Der Herzbeutel.", "keys": ["Beutel", "Herzbeutel."], "gap": 0.25},
-  {"id": "l17", "text": "Adern anschließen. Glückwunsch: Du hast ein Herz gebaut.", "keys": ["Glückwunsch:", "Herz"]},
-  {"id": "l18", "text": "Es wird rund drei Milliarden Mal schlagen. Ohne Pause.", "keys": ["drei", "Milliarden", "Pause."], "gap": 0.1}
+  {
+   "id": "l00",
+   "text": "Bau ein Herz in unter einer Minute. Und achte auf Teil sechs.",
+   "keys": [
+    "Herz",
+    "Minute.",
+    "sechs."
+   ],
+   "keep": [],
+   "gap": 0.2
+  },
+  {
+   "id": "l01",
+   "text": "Roll einen Muskel zu einem hohlen Sack. Fertig ist dein Herz.",
+   "keys": [
+    "Muskel",
+    "Sack.",
+    "Herz."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Drückst du zu, schießt Blut raus. Aber es fließt sofort zurück.",
+   "keys": [
+    "Blut",
+    "zurück."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Also baust du Ventile ein, die nur in eine Richtung aufgehen.",
+   "keys": [
+    "Ventile",
+    "Richtung"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Die Herzklappen. Ihr Zuschlagen hörst du als Herzschlag.",
+   "keys": [
+    "Herzklappen.",
+    "Herzschlag."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l05",
+   "text": "Aber das Blut muss in die Lunge und in den Körper.",
+   "keys": [
+    "Lunge",
+    "Körper."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Also teilst du den Sack mit einer Wand in zwei Pumpen.",
+   "keys": [
+    "Wand",
+    "Pumpen."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Die linke drückt viel stärker. Ihre Wand ist etwa dreimal so dick.",
+   "keys": [
+    "linke",
+    "dreimal"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l08",
+   "text": "Damit die Kammern voll werden, setzt du zwei Vorkammern drauf. Die Vorhöfe.",
+   "keys": [
+    "voll",
+    "Vorhöfe."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l09",
+   "text": "Jetzt fehlt der Taktgeber.",
+   "keys": [
+    "Taktgeber."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Also baust du oben rechts einen Stromgenerator ein. Der Sinusknoten.",
+   "keys": [
+    "Stromgenerator",
+    "Sinusknoten."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Er zündet rund hunderttausend Mal am Tag.",
+   "keys": [
+    "hunderttausend"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l12",
+   "text": "Aber der Herzmuskel selbst verhungert.",
+   "keys": [
+    "verhungert."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Also legst du ihm eigene Adern um, wie eine Krone. Die Herzkranzgefäße.",
+   "keys": [
+    "Krone.",
+    "Herzkranzgefäße."
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Verstopft eine davon, ist das ein Herzinfarkt.",
+   "keys": [
+    "Verstopft",
+    "Herzinfarkt."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l15",
+   "text": "Aber bei jedem Schlag reibt das Herz an der Lunge.",
+   "keys": [
+    "reibt",
+    "Lunge."
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Also packst du es in einen Beutel mit Flüssigkeit. Der Herzbeutel.",
+   "keys": [
+    "Beutel",
+    "Herzbeutel."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l17",
+   "text": "Adern anschließen. Glückwunsch: Du hast ein Herz gebaut.",
+   "keys": [
+    "Glückwunsch:",
+    "Herz"
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Es wird rund drei Milliarden Mal schlagen. Ohne Pause.",
+   "keys": [
+    "drei",
+    "Milliarden",
+    "Pause."
+   ],
+   "gap": 0.1
+  }
  ]
 }
