@@ -27,8 +27,10 @@ NUM = {"null": "0", "eins": "1", "zwei": "2", "drei": "3", "vier": "4", "fünf":
 def req(method, path, body=None, query=None):
     url = API + path + ("?" + urllib.parse.urlencode(query) if query else "")
     data = json.dumps(body).encode() if body is not None else None
-    r = urllib.request.Request(url, data=data, method=method,
-                               headers={"Content-Type": "application/json", "Accept": "application/json"})
+    headers = {"Content-Type": "application/json", "Accept": "application/json"}
+    if os.environ.get("ELEVENLABS_API_KEY"):  # environment variable route; otherwise the proxy injects the key
+        headers["xi-api-key"] = os.environ["ELEVENLABS_API_KEY"]
+    r = urllib.request.Request(url, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(r, timeout=180) as resp:
             return json.loads(resp.read().decode())
