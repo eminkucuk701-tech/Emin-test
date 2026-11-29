@@ -19,6 +19,7 @@ const TEMPS = [[0, 36], [0.25, 44], [0.9, 52], [1.501, 60], [13.928, 38], [14.79
 const SHAKES = [[3.75, 0.3, 8], [13.118, 0.35, 12], [22.264, 0.4, 14], [25.386, 0.3, 10], [52.713, 0.4, 10], [55.602, 0.3, 6], [8.366, 0.5, 9]];
 const FLASHES = [[13.118, 0.55], [22.244, 0.35], [56.776, 0.4]];
 const DUR = 59.51;
+const COVER = false;
 
 // Folge 8 – Wenn es 60 Grad heiß wird. Flat-vector survival story (style of the user's reference), every pixel a function of t.
 // Injected by build_hf.py: K, SHOTS, LABELS, BADGES, CHIPS, TEMPS, DUR.
@@ -621,6 +622,18 @@ function chapter(t) {
 }
 const GRAIN = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const d = g.createImageData(256, 256); const r = rng(77); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
 
+function coverOverlay() {
+  const g = ctx.createLinearGradient(0, 980, 0, 1920); g.addColorStop(0, "rgba(20,4,4,0)"); g.addColorStop(0.3, "rgba(20,4,4,.72)"); g.addColorStop(1, "rgba(20,4,4,.9)"); ctx.fillStyle = g; ctx.fillRect(0, 980, W, 940);
+  txt("WENN ES", 540, 1150, LG(130), "#FFFFFF", { ls: 6, stroke: 12, strokeColor: "#1A0808" });
+  ctx.save(); ctx.font = LG(300); ctx.letterSpacing = "6px"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  ctx.lineWidth = 18; ctx.strokeStyle = "#1A0808"; ctx.strokeText("60 GRAD", 540, 1345);
+  const tg = ctx.createLinearGradient(0, 1220, 0, 1470); tg.addColorStop(0, "#FFE27A"); tg.addColorStop(0.5, "#FF9F1C"); tg.addColorStop(1, "#FF3B1F");
+  ctx.shadowColor = "#FF4A1A"; ctx.shadowBlur = 50; ctx.fillStyle = tg; ctx.fillText("60 GRAD", 540, 1345); ctx.restore();
+  txt("HEISS WIRD …", 540, 1530, LG(130), "#FFFFFF", { ls: 6, stroke: 12, strokeColor: "#1A0808" });
+  ctx.save(); ctx.font = OS(34, 700); ctx.letterSpacing = "3px"; const s = "KAPITEL 1 · DIE HITZEFALLE", w = ctx.measureText(s).width + 70; ctx.restore();
+  ctx.fillStyle = "rgba(14,8,6,.9)"; rr(540 - w / 2, 1625, w, 72, 10); ctx.fill(); ctx.strokeStyle = "#E8B23A"; ctx.lineWidth = 4; rr(540 - w / 2, 1625, w, 72, 10); ctx.stroke();
+  txt(s, 540, 1662, OS(34, 700), "#FFFFFF", { ls: 3 });
+}
 // ---------------------------------------------------------------- camera
 const OUTDOOR = { street: 3.4, neighbor: 3.0, rails: 4.2, building: 2.2, clock: 2.6, facade: 2.0, asphalt: 3.0, phone: 1.4, cutaway: 1.4, pov: 3.5 };
 function shotIndex(t) { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].s) i++; return i; }
@@ -691,6 +704,7 @@ function render(t) {
   for (const [ft, fa] of FLASHES) if (t >= ft && t < ft + 0.16) { ctx.fillStyle = `rgba(255,245,230,${fa * (1 - (t - ft) / 0.16)})`; ctx.fillRect(0, 0, W, H); }
   // grade: warm wash, vignette, grain
   const vg = ctx.createRadialGradient(W / 2, H * 0.4, 380, W / 2, H * 0.4, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(20,4,0,.5)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (typeof COVER !== "undefined" && COVER) coverOverlay();
   ctx.save(); ctx.globalAlpha = 0.07; ctx.globalCompositeOperation = "overlay"; const f = Math.floor(t * 24); const ox = -Math.floor(rnd(f) * 256), oy = -Math.floor(rnd(f + 1) * 256);
   for (let y = oy; y < H; y += 256) for (let x = ox; x < W; x += 256) ctx.drawImage(GRAIN, x, y); ctx.restore();
 }
