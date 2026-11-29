@@ -51,7 +51,7 @@ def world_file():
   #root{{position:absolute;inset:0;overflow:hidden;background:#000;font-family:"Poppins",sans-serif}}
   #w-canvas{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
   #hud{{position:absolute;left:120px;top:300px;width:660px;display:flex;flex-direction:row;align-items:center;gap:12px;opacity:0}}
-  #h-pill{{background:#E5372C;color:#fff;font:900 26px/1 "Poppins",sans-serif;padding:14px 16px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}}
+  #h-pill{{background:#E5372C;color:#fff;font:900 28px/1 "Poppins",sans-serif;padding:14px 16px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}}
   #h-clock{{background:rgba(5,8,14,.78);color:{YEL};font:900 40px/1.1 "Poppins",sans-serif;padding:8px 18px;border-radius:18px;font-variant-numeric:tabular-nums;white-space:nowrap}}
   </style>
   <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
@@ -85,7 +85,10 @@ def captions_file():
     divs, js = [], []
     for i, (g, t0, t1) in enumerate(caption_groups()):
         words = " ".join(f'<span class="{"k" if w["key"] else ""}">{html.escape(w["w"])}</span>' for w in g)
-        divs.append(f'<div id="c-g{i}" class="cg">{words}</div>')
+        longest = max(len(w["w"]) for w in g)
+        fs = min(80, int(600 / (0.64 * longest)))
+        style = f' style="font-size:{fs}px"' if fs < 80 else ""
+        divs.append(f'<div id="c-g{i}" class="cg"{style}>{words}</div>')
         fi = min(0.16, max(0.05, (t1 - t0) * 0.4)); fo = max(t1 - 0.08, t0 + fi + 0.01)
         js.append(f'tl.fromTo("#c-g{i}", {{opacity:0, scale:0.8}}, {{opacity:1, scale:1, duration:{F(fi)}, ease:"back.out(2.2)"}}, {F(t0)});')
         js.append(f'tl.to("#c-g{i}", {{opacity:0, duration:{F(max(0.02, t1 - fo))}, ease:"power2.in"}}, {F(fo)});')

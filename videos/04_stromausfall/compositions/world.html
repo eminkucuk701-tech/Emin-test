@@ -3,7 +3,7 @@
   #root{position:absolute;inset:0;overflow:hidden;background:#000;font-family:"Poppins",sans-serif}
   #w-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
   #hud{position:absolute;left:120px;top:300px;width:660px;display:flex;flex-direction:row;align-items:center;gap:12px;opacity:0}
-  #h-pill{background:#E5372C;color:#fff;font:900 26px/1 "Poppins",sans-serif;padding:14px 16px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
+  #h-pill{background:#E5372C;color:#fff;font:900 28px/1 "Poppins",sans-serif;padding:14px 16px;border-radius:999px;letter-spacing:.03em;white-space:nowrap}
   #h-clock{background:rgba(5,8,14,.78);color:#FFD60A;font:900 40px/1.1 "Poppins",sans-serif;padding:8px 18px;border-radius:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
   </style>
   <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
@@ -148,10 +148,9 @@ function person(cx, by, h, color = "#0B0F18") {  // simple silhouette
 // ---------------------------------------------------------------- scenes
 const S = {};
 S.hook = (t, u, d) => {
-  const lt = K.out; const wv = clamp((t - (lt + 0.45)) / 1.1);
-  const la = t < lt ? 0.92 + 0.08 * Math.sin(t * 9) : flickOut(t, lt, 0.45) * 0 + (t < lt + 0.45 ? flickOut(t, lt, 0.45) : 1);
-  photo("eu", t, 1.0, 1.08, 0, d, la, t > lt + 0.45 ? wv : 0, -1);
-  if (t > lt + 0.45 && wv >= 1) { /* fully dark */ }
+  const lt = K.out, wv = clamp((t - lt) / 0.6);
+  const la = t < lt ? 0.92 + 0.08 * Math.sin(t * 9) : (t < lt + 0.6 ? 0.45 + 0.55 * flickOut(t, lt, 0.6) : 0);
+  photo("eu", t, 1.0, 1.08, 0, d, la, t > lt ? wv : 0, -1);
 };
 S.dark = (t, u, d, t0) => {
   const lt = K.menschen; const wv = clamp((t - lt) / 0.9);
@@ -397,7 +396,7 @@ S.restart = (t, u, d, t0) => {
 };
 S.iberia = (t, u, d, t0) => {
   const out = K.passiert; const wv = clamp((t - out) / 1.2);
-  photo("iberia", t, 1.0, 1.1, t0, t0 + d, t < out ? 1 : (t < out + 0.4 ? flickOut(t, out, 0.4) * 0.6 + 0.4 : 1), t > out ? wv : 0, -1);
+  photo("iberia", t, 1.0, 1.1, t0, t0 + d, t < out ? 1 : (t < out + 1.2 ? 0.5 + 0.5 * flickOut(t, out, 1.2) : 0), t > out ? wv : 0, -1);
   chip("28. April 2025", 450, 470, 52, "#FFFFFF", "#14213D", clamp((t - K.april + 0.1) / 0.25), backOut((t - K.april + 0.1) / 0.4));
   if (t > out) txt("Visualisierung", 960, 1240, 22, "rgba(255,255,255,.7)", { align: "right", weight: 600 });
   if (t > K.sechzig - 0.1) {

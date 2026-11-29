@@ -1,0 +1,41 @@
+---
+name: tiktok-video-produktion
+description: Produziert fertige deutsche faceless TikTok-Videos (9:16, 60–90 s) für den Kanal „Alltag Simuliert“ mit ElevenLabs-Stimme, HyperFrames-Canvas-Animation, echten NASA/ESO-Bildern, dichtem CC0-Sounddesign, Untertiteln, Cover und Posttext. Verwenden, wenn eine neue Folge, ein „Was passiert, wenn …“-Video, eine Simulation oder eine Neuvertonung gewünscht ist.
+---
+
+# TikTok-Video-Produktion (Alltag Simuliert)
+
+Beispiele zum Kopieren: `videos/03_kaefer` (Zähler + Zoom-Welt), `videos/04_stromausfall` (echte Fotos, 18 Szenen, 75 SFX).
+
+## 0. Setup (neue Session)
+1. `bash pipeline/setup.sh` (uv-venv `/home/user/venvs/cb` mit faster-whisper, pycairo, HyperFrames-CLI + Plugin).
+2. ElevenLabs-Key liegt als Network Secret für `api.elevenlabs.io` (Header `xi-api-key`) in der Default-Umgebung. Test: `/home/user/venvs/cb/bin/python pipeline/voice_elevenlabs.py sample ...`. Der Key ist auf Text-to-Speech beschränkt (keine Stimmen-Suche, kein Guthaben-Abruf).
+3. HyperFrames-CLI immer über `node /root/.claude/skills/hyperframes/scripts/plugin-cli.mjs <cmd>` im Projektordner.
+
+## 1. Thema und Skript
+- Format, das hält: einfache Regel, die eskaliert, laufender Zähler, alle 2–4 s ein neues Bild, offene Schleife im Hook, echter Wissenschafts-Twist, Share-CTA, Loop-Ende (letzter Satz führt zum ersten Bild).
+- 200–250 Wörter, Sätze ≤ 12 Wörter, Zahlen ausgeschrieben (Untertitel zeigen Ziffern automatisch). Jede Zahl nachrechnen, jeden Fakt per Websuche prüfen; Schwaches mit „sollen“ markieren oder streichen.
+- `videos/<nr>_<thema>/script.json`: Zeilen mit `id`, `text`, `keys` (gelbe Wörter), optional `show` (Anzeigetext), `gap`.
+
+## 2. Stimme (ElevenLabs „Alexander – Deep TV Narrator“)
+- `voice_elevenlabs.py lines script.json OUT --voice kkJxCnlRCckmfFvzDW5Q --speed 1.15 --stability 0.4 --style 0.35 --takes 2 --min-sim 0.8` (Whisper-Check pro Zeile; niedrige Werte durch Ziffern sind normal).
+- `voice_elevenlabs.py assemble script.json OUT WORK --tempo 1.05..1.1` → `voice.wav` + `timeline.json` mit Wortzeiten aus der ElevenLabs-Ausrichtung. Ziel 75–90 s; zu lang → Zeilen streichen, nicht Tempo > 1.12.
+- Alternativen getestet: Christian Plasa (`nsFsExJHz4xV1sOX6Kdn`, tief und klar), Ben (`aTTiK3YzK3dXETpuDE2h`, locker).
+
+## 3. Bild (HyperFrames + eine Canvas-Welt)
+- Struktur: `world.js` (alle Szenen als Funktion von t), `build_hf.py` schreibt `compositions/world.html` (Konstanten K, Szenenliste, Zähler-Keyframes injiziert), `compositions/captions.html`, `index.html` mit Audio-Spuren.
+- Canvas über GSAP-Tween-`onUpdate` rendern; Timeline erst registrieren, wenn Bilder und Fonts geladen sind. Zufall nur über die Integer-Hash-Funktion `rnd()` (Math.imul) – die alte Gleitkomma-Hash-Variante liefert bei großen Zahlen immer 1.
+- Echte Bilder: NASA Image API (`images-api.nasa.gov`, Assets per `curl -L`), ESO (CC BY 4.0). Für „Lichter gehen aus“: Lichtmaske per PIL abtrennen (`*_dark.jpg` + `*_lights.webp`), Welle per `destination-out`-Verlauf, Flackern deterministisch. eoimages.gsfc.nasa.gov, Pixabay, Pexels sind hier nicht erreichbar.
+- Props: Microsoft Fluent Emoji (Color-SVG gestochen scharf, 3D-PNG für Icons).
+- Retention-Werkzeuge: Zeitstempel-Karten mit RGB-Split, Zoom-Punch + Dip auf jedem Schnitt, Wackeln auf Einschlägen, Filmkorn + Vignette, laufender HUD-Zähler oben (y 300–370).
+- Layout: Text im Safe-Bereich y 288–1248, x 120–888 (unter y 840 nur bis 780). Untertitel-Box 136–764 / 1046–1234, lange Wörter verkleinern die Schrift automatisch. Nichts Wichtiges unter dem HUD.
+
+## 4. Ton
+- Musik leise (Drone 0.13 + Puls 0.07), Stimme 1.0. Pro sichtbarer Aktion ein Effekt (Freesound CC0 über `pipeline/freesound.py`, HyperFrames-SFX). Effekte nie auf Schlüsselwörter, Zeitstempel = Impact + Glitch, Stille + Grillen für Nacht.
+- Nach dem Render Lautheit auf −14 LUFS: zweistufiges ffmpeg-`loudnorm`, Video kopieren; danach mit CRF 21 neu kodieren (Filmkorn bläht die Datei sonst auf 90 MB auf).
+
+## 5. Qualitätskontrolle (Pflicht)
+1. `check --json`: 0 Fehler. 2. `snapshot --at …` alle 2–3 s ansehen, Fehler beheben, erneut ansehen. 3. Nach dem Render: 0,5-fps-Kontaktbogen und Whisper-Transkript des fertigen Mixes (Stimme muss trotz SFX komplett verständlich sein).
+
+## 6. Lieferung
+- `out/<nr>_<thema>_final.mp4`, `out/<nr>_<thema>_cover.png` (Frame ohne Untertitel per `data-hidden` am Captions-Host, Titel mit pycairo-`engine.py` darüber), `videos/<nr>/POST.md` (Caption, Hashtags, Pin-Kommentar, Fakten mit Quellen, Lizenzen). Commit + Push auf den Arbeits-Branch.

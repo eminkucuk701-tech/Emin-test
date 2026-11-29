@@ -130,10 +130,9 @@ function person(cx, by, h, color = "#0B0F18") {  // simple silhouette
 // ---------------------------------------------------------------- scenes
 const S = {};
 S.hook = (t, u, d) => {
-  const lt = K.out; const wv = clamp((t - (lt + 0.45)) / 1.1);
-  const la = t < lt ? 0.92 + 0.08 * Math.sin(t * 9) : flickOut(t, lt, 0.45) * 0 + (t < lt + 0.45 ? flickOut(t, lt, 0.45) : 1);
-  photo("eu", t, 1.0, 1.08, 0, d, la, t > lt + 0.45 ? wv : 0, -1);
-  if (t > lt + 0.45 && wv >= 1) { /* fully dark */ }
+  const lt = K.out, wv = clamp((t - lt) / 0.6);
+  const la = t < lt ? 0.92 + 0.08 * Math.sin(t * 9) : (t < lt + 0.6 ? 0.45 + 0.55 * flickOut(t, lt, 0.6) : 0);
+  photo("eu", t, 1.0, 1.08, 0, d, la, t > lt ? wv : 0, -1);
 };
 S.dark = (t, u, d, t0) => {
   const lt = K.menschen; const wv = clamp((t - lt) / 0.9);
@@ -379,7 +378,7 @@ S.restart = (t, u, d, t0) => {
 };
 S.iberia = (t, u, d, t0) => {
   const out = K.passiert; const wv = clamp((t - out) / 1.2);
-  photo("iberia", t, 1.0, 1.1, t0, t0 + d, t < out ? 1 : (t < out + 0.4 ? flickOut(t, out, 0.4) * 0.6 + 0.4 : 1), t > out ? wv : 0, -1);
+  photo("iberia", t, 1.0, 1.1, t0, t0 + d, t < out ? 1 : (t < out + 1.2 ? 0.5 + 0.5 * flickOut(t, out, 1.2) : 0), t > out ? wv : 0, -1);
   chip("28. April 2025", 450, 470, 52, "#FFFFFF", "#14213D", clamp((t - K.april + 0.1) / 0.25), backOut((t - K.april + 0.1) / 0.4));
   if (t > out) txt("Visualisierung", 960, 1240, 22, "rgba(255,255,255,.7)", { align: "right", weight: 600 });
   if (t > K.sechzig - 0.1) {
