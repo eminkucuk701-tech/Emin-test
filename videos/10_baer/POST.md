@@ -1,6 +1,8 @@
 # Folge 10 – „Der Bär und die Kettensäge“
 
-**Datei:** `out/10_baer_final.mp4` (1080×1920, 30 fps, ≈ 58 s, −14 LUFS) · **Cover:** `out/10_baer_cover.png`
+**Datei:** `out/10_baer_final.mp4` (1080×1920, 30 fps, ≈ 58 s, Version 2, −14 LUFS) · **Cover:** `out/10_baer_cover.png`
+
+**Version 2 (Nutzerwunsch: noch spannender, mehr Effekte):** rund 37 statt 13 Einstellungen (Makro auf die laufende Kette im ersten Bild, Crash-Zoom auf den Bären, Nahaufnahmen von Schalter, Kratzer, Starterseil, Kette und Gesicht), Manga-Impact-Frames (zwei invertierte Schwarz-Weiß-Bilder mit Speed-Lines) bei jedem großen Treffer, Zeitlupe beim Kratzer und beim Starterseil, dramatischer 3-Stufen-Zoom aufs rote Auge bei „angegriffen“, Speed-Lines im Cold Open und beim Motorstart, Puls-Anzeige wächst und zittert über 175 BPM, Holzsplitter, explodierende Akkus, Führerschein reißt mit „RITSCH!“ in zwei Hälften, Sandspritzer und Blasen im Treibsand, Kamera-Kippungen, Schockwellen auf 1-2-3, Lens-Flare am Ende.
 
 Format übernommen vom Nutzer-Referenzvideo („Schlange und Säge“ / Wildpferd-Effekt): Parabel in Bildern (winzige Verletzung → Tier fühlt sich angegriffen → greift das Werkzeug an → verletzt sich selbst), Herzfrequenz-Anzeige oben, Lichtring um die kleine Wunde, Vergleich „Kleine Wunde / Große Reaktion“, Alltagsbeispiel, leerlaufende Batterien, „Schick das jemandem, der das braucht“ mit Teilen-Pfeil.
 
