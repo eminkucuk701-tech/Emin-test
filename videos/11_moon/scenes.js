@@ -120,6 +120,7 @@ function scene(t) {
   if (cold) { const shat = t >= K.gone - 0.2; Dv = shat ? 366 : 380; ringA = shat ? 0 : 1; frag = shat ? clamp((t - K.gone + 0.2) / 1.0) : 0; crack = shat ? 1 : 0; }
   else if (rew) { Dv = lerp(366, 1, eio((t - K.l01) / (K.l02 - 0.1 - K.l01))); }
   else { Dv = dayAt(t); crack = t > K.cracks - 0.15 ? clamp((t - K.cracks + 0.15) / 0.9) : 0; frag = t > K.ripping - 0.3 ? clamp((t - K.ripping + 0.3) / 3.6) : 0; ringA = t > K.l09 - 0.6 ? clamp((t - K.l09 + 0.6) / 1.6) : 0; }
+  if (typeof COVER !== "undefined" && COVER) crack = Math.max(crack, 0.85);
   const glow = clamp(clamp((ratio(Math.min(Dv, 366)) - 1) / 10) * (frag > 0.6 ? 0.4 : 1) + ringA * 0.35);
   sky(t, Dv, glow);
   ring(t, ringA);
@@ -168,8 +169,8 @@ function dayCard(t) { for (const [ct, s] of DAYCARDS) { const d = t - ct; if (d 
 function coverOverlay() {
   const g = ctx.createLinearGradient(0, 980, 0, 1920); g.addColorStop(0, "rgba(6,10,24,0)"); g.addColorStop(0.3, "rgba(6,10,24,.75)"); g.addColorStop(1, "rgba(6,10,24,.93)"); ctx.fillStyle = g; ctx.fillRect(0, 980, W, 940);
   txt("WHAT IF THE MOON CAME", 540, 1170, LG(104), "#FFFFFF", { ls: 3, stroke: 12, strokeColor: "#060A18" });
-  ctx.save(); ctx.font = LG(220); ctx.letterSpacing = "6px"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.lineWidth = 18; ctx.strokeStyle = "#060A18"; ctx.strokeText("1,000 KM CLOSER", 540, 1340);
-  const tg = ctx.createLinearGradient(0, 1240, 0, 1440); tg.addColorStop(0, "#FFFFFF"); tg.addColorStop(1, "#9FC4FF"); ctx.shadowColor = "#7FA8FF"; ctx.shadowBlur = 40; ctx.fillStyle = tg; ctx.fillText("1,000 KM CLOSER", 540, 1340); ctx.restore();
+  ctx.save(); ctx.font = LG(165); ctx.letterSpacing = "2px"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.lineWidth = 16; ctx.strokeStyle = "#060A18"; ctx.strokeText("1,000 KM CLOSER", 540, 1335);
+  const tg = ctx.createLinearGradient(0, 1240, 0, 1440); tg.addColorStop(0, "#FFFFFF"); tg.addColorStop(1, "#9FC4FF"); ctx.shadowColor = "#7FA8FF"; ctx.shadowBlur = 40; ctx.fillStyle = tg; ctx.fillText("1,000 KM CLOSER", 540, 1335); ctx.restore();
   txt("EVERY DAY?", 540, 1500, LG(104), "#FFD23F", { ls: 4, stroke: 12, strokeColor: "#060A18" });
 }
 
