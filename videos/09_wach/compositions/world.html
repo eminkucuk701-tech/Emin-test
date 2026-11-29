@@ -219,7 +219,7 @@ function sceneTop(t) {
   ctx.fillStyle = "#1E2A44"; rr(-48, -70, 96, 50, 12); ctx.fill(); rr(-48, 40, 96, 40, 10); ctx.fill(); ctx.fillStyle = "#FFF3C0"; ctx.fillRect(-50, -118, 22, 8); ctx.fillRect(28, -118, 22, 8); ctx.restore();
   if (blind) { ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(-400, -400, W + 800, H + 800); }
   const tm = clamp((t - K.zwei2 + 0.05) / 1.4) * 2; if (t > K.zwei2 - 0.05) txt(`${tm.toFixed(1).replace(".", ",")} SEK`, 420, cy + 170, LG(60), "#FFFFFF", { stroke: 8, strokeColor: "#000" });
-  ctx.fillStyle = "rgba(10,12,20,.85)"; rr(380, 430, 320, 90, 45); ctx.fill(); txt("100 KM/H", 540, 477, LG(64), "#7FE3FF", { ls: 3 });
+  ctx.fillStyle = "rgba(10,12,20,.85)"; rr(380, 500, 320, 90, 45); ctx.fill(); txt("100 KM/H", 540, 547, LG(64), "#7FE3FF", { ls: 3 });
 }
 const TRASH = (() => { const r = rng(91), a = []; for (let i = 0; i < 160; i++) a.push([r(), r(), r(), r()]); return a; })();
 function brainPath(x, y, s) { ctx.beginPath(); ctx.ellipse(x, y, 300 * s, 210 * s, 0, 0, 7); ctx.moveTo(x + 180 * s, y + 120 * s); ctx.ellipse(x + 150 * s, y + 150 * s, 120 * s, 70 * s, 0.3, 0, 7); }
