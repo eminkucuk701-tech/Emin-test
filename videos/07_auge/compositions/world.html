@@ -27,7 +27,7 @@ let ctx = MAIN;
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
 let markReady; window.__hf.buildReady["world"] = new Promise((r) => { markReady = r; });
 const IMG = {};
-const NAMES = ["eye_front.jpg", "eyeb_front.jpg", "iris_a.png", "iris_b.png", "fundus.jpg", "scene.jpg"];
+const NAMES = ["eye_front.jpg", "eyeb_front.jpg", "eye_b_land.jpg", "iris_a.png", "iris_b.png", "fundus.jpg", "scene.jpg"];
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -409,13 +409,17 @@ function render(t) {
     const bl = t - K.wischer, lid = bl > -0.05 && bl < 0.35 ? (bl < 0.12 ? eio((bl + 0.05) / 0.17) : 1 - eio((bl - 0.12) / 0.23)) : 0;
     const shine = bl > 0.25 && bl < 1.2 ? (bl - 0.25) / 0.95 : 0;
     photoEye("eye_front.jpg", M, t, { s: 1.8, pupil, dry, lid, shine, filter: glare > 0 ? `brightness(${(1 + 0.9 * glare).toFixed(2)}) contrast(${(1 - 0.25 * glare).toFixed(2)})` : null });
-  } else if (v === "photob") {
-    photoEye("eyeb_front.jpg", META.frontb, t, { s: 1.33 });
-    const M = META.frontb, rr2 = M.ri * 1.8 * 0.98, a = on(t, K.adern - 0.1, 0.3);
-    ctx.save(); ctx.globalAlpha = a; ctx.setLineDash([18, 14]); ctx.lineDashOffset = -t * 30; ctx.strokeStyle = "#7CFF4D"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, rr2, 0, 7); ctx.stroke(); ctx.restore();
+  } else if (v === "photob") {   // whole eye with the red vessels on the white, cornea clear; blurred copy fills the frame
+    const im = IMG["eye_b_land.jpg"], pcx = 650, pcy = 346, sc = 0.98;
+    ctx.save(); ctx.filter = "blur(26px) brightness(0.55)"; ctx.drawImage(im, -pcx * 2.8, -pcy * 2.8 - 40, im.naturalWidth * 2.8, im.naturalHeight * 2.8); ctx.restore();
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.5)"; ctx.shadowBlur = 40; ctx.drawImage(im, -pcx * sc, -pcy * sc, im.naturalWidth * sc, im.naturalHeight * sc); ctx.restore();
+    const rr2 = 251 * sc, a = on(t, K.adern - 0.1, 0.3);
+    ctx.save(); ctx.globalAlpha = a; ctx.setLineDash([18, 14]); ctx.lineDashOffset = -t * 30; ctx.strokeStyle = "#7CFF4D"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, rr2 + 6, 0, 7); ctx.stroke(); ctx.restore();
+    if (t > K.adern + 0.2) { const b = on(t, K.adern + 0.2, 0.3); ctx.save(); ctx.globalAlpha = b; ctx.strokeStyle = "#FF4D5E"; ctx.lineWidth = 6;
+      for (const [x, y] of [[-360, 90], [430, -10], [380, 150]]) { ctx.beginPath(); ctx.arc(x, y, 46, 0, 7); ctx.stroke(); } ctx.restore(); }
     if (t > K.sauerstoff - 0.2) { ctx.save(); for (let i = 0; i < 26; i++) { const ph = ((t - K.sauerstoff + 0.2) * 0.5 + rnd(i)) % 1, an = hash(i * 5) * 1.2 - Math.PI / 2 - 0.4, rr0 = lerp(rr2 * 1.9, rr2 * 0.9, ph);
       const x = Math.cos(an + hash(i) * 2) * rr0, y = Math.sin(an + hash(i) * 2) * rr0; ctx.globalAlpha = (1 - ph) * on(t, K.sauerstoff - 0.2, 0.3);
-      ctx.fillStyle = "rgba(220,245,255,.9)"; ctx.beginPath(); ctx.arc(x, y, 22, 0, 7); ctx.fill(); ctx.fillStyle = "#1F6B8C"; ctx.font = "900 18px Poppins"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("O₂", x, y + 1); } ctx.restore(); }
+      ctx.fillStyle = "rgba(220,245,255,.92)"; ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); ctx.fillStyle = "#1F6B8C"; ctx.font = "900 24px Poppins"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("O₂", x, y + 1); } ctx.restore(); }
   } else if (v === "zoompupil") {
     const z = Math.pow(7, eio(cam.u / Math.max(0.2, SHOTS[cam.i + 1].s - SHOTS[cam.i].s)));
     ctx.save(); ctx.scale(z, z); photoEye("eye_front.jpg", META.front, t, { s: 1.8, pupil: 1.1 }); ctx.restore();
