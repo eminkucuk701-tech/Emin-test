@@ -1,0 +1,1501 @@
+{
+ "duration": 58.374,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Bau ein Auge in unter einer Minute. Und achte auf Teil fünf.",
+   "t0": 0.35,
+   "t1": 3.74
+  },
+  {
+   "id": "l01",
+   "text": "Nimm eine Kugel voll klarem Gel. Fertig ist dein Auge.",
+   "t0": 3.94,
+   "t1": 7.449
+  },
+  {
+   "id": "l02",
+   "text": "Aber drinnen ist es stockdunkel.",
+   "t0": 7.589,
+   "t1": 9.119
+  },
+  {
+   "id": "l03",
+   "text": "Also schneidest du vorne ein Fenster rein. Die Hornhaut.",
+   "t0": 9.259,
+   "t1": 12.092
+  },
+  {
+   "id": "l04",
+   "text": "Sie hat keine Adern. Sauerstoff holt sie sich direkt aus der Luft.",
+   "t0": 12.232,
+   "t1": 15.31
+  },
+  {
+   "id": "l05",
+   "text": "Aber in der Sonne wirst du geblendet.",
+   "t0": 15.51,
+   "t1": 17.077
+  },
+  {
+   "id": "l06",
+   "text": "Also baust du eine Blende ein, die sich zusammenzieht. Die Iris.",
+   "t0": 17.217,
+   "t1": 20.692
+  },
+  {
+   "id": "l07",
+   "text": "Ihr Muster ist einzigartig, sogar bei eineiigen Zwillingen.",
+   "t0": 20.832,
+   "t1": 23.963
+  },
+  {
+   "id": "l08",
+   "text": "Aber alles ist verschwommen.",
+   "t0": 24.163,
+   "t1": 25.564
+  },
+  {
+   "id": "l09",
+   "text": "Also hängst du eine weiche Linse dahinter. Muskeln machen sie dicker oder flacher.",
+   "t0": 25.704,
+   "t1": 29.386
+  },
+  {
+   "id": "l10",
+   "text": "Jetzt fehlt der Sensor. Also tapezierst du hinten Lichtzellen hin. Die Netzhaut.",
+   "t0": 29.586,
+   "t1": 33.898
+  },
+  {
+   "id": "l11",
+   "text": "Aber Achtung: Dort steht das Bild auf dem Kopf. Dein Gehirn dreht es um.",
+   "t0": 34.038,
+   "t1": 37.514
+  },
+  {
+   "id": "l12",
+   "text": "Dann verlegst du ein Kabel ins Gehirn. Den Sehnerv.",
+   "t0": 37.714,
+   "t1": 40.846
+  },
+  {
+   "id": "l13",
+   "text": "Wo er rausgeht, fehlen Lichtzellen. Dein blinder Fleck. Das Gehirn malt ihn einfach zu.",
+   "t0": 40.986,
+   "t1": 46.098
+  },
+  {
+   "id": "l14",
+   "text": "Damit es sich bewegen kann, klebst du sechs Muskeln dran.",
+   "t0": 46.298,
+   "t1": 49.43
+  },
+  {
+   "id": "l15",
+   "text": "Aber die Hornhaut trocknet aus. Also baust du einen Scheibenwischer. Das Augenlid.",
+   "t0": 49.57,
+   "t1": 53.753
+  },
+  {
+   "id": "l16",
+   "text": "Glückwunsch: Du hast ein Auge gebaut. Und damit gerade jedes Wort gelesen.",
+   "t0": 53.953,
+   "t1": 57.674
+  }
+ ],
+ "words": [
+  {
+   "w": "Bau",
+   "src": "Bau",
+   "t0": 0.35,
+   "t1": 0.572,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 0.666,
+   "t1": 0.783,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Auge",
+   "src": "Auge",
+   "t0": 0.856,
+   "t1": 1.11,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 1.163,
+   "t1": 1.289,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "unter",
+   "src": "unter",
+   "t0": 1.395,
+   "t1": 1.606,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "einer",
+   "src": "einer",
+   "t0": 1.648,
+   "t1": 1.806,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Minute.",
+   "src": "Minute.",
+   "t0": 1.838,
+   "t1": 2.25,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 2.313,
+   "t1": 2.429,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "achte",
+   "src": "achte",
+   "t0": 2.525,
+   "t1": 2.745,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 2.788,
+   "t1": 2.883,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Teil",
+   "src": "Teil",
+   "t0": 2.946,
+   "t1": 3.115,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "5.",
+   "src": "fünf.",
+   "t0": 3.168,
+   "t1": 3.727,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "Nimm",
+   "src": "Nimm",
+   "t0": 3.94,
+   "t1": 4.13,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 4.193,
+   "t1": 4.351,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Kugel",
+   "src": "Kugel",
+   "t0": 4.393,
+   "t1": 4.752,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "voll",
+   "src": "voll",
+   "t0": 4.921,
+   "t1": 5.185,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "klarem",
+   "src": "klarem",
+   "t0": 5.238,
+   "t1": 5.576,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Gel.",
+   "src": "Gel.",
+   "t0": 5.629,
+   "t1": 5.977,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Fertig",
+   "src": "Fertig",
+   "t0": 6.23,
+   "t1": 6.568,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 6.6,
+   "t1": 6.694,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 6.715,
+   "t1": 6.831,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Auge.",
+   "src": "Auge.",
+   "t0": 6.895,
+   "t1": 7.444,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 7.589,
+   "t1": 7.79,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "drinnen",
+   "src": "drinnen",
+   "t0": 7.821,
+   "t1": 8.043,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 8.085,
+   "t1": 8.18,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 8.223,
+   "t1": 8.275,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "stockdunkel.",
+   "src": "stockdunkel.",
+   "t0": 8.296,
+   "t1": 9.109,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 9.259,
+   "t1": 9.48,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "schneidest",
+   "src": "schneidest",
+   "t0": 9.512,
+   "t1": 9.85,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 9.87,
+   "t1": 9.966,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "vorne",
+   "src": "vorne",
+   "t0": 10.03,
+   "t1": 10.24,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 10.282,
+   "t1": 10.409,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Fenster",
+   "src": "Fenster",
+   "t0": 10.472,
+   "t1": 10.81,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "rein.",
+   "src": "rein.",
+   "t0": 10.841,
+   "t1": 11.148,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 11.285,
+   "t1": 11.39,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Hornhaut.",
+   "src": "Hornhaut.",
+   "t0": 11.433,
+   "t1": 12.087,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 12.232,
+   "t1": 12.37,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 12.401,
+   "t1": 12.496,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 12.539,
+   "t1": 12.707,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Adern.",
+   "src": "Adern.",
+   "t0": 12.75,
+   "t1": 13.193,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Sauerstoff",
+   "src": "Sauerstoff",
+   "t0": 13.382,
+   "t1": 13.815,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "holt",
+   "src": "holt",
+   "t0": 13.858,
+   "t1": 14.016,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "sie",
+   "src": "sie",
+   "t0": 14.048,
+   "t1": 14.121,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 14.153,
+   "t1": 14.259,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "direkt",
+   "src": "direkt",
+   "t0": 14.29,
+   "t1": 14.512,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 14.544,
+   "t1": 14.639,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 14.67,
+   "t1": 14.755,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Luft.",
+   "src": "Luft.",
+   "t0": 14.787,
+   "t1": 15.314,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 15.51,
+   "t1": 15.764,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 15.806,
+   "t1": 15.869,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 15.901,
+   "t1": 15.996,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Sonne",
+   "src": "Sonne",
+   "t0": 16.037,
+   "t1": 16.206,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "wirst",
+   "src": "wirst",
+   "t0": 16.238,
+   "t1": 16.386,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 16.407,
+   "t1": 16.471,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "geblendet.",
+   "src": "geblendet.",
+   "t0": 16.513,
+   "t1": 17.072,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 17.217,
+   "t1": 17.481,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "baust",
+   "src": "baust",
+   "t0": 17.524,
+   "t1": 17.714,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 17.735,
+   "t1": 17.787,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 17.829,
+   "t1": 17.966,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Blende",
+   "src": "Blende",
+   "t0": 17.998,
+   "t1": 18.22,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "ein,",
+   "src": "ein,",
+   "t0": 18.273,
+   "t1": 18.421,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 18.442,
+   "t1": 18.526,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 18.557,
+   "t1": 18.674,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "zusammenzieht.",
+   "src": "zusammenzieht.",
+   "t0": 18.706,
+   "t1": 19.381,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 19.55,
+   "t1": 19.697,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Iris.",
+   "src": "Iris.",
+   "t0": 19.835,
+   "t1": 20.679,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Ihr",
+   "src": "Ihr",
+   "t0": 20.832,
+   "t1": 20.959,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Muster",
+   "src": "Muster",
+   "t0": 20.991,
+   "t1": 21.233,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 21.276,
+   "t1": 21.382,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "einzigartig,",
+   "src": "einzigartig,",
+   "t0": 21.476,
+   "t1": 22.162,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "sogar",
+   "src": "sogar",
+   "t0": 22.226,
+   "t1": 22.426,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 22.458,
+   "t1": 22.552,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "eineiigen",
+   "src": "eineiigen",
+   "t0": 22.605,
+   "t1": 23.144,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Zwillingen.",
+   "src": "Zwillingen.",
+   "t0": 23.186,
+   "t1": 23.957,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 24.163,
+   "t1": 24.374,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "alles",
+   "src": "alles",
+   "t0": 24.469,
+   "t1": 24.701,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 24.754,
+   "t1": 24.849,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "verschwommen.",
+   "src": "verschwommen.",
+   "t0": 24.88,
+   "t1": 25.556,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 25.704,
+   "t1": 25.883,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "hängst",
+   "src": "hängst",
+   "t0": 25.926,
+   "t1": 26.126,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 26.148,
+   "t1": 26.21,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 26.253,
+   "t1": 26.379,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "weiche",
+   "src": "weiche",
+   "t0": 26.411,
+   "t1": 26.611,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Linse",
+   "src": "Linse",
+   "t0": 26.643,
+   "t1": 26.823,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "dahinter.",
+   "src": "dahinter.",
+   "t0": 26.854,
+   "t1": 27.213,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Muskeln",
+   "src": "Muskeln",
+   "t0": 27.35,
+   "t1": 27.698,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "machen",
+   "src": "machen",
+   "t0": 27.741,
+   "t1": 27.941,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "sie",
+   "src": "sie",
+   "t0": 27.973,
+   "t1": 28.068,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "dicker",
+   "src": "dicker",
+   "t0": 28.11,
+   "t1": 28.332,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 28.385,
+   "t1": 28.586,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "flacher.",
+   "src": "flacher.",
+   "t0": 28.628,
+   "t1": 29.377,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Jetzt",
+   "src": "Jetzt",
+   "t0": 29.586,
+   "t1": 29.797,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "fehlt",
+   "src": "fehlt",
+   "t0": 29.829,
+   "t1": 29.987,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 30.008,
+   "t1": 30.082,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Sensor.",
+   "src": "Sensor.",
+   "t0": 30.113,
+   "t1": 30.515,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 30.652,
+   "t1": 30.863,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "tapezierst",
+   "src": "tapezierst",
+   "t0": 30.926,
+   "t1": 31.443,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 31.465,
+   "t1": 31.539,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "hinten",
+   "src": "hinten",
+   "t0": 31.612,
+   "t1": 31.961,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Lichtzellen",
+   "src": "Lichtzellen",
+   "t0": 32.056,
+   "t1": 32.552,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "hin.",
+   "src": "hin.",
+   "t0": 32.604,
+   "t1": 32.901,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 33.206,
+   "t1": 33.322,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Netzhaut.",
+   "src": "Netzhaut.",
+   "t0": 33.354,
+   "t1": 33.892,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 34.038,
+   "t1": 34.259,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Achtung:",
+   "src": "Achtung:",
+   "t0": 34.291,
+   "t1": 34.629,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Dort",
+   "src": "Dort",
+   "t0": 34.766,
+   "t1": 34.977,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "steht",
+   "src": "steht",
+   "t0": 35.009,
+   "t1": 35.178,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 35.199,
+   "t1": 35.304,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Bild",
+   "src": "Bild",
+   "t0": 35.368,
+   "t1": 35.515,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 35.547,
+   "t1": 35.62,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 35.652,
+   "t1": 35.758,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Kopf.",
+   "src": "Kopf.",
+   "t0": 35.8,
+   "t1": 36.128,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 36.265,
+   "t1": 36.402,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Gehirn",
+   "src": "Gehirn",
+   "t0": 36.433,
+   "t1": 36.708,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "dreht",
+   "src": "dreht",
+   "t0": 36.75,
+   "t1": 36.919,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 36.961,
+   "t1": 37.025,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "um.",
+   "src": "um.",
+   "t0": 37.088,
+   "t1": 37.499,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 37.714,
+   "t1": 37.904,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "verlegst",
+   "src": "verlegst",
+   "t0": 37.946,
+   "t1": 38.241,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 38.263,
+   "t1": 38.326,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 38.378,
+   "t1": 38.463,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Kabel",
+   "src": "Kabel",
+   "t0": 38.537,
+   "t1": 38.78,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "ins",
+   "src": "ins",
+   "t0": 38.822,
+   "t1": 38.938,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Gehirn.",
+   "src": "Gehirn.",
+   "t0": 38.991,
+   "t1": 39.434,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Den",
+   "src": "Den",
+   "t0": 39.783,
+   "t1": 39.941,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Sehnerv.",
+   "src": "Sehnerv.",
+   "t0": 40.015,
+   "t1": 40.838,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Wo",
+   "src": "Wo",
+   "t0": 40.986,
+   "t1": 41.176,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 41.208,
+   "t1": 41.302,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "rausgeht,",
+   "src": "rausgeht,",
+   "t0": 41.324,
+   "t1": 41.746,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "fehlen",
+   "src": "fehlen",
+   "t0": 41.778,
+   "t1": 42.02,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Lichtzellen.",
+   "src": "Lichtzellen.",
+   "t0": 42.062,
+   "t1": 42.717,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 42.938,
+   "t1": 43.097,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "blinder",
+   "src": "blinder",
+   "t0": 43.138,
+   "t1": 43.392,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Fleck.",
+   "src": "Fleck.",
+   "t0": 43.445,
+   "t1": 43.804,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 44.058,
+   "t1": 44.216,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Gehirn",
+   "src": "Gehirn",
+   "t0": 44.258,
+   "t1": 44.574,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "malt",
+   "src": "malt",
+   "t0": 44.627,
+   "t1": 44.838,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "ihn",
+   "src": "ihn",
+   "t0": 44.891,
+   "t1": 44.986,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "einfach",
+   "src": "einfach",
+   "t0": 45.059,
+   "t1": 45.345,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "zu.",
+   "src": "zu.",
+   "t0": 45.398,
+   "t1": 46.094,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Damit",
+   "src": "Damit",
+   "t0": 46.298,
+   "t1": 46.52,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 46.552,
+   "t1": 46.594,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 46.614,
+   "t1": 46.742,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "bewegen",
+   "src": "bewegen",
+   "t0": 46.784,
+   "t1": 47.153,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "kann,",
+   "src": "kann,",
+   "t0": 47.195,
+   "t1": 47.47,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "klebst",
+   "src": "klebst",
+   "t0": 47.607,
+   "t1": 47.934,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 47.955,
+   "t1": 48.05,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 48.145,
+   "t1": 48.377,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Muskeln",
+   "src": "Muskeln",
+   "t0": 48.43,
+   "t1": 48.768,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "dran.",
+   "src": "dran.",
+   "t0": 48.8,
+   "t1": 49.423,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 49.57,
+   "t1": 49.824,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 49.855,
+   "t1": 49.939,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Hornhaut",
+   "src": "Hornhaut",
+   "t0": 49.982,
+   "t1": 50.341,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "trocknet",
+   "src": "trocknet",
+   "t0": 50.362,
+   "t1": 50.637,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 50.667,
+   "t1": 50.964,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 51.153,
+   "t1": 51.333,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "baust",
+   "src": "baust",
+   "t0": 51.375,
+   "t1": 51.555,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 51.576,
+   "t1": 51.628,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 51.681,
+   "t1": 51.871,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Scheibenwischer.",
+   "src": "Scheibenwischer.",
+   "t0": 51.913,
+   "t1": 52.567,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 52.737,
+   "t1": 52.895,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Augenlid.",
+   "src": "Augenlid.",
+   "t0": 53.011,
+   "t1": 53.75,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Glückwunsch:",
+   "src": "Glückwunsch:",
+   "t0": 53.953,
+   "t1": 54.502,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 54.639,
+   "t1": 54.723,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 54.776,
+   "t1": 54.934,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 54.966,
+   "t1": 55.061,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Auge",
+   "src": "Auge",
+   "t0": 55.156,
+   "t1": 55.377,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "gebaut.",
+   "src": "gebaut.",
+   "t0": 55.409,
+   "t1": 55.789,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 55.884,
+   "t1": 56.011,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "damit",
+   "src": "damit",
+   "t0": 56.043,
+   "t1": 56.306,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "gerade",
+   "src": "gerade",
+   "t0": 56.37,
+   "t1": 56.633,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "jedes",
+   "src": "jedes",
+   "t0": 56.675,
+   "t1": 56.876,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Wort",
+   "src": "Wort",
+   "t0": 56.918,
+   "t1": 57.055,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "gelesen.",
+   "src": "gelesen.",
+   "t0": 57.098,
+   "t1": 57.668,
+   "key": false,
+   "line": "l16"
+  }
+ ]
+}
