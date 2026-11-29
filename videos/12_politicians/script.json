@@ -1,0 +1,19 @@
+{
+ "title": "What if every politician vanished?",
+ "lines": [
+  {"id": "l00", "text": "What if tomorrow, every politician on Earth just vanished?", "keys": ["every", "vanished?"], "red": ["vanished?"], "gap": 0.1},
+  {"id": "l01", "text": "No presidents. No chancellors. No parliaments. Gone. Overnight.", "keys": ["presidents.", "chancellors.", "parliaments.", "Gone."], "red": ["Gone."], "gap": 0.2},
+  {"id": "l02", "text": "Day 1. Millions celebrate in the streets.", "keys": ["1.", "celebrate"], "cool": ["celebrate"]},
+  {"id": "l03", "text": "But here's the twist: your alarm still rings. Trains still run. Hospitals still open.", "keys": ["twist:", "alarm", "Trains", "Hospitals"]},
+  {"id": "l04", "text": "Because countries are mostly run by millions of civil servants, not by politicians.", "keys": ["millions", "servants,"], "cool": ["servants,"]},
+  {"id": "l05", "text": "Belgium once went 541 days without a new government, and the country kept running.", "keys": ["541", "running."], "cool": ["running."]},
+  {"id": "l06", "text": "Week 3. The money stops. Without a parliament, nobody can pass a budget.", "keys": ["3.", "money", "budget."], "red": ["money"]},
+  {"id": "l07", "text": "In 2018, a budget fight shut down the US government for 35 days. 800,000 workers went unpaid.", "keys": ["35", "800,000", "unpaid."], "red": ["unpaid."]},
+  {"id": "l08", "text": "Month 2. A flood hits. Who sends the army? Who borrows billions? Nobody is allowed to decide.", "keys": ["2.", "flood", "army?", "billions?", "Nobody"], "red": ["flood", "Nobody"]},
+  {"id": "l09", "text": "So someone steps into the empty seat. Generals. Billionaires. Influencers.", "keys": ["empty", "Generals.", "Billionaires.", "Influencers."], "red": ["Generals."]},
+  {"id": "l10", "text": "Power never stays empty for long.", "keys": ["Power", "never"], "gap": 0.25},
+  {"id": "l11", "text": "And then people do what humans have always done. They meet, they argue, they vote.", "keys": ["meet,", "argue,", "vote."], "cool": ["vote."]},
+  {"id": "l12", "text": "Congratulations. You just invented politicians again.", "keys": ["Congratulations.", "politicians"], "gap": 0.2},
+  {"id": "l13", "text": "Better or worse? Tell me in the comments.", "keys": ["Better", "worse?"]}
+ ]
+}
