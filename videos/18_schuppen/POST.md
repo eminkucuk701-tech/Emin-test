@@ -45,6 +45,16 @@ Vorlage ist das Referenzvideo des Nutzers „Why do you wake up with crust in yo
   - Shampoo-Schaum, der die Hefe zerplatzen lässt
   - 5:00-Timer
 
+## v2 (Feedback des Nutzers: „Fehler bei jedem neuen Abschnitt, das ‚So what‘ wird abgeschnitten“)
+
+- **Stimme:** neu in 8 zusammenhängenden Absätzen vertont statt Satz für Satz (`script_p.json`).
+  - Kein Satz beginnt mehr „kalt“, nichts wird verschluckt.
+  - „So what is it?“ fließt jetzt direkt aus „Right now.“
+  - Zeilenübergänge haben Vorlauf und weiche Blenden (keine Klicks).
+- **Musik:** Sie pumpt in kurzen Sprechpausen nicht mehr hoch (langsameres Ducking), das war der „kurze Stopp“.
+- **Bildwechsel:** saubere Schnitte mit kurzem Zoom-Einrasten statt der Überblendung, bei der das alte Bild gezoomt über dem neuen lag.
+- **Untertitel:** blenden ohne Unschärfe ein, neue Szenen starten sofort sichtbar.
+
 ## Fakten (geprüft, vereinfacht)
 
 - **Ursache:** Schuppen entstehen meist nicht durch trockene Haut. Der Hefepilz *Malassezia* (v. a. *M. globosa*, *M. restricta*) lebt auf fast jeder Kopfhaut und frisst Talg (Hautfett).
