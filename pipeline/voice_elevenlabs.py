@@ -212,9 +212,13 @@ def cmd_assemble(a):
         al = json.load(open(os.path.join(a.voicedir, f"{ln['id']}.align.json")))
         ws = words_from_alignment(al)
         tempo = float(ln.get("el_tempo", a.tempo))
-        st = max(0.0, ws[0][1] - 0.04)
-        en = ws[-1][2] + 0.12
+        pre, post = float(os.environ.get("VOICE_PRE", "0.04")), float(os.environ.get("VOICE_POST", "0.12"))
+        st = max(0.0, ws[0][1] - pre)
+        en = ws[-1][2] + post
         w = load_pcm(os.path.join(a.voicedir, f"{ln['id']}.mp3"), st, en, tempo)
+        fi, fo = min(len(w) // 4, int(0.006 * SR)), min(len(w) // 4, int(0.03 * SR))   # short fades: no clicks where lines are joined
+        if fi: w[:fi] *= np.linspace(0, 1, fi)
+        if fo: w[-fo:] *= np.linspace(1, 0, fo)
         t0 = t
         meta.append({"id": ln["id"], "text": tts_text(ln), "t0": round(t0, 3), "t1": round(t0 + len(w) / SR, 3)})
         toks = tts_text(ln).split()

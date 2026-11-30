@@ -11,8 +11,17 @@ import mixbed as MB  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 TL = json.load(open(os.path.join(HERE, "assets", "audio", "timeline.json")))
 SCRIPT = {l["id"]: l for l in json.load(open(os.path.join(HERE, "script.json")))["lines"]}
-LINES = {l["id"]: l for l in TL["lines"]}
 WORDS = TL["words"]
+# the voice was recorded as continuous paragraphs (script_p.json); map every word back to its sentence id of script.json
+PARAS = json.load(open(os.path.join(HERE, "script_p.json")))["lines"]
+LINES = {}
+for _p in PARAS:
+    _pw = [w for w in WORDS if w["line"] == _p["id"]]; _i = 0
+    for _lid in _p["members"]:
+        _n = len(SCRIPT[_lid]["text"].split()); _chunk = _pw[_i:_i + _n]; _i += _n
+        for w in _chunk: w["line"] = _lid
+        LINES[_lid] = {"id": _lid, "t0": _chunk[0]["t0"], "t1": _chunk[-1]["t1"] + 0.05}
+    assert _i == len(_pw), (_p["id"], _i, len(_pw))
 COVER = "--cover" in sys.argv
 F = lambda v: f"{v:.3f}"
 def L0(i): return round(LINES[i]["t0"], 3)
@@ -101,7 +110,7 @@ def mix_bed():
     for f, st, vol, dur, fade in SFX:
         if f not in cache: cache[f] = MB.load(os.path.join(HERE, "assets", "sfx", f + ".mp3"))
         MB.place(fx, cache[f], st, vol, dur, fade)
-    act = MB.voice_activity(voice, n)
+    act = MB.voice_activity(voice, n, release=0.9)
     bed = MB.duck(music, act, 0.55) + 0.85 * MB.duck(fx, act, 0.35)
     bed = MB.protect_dialogue(bed, voice, gap_db=12.0)
     peak = float(np.max(np.abs(bed))) or 1
