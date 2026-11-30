@@ -31,10 +31,15 @@ def wt(lid, sub, nth=0):
     if len(hits) <= nth: raise SystemExit(f"word '{sub}' not in {lid}")
     return round(hits[nth]["t0"], 3)
 DUR = round(L1("l26") + 3.2, 2)
+OFF = 1.8   # cold open: flash-forward to the jumpscare ("Wem schreibst du da?"), then VHS-rewind to 03:12
+_hi = next(i for i, w in enumerate(WORDS) if w["src"] == "Wem" and WORDS[i + 1]["src"].startswith("schreibst"))
+HOOKW = WORDS[_hi:_hi + 4]; HS0 = HOOKW[0]["t0"] - 0.045; HS1 = HOOKW[-1]["t1"] + 0.2; HOOK_AT = 0.15; RW = 1.12
+def hk(x): return round(HOOK_AT + x - HS0, 3)
 
 SC = []
 def scene(s, id, **kw): SC.append(dict(s=round(s, 3), id=id, **kw))
-scene(0.0, "clock")
+scene(0.0, "cold")
+scene(OFF, "clock")
 scene(L0("l01") - 0.05, "peep")
 scene(L0("l03") - 0.05, "papers")
 scene(L0("l05") - 0.05, "peep", zoom=0.62, feet=True)
@@ -76,14 +81,14 @@ def caption_groups():
         out.append(dict(t0=round(t0, 3), t1=round(min(nxt, g[-1]["t1"] + 0.45, DUR - 0.05), 3),
                         w=[dict(w=x["w"], t0=round(x["t0"], 3), t1=round(x["t1"], 3), key=x["src"].lower() in KEYW.get(x["line"], set())) for x in g]))
     return out
-CAPG = caption_groups()
+CAPG = [dict(t0=HOOK_AT - 0.03, t1=1.3, w=[dict(w=x["w"], t0=hk(x["t0"]), t1=hk(x["t1"]), key=x["src"].lower().startswith("schreibst")) for x in HOOKW])] + caption_groups()
 RED = "#D7263D"
-BADGES = [[0.1, L0("l01") - 0.1, "ES KLINGELT UM 3:12", RED], [L0("l05"), L0("l06") - 0.1, "BARFUSS. IM BADEMANTEL.", "#3A4A7A"],
+BADGES = [[0.04, RW - 0.02, "WER IST DAS?", RED], [OFF + 0.1, L0("l01") - 0.1, "ES KLINGELT UM 3:12", RED], [L0("l05"), L0("l06") - 0.1, "BARFUSS. IM BADEMANTEL.", "#3A4A7A"],
           [L0("l14"), L0("l16") - 0.1, "ER IST AUF MALLORCA", RED], [wt("l19", "niemand"), L0("l20") - 0.05, "VOR DER TÜR: NIEMAND", RED],
           [wt("l24", "klickt"), L0("l25") - 0.05, "VON SELBST", RED], [wt("l25", "zwei"), L0("l26") - 0.1, "PERSONEN: 2", RED]]
-SHAKES = [[wt("l07", "klopft") + 0.05, 0.25, 8], [wt("l07", "klopft") + 0.37, 0.25, 8], [wt("l07", "klopft") + 0.69, 0.25, 8], [L0("l17"), 0.5, 22],
+SHAKES = [[0.0, 0.5, 26], [hk(HOOKW[3]["t0"]), 0.3, 10], [RW, 0.6, 6], [wt("l07", "klopft") + 0.05, 0.25, 8], [wt("l07", "klopft") + 0.37, 0.25, 8], [wt("l07", "klopft") + 0.69, 0.25, 8], [L0("l17"), 0.5, 22],
           [wt("l20", "klopft"), 0.3, 12], [wt("l20", "klopft") + 0.32, 0.3, 12], [wt("l20", "klopft") + 0.64, 0.3, 12], [wt("l24", "klickt"), 0.35, 14], [wt("l25", "zwei"), 0.5, 18]]
-FLASHES = [[L0("l17"), 0.5, "rgba(255,255,255,A)"], [wt("l24", "klickt"), 0.35, "rgba(255,30,40,A)"], [wt("l25", "zwei"), 0.45, "rgba(255,30,40,A)"]]
+FLASHES = [[0.0, 0.6, "rgba(255,255,255,A)"], [hk(HOOKW[3]["t0"]), 0.3, "rgba(255,30,40,A)"], [L0("l17"), 0.5, "rgba(255,255,255,A)"], [wt("l24", "klickt"), 0.35, "rgba(255,30,40,A)"], [wt("l25", "zwei"), 0.45, "rgba(255,30,40,A)"]]
 
 # ---------------------------------------------------------------- audio
 SR = MB.SR
@@ -102,7 +107,11 @@ def breath(dur=1.2):
 SFX = []
 def sfx(f, t0, vol=0.4, dur=None, fade=0.0): SFX.append((f, round(max(0, t0), 3), vol, dur, fade))
 def plan_sfx():
-    sfx("heartslow", 0.0, 0.35, 3.5, 0.5)
+    # cold open: hard stinger on frame 0, heartbeat under the whisper, tape rewind back to 03:12
+    sfx("impact-bass-2", 0.0, 0.75); sfx("glitch", 0.0, 0.35); sfx("static", 0.0, 0.3, 0.45, 0.15); sfx("whoosh", 0.0, 0.2)
+    sfx("heartbeat", 0.3, 0.45, 0.9, 0.3); sfx("impact-bass-1", hk(HOOKW[3]["t0"]), 0.3)
+    sfx("rewind", RW - 0.04, 0.55, OFF - RW + 0.12, 0.08); sfx("static", OFF - 0.3, 0.35, 0.35, 0.05); sfx("glitch", OFF, 0.3)
+    sfx("heartslow", OFF, 0.35, 3.5, 0.5)
     for k in (wt("l07", "klopft") + 0.05, wt("l20", "klopft")):
         for j in range(3): sfx("knock", k + j * 0.32, 0.55, 0.5, 0.05)
     sfx("whoosh", L0("l01") - 0.1, 0.2); sfx("creak", L0("l03") + 0.3, 0.2); sfx("whoosh2", L0("l05") - 0.1, 0.2); sfx("sniff", L0("l06") + 0.1, 0.18)
@@ -121,6 +130,20 @@ def creepy_voice():
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-af",
                     "asetrate=48000*0.955,aresample=48000,atempo=1.0471,equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.2:g=1.5,"
                     "aecho=0.8:0.55:45|95:0.16|0.09,volume=1.0", "-ar", "48000", out], check=True)
+    # cold-open whisper: the jumpscare line, deeper and with a long echo, laid into the empty lead of the voice track
+    hook = os.path.join(HERE, "work", "hook_eq.wav")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", f"{HS0:.3f}", "-t", f"{HS1 - HS0:.3f}", "-i", src, "-af",
+                    "afade=t=in:d=0.01,afade=t=out:st=%.3f:d=0.06,apad=pad_dur=1.2,asetrate=48000*0.86,aresample=48000,atempo=1.16279,"
+                    "equalizer=f=130:t=q:w=1:g=4,equalizer=f=3000:t=q:w=1:g=2,aecho=0.8:0.6:70|150|290:0.4|0.28|0.16,volume=1.0" % (HS1 - HS0 - 0.06),
+                    "-ar", "48000", "-ac", "1", hook], check=True)
+    v, vsr = sf.read(out, dtype="float32"); h, _ = sf.read(hook, dtype="float32")
+    if v.ndim > 1: v = v.mean(1)
+    if h.ndim > 1: h = h.mean(1)
+    i0 = int(HOOK_AT * vsr); L = min(len(h), int((RW + 0.25 - HOOK_AT) * vsr)); hh = h[:L].copy(); fo = int(0.25 * vsr); hh[-fo:] *= np.linspace(1, 0, fo)
+    assert np.max(np.abs(v[i0:i0 + L])) < 1e-3, "lead not empty"
+    v[i0:i0 + L] += hh; pk = float(np.max(np.abs(v)))
+    if pk > 0.98: v *= 0.98 / pk
+    sf.write(out, v, vsr)
     return MB.load(out)
 
 def mix_bed():
@@ -134,13 +157,14 @@ def mix_bed():
     music += (drone + wind) * swell + whine
     mel = [76, 72, 69, 71, 72, 69, 68, 69]   # slow, detuned music box (A minor)
     for k, m in enumerate(mel):
-        for start in (0.9, L0("l26")):
+        for start in (OFF + 0.9, L0("l26")):
             tt = start + k * 0.62
             if tt < DUR - 0.5:
                 b = bell(440 * 2 ** ((m - 69) / 12) * (1 + 0.004 * math.sin(k)), 2.5, 0.12); i0 = int(tt * SR); L = min(len(b), n - i0); music[i0:i0 + L] += b[:L]
-    db = doorbell(); i0 = int(0.12 * SR); music[i0:i0 + len(db)] += db * 0.55; i1 = int(1.25 * SR); music[i1:i1 + len(db)] += db * 0.5
+    db = doorbell(); i0 = int((OFF + 0.12) * SR); music[i0:i0 + len(db)] += db * 0.55; i1 = int((OFF + 1.25) * SR); music[i1:i1 + len(db)] += db * 0.5
     br = breath(1.3); i2 = int(L0("l09") * SR); music[i2:i2 + len(br)] += br * 0.6
-    cut = np.ones(n); a0, a1 = int((wt("l25", "zwei") - 0.05) * SR), int((wt("l25", "zwei") + 1.6) * SR); cut[a0:a1] = 0.25
+    cut = np.ones(n); cut[int((RW + 0.05) * SR):int(OFF * SR)] = 0.2   # bed drops away under the rewind
+    a0, a1 = int((wt("l25", "zwei") - 0.05) * SR), int((wt("l25", "zwei") + 1.6) * SR); cut[a0:a1] = 0.25
     music *= cut
     ir_t = T(int(2.2 * SR)); ir = RNG.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.6); ir = lp(ir, 4000); ir /= np.sqrt(np.sum(ir ** 2))
     music = music * 0.8 + fftconvolve(music, ir)[:n] * 0.25
@@ -160,7 +184,7 @@ def mix_bed():
 def world_file():
     js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_scenes.js", "work/_render.js"))
     consts = (f"const SCENES = {json.dumps(SCENES)};\nconst CAPG = {json.dumps(CAPG, ensure_ascii=False)};\nconst BADGES = {json.dumps(BADGES, ensure_ascii=False)};\n"
-              f"const NOCAP = {L0('l26') - 0.05};\nconst SHAKES = {json.dumps(SHAKES)};\nconst FLASHES = {json.dumps(FLASHES)};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\n")
+              f"const NOCAP = {L0('l26') - 0.05};\nconst VHS = {json.dumps([RW, OFF, round(OFF + 0.3, 3)])};\nconst SHAKES = {json.dumps(SHAKES)};\nconst FLASHES = {json.dumps(FLASHES)};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\n")
     return f"""<template>
   <style>
   #root{{position:absolute;inset:0;overflow:hidden;background:#06070C}}

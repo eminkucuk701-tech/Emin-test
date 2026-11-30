@@ -1,6 +1,12 @@
 # Folge 19 – „Um 3:12 klingelt dein Nachbar“ (Gruselgeschichte)
 
-**Datei:** `out/19_nachbar_final.mp4` (1080×1920, 30 fps, ≈ 83 s, −14 LUFS) · **Cover:** `out/19_nachbar_cover.png`
+**Datei:** `out/19_nachbar_final.mp4` (1080×1920, 30 fps, ≈ 85 s, −14 LUFS) · **Cover:** `out/19_nachbar_cover.png`
+
+> **v2 – Schock-Einstieg:** Das Video beginnt jetzt mit dem gruseligsten Moment (Vorblende):
+> - **Bild 1:** Herr Brandts grinsendes Gesicht schlägt sofort in den Türspion ein, mit weißem Blitz, Bass-Stinger, Glitch und Wackler.
+> - **Ton und Bild:** Er flüstert tief und hallend „Wem schreibst du da?“, dazu rotes Flackern und das Badge „WER IST DAS?“.
+> - **Übergang:** Ab 1,1 s spult ein VHS-Rücklauf mit „◀◀ REW“ zurück, die Uhr läuft von 03:19 auf 03:12, Rauschen.
+> - **Danach:** Schnitt auf die Uhr „03:12“, es klingelt. Ab hier läuft die Geschichte wie in v1, nur 1,8 s später.
 
 ## Was vom Referenzvideo übernommen wurde
 
@@ -40,7 +46,8 @@ Um 3:12 klingelt Herr Brandt, dein Nachbar, barfuß und im Bademantel. Er will r
 
 ## Überraschungen und Grusel
 
-- **Kalter Start:** Türklingel mitten in der Nacht, Uhr „03:12“ glitcht, Herzschlag.
+- **Schock-Einstieg (v2):** Jumpscare-Vorblende mit Flüstern „Wem schreibst du da?“, danach VHS-Rücklauf auf 03:12.
+- **Danach:** Türklingel mitten in der Nacht, Uhr „03:12“ glitcht, Herzschlag.
 - **Atmosphäre:**
   - Türspion als Fischauge, flackerndes Flurlicht
   - nackte Füße im Lichtspalt unter der Tür
