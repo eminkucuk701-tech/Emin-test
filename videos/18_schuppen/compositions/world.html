@@ -563,11 +563,11 @@ function render(t) {
   if (t > DUR - 0.35) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.35) / 0.35)})`; ctx.fillRect(0, 0, W, H); }
 }
 function coverOverlay() {
-  ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 24;
-  ctx.fillStyle = "#FFFFFF"; ctx.font = `800 104px ${SANS}`; ctx.fillText("Why do you", 540, 250); ctx.fillText("get", 400, 380);
-  ctx.shadowBlur = 0; ctx.font = `800 104px ${SANS}`; const w = ctx.measureText("dandruff?").width; ctx.strokeStyle = "#4D8DFF"; ctx.lineWidth = 6; ctx.strokeRect(640 - w / 2 - 14, 320, w + 28, 120);
-  for (const [hx, hy] of [[640 - w / 2 - 14, 320], [640 + w / 2 + 14, 440]]) { ctx.fillStyle = "#FFFFFF"; circle(hx, hy, 11); ctx.fill(); ctx.strokeStyle = "#4D8DFF"; ctx.lineWidth = 5; circle(hx, hy, 11); ctx.stroke(); }
-  ctx.fillStyle = "#FFFFFF"; ctx.fillText("dandruff?", 640, 382); ctx.restore();
+  ctx.save(); ctx.textBaseline = "middle"; ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 24; ctx.fillStyle = "#FFFFFF"; ctx.font = `800 108px ${SANS}`; ctx.textAlign = "center"; ctx.fillText("Why do you", 540, 250);
+  ctx.textAlign = "left"; const wg = ctx.measureText("get ").width, wd = ctx.measureText("dandruff?").width, x0 = 540 - (wg + wd + 20) / 2; ctx.fillText("get", x0, 392);
+  const bx = x0 + wg + 6, y0 = 326; ctx.shadowBlur = 0; ctx.strokeStyle = "#4D8DFF"; ctx.lineWidth = 6; ctx.strokeRect(bx - 12, y0, wd + 30, 132);
+  for (const [hx, hy] of [[bx - 12, y0], [bx + wd + 18, y0 + 132]]) { ctx.fillStyle = "#FFFFFF"; circle(hx, hy, 12); ctx.fill(); ctx.strokeStyle = "#4D8DFF"; ctx.lineWidth = 5; circle(hx, hy, 12); ctx.stroke(); }
+  ctx.shadowColor = "rgba(0,0,0,.7)"; ctx.shadowBlur = 24; ctx.fillStyle = "#FFFFFF"; ctx.fillText("dandruff?", bx + 4, 392); ctx.restore();
 }
 Promise.all([document.fonts.load(`600 64px Inter`), document.fonts.load(`700 64px Inter`), document.fonts.load(`500 64px Inter`), document.fonts.load(`800 60px Inter`), ...THUMBS.map((im) => im.decode().catch(() => null))]).then(() => {
   const tl = gsap.timeline({ paused: true }); const st = { t: 0 };
