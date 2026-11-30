@@ -1,0 +1,190 @@
+{
+ "title": "What if the NFL disappeared?",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "What if tomorrow, the NFL just disappeared?",
+   "keys": [
+    "NFL",
+    "disappeared?"
+   ],
+   "red": [
+    "disappeared?"
+   ],
+   "gap": 0.1
+  },
+  {
+   "id": "l01",
+   "text": "No Super Bowl. No Sunday games. No touchdowns. Gone. Overnight.",
+   "keys": [
+    "Super",
+    "Sunday",
+    "touchdowns.",
+    "Gone."
+   ],
+   "red": [
+    "Gone."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l02",
+   "text": "Week 1. Thirty-two stadiums. Total silence.",
+   "keys": [
+    "1.",
+    "Thirty-two",
+    "silence."
+   ],
+   "cool": [
+    "silence."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "And the first thing to crash isn't sports. It's TV.",
+   "keys": [
+    "crash",
+    "TV."
+   ],
+   "red": [
+    "crash"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "In 2023, 93 of America's 100 most-watched broadcasts were NFL games.",
+   "keys": [
+    "93",
+    "100",
+    "NFL"
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "TV deals worth over 110 billion dollars, gone.",
+   "keys": [
+    "110",
+    "billion",
+    "gone."
+   ],
+   "red": [
+    "gone."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "February. Super Bowl Sunday. 125 million viewers, and nothing to watch.",
+   "keys": [
+    "February.",
+    "125",
+    "million",
+    "nothing"
+   ],
+   "red": [
+    "nothing"
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "1.48 billion chicken wings. 1.76 billion dollars in bets. Poof.",
+   "keys": [
+    "1.48",
+    "wings.",
+    "1.76",
+    "Poof."
+   ],
+   "red": [
+    "Poof."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l08",
+   "text": "But here's the twist: football doesn't need the NFL.",
+   "keys": [
+    "twist:",
+    "football",
+    "need"
+   ],
+   "cool": [
+    "football"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "In 1987, the players went on strike, so teams played with replacements. One of them, Sean Payton, later won a Super Bowl as a coach.",
+   "keys": [
+    "1987,",
+    "strike,",
+    "replacements.",
+    "Payton,",
+    "won"
+   ],
+   "red": [
+    "strike,"
+   ],
+   "cool": [
+    "won"
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Month 3. College football becomes the new Sunday.",
+   "keys": [
+    "3.",
+    "College",
+    "Sunday."
+   ],
+   "cool": [
+    "Sunday."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "And billionaires smell money. New owners. New teams. A new league.",
+   "keys": [
+    "billionaires",
+    "money.",
+    "owners.",
+    "teams.",
+    "league."
+   ],
+   "cool": [
+    "league."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l12",
+   "text": "Which is exactly how it began: in 1920, the NFL was founded in a car dealership in Ohio.",
+   "keys": [
+    "1920,",
+    "founded",
+    "car",
+    "dealership"
+   ],
+   "cool": [
+    "dealership"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l13",
+   "text": "Congratulations. You just invented the NFL again.",
+   "keys": [
+    "Congratulations.",
+    "invented",
+    "NFL"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l14",
+   "text": "Would you watch it? Tell me in the comments.",
+   "keys": [
+    "watch",
+    "comments."
+   ]
+  }
+ ]
+}

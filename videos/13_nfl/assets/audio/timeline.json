@@ -1,0 +1,1377 @@
+{
+ "duration": 66.609,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "What if tomorrow, the NFL just disappeared?",
+   "t0": 0.35,
+   "t1": 2.496
+  },
+  {
+   "id": "l01",
+   "text": "No Super Bowl. No Sunday games. No touchdowns. Gone. Overnight.",
+   "t0": 2.596,
+   "t1": 6.708
+  },
+  {
+   "id": "l02",
+   "text": "Week 1. Thirty-two stadiums. Total silence.",
+   "t0": 6.908,
+   "t1": 10.398
+  },
+  {
+   "id": "l03",
+   "text": "And the first thing to crash isn't sports. It's TV.",
+   "t0": 10.538,
+   "t1": 14.031
+  },
+  {
+   "id": "l04",
+   "text": "In 2023, 93 of America's 100 most-watched broadcasts were NFL games.",
+   "t0": 14.171,
+   "t1": 19.491
+  },
+  {
+   "id": "l05",
+   "text": "TV deals worth over 110 billion dollars, gone.",
+   "t0": 19.631,
+   "t1": 23.94
+  },
+  {
+   "id": "l06",
+   "text": "February. Super Bowl Sunday. 125 million viewers, and nothing to watch.",
+   "t0": 24.08,
+   "t1": 29.014
+  },
+  {
+   "id": "l07",
+   "text": "1.48 billion chicken wings. 1.76 billion dollars in bets. Poof.",
+   "t0": 29.154,
+   "t1": 34.469
+  },
+  {
+   "id": "l08",
+   "text": "But here's the twist: football doesn't need the NFL.",
+   "t0": 34.669,
+   "t1": 37.755
+  },
+  {
+   "id": "l09",
+   "text": "In 1987, the players went on strike, so teams played with replacements. One of them, Sean Payton, later won a Super Bowl as a coach.",
+   "t0": 37.895,
+   "t1": 46.027
+  },
+  {
+   "id": "l10",
+   "text": "Month 3. College football becomes the new Sunday.",
+   "t0": 46.167,
+   "t1": 49.123
+  },
+  {
+   "id": "l11",
+   "text": "And billionaires smell money. New owners. New teams. A new league.",
+   "t0": 49.263,
+   "t1": 53.998
+  },
+  {
+   "id": "l12",
+   "text": "Which is exactly how it began: in 1920, the NFL was founded in a car dealership in Ohio.",
+   "t0": 54.248,
+   "t1": 60.105
+  },
+  {
+   "id": "l13",
+   "text": "Congratulations. You just invented the NFL again.",
+   "t0": 60.305,
+   "t1": 63.586
+  },
+  {
+   "id": "l14",
+   "text": "Would you watch it? Tell me in the comments.",
+   "t0": 63.786,
+   "t1": 65.869
+  }
+ ],
+ "words": [
+  {
+   "w": "What",
+   "src": "What",
+   "t0": 0.35,
+   "t1": 0.516,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "if",
+   "src": "if",
+   "t0": 0.547,
+   "t1": 0.609,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "tomorrow,",
+   "src": "tomorrow,",
+   "t0": 0.661,
+   "t1": 1.065,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 1.086,
+   "t1": 1.159,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "NFL",
+   "src": "NFL",
+   "t0": 1.2,
+   "t1": 1.573,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "just",
+   "src": "just",
+   "t0": 1.636,
+   "t1": 1.78,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "disappeared?",
+   "src": "disappeared?",
+   "t0": 1.812,
+   "t1": 2.506,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 2.596,
+   "t1": 2.762,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Super",
+   "src": "Super",
+   "t0": 2.824,
+   "t1": 3.053,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Bowl.",
+   "src": "Bowl.",
+   "t0": 3.084,
+   "t1": 3.363,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 3.415,
+   "t1": 3.519,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Sunday",
+   "src": "Sunday",
+   "t0": 3.57,
+   "t1": 3.799,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "games.",
+   "src": "games.",
+   "t0": 3.83,
+   "t1": 4.161,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 4.369,
+   "t1": 4.494,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "touchdowns.",
+   "src": "touchdowns.",
+   "t0": 4.555,
+   "t1": 5.074,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Gone.",
+   "src": "Gone.",
+   "t0": 5.105,
+   "t1": 5.52,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Overnight.",
+   "src": "Overnight.",
+   "t0": 5.789,
+   "t1": 6.702,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Week",
+   "src": "Week",
+   "t0": 6.908,
+   "t1": 7.187,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "1.",
+   "src": "1.",
+   "t0": 7.26,
+   "t1": 7.612,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Thirty-two",
+   "src": "Thirty-two",
+   "t0": 7.934,
+   "t1": 8.338,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "stadiums.",
+   "src": "stadiums.",
+   "t0": 8.369,
+   "t1": 8.992,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Total",
+   "src": "Total",
+   "t0": 9.26,
+   "t1": 9.572,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "silence.",
+   "src": "silence.",
+   "t0": 9.613,
+   "t1": 10.391,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 10.538,
+   "t1": 10.673,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 10.714,
+   "t1": 10.776,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "first",
+   "src": "first",
+   "t0": 10.828,
+   "t1": 11.025,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "thing",
+   "src": "thing",
+   "t0": 11.056,
+   "t1": 11.191,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 11.233,
+   "t1": 11.274,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "crash",
+   "src": "crash",
+   "t0": 11.325,
+   "t1": 11.689,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "isn't",
+   "src": "isn't",
+   "t0": 11.782,
+   "t1": 12.041,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "sports.",
+   "src": "sports.",
+   "t0": 12.092,
+   "t1": 12.642,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "It's",
+   "src": "It's",
+   "t0": 12.683,
+   "t1": 12.86,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "TV.",
+   "src": "TV.",
+   "t0": 12.922,
+   "t1": 14.021,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 14.171,
+   "t1": 14.316,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "2023,",
+   "src": "2023,",
+   "t0": 14.368,
+   "t1": 15.248,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "93",
+   "src": "93",
+   "t0": 15.353,
+   "t1": 15.83,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 15.902,
+   "t1": 15.964,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "America's",
+   "src": "America's",
+   "t0": 16.026,
+   "t1": 16.462,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "100",
+   "src": "100",
+   "t0": 16.586,
+   "t1": 17.011,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "most-watched",
+   "src": "most-watched",
+   "t0": 17.063,
+   "t1": 17.519,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "broadcasts",
+   "src": "broadcasts",
+   "t0": 17.539,
+   "t1": 18.079,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "were",
+   "src": "were",
+   "t0": 18.224,
+   "t1": 18.38,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "NFL",
+   "src": "NFL",
+   "t0": 18.4,
+   "t1": 18.68,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "games.",
+   "src": "games.",
+   "t0": 18.731,
+   "t1": 19.478,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "TV",
+   "src": "TV",
+   "t0": 19.631,
+   "t1": 19.921,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "deals",
+   "src": "deals",
+   "t0": 20.067,
+   "t1": 20.388,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "worth",
+   "src": "worth",
+   "t0": 20.46,
+   "t1": 20.678,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "over",
+   "src": "over",
+   "t0": 20.75,
+   "t1": 20.968,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "110",
+   "src": "110",
+   "t0": 21.061,
+   "t1": 21.787,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "billion",
+   "src": "billion",
+   "t0": 21.839,
+   "t1": 22.098,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "dollars,",
+   "src": "dollars,",
+   "t0": 22.14,
+   "t1": 22.658,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "gone.",
+   "src": "gone.",
+   "t0": 22.927,
+   "t1": 23.943,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "February.",
+   "src": "February.",
+   "t0": 24.08,
+   "t1": 24.692,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Super",
+   "src": "Super",
+   "t0": 24.733,
+   "t1": 25.014,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Bowl",
+   "src": "Bowl",
+   "t0": 25.055,
+   "t1": 25.21,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sunday.",
+   "src": "Sunday.",
+   "t0": 25.272,
+   "t1": 25.708,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "125",
+   "src": "125",
+   "t0": 25.915,
+   "t1": 26.797,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "million",
+   "src": "million",
+   "t0": 26.858,
+   "t1": 27.066,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "viewers,",
+   "src": "viewers,",
+   "t0": 27.107,
+   "t1": 27.522,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 27.574,
+   "t1": 27.698,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "nothing",
+   "src": "nothing",
+   "t0": 27.761,
+   "t1": 27.968,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 27.999,
+   "t1": 28.04,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "watch.",
+   "src": "watch.",
+   "t0": 28.081,
+   "t1": 29.014,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "1.48",
+   "src": "1.48",
+   "t0": 29.154,
+   "t1": 30.16,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "billion",
+   "src": "billion",
+   "t0": 30.202,
+   "t1": 30.471,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "chicken",
+   "src": "chicken",
+   "t0": 30.523,
+   "t1": 30.762,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "wings.",
+   "src": "wings.",
+   "t0": 30.792,
+   "t1": 31.165,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "1.76",
+   "src": "1.76",
+   "t0": 31.404,
+   "t1": 32.357,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "billion",
+   "src": "billion",
+   "t0": 32.42,
+   "t1": 32.637,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "dollars",
+   "src": "dollars",
+   "t0": 32.669,
+   "t1": 32.896,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 32.928,
+   "t1": 32.99,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "bets.",
+   "src": "bets.",
+   "t0": 33.052,
+   "t1": 33.436,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Poof.",
+   "src": "Poof.",
+   "t0": 33.487,
+   "t1": 34.462,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "But",
+   "src": "But",
+   "t0": 34.669,
+   "t1": 34.835,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "here's",
+   "src": "here's",
+   "t0": 34.867,
+   "t1": 35.043,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 35.074,
+   "t1": 35.135,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "twist:",
+   "src": "twist:",
+   "t0": 35.177,
+   "t1": 35.613,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "football",
+   "src": "football",
+   "t0": 35.789,
+   "t1": 36.193,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "doesn't",
+   "src": "doesn't",
+   "t0": 36.276,
+   "t1": 36.567,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "need",
+   "src": "need",
+   "t0": 36.597,
+   "t1": 36.753,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 36.784,
+   "t1": 36.846,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "NFL.",
+   "src": "NFL.",
+   "t0": 36.898,
+   "t1": 37.738,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 37.895,
+   "t1": 38.04,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "1987,",
+   "src": "1987,",
+   "t0": 38.092,
+   "t1": 39.024,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 39.046,
+   "t1": 39.107,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "players",
+   "src": "players",
+   "t0": 39.139,
+   "t1": 39.408,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "went",
+   "src": "went",
+   "t0": 39.44,
+   "t1": 39.554,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 39.584,
+   "t1": 39.657,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "strike,",
+   "src": "strike,",
+   "t0": 39.73,
+   "t1": 40.186,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 40.393,
+   "t1": 40.539,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "teams",
+   "src": "teams",
+   "t0": 40.6,
+   "t1": 40.881,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "played",
+   "src": "played",
+   "t0": 40.932,
+   "t1": 41.119,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "with",
+   "src": "with",
+   "t0": 41.14,
+   "t1": 41.243,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "replacements.",
+   "src": "replacements.",
+   "t0": 41.295,
+   "t1": 41.948,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "One",
+   "src": "One",
+   "t0": 42.269,
+   "t1": 42.435,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 42.456,
+   "t1": 42.507,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "them,",
+   "src": "them,",
+   "t0": 42.549,
+   "t1": 42.808,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Sean",
+   "src": "Sean",
+   "t0": 42.932,
+   "t1": 43.15,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Payton,",
+   "src": "Payton,",
+   "t0": 43.213,
+   "t1": 43.658,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "later",
+   "src": "later",
+   "t0": 43.897,
+   "t1": 44.125,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "won",
+   "src": "won",
+   "t0": 44.177,
+   "t1": 44.281,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 44.322,
+   "t1": 44.342,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Super",
+   "src": "Super",
+   "t0": 44.394,
+   "t1": 44.623,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Bowl",
+   "src": "Bowl",
+   "t0": 44.664,
+   "t1": 44.778,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "as",
+   "src": "as",
+   "t0": 44.84,
+   "t1": 44.902,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 44.944,
+   "t1": 44.965,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "coach.",
+   "src": "coach.",
+   "t0": 45.016,
+   "t1": 46.022,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Month",
+   "src": "Month",
+   "t0": 46.167,
+   "t1": 46.416,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "3.",
+   "src": "3.",
+   "t0": 46.477,
+   "t1": 46.83,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "College",
+   "src": "College",
+   "t0": 47.151,
+   "t1": 47.462,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "football",
+   "src": "football",
+   "t0": 47.493,
+   "t1": 47.784,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "becomes",
+   "src": "becomes",
+   "t0": 47.826,
+   "t1": 48.084,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 48.116,
+   "t1": 48.177,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "new",
+   "src": "new",
+   "t0": 48.209,
+   "t1": 48.302,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Sunday.",
+   "src": "Sunday.",
+   "t0": 48.354,
+   "t1": 49.11,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 49.263,
+   "t1": 49.418,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "billionaires",
+   "src": "billionaires",
+   "t0": 49.48,
+   "t1": 49.988,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "smell",
+   "src": "smell",
+   "t0": 50.164,
+   "t1": 50.455,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "money.",
+   "src": "money.",
+   "t0": 50.538,
+   "t1": 50.9,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "New",
+   "src": "New",
+   "t0": 51.17,
+   "t1": 51.346,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "owners.",
+   "src": "owners.",
+   "t0": 51.408,
+   "t1": 51.833,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "New",
+   "src": "New",
+   "t0": 51.979,
+   "t1": 52.145,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "teams.",
+   "src": "teams.",
+   "t0": 52.196,
+   "t1": 52.673,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "A",
+   "src": "A",
+   "t0": 52.943,
+   "t1": 53.015,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "new",
+   "src": "new",
+   "t0": 53.098,
+   "t1": 53.212,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "league.",
+   "src": "league.",
+   "t0": 53.274,
+   "t1": 53.989,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Which",
+   "src": "Which",
+   "t0": 54.248,
+   "t1": 54.446,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 54.487,
+   "t1": 54.559,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "exactly",
+   "src": "exactly",
+   "t0": 54.632,
+   "t1": 55.098,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "how",
+   "src": "how",
+   "t0": 55.139,
+   "t1": 55.233,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 55.285,
+   "t1": 55.337,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "began:",
+   "src": "began:",
+   "t0": 55.378,
+   "t1": 55.928,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 56.363,
+   "t1": 56.477,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "1920,",
+   "src": "1920,",
+   "t0": 56.529,
+   "t1": 57.234,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 57.255,
+   "t1": 57.327,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "NFL",
+   "src": "NFL",
+   "t0": 57.379,
+   "t1": 57.752,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "was",
+   "src": "was",
+   "t0": 57.794,
+   "t1": 57.897,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "founded",
+   "src": "founded",
+   "t0": 57.949,
+   "t1": 58.229,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 58.28,
+   "t1": 58.332,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 58.374,
+   "t1": 58.395,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "car",
+   "src": "car",
+   "t0": 58.447,
+   "t1": 58.633,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "dealership",
+   "src": "dealership",
+   "t0": 58.685,
+   "t1": 59.079,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 59.121,
+   "t1": 59.172,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Ohio.",
+   "src": "Ohio.",
+   "t0": 59.234,
+   "t1": 60.095,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Congratulations.",
+   "src": "Congratulations.",
+   "t0": 60.305,
+   "t1": 61.414,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "You",
+   "src": "You",
+   "t0": 61.56,
+   "t1": 61.674,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "just",
+   "src": "just",
+   "t0": 61.736,
+   "t1": 61.891,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "invented",
+   "src": "invented",
+   "t0": 61.933,
+   "t1": 62.379,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 62.41,
+   "t1": 62.471,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "NFL",
+   "src": "NFL",
+   "t0": 62.524,
+   "t1": 62.835,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "again.",
+   "src": "again.",
+   "t0": 62.887,
+   "t1": 63.581,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Would",
+   "src": "Would",
+   "t0": 63.786,
+   "t1": 63.962,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "you",
+   "src": "you",
+   "t0": 63.993,
+   "t1": 64.066,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "watch",
+   "src": "watch",
+   "t0": 64.139,
+   "t1": 64.367,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "it?",
+   "src": "it?",
+   "t0": 64.418,
+   "t1": 64.574,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Tell",
+   "src": "Tell",
+   "t0": 64.751,
+   "t1": 64.926,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "me",
+   "src": "me",
+   "t0": 64.978,
+   "t1": 65.03,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 65.051,
+   "t1": 65.093,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 65.124,
+   "t1": 65.185,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "comments.",
+   "src": "comments.",
+   "t0": 65.217,
+   "t1": 65.859,
+   "key": true,
+   "line": "l14"
+  }
+ ]
+}

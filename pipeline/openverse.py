@@ -80,7 +80,7 @@ def get(args):
     if "upload.wikimedia.org" in (url or ""):
         url = url.split("?")[0]
     ow = r.get("width") or 0
-    width = args.width if ow > args.width else (1920 if ow > 1920 else 0)
+    width = args.width if ow > args.width else (1920 if ow > 1920 else (1280 if ow > 1280 else 0))
     if r.get("source") == "wikimedia_commons" and width:
         # Wikimedia throttles original downloads; ask the API for a standard-size thumbnail URL
         # (it also handles TIFF/PNG sources, whose thumbnails have different names).
