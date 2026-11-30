@@ -510,13 +510,13 @@ function lightPool(i, t, st) {   // soft top light on whoever trains
   const k = keyLerp(LIGHTS[i], t); if (k <= 0.01) return; const S = ST[i], q = projW([S.ox, S.top + 0.05, S.oz]); if (!q) return; const s = q[2];
   ctx.save(); ctx.globalCompositeOperation = "lighter"; const g = ctx.createRadialGradient(q[0], q[1] - 0.6 * s, 0.1 * s, q[0], q[1] - 0.6 * s, 2.3 * s); g.addColorStop(0, `rgba(255,255,255,${0.16 * k})`); g.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = g; ctx.fillRect(q[0] - 2.4 * s, q[1] - 3 * s, 4.8 * s, 4.8 * s); ctx.restore();
 }
-function nameTag(i, t, st) {
+function nameTag(i, t, st) { if (COVER) return;
   if (!st.head) return; const t0n = EV.namePop[i], pop = t >= t0n && t < t0n + 0.4 ? backOut((t - t0n) / 0.3) : 1; const fade = st.fade, a = clamp((t - t0n) / 0.08) * (0.35 + 0.65 * fade) * (1 - clamp((t - EV.walkFade) / 0.5) * (i === 2 ? 1 : 0)) * (i === 2 ? 1 : keyLerp(EV.others, t)); if (a <= 0) return;
   const top = Math.min(st.head[1], st.hand ? st.hand[1] : 1e9, st.barTop ?? 1e9), y = top - 0.36 * st.sc; ctx.save(); ctx.globalAlpha = a * (1 - clamp((t - EV.labelsOff) / 0.5)) * clamp((y - 300) / 80); ctx.translate(st.head[0], y); const sc0 = t < t0n + 0.4 ? 1 + 1.2 * (1 - clamp((t - t0n) / 0.3)) : 1; ctx.scale(sc0, sc0); ctx.translate(-st.head[0], -y); ctx.font = CF(30, 700); ctx.letterSpacing = "4px"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   if (i === 2 && st.ex.gold) { ctx.shadowColor = "rgba(255,190,60,.95)"; ctx.shadowBlur = 22; ctx.fillStyle = "#FFD36A"; } else if (i === 2) { ctx.shadowColor = "rgba(255,30,45,.9)"; ctx.shadowBlur = 18; ctx.fillStyle = RED; } else ctx.fillStyle = mixc("#F2F2F2", "#7A7A80", 1 - fade);
   ctx.fillText(NAMES[i], st.head[0], y); ctx.restore();
 }
-function kgTag(i, t, st) {
+function kgTag(i, t, st) { if (COVER) return;
   if (!st.barW || (st.ex.hill && !st.ex.gold)) return; const ps = plateState(i, t), q = st.barW(st.bpos[0], st.bpos[1] + 0.32, 1.3); if (!q) return; const pop = Math.max(0, 1 - (t - ps.tc) / 0.3) * (ps.idx > 0 ? 1 : 0);
   const a = clamp((t - EV.namePop[2]) / 0.4) * (0.4 + 0.6 * st.fade) * (1 - clamp((t - EV.walkFade + 1) / 0.5) * (i === 2 ? 1 : 0)) * (i === 2 ? 1 : keyLerp(EV.others, t)); if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a * (1 - clamp((t - EV.labelsOff) / 0.5)) * clamp((q[1] - 300) / 80); ctx.translate(q[0] + 0.12 * st.sc, q[1]); ctx.scale(1 + 0.4 * pop, 1 + 0.4 * pop); ctx.font = CF(26, 700); ctx.letterSpacing = "2px"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
