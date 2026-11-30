@@ -204,8 +204,9 @@ def cmd_assemble(a):
     S = json.load(open(a.script))
     os.makedirs(a.workdir, exist_ok=True)
     keep = set(S.get("keep_words", []))
-    pieces = [np.zeros(int(0.35 * SR), np.float32)]
-    t = 0.35
+    lead = float(os.environ.get("VOICE_LEAD", "0.35"))   # silence before the first line (room for a cold open)
+    pieces = [np.zeros(int(lead * SR), np.float32)]
+    t = lead
     meta, words_out = [], []
     for ln in S["lines"]:
         al = json.load(open(os.path.join(a.voicedir, f"{ln['id']}.align.json")))

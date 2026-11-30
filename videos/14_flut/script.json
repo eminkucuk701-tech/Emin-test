@@ -3,14 +3,15 @@
  "lines": [
   {
    "id": "l00",
-   "text": "Du wohnst im zweiten Stock. Und gerade schwimmt ein Auto an deinem Fenster vorbei.",
+   "text": "Du wohnst im zweiten Stock. Und gerade kracht ein Auto gegen dein Fenster.",
    "keys": [
     "zweiten",
+    "kracht",
     "Auto",
-    "Fenster"
+    "Fenster."
    ],
    "red": [
-    "Auto"
+    "kracht"
    ],
    "gap": 0.15
   },
@@ -36,7 +37,8 @@
    ],
    "red": [
     "kreischen"
-   ]
+   ],
+   "gap": 1.35
   },
   {
    "id": "l03",

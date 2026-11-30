@@ -32,7 +32,7 @@ def wt(lid, sub, nth=0):
 
 
 K = dict(
-    zweiten=wt("l00", "zweiten"), auto=wt("l00", "Auto"), acht=wt("l01", "Acht"), fluss=wt("l01", "Fluss"),
+    zweiten=wt("l00", "zweiten"), auto=wt("l00", "Auto"), crash=round(wt("l00", "kracht") + 0.06, 3), acht=wt("l01", "Acht"), fluss=wt("l01", "Fluss"),
     kreischen=wt("l02", "kreischen"), handys=wt("l02", "Handys"), extreme=wt("l03", "Extreme"), gefahr=wt("l03", "Gefahr"), hoehere=wt("l03", "höhere"), meiden=wt("l03", "Meiden"), keller3=wt("l03", "Keller"),
     kreuzung=wt("l04", "Kreuzung"), knoechel=wt("l04", "knöcheltief"), wagner1=wt("l05", "Wagner"), rennt=wt("l05", "rennt"), tiefgarage=wt("l05", "Tiefgarage"), retten=wt("l05", "retten"),
     strom=wt("l06", "Strom"), toeten=wt("l06", "töten"), sicherungen=wt("l06", "Sicherungen"), alle=wt("l06", "Alle"),
@@ -55,13 +55,15 @@ S = []
 def shot(s, view, **kw):
     kw.setdefault("fx", 540); kw.setdefault("fy", 760); kw.setdefault("k0", 1.0); kw.setdefault("k1", 1.08)
     S.append(dict(s=round(s, 3), view=view, **kw))
-shot(0, "window", mode="night", fy=700, k0=1.0, k1=1.12)
-shot(K["auto"] - 0.1, "window", mode="night", fx=600, fy=820, k0=1.32, k1=1.4)
-shot(K["l01"] - 0.1, "window", mode="night", fx=600, fy=820, k0=1.4, k1=1.4, freeze=True)
+shot(0, "phone", k0=1.9, k1=1.05)
+shot(0.55, "window", mode="night", fy=720, k0=1.0, k1=1.18)
+shot(K["crash"] - 0.04, "window", mode="night", fx=560, fy=760, k0=1.3, k1=1.38, tilt=-0.02)
+shot(K["l01"] - 0.1, "window", mode="night", fx=560, fy=760, k0=1.38, k1=1.38, freeze=True)
 shot(K["l01"] + 0.75, "window", mode="sunset", fy=760, k0=1.0, k1=1.1)
 shot(L0("l02") - 0.08, "building", phones=True, you=True, lit=0.7, fy=780, k0=0.96, k1=1.05)
 shot(K["handys"] - 0.1, "building", phones=True, you=True, lit=0.7, fx=360, fy=660, k0=1.5, k1=1.6)
-shot(L0("l03") - 0.1, "phone", k0=1.0, k1=1.06)
+shot(L1("l02") - 0.02, "phone", k0=1.7, k1=1.0)
+shot(L0("l03") - 0.05, "phone", k0=1.0, k1=1.06)
 shot(K["meiden"] - 0.1, "phone", fy=820, k0=1.25, k1=1.3, tilt=0.02)
 shot(L0("l04") - 0.08, "crossing", k0=1.0, k1=1.15)
 shot(L0("l05") - 0.08, "hall", k0=1.0, k1=1.1)
@@ -91,25 +93,28 @@ DAYCHIPS = [[0, "TAG 1 · 04:12"], [K["l01"] + 0.75, "TAG 0 · 20:12"], [K["l02"
 BADGES = [dict(n=1, s="PROBLEM: STROM", t0=L0("l06") - 0.05, t1=L1("l06") + 0.1), dict(n=2, s="PROBLEM: TRINKWASSER", t0=L0("l07") - 0.05, t1=L1("l08") + 0.1)]
 DAYCARDS = [[K["tag"] - 0.05, "TAG 1"]]
 KEYS = sorted(round(w["t0"], 3) for w in WORDS if w["key"])
-LABELS = [dict(s="LEBENSGEFAHR", x=540, y=1010, t=K["toeten"], d=1.0, c="#FF4438", size=110),
+LABELS = [dict(s="STROM", x=540, y=1010, t=K["strom"], d=0.62, c="#FFD23F", size=210),
+          dict(s="LEBENSGEFAHR", x=540, y=1010, t=K["toeten"], d=1.0, c="#FF4438", size=110),
           dict(s="STROM AUS", x=540, y=1010, t=K["alle"] + 0.05, d=0.75, c="#FFD23F", size=110, rot=0.05),
           dict(s="UNTER WASSER", x=540, y=600, t=K["verschwunden"], d=0.85, c="#5CE1FF", size=120),
           dict(s="VERMISST", x=540, y=760, t=K["nicht"], d=1.2, c="#FF4438", size=160),
           dict(s="LEBT!", x=540, y=1010, t=K["leben"], d=0.9, c="#2FD27A", size=150, rot=-0.06),
           dict(s="1 PLATZ · 2 MENSCHEN", x=540, y=1010, t=K["zweit"] - 0.05, d=1.0, c="#FFD23F", size=90)]
-LIGHTNING = [0.12, 2.9, 9.55, 39.35, 40.95, 47.75]
-IFRAMES = [K["auto"], K["toeten"], K["verschwunden"], K["nicht"], K["klopft"]]
+LIGHTNING = [0.75, 1.95, round(K["kreischen"] + 0.3, 3), round(L0("l04") + 0.9, 3), round(L0("l09") + 0.1, 3), round(K["verschwunden"] - 0.3, 3), round(L0("l11") + 0.25, 3), round(L0("l11") + 1.3, 3)]
+ALARMS = [[0, 0.55], [L1("l02"), round(L0("l03") - 0.05, 3)]]
+WIPES = [round(L0("l04") - 0.08, 3), round(L0("l09") - 0.08, 3), round(L0("l11") - 0.08, 3), round(L0("l16") - 0.08, 3), round(L0("l18") - 0.1, 3)]
+IFRAMES = [K["crash"], K["toeten"], K["verschwunden"], K["nicht"], K["klopft"]]
 GLITCHES = [K["kreischen"], K["gefahr"], K["toeten"], K["alle"], K["abwasser"], K["verschwunden"], K["umwerfen"], K["nicht"], K["wnicht"], K["klopft"], K["zweit"]]
-IMPACTS = [[K["auto"], 600, 820], [K["gefahr"], 540, 760], [K["toeten"], 540, 760], [K["verschwunden"], 540, 900], [K["nicht"], 540, 1100], [K["tag"] - 0.05, 540, 640], [K["leben"], 540, 760], [K["zweit"], 540, 700]]
-SHAKES = [[K["auto"], 0.4, 10], [K["kreischen"], 0.6, 8], [K["gefahr"], 0.3, 10], [K["toeten"], 0.4, 14], [K["verschwunden"], 0.5, 14], [K["umwerfen"], 0.3, 10], [K["nicht"], 0.4, 12],
+IMPACTS = [[K["crash"], 560, 700], [K["gefahr"], 540, 760], [K["toeten"], 540, 760], [K["verschwunden"], 540, 900], [K["nicht"], 540, 1100], [K["tag"] - 0.05, 540, 640], [K["leben"], 540, 760], [K["zweit"], 540, 700]]
+SHAKES = [[K["crash"], 0.6, 26], [0.0, 0.5, 14], [K["kreischen"], 0.6, 8], [K["gefahr"], 0.3, 10], [K["toeten"], 0.4, 14], [K["verschwunden"], 0.5, 14], [K["umwerfen"], 0.3, 10], [K["nicht"], 0.4, 12],
           [K["klopft"], 0.2, 8], [K["klopft"] + 0.22, 0.2, 8], [K["klopft"] + 0.44, 0.2, 8], [K["zweit"], 0.3, 8]]
-FLASHES = [[0.12, 0.45], [2.9, 0.3], [40.95, 0.35], [K["toeten"], 0.4], [K["l01"] + 0.75, 0.5], [K["tag"] - 0.05, 0.3], [K["leben"], 0.3]]
+FLASHES = [[0.0, 0.8], [0.55, 0.5], [K["crash"], 0.95], [L1("l02"), 0.6], [K["toeten"], 0.4], [K["l01"] + 0.75, 0.5], [K["tag"] - 0.05, 0.3], [K["leben"], 0.3]]
 
 def world_file():
     js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_car.js", "work/_scenes.js", "work/_render.js"))
     consts = (f"const K = {json.dumps(K)};\nconst SHOTS = {json.dumps(SHOTS)};\nconst LABELS = {json.dumps(LABELS, ensure_ascii=False)};\n"
               f"const BADGES = {json.dumps(BADGES, ensure_ascii=False)};\nconst DAYCARDS = {json.dumps(DAYCARDS, ensure_ascii=False)};\nconst DAYCHIPS = {json.dumps(DAYCHIPS, ensure_ascii=False)};\n"
-              f"const LEVELS = {json.dumps(LEVELS)};\nconst LIGHTNING = {json.dumps(LIGHTNING)};\nconst IFRAMES = {json.dumps(IFRAMES)};\nconst GLITCHES = {json.dumps(GLITCHES)};\n"
+              f"const LEVELS = {json.dumps(LEVELS)};\nconst LIGHTNING = {json.dumps(LIGHTNING)};\nconst ALARMS = {json.dumps(ALARMS)};\nconst WIPES = {json.dumps(WIPES)};\nconst IFRAMES = {json.dumps(IFRAMES)};\nconst GLITCHES = {json.dumps(GLITCHES)};\n"
               f"const IMPACTS = {json.dumps(IMPACTS)};\nconst KEYS = {json.dumps(KEYS)};\nconst SHAKES = {json.dumps(SHAKES)};\nconst FLASHES = {json.dumps(FLASHES)};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\n")
     return f"""<template>
   <style>
@@ -192,34 +197,36 @@ def sfx(f, t0, vol=0.4, dur=None, fade=0.0):
     SFX.append((f"s{len(SFX):03d}-{f}", f, round(max(0, t0), 3), vol, dur, fade))
 
 def plan_sfx():
-    # rain bed in the night/rain scenes (tiled 5.4 s loop)
-    for a, b in [(0, K["l01"] - 0.1), (L0("l02"), L1("l05")), (L0("l09"), L1("l11") + 0.3), (L0("l13"), K["regen"] + 0.6)]:
+    # cold open: alarm blast on frame 1, then the car drifts at the window and crashes into it
+    sfx("alarmstab", 0.0, 0.62); sfx("impact-bass-2", 0.0, 0.45); sfx("glitch", 0.5, 0.25); sfx("whoosh-cinematic", 0.5, 0.35)
+    for a, b in [(0.55, K["l01"] - 0.1), (L0("l02"), L1("l05")), (L0("l09"), L1("l11") + 0.3), (L0("l13"), K["regen"] + 0.6)]:
         t = a
         while t < b - 0.3:
             sfx("rainbed", t, 0.16, min(5.3, b - t), 0.4); t += 5.2
     for lt in LIGHTNING:
-        sfx("thunder", lt - 0.05, 0.35); sfx("thunder2", lt + 0.2, 0.2)
-    sfx("flood", 0.0, 0.25, 4.4, 0.5); sfx("subdrop", 0.0, 0.35); sfx("heartfast", 0.2, 0.2, 2.6, 0.4); sfx("splash", 1.6, 0.25)
-    sfx("impact-bass-1", K["auto"] - 0.03, 0.45); sfx("boom", K["auto"], 0.25); sfx("glitch", K["auto"], 0.2); sfx("splash", K["auto"] + 0.2, 0.3)
+        sfx("thunder", lt - 0.05, 0.35); sfx("thunder2", lt + 0.2, 0.18)
+    sfx("flood", 0.55, 0.28, 3.8, 0.5); sfx("riser", 0.7, 0.22, K["crash"] - 0.75, 0.1); sfx("heartfast", 0.6, 0.22, K["crash"] - 0.6, 0.2)
+    sfx("glass", K["crash"] - 0.02, 0.62); sfx("glass2", K["crash"], 0.45); sfx("impact-bass-1", K["crash"] - 0.02, 0.55); sfx("boom", K["crash"], 0.4); sfx("splash", K["crash"] + 0.05, 0.45); sfx("subdrop", K["crash"], 0.35)
     sfx("rewind", K["l01"] - 0.12, 0.4); sfx("vhs", K["l01"] - 0.05, 0.25); sfx("whoosh-cinematic", K["l01"] + 0.6, 0.3); sfx("chime", K["l01"] + 0.8, 0.2)
-    t = K["kreischen"] - 0.05
-    while t < K["kreischen"] + 2.3:
-        sfx("alert", t, 0.42); t += 0.29
-    sfx("impact-bass-2", K["kreischen"] - 0.03, 0.35); sfx("notif", K["handys"], 0.3); sfx("siren", K["kreischen"] + 0.4, 0.15, 2.0, 0.5)
-    sfx("whoosh", L0("l03") - 0.15, 0.25); sfx("stamp", K["gefahr"] - 0.03, 0.45); sfx("impact-bass-1", K["gefahr"], 0.3); sfx("swish", K["meiden"] - 0.15, 0.25)
-    sfx("whoosh2", L0("l04") - 0.15, 0.25); sfx("flood", K["kreuzung"] - 0.3, 0.32, 3.0, 0.5); sfx("splash", K["knoechel"], 0.3)
+    # the alarm: every phone in the house, full blast in the pause after "gleichzeitig"
+    sfx("alarmcb", K["kreischen"] - 0.05, 0.55); sfx("impact-bass-2", K["kreischen"] - 0.03, 0.35); sfx("siren", K["kreischen"] + 0.4, 0.15, 3.0, 0.5)
+    sfx("impact-bass-1", L1("l02"), 0.45); sfx("glitch", L1("l02"), 0.3); sfx("alarmcb", L0("l03") + 1.4, 0.32, 3.4, 1.0)
+    sfx("stamp", K["gefahr"] - 0.03, 0.45); sfx("swish", K["meiden"] - 0.15, 0.25)
+    for w in WIPES:
+        sfx("splash", w - 0.12, 0.45); sfx("whoosh2", w - 0.25, 0.3)
+    sfx("flood", K["kreuzung"] - 0.3, 0.32, 3.0, 0.5); sfx("splash", K["knoechel"], 0.3)
     sfx("whoosh3", L0("l05") - 0.15, 0.25); sfx("swish", K["rennt"] - 0.1, 0.3); sfx("heartslow", K["tiefgarage"], 0.25); sfx("pop", K["retten"] - 0.05, 0.2)
-    sfx("electric", K["strom"] - 0.05, 0.35); sfx("electric", K["toeten"] - 0.05, 0.45); sfx("impact-bass-2", K["toeten"], 0.4); sfx("boom", K["toeten"], 0.25)
+    sfx("electric", K["strom"] - 0.05, 0.4); sfx("impact-bass-2", K["strom"], 0.3); sfx("electric", K["toeten"] - 0.1, 0.5); sfx("impact-bass-2", K["toeten"], 0.4); sfx("boom", K["toeten"], 0.3)
     n = 12
     for i in range(n):
-        sfx("click", K["sicherungen"] + i * ((K["alle"] - K["sicherungen"] + 0.25) / n), 0.4)
+        sfx("click", K["sicherungen"] + i * ((K["alle"] - K["sicherungen"] + 0.25) / n), 0.42)
     sfx("powerdown", K["alle"] + 0.1, 0.45, 1.0, 0.3)
-    sfx("whoosh", L0("l07") - 0.15, 0.25); sfx("pop", K["trink"] + 0.3, 0.3); sfx("error", K["trink"] + 0.35, 0.2)
+    sfx("whoosh", L0("l07") - 0.15, 0.25); sfx("pop", K["trink"] + 0.3, 0.3); sfx("error", K["trink"] + 0.35, 0.22)
     for k in ("heizoel", "benzin", "abwasser"):
         sfx("pop", K[k] - 0.05, 0.32)
     sfx("glitch", K["abwasser"] + 0.05, 0.2)
     sfx("tapfill", K["badewanne"] - 0.1, 0.35, 3.0, 0.6); sfx("chime", K["liter"] + 0.6, 0.25); sfx("pour", K["topf"] - 0.05, 0.3); sfx("pour", K["flasche"] - 0.05, 0.3)
-    sfx("rumble", L0("l09") - 0.1, 0.35, 2.4, 0.5); sfx("flood", L0("l09"), 0.35, 2.6, 0.5); sfx("subdrop", K["verschwunden"], 0.45); sfx("boom", K["verschwunden"], 0.3)
+    sfx("rumble", L0("l09") - 0.1, 0.35, 2.4, 0.5); sfx("flood", L0("l09"), 0.35, 2.6, 0.5); sfx("subdrop", K["verschwunden"], 0.5); sfx("boom", K["verschwunden"], 0.3); sfx("splash", K["verschwunden"] - 0.05, 0.4); sfx("revswell", K["verschwunden"] + 0.1, 0.25, 0.8, 0.2)
     sfx("whoosh", L0("l10") - 0.15, 0.25); sfx("flood", K["fuenfzehn"], 0.2, 2.2, 0.5); sfx("thud", K["umwerfen"], 0.4); sfx("splash", K["umwerfen"] + 0.05, 0.3); sfx("whoosh2", K["dreissig"] - 0.1, 0.3); sfx("splash", K["auto10"], 0.3)
     sfx("heartslow", L0("l11"), 0.35); sfx("electric", K["nicht"] - 0.4, 0.2); sfx("subdrop", K["nicht"], 0.45); sfx("impact-bass-1", K["nicht"], 0.3)
     for k in ("eins", "zwei", "drei2"):

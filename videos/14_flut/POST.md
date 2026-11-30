@@ -1,6 +1,6 @@
 # Folge 14 – „Du wohnst im zweiten Stock … und das Wasser steigt“
 
-**Datei:** `out/14_flut_final.mp4` (1080×1920, 30 fps, ≈ 73 s, −14 LUFS) · **Cover:** `out/14_flut_cover.png`
+**Datei:** `out/14_flut_final.mp4` (1080×1920, 30 fps, ≈ 74 s, −14 LUFS) · **v2** · **Cover:** `out/14_flut_cover.png`
 
 Format übernommen vom Referenzvideo des Nutzers (7:48 Min., flacher Zeichentrick, „Du wohnst im 24. Stock …“). Übernommen wurden:
 - Du-Perspektive, kurze Sätze, konkrete Uhrzeiten und Zahlen;
@@ -11,8 +11,14 @@ Format übernommen vom Referenzvideo des Nutzers (7:48 Min., flacher Zeichentric
 
 Neues Thema: **Hochwasser statt Zombies**. Die Geschichte ist realistisch und vermittelt echte Verhaltensregeln.
 
-Wow-Paket:
-- **Cold Open:** ein Auto treibt am Fenster im 2. Stock vorbei, Blitz und Donner.
+**v2 (nach Nutzer-Feedback „Alarmton wie im Video, mehr Effekte, spannenderer Anfang, Wow-Überraschung“):**
+- **Bild 1:** Notfall-Warnton auf allen Kanälen, das Handy knallt rot ins Bild mit „⚠ EXTREME GEFAHR ⚠“ und rotem Blitzen.
+- **Harter Schnitt:** Ein Auto treibt auf dein Fenster im 2. Stock zu und **kracht dagegen**. Glassprung über den ganzen Bildschirm, Wasser spritzt in die Kamera, Impact-Frame.
+- **Alarm-Moment:** Nach „… alle Handys im Haus gleichzeitig“ folgen 1,35 s volle Alarm-Pause mit Rot-Stroboskop und Banner.
+- **Neu im ganzen Video:** Regentropfen auf der „Linse“, Wasser-Wellen als Übergänge, die Kamera geht unter Wasser, wenn das Erdgeschoss verschwindet, Funken am Sicherungskasten, flackerndes Flurlicht, Speed-Lines, mehr Blitze, stärkere Zoom-Impulse.
+- **Warnton:** selbst erzeugt, nach dem Muster echter Notfallwarnungen: zwei Töne mit 853 und 960 Hz in Pulsen, fünf Handys versetzt.
+
+Wow-Paket v1 (bleibt):
 - **Rückblende:** VHS-Rücklauf „8 STUNDEN VORHER“.
 - **Durchgehend:** Pegel-Anzeige, die von 0,0 auf 3,3 m steigt; Glitches, Impact-Frames, Schockwellen.
 - **Höhepunkte:**
@@ -26,7 +32,7 @@ Wow-Paket:
 
 ## Caption (kopieren)
 
-Du wohnst im 2. Stock. Und gerade schwimmt ein Auto an deinem Fenster vorbei 🌊🚗 Hättest du gewusst, was zu tun ist? Teil 2? 👇
+Du wohnst im 2. Stock. Und gerade kracht ein Auto gegen dein Fenster 🌊🚗💥 Hättest du gewusst, was zu tun ist? Teil 2? 👇
 
 #hochwasser #überleben #survival #wasserwäre #katastrophenschutz #unwetter #lernenmittiktok #fyp #fürdich
 
@@ -73,6 +79,7 @@ Echte Regel: Schon 15 cm reißendes Wasser können dich umwerfen. Geh bei Hochwa
   - pour 3 (piotrkier)
   - Flowing Stream (SomeoneCool15)
   - Water pouring (elliott.klein)
+- **Warnton:** selbst synthetisiert (numpy), keine fremde Aufnahme.
 - **Weitere SFX:** aus früheren Folgen (Freesound CC0) und HyperFrames-SFX (Pixabay-Lizenz).
 - **Schriften:** League Gothic, Oswald (OFL).
 - **Render:** HyperFrames.
