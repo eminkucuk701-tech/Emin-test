@@ -12,59 +12,81 @@ import mixbed as MB  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 COVER = "--cover" in sys.argv
 F = lambda v: f"{v:.3f}"
-DUR = 52.5
-COVER_T = 44.4
-CAMP = dict(e=[-13.22, 13.4, -15.46], t=[1.48, 2.9, 4.24], fov=27)
+DUR = 53.5
+COVER_T = 47.0
+WHITE = "rgba(255,255,255,A)"; GOLD = "rgba(255,225,150,A)"
+def S(x, y, z): return {"sum": 1, "o": [x, y, z]}
+def F2(x, y, z, i=2): return {"f": i, "o": [x, y, z]}
+W0 = ([-13.22, 13.4, -15.46], [1.48, 2.9, 4.24])
 
-# ---------------------------------------------------------------- story schedule
-EV = dict(hookEnd=2.1, rw0=1.0, labels=2.4, walkFade=49.6, hideL1=999,
-          rings=[4.0, 12.0, 17.4, 23.3, 27.3, 30.6, 33.45, 36.05, 39.0],
-          lightning=[23.4, 25.7],
-          door=[[0, 0], [46.4, 0], [46.9, 1], [DUR, 1]],
-          drops=[[19.95, 1, 0.48, 0.06], [46.0, 2, 2.12, 0.04]],
-          burnout=20.05, injured=[20.1, 27.5], shock=[0.02, 42.7],
-          rays=[[0, 0.8], [0.9, 0.8], [1.3, 0], [42.6, 0], [42.75, 1], [45.9, 1], [46.3, 0]],
-          others=[[0, 1], [39.0, 1], [40.2, 0], [46.6, 0], [47.6, 1], [DUR, 1]])
-DAYS = [[0, 365, 365, 0], [1.0, 365, 1, 1.05], [11.6, 1, 2, 0], [17.0, 2, 3, 0], [23.0, 3, 4, 0], [27.0, 4, 9, 0.45],
-        [30.4, 9, 48, 0.5], [33.4, 48, 120, 0.5], [36.0, 120, 280, 0.5], [38.6, 280, 365, 0.6]]
-SKY = [[0, "dawn"], [1.0, "night"], [1.18, "day"], [1.36, "rain"], [1.54, "snow"], [1.72, "day"], [1.9, "night"],
-       [3.4, "day"], [11.5, "night"], [11.8, "rain"], [17.0, "snow"], [23.0, "storm"], [27.0, "rain"], [30.4, "night"], [33.4, "day"], [36.0, "snow"], [38.6, "dawn"]]
+# ---------------------------------------------------------------- story schedule (gym days 1-4, then the hill behind the golden door)
+WORLDS = [[0, "hill"], [2.15, "gym"], [25.7, "hill"]]
+EV = dict(hookEnd=2.85, rw0=0.9, labelsOff=48.8, flagsOff=42.6, namePop=[3.0, 3.45, 3.9], walkFade=999,
+          rings=[5.0, 11.9, 16.1, 21.9], lightning=[],
+          door=[[0, 1], [2.15, 1], [2.6, 0], [21.8, 0], [22.4, 1], [DUR, 1]],
+          drops=[[18.75, 1, 0.48, 0.06]], burnout=19.0, injured=[19.05, 25.6], burned=[30.6, 34.4], shock=[], rays=[[0, 0]],
+          others=[[0, 1], [31.0, 1], [32.0, 0], [DUR, 0]],
+          goldBurst=[[0, 1], [0.9, 1], [1.4, 0.3], [45.1, 0.3], [45.45, 1.6], [46.8, 1.0], [DUR, 1.0]], goldBooms=[0.02, 45.4])
+DAYS = [[0, 365, 365, 0], [0.9, 365, 1, 1.8], [11.6, 1, 2, 0], [15.8, 2, 3, 0], [21.6, 3, 4, 0], [25.9, 4, 9, 0.4],
+        [31.5, 9, 48, 0.45], [34.5, 48, 120, 0.45], [37.5, 120, 280, 0.45], [40.5, 280, 365, 0.6]]
+SKY = [[0, "dawn"], [0.9, "dawn"], [2.15, "night"], [4.4, "day"], [11.6, "night"], [11.85, "rain"], [15.8, "snow"], [21.6, "night"],
+       [25.7, "dusk"], [28.0, "day"], [31.5, "night"], [34.5, "rain"], [37.5, "snow"], [40.5, "dawn"]]
+SEAT = [-3.4 + 0.6 * 0.62, 2.4 - 0.8 * 0.62]
 FIG = [
-    [[0, 1.0, "sleep"], [1.0, 2.1, "move", {"from": "sleep", "to": "sit"}], [2.1, 4.6, "sit"], [4.6, 5.2, "up"], [5.2, 7.4, "lift", {"n": 2}],
-     [7.4, 8.0, "down", {"to": "phone"}], [8.0, 12.2, "sit", {"phone": True}], [12.2, 12.8, "move", {"from": "phone", "to": "sleep"}], [12.8, 17.6, "sleep"],
-     [17.6, 18.1, "move", {"from": "sleep", "to": "sit"}], [18.1, 18.6, "up"], [18.6, 20.0, "selfie", {"flash": 19.3}], [20.0, 20.6, "down", {"to": "phone"}],
-     [20.6, 23.5, "sit", {"phone": True}], [23.5, 24.0, "move", {"from": "phone", "to": "sleep"}], [24.0, DUR, "sleep"]],
-    [[0, 1.0, "sad"], [1.0, 2.1, "move", {"from": "sad", "to": "sit"}], [2.1, 4.3, "sit"], [4.3, 4.6, "up"], [4.6, 8.5, "lift", {"n": 7, "frantic": True, "sweat": 0.6}],
-     [8.5, 9.1, "stand"], [9.1, 10.9, "lift", {"n": 3, "frantic": True, "sweat": 0.7}], [10.9, 11.3, "down"], [11.3, 12.1, "sit"], [12.1, 12.4, "up"], [12.4, 12.9, "stand"],
-     [12.9, 16.0, "lift", {"n": 6, "frantic": True, "shake": 0.5, "sweat": 0.9}], [16.0, 16.5, "down"], [16.5, 17.6, "sit"], [17.6, 17.9, "up"], [17.9, 18.6, "stand"],
-     [18.6, 20.6, "fail", {"drop": 19.95}], [20.6, 27.7, "hurt"], [27.7, 28.3, "move", {"from": "hurt", "to": "stand"}], [28.3, 28.9, "stand"],
-     [28.9, 29.5, "down", {"to": "sad"}], [29.5, DUR, "sad"]],
-    [[0, 1.0, "over"], [1.0, 2.1, "rewind"], [2.1, 4.9, "sit"], [4.9, 5.6, "up"], [5.6, 10.6, "lift", {"n": 3, "shake": 1.0, "sweat": 0.8}], [10.6, 11.2, "down"],
-     [11.2, 12.3, "sit"], [12.3, 12.9, "up"], [12.9, 13.0, "stand"], [13.0, 16.3, "lift", {"n": 2, "shake": 0.7, "sweat": 0.6}], [16.3, 16.9, "down"], [16.9, 17.8, "sit"],
-     [17.8, 18.4, "up"], [18.4, 18.5, "stand"], [18.5, 22.4, "lift", {"n": 3, "shake": 0.5, "sweat": 0.5}], [22.4, 23.0, "down"], [23.0, 23.6, "sit"], [23.6, 24.1, "up"],
-     [24.1, 24.2, "stand"], [24.2, 26.5, "lift", {"n": 2, "shake": 0.4, "sweat": 0.4}], [26.5, 28.0, "stand"], [28.0, 30.2, "lift", {"n": 2, "shake": 0.3, "sweat": 0.3}],
-     [30.2, 31.1, "stand"], [31.1, 33.1, "lift", {"n": 2, "shake": 0.3, "sweat": 0.3}], [33.1, 33.6, "stand"], [33.6, 35.8, "lift", {"n": 2, "shake": 0.3, "sweat": 0.3}],
-     [35.8, 36.2, "stand"], [36.2, 38.4, "lift", {"n": 2, "shake": 0.4, "sweat": 0.4}], [38.4, 40.6, "stand"], [40.6, 42.7, "clean"], [42.7, 46.0, "over", {"shake": 0.2}],
-     [46.0, 46.8, "drop"], [46.8, DUR, "walk", {"dist": 4.4, "speed": 1.2}]],
+    [[0, 2.15, "hspot", {"rock": True, "seat": True, "pose": "phone", "head": [0.6, -0.8]}], [2.15, 2.8, "move", {"from": "sleep", "to": "sit"}],
+     [2.8, 5.5, "sit"], [5.5, 6.0, "up"], [6.0, 7.9, "lift", {"n": 2}], [7.9, 8.4, "down", {"to": "phone"}], [8.4, 12.1, "sit", {"phone": True}],
+     [12.1, 12.7, "move", {"from": "phone", "to": "sleep"}], [12.7, 16.3, "sleep"], [16.3, 16.8, "move", {"from": "sleep", "to": "sit"}], [16.8, 17.3, "up"],
+     [17.3, 18.6, "selfie", {"flash": 18.0}], [18.6, 19.1, "down", {"to": "phone"}], [19.1, 22.0, "sit", {"phone": True}], [22.0, 22.5, "move", {"from": "phone", "to": "sleep"}], [22.5, 25.7, "sleep"],
+     [25.7, 27.4, "hspot", {"at": [-1.3, 1.2], "pose": "stand", "head": [0.2, 1]}], [27.4, 28.9, "hgo", {"from": [-1.3, 1.2], "to": SEAT}],
+     [28.9, 29.4, "hspot", {"rock": True, "seat": True, "from": "stand", "pose": "phone", "head": [0.6, -0.8]}], [29.4, DUR, "hspot", {"rock": True, "seat": True, "pose": "phone", "head": [0.6, -0.8]}]],
+    [[0, 2.15, "hspot", {"s": 0.06, "side": 0.9, "pose": "hurt", "head": [0, -1]}], [2.15, 2.8, "move", {"from": "hurt", "to": "sit"}],
+     [2.8, 5.2, "sit"], [5.2, 5.5, "up"], [5.5, 8.6, "lift", {"n": 6, "frantic": True, "sweat": 0.6}], [8.6, 9.1, "stand"], [9.1, 10.8, "lift", {"n": 3, "frantic": True, "sweat": 0.7}],
+     [10.8, 11.2, "down"], [11.2, 12.0, "sit"], [12.0, 12.3, "up"], [12.3, 12.8, "stand"], [12.8, 15.3, "lift", {"n": 5, "frantic": True, "shake": 0.5, "sweat": 0.9}],
+     [15.3, 15.7, "down"], [15.7, 16.3, "sit"], [16.3, 16.6, "up"], [16.6, 17.4, "stand"], [17.4, 19.4, "fail", {"drop": 18.75}], [19.4, 25.7, "hurt"],
+     [25.7, 27.6, "hspot", {"s": 0.03, "side": 0.9, "pose": "stand", "head": [0, 1]}], [27.6, 29.4, "hwalk", {"s0": 0.03, "s1": 0.36, "run": True, "side": 0.9}],
+     [29.4, 30.5, "htumble", {"s0": 0.36, "s1": 0.06, "side": 0.9}], [30.5, DUR, "hspot", {"s": 0.06, "side": 0.9, "pose": "hurt", "head": [0, -1]}]],
+    [[0, 2.15, "sover"], [2.15, 2.8, "rewind"], [2.8, 5.6, "sit"], [5.6, 6.2, "up"], [6.2, 10.9, "lift", {"n": 3, "shake": 1.0, "sweat": 0.8}], [10.9, 11.4, "down"],
+     [11.4, 12.2, "sit"], [12.2, 12.8, "up"], [12.8, 12.9, "stand"], [12.9, 15.4, "lift", {"n": 2, "shake": 0.7, "sweat": 0.6}], [15.4, 15.9, "down"], [15.9, 16.5, "sit"],
+     [16.5, 17.1, "up"], [17.1, 17.2, "stand"], [17.2, 21.0, "lift", {"n": 3, "shake": 0.5, "sweat": 0.5}], [21.0, 22.3, "stand"], [22.3, 25.7, "walk", {"speed": 1.4}],
+     [25.7, 28.0, "hspot", {"s": 0.02, "side": -0.3, "pose": "stand", "head": [0, 1]}], [28.0, 31.5, "hwalk", {"s0": 0.02, "s1": 0.13, "side": -0.3}],
+     [31.5, 34.5, "hwalk", {"s0": 0.2, "s1": 0.31}], [34.5, 37.5, "hwalk", {"s0": 0.41, "s1": 0.51}], [37.5, 40.5, "hwalk", {"s0": 0.67, "s1": 0.79}],
+     [40.5, 42.8, "hwalk", {"s0": 0.9, "s1": 1.0}], [42.8, 43.6, "sstand"], [43.6, 45.4, "sclean"], [45.4, DUR, "sover", {"shake": 0.15}]],
 ]
 KG = [[[0, 60]],
-      [[0, 140], [1.45, 60], [8.6, 70], [8.85, 80], [12.5, 90], [12.7, 100], [18.0, 120], [18.2, 130], [18.4, 140]],
-      [[0, 180], [1.15, 150], [1.35, 120], [1.55, 100], [1.75, 80], [1.9, 60], [12.9, 62.5], [18.4, 65], [24.0, 67.5], [27.6, 80], [30.8, 100], [33.5, 120],
-       [36.1, 150], [39.4, 160], [39.7, 170], [40.0, 180]]]
-FADE = [[[0, 0.35], [1.2, 0.35], [2.0, 1], [27, 1], [28, 0.8], [30.4, 0.8], [31, 0.55], [36, 0.5], [37, 0.35], [DUR, 0.35]],
-        [[0, 0.35], [1.2, 0.35], [2.0, 1], [27, 1], [29.5, 0.75], [31, 0.5], [36, 0.45], [37, 0.33], [DUR, 0.33]],
-        [[0, 1], [DUR, 1]]]
-BULK = [[[0, 1]], [[0, 1]], [[0, 1.5], [1.1, 1.5], [2.0, 1.0], [27, 1.0], [28, 1.05], [31, 1.15], [33.6, 1.25], [36.2, 1.38], [38.6, 1.5], [DUR, 1.5]]]
-GLOW = [[[0, 0]], [[0, 0], [1.6, 0], [2.1, 0.7], [19.9, 0.9], [20.1, 0], [DUR, 0]], [[0, 1.0], [2.0, 0.55], [42.6, 0.7], [42.75, 1.0], [DUR, 1.0]]]
-LIGHTS = [[[0, 0], [2.1, 0.6], [8.0, 0.6], [9.0, 0.25], [24, 0.25], [25, 0.05], [DUR, 0.05]],
-          [[0, 0], [2.1, 0.6], [20, 0.6], [21, 0.15], [DUR, 0.05]],
-          [[0, 1], [2, 0.6], [38.6, 0.7], [42.7, 1], [DUR, 1]]]
-ZK = [[0, 1.75, 2], [0.9, 1.65, 2], [1.95, 1.0, -1], [18.6, 1.0, -1], [19.2, 1.32, 1], [21.6, 1.32, 1], [22.3, 1.0, -1], [39.0, 1.0, -1], [41.6, 1.5, 2], [45.8, 1.5, 2], [47.2, 1.0, -1], [DUR, 1.0, -1]]
-PUNCH = [[0.02, 0.12], [20.11, 0.1], [39.4, 0.04], [39.7, 0.05], [40.0, 0.06], [42.7, 0.14], [46.36, 0.1], [48.4, 0.06]]
-SHAKES = [[0.0, 0.6, 20], [20.11, 0.5, 16], [42.7, 0.7, 22], [46.36, 0.5, 18], [23.4, 0.3, 5], [25.7, 0.3, 5]]
-WHITE = "rgba(255,255,255,A)"
-FLASHES = [[0.0, 0.7, WHITE], [20.11, 0.4, "rgba(255,30,40,A)"], [42.7, 0.8, WHITE], [46.36, 0.3, WHITE], [23.4, 0.25, WHITE], [25.7, 0.25, WHITE]]
-TEXTS = [[2.25, "THE BAR WAITED FOR ALL THREE.", "l1"], [43.6, "ONE PICKED IT UP EVERY DAY.", "l2"], [48.4, "PICK IT UP.", "l3"]]
+      [[0, 140], [2.4, 60], [8.7, 70], [8.9, 80], [12.4, 90], [12.6, 100], [16.7, 120], [16.9, 130], [17.1, 140]],
+      [[0, 180], [2.2, 150], [2.35, 120], [2.5, 100], [2.6, 80], [2.7, 60], [12.8, 62.5], [17.1, 65], [40.0, 60], [42.9, 100], [43.15, 140], [43.4, 180]]]
+FADE = [[[0, 0.35], [2.0, 0.35], [2.6, 1], [25.7, 1], [29, 0.9], [31.5, 0.6], [37, 0.4], [DUR, 0.35]],
+        [[0, 0.35], [2.0, 0.35], [2.6, 1], [25.7, 1], [30.6, 1], [33, 0.6], [37, 0.4], [DUR, 0.35]], [[0, 1], [DUR, 1]]]
+BULK = [[[0, 1]], [[0, 1]], [[0, 1.5], [2.15, 1.5], [2.7, 1.0], [25.7, 1.0], [28, 1.05], [31.5, 1.15], [34.5, 1.25], [37.5, 1.38], [40.5, 1.5], [DUR, 1.5]]]
+GLOW = [[[0, 0]], [[0, 0], [2.2, 0], [2.8, 0.7], [18.7, 0.9], [18.95, 0], [27.5, 0], [27.7, 0.8], [29.4, 0.8], [29.6, 0], [DUR, 0]],
+        [[0, 1.0], [2.6, 0.55], [40.5, 0.7], [45.4, 1.0], [DUR, 1.0]]]
+LIGHTS = [[[0, 0], [2.8, 0.6], [8.4, 0.6], [9.4, 0.25], [22, 0.25], [23, 0.05], [DUR, 0.05]],
+          [[0, 0], [2.8, 0.6], [19, 0.6], [20, 0.15], [DUR, 0.15]], [[0, 1], [2.6, 0.6], [DUR, 0.7]]]
+OB = [-3.9, 4.6, -1.9]; DL = [-3.6, 1.2, -3.9]; WIDE = ([-12.0, 12.4, -14.3], [1.48, 2.8, 4.2])
+CAMK = [
+    [0.0, S(2.2, 0.5, 4.3), S(0, 1.55, 0), 46, "lin"], [0.9, S(-2.2, 0.8, 4.0), S(0, 1.6, 0), 44, "in"],
+    [1.45, [-9, 24, 50], [0, 7, 16], 50, "lin"], [1.95, [1.6, 2.4, 6.5], [0, 1.4, -0.6], 46, "out"], [2.15, [1.6, 2.4, 6.5], [0, 1.4, -0.6], 46, "out"],
+    [2.15, [-2.0, 1.8, -0.6], [-2.6, 1.3, 2.2], 44, "out"], [2.85, W0[0], W0[1], 27], [4.4, [-11.6, 11.9, -13.6], [1.45, 2.7, 4.2], 27],
+    [6.4, [-11.0, 11.2, -14.0], [1.4, 2.6, 4.2], 27], [7.1, OB, [1.0, 2.2, 3.75], 34], [8.3, [-3.5, 4.3, -1.5], [1.0, 2.1, 3.75], 34],
+    [9.0, DL, [0.35, 1.0, 0.2], 38], [10.6, [-3.2, 1.0, -3.5], [0.35, 1.05, 0.2], 38], [11.6, WIDE[0], WIDE[1], 27],
+    [15.6, [8.0, 10.5, -15.0], [0.8, 2.4, 4.0], 28], [16.6, [-9.0, 9.0, -11.0], [1.0, 2.2, 3.8], 30], [17.5, [-9.0, 9.0, -11.0], [1.0, 2.2, 3.8], 30, "out"],
+    [17.9, [-2.6, 3.4, -0.6], [1.0, 2.0, 3.75], 38, "lin"], [19.6, [-2.0, 3.0, 0.4], [1.0, 1.7, 3.75], 40], [20.4, [-2.0, 3.0, 0.4], [1.0, 1.7, 3.75], 40],
+    [21.4, WIDE[0], WIDE[1], 27], [22.4, [-11.0, 11.0, -13.0], [0.5, 2.2, 3.0], 28], [23.4, [1.4, 2.6, -4.4], [-2.6, 1.2, 2.2], 42, "in"],
+    [25.65, [-2.3, 1.6, 0.9], [-2.6, 1.3, 3.0], 50],
+    [25.7, [1.6, 2.2, -0.4], [0, 4.6, 16], 54], [26.8, [1.2, 3.2, 0.4], [0, 5.5, 16], 50], [28.2, [-24, 18, -26], [0, 7, 18], 46],
+    [28.9, F2(-5, 3, -3, 1), F2(0, 0.8, 0, 1), 40, "lin"], [30.6, F2(-5, 3.2, -2.4, 1), F2(0, 0.6, 0, 1), 40], [31.45, F2(-4.5, 2.2, -3.5), F2(0, 1.2, 1), 42],
+    [31.5, F2(-1.6, 0.3, 3.0), F2(0, 1.7, 0), 52, "lin"], [34.5, F2(-2.2, 0.6, 2.4), F2(0, 1.6, 0), 52],
+    [34.5, F2(3, 13, -7), F2(0, 0, 2), 50, "lin"], [37.5, F2(2, 16, -9), F2(0, 0, 2), 50],
+    [37.5, F2(-4.4, 1.5, 1.0), F2(0, 1.2, 0.3), 42, "lin"], [40.5, F2(-4.0, 1.3, 1.8), F2(0, 1.2, 0.5), 42],
+    [40.5, F2(0.9, 1.8, -5.4), F2(0, 2.6, 6), 52, "lin"], [42.8, F2(0.6, 1.5, -4.6), F2(0, 2.6, 6), 52],
+    [42.8, S(2.8, 0.8, 4.6), S(0, 1.35, 0), 44, "lin"], [45.4, S(2.2, 0.5, 4.0), S(0, 1.6, 0), 46, "lin"], [46.5, S(-0.6, 0.6, 4.4), S(0, 1.6, 0), 46, "lin"],
+    [47.6, S(-3.3, 0.9, 3.3), S(0, 1.6, 0), 46], [50.0, S(-6, 6.5, 11), S(0, 1.0, 0), 40], [DUR, S(-6.6, 7.2, 12), S(0, 1.0, 0), 40]]
+ROLL = [[0, -4], [0.9, 3], [1.45, -8], [2.1, 0], [17.8, 0], [17.95, -6], [20.3, -6], [21.0, 0], [45.4, 0], [46.0, 3], [48, 0], [DUR, 0]]
+PUNCH = [[0.02, 0.14], [3.0, 0.06], [3.45, 0.06], [3.9, 0.06], [18.98, 0.1], [25.7, 0.08], [31.5, 0.05], [34.5, 0.05], [37.5, 0.05], [40.5, 0.06],
+         [42.9, 0.04], [43.15, 0.05], [43.4, 0.06], [45.4, 0.16], [49.5, 0.06]]
+SHAKES = [[0.0, 0.6, 20], [18.98, 0.5, 16], [30.5, 0.3, 8], [45.4, 0.8, 24]]
+FLASHES = [[0.0, 0.8, GOLD], [2.15, 0.9, "rgba(255,240,210,A)"], [18.98, 0.4, "rgba(255,30,40,A)"], [25.6, 1.0, GOLD], [45.4, 0.9, GOLD], [49.5, 0.3, GOLD]]
+TEXTS = [[3.0, "THE BAR WAITED FOR ALL THREE.", "l1", 25.4], [26.2, "THE TOP WAITED FOR ALL THREE.", "l1", None], [46.2, "ONE PICKED IT UP EVERY DAY.", "l2", None], [49.5, "PICK IT UP.", "l3", None]]
 
 # ---------------------------------------------------------------- audio
 SR = MB.SR
@@ -124,99 +146,173 @@ STG = [0.6, 0.8, 1.0]   # back stations sound a bit further away
 def rep_times(seg):
     t0, t1, kind, o = (seg + [{}])[:4]; d = t1 - t0; a = min(0.35, d * 0.15); z = a; n = o.get("n", 1); mid_ = d - a - z
     return [(t0 + a + (k + 0.42) * mid_ / n, t0 + a + (k + 0.9) * mid_ / n) for k in range(n)], t0 + a
+def land_of(td, v0): return td + math.sqrt(max(0, 2 * (v0 - 0.225) / 9.8))
+def shimmer(dur=1.6, base=1760):
+    t = T(int(dur * SR)); s = np.zeros_like(t)
+    for k, r in enumerate([1, 1.5, 2, 2.5, 3, 4]):
+        st = k * 0.05; tt = np.clip(t - st, 0, None); s += np.sin(2 * np.pi * base * r * tt) * np.exp(-tt * 3.5) * (t >= st) * (0.5 / (1 + k * 0.3))
+    return s
+def step(g=1.0):
+    t = T(int(0.12 * SR)); return (bp(RNG.standard_normal(len(t)), 250, 1800) * np.exp(-t * 45) * 0.7 + np.sin(2 * np.pi * 110 * t) * np.exp(-t * 40) * 0.3) * g
 def plan_sfx():
-    # hook
-    syn(lambda: boom(1.0), 0.0, 0.9); sfx("impact-bass-2", 0.0, 0.7); sfx("glitch", 0.0, 0.25); syn(lambda: clank(260, 1.0, 1.2), 0.0, 0.5)
-    sfx("rewind", 1.0, 0.55, 1.15, 0.1)
-    for tt, g in tickroll(1.0, 2.05, 26, 0.22): syn(lambda: tick(1.0), tt, g)
-    sfx("whoosh", 1.95, 0.35)
-    sfx("clocktick", 2.1, 0.25, 1.4, 0.3)
-    for k in range(len(TEXTS[0][1])):
-        if TEXTS[0][1][k] != " ": syn(lambda: tick(1.0), TEXTS[0][0] + k * 0.035, 0.07)
-    for r in EV["rings"]: syn(lambda: beeps(1.0), r, 0.28)
-    # reps: bar off the floor + plates rattle at the top + floor contact
+    # hook: gold stinger on frame 1, rewind flight down the hill, through the door into the dark gym
+    syn(lambda: boom(1.0, 2.5), 0.0, 0.9); sfx("impact-bass-2", 0.0, 0.7); syn(lambda: shimmer(1.8), 0.02, 0.35); sfx("sparkle", 0.05, 0.4)
+    sfx("rewind", 0.9, 0.5, 1.25, 0.1); sfx("whoosh-cinematic", 1.15, 0.35, 1.0, 0.3); sfx("whoosh", 1.85, 0.4); sfx("whoosh2", 2.08, 0.4); sfx("glitch", 2.15, 0.3)
+    syn(lambda: boom(0.7, 1.4), 2.15, 0.5)
+    for tt, g in tickroll(0.9, 2.7, 30, 0.2): syn(lambda: tick(1.0), tt, g)
+    for tp in EV["namePop"]: sfx("whoosh2", tp - 0.08, 0.3); sfx("impact-bass-1", tp, 0.32)
+    for t0, txt, kind, _ in TEXTS:
+        if kind == "l1":
+            for k in range(len(txt)):
+                if txt[k] != " ": syn(lambda: tick(1.0), t0 + k * 0.032, 0.06)
+    for r in EV["rings"]: syn(lambda: beeps(1.0), r, 0.26)
+    # gym reps + plates
     for i, segs in enumerate(FIG):
         for seg in segs:
             if seg[2] == "lift":
                 reps, ts = rep_times(seg); syn(lambda: thunk(0.6), ts, 0.25 * STG[i])
-                for top, bot in reps: syn(lambda: clank(330 + 20 * i, 0.5, 0.5), top, 0.2 * STG[i]); syn(lambda: thunk(1.0), bot, 0.45 * STG[i]); syn(lambda: clank(250, 0.6, 0.6), bot, 0.18 * STG[i])
-            if seg[2] == "lift" and seg[3].get("frantic"):
-                sfx("panting", seg[1] + 0.05, 0.22 * STG[i], 1.25, 0.3)
-    # plates loaded
+                for top, bot in reps: syn(lambda: clank(330 + 20 * i, 0.5, 0.5), top, 0.2 * STG[i]); syn(lambda: thunk(1.0), bot, 0.42 * STG[i]); syn(lambda: clank(250, 0.6, 0.6), bot, 0.16 * STG[i])
+                if seg[3].get("frantic"): sfx("panting", seg[1] + 0.05, 0.2 * STG[i], 1.25, 0.3)
     for i, K in enumerate(KG):
-        for k, (tc, kg) in enumerate(K[1:], 1):
-            if tc < 2.1: continue
-            big = tc > 39
-            syn(lambda b=big: clank(220 if b else 300, 1.0, 1.1 if b else 0.8), tc, (0.55 if big else 0.3) * STG[i]); syn(lambda: thunk(0.6), tc, 0.25 * STG[i])
-            if big: sfx("impact-bass-1", tc, 0.25 + 0.08 * (tc - 39.4))
-    # Talent
-    sfx("notif", 8.05, 0.25); sfx("snore", 13.2, 0.12, 3.6, 0.6); sfx("shutter", 19.3, 0.4); sfx("notif", 20.7, 0.2); sfx("snore", 24.6, 0.1, 3.6, 0.6); sfx("snore", 31.5, 0.07, 3.6, 0.6)
-    # Obsession fails
-    sfx("heartfast", 18.7, 0.3, 1.3, 0.3); land = 19.95 + math.sqrt(2 * (0.48 - 0.225) / 9.8)
-    sfx("smash", land, 0.5); syn(lambda: boom(0.8, 1.6), land, 0.6); syn(lambda: clank(200, 1.0, 1.2), land, 0.55); sfx("impact-bass-1", land, 0.5); sfx("heartbeat", land + 0.3, 0.35, 3.3, 0.6)
-    # weather
-    sfx("rainbed", 11.8, 0.16, 5.2, 0.6); sfx("wind", 17.0, 0.14, 6.0, 0.8); sfx("rain", 23.0, 0.18, 4.0, 0.5); sfx("thunder", 23.4, 0.45); sfx("thunder2", 25.7, 0.4, 1.3, 0.6)
-    sfx("rainbed", 27.0, 0.16, 3.4, 0.5); sfx("wind", 36.0, 0.12, 2.6, 0.6)
-    # day counter
-    for t0, a, b, d in DAYS[2:]:
-        sfx("whoosh2", t0 - 0.05, 0.22)
-        if d > 0:
-            for tt, g in tickroll(t0, t0 + d, min(18, b - a), 0.2): syn(lambda: tick(1.0), tt, g)
-        else: syn(lambda: tick(1.0), t0, 0.35)
-    # finale
-    sfx("riser", 40.4, 0.3, 2.35, 0.05); sfx("whoosh", 41.25, 0.3); syn(lambda: clank(240, 1.0, 1.0), 41.85, 0.5); syn(lambda: thunk(1.0), 41.85, 0.4); sfx("whoosh2", 42.4, 0.35)
-    syn(lambda: boom(1.0, 3.0), 42.7, 1.0); sfx("impact-bass-2", 42.7, 0.75); sfx("riserhit", 42.65, 0.3, 1.2, 0.3)
-    land2 = 46.0 + math.sqrt(2 * (2.12 - 0.225) / 9.8)
-    syn(lambda: boom(1.0, 2.0), land2, 0.8); sfx("smash", land2, 0.45); syn(lambda: clank(180, 1.0, 1.4), land2, 0.6); sfx("impact-bass-1", land2, 0.5)
-    sfx("whoosh-cinematic", 46.3, 0.25, 2.5, 0.8)
-    for k in range(9): syn(lambda: thunk(0.35), 46.85 + k * math.pi / 7.2, 0.25)
-    syn(lambda: boom(0.9, 2.5), 48.4, 0.7); sfx("impact-bass-2", 48.4, 0.5)
-    return land, land2
+        for tc, kg in K[1:]:
+            if tc < 3 or 39 < tc < 42.5: continue
+            gold = tc > 42.5
+            syn(lambda g=gold: clank(200 if g else 300, 1.0, 1.2 if g else 0.8), tc, (0.6 if gold else 0.28) * STG[i]); syn(lambda: thunk(0.6), tc, 0.25 * STG[i])
+            if gold: syn(lambda: shimmer(1.0, 1320 + 220 * (tc - 42.9) * 4), tc, 0.22); sfx("impact-bass-1", tc, 0.22 + 0.1 * (tc - 42.9) * 4)
+    # Talent / Obsession in the gym
+    sfx("notif", 8.45, 0.25); sfx("snore", 13.0, 0.12, 3.2, 0.6); sfx("shutter", 18.0, 0.4); sfx("notif", 19.2, 0.2)
+    land = land_of(18.75, 0.48); sfx("heartfast", 17.5, 0.3, 1.3, 0.3); sfx("smash", land, 0.5); syn(lambda: boom(0.8, 1.6), land, 0.6); syn(lambda: clank(200, 1.0, 1.2), land, 0.55); sfx("impact-bass-1", land, 0.5); sfx("heartbeat", land + 0.3, 0.32, 3.0, 0.6)
+    sfx("rainbed", 11.85, 0.14, 3.9, 0.6); sfx("wind", 15.8, 0.12, 5.6, 0.8)
+    # golden door + walk through it
+    sfx("revswell", 19.0, 0.25); syn(lambda: shimmer(2.2, 1320), 21.9, 0.3); sfx("sparkle", 22.1, 0.3)
+    for k in range(8): syn(lambda: step(1.0), 22.4 + k * math.pi / 7.2, 0.3)
+    sfx("whoosh-cinematic", 25.1, 0.4, 1.2, 0.4); sfx("impact-bass-2", 25.62, 0.55); syn(lambda: boom(0.9, 2.0), 25.62, 0.6); syn(lambda: shimmer(2.0, 1760), 25.65, 0.3)
+    # hill
+    for t0 in (25.7, 33.5, 41.3): sfx("wind", t0, 0.1, 7.8, 1.0)
+    for seg in FIG[2]:
+        if seg[2] == "hwalk":
+            k = 0
+            while seg[0] + k * math.pi / 7.2 < seg[1] - 0.1: syn(lambda: step(1.0), seg[0] + 0.1 + k * math.pi / 7.2, 0.25); k += 1
+    k = 0
+    while 27.6 + k * math.pi / 11 < 29.4: syn(lambda: step(1.0), 27.6 + k * math.pi / 11, 0.25); k += 1
+    for k in range(7): syn(lambda: thunk(0.8), 29.45 + k * 0.15, 0.3)
+    sfx("smash", 30.45, 0.35); syn(lambda: boom(0.6, 1.2), 30.45, 0.4); sfx("stamp", 30.6, 0.45); sfx("heartbeat", 30.8, 0.25, 2.6, 0.6)
+    for t0, a, b, d in DAYS[5:]:
+        sfx("whoosh2", t0 - 0.06, 0.3); syn(lambda: boom(0.5, 1.0), t0, 0.18)
+        for tt, g in tickroll(t0, t0 + d, min(16, b - a), 0.18): syn(lambda: tick(1.0), tt, g)
+    sfx("rain", 34.5, 0.2, 3.0, 0.4); sfx("wind", 37.5, 0.2, 3.0, 0.5)
+    # summit
+    sfx("whoosh", 44.4, 0.3); syn(lambda: clank(240, 1.0, 1.0), 44.6, 0.45); sfx("whoosh2", 45.05, 0.35)
+    syn(lambda: boom(1.0, 3.0), 45.4, 1.0); sfx("impact-bass-2", 45.4, 0.75); sfx("riserhit", 45.35, 0.3, 1.2, 0.3); syn(lambda: shimmer(2.5, 1760), 45.42, 0.45); sfx("sparkle", 45.45, 0.5); sfx("cheer", 45.6, 0.3, 2.9, 1.0)
+    syn(lambda: boom(0.9, 2.5), 49.5, 0.7); sfx("impact-bass-2", 49.5, 0.5); syn(lambda: shimmer(2.5, 1320), 49.52, 0.3)
+    return land, 45.4
 
+BEAT = 60 / 124
+CH = [[62, 66, 69, 74], [61, 64, 69, 73], [59, 62, 66, 71], [59, 62, 67, 71]]   # D A Bm G
+BASS = [38, 33, 35, 31]
+LEAD = [[78, 81, 86, 81, 78, 81, 76, 78], [76, 81, 85, 81, 76, 81, 74, 76], [74, 78, 83, 78, 74, 78, 73, 74], [74, 79, 83, 79, 74, 79, 81, 83]]
+def saw(f, n, ph=0.0): t = T(n); return 2 * ((f * t + ph) % 1.0) - 1
+def supersaw(notes, dur, fc=4200, att=0.02, rel=0.25):
+    n = int(dur * SR); s = np.zeros(n)
+    for m in notes:
+        for k, d in enumerate([-0.18, -0.08, 0, 0.08, 0.18]): s += saw(mid(m + d * 0.1), n, k * 0.137) * (0.6 if d else 1.0)
+    s = hp(lp(s / (len(notes) * 4.2), fc, 2), 160); t = T(n); env = np.minimum(1, t / att) * np.clip((dur - t) / rel, 0, 1); return s * env
+def lead_pluck(f, dur=0.45):
+    n = int(dur * SR); t = T(n); s = np.zeros(n)
+    for h in range(1, 9): s += np.sin(2 * np.pi * f * h * t) * np.exp(-t * (6 + h * 3.2)) / h
+    s += 0.3 * np.sin(2 * np.pi * f * 2.001 * t) * np.exp(-t * 9)
+    return s * np.minimum(1, t / 0.003)
+def bass_note(f, dur):
+    n = int(dur * SR); t = T(n); s = lp(saw(f, n), 380) * 0.6 + np.sin(2 * np.pi * f * t) * 0.7; return s * np.minimum(1, t / 0.005) * np.clip((dur - t) / 0.03, 0, 1)
+def clap(g=1.0):
+    t = T(int(0.25 * SR)); s = np.zeros_like(t)
+    for k, d in enumerate([0, 0.011, 0.022]): s += bp(RNG.standard_normal(len(t)), 900, 5000) * np.exp(-np.clip(t - d, 0, None) * (60 if k < 2 else 14)) * (t >= d)
+    return s * 0.6 * g
+def crash(dur=2.0): t = T(int(dur * SR)); return hp(RNG.standard_normal(len(t)), 4000) * np.exp(-t * 2.2) * 0.35
+def riser(dur):
+    t = T(int(dur * SR)); u = t / dur; f = 300 + 2600 * u ** 2; s = bp(RNG.standard_normal(len(t)), 500, 7000) * u ** 2 * 0.25 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.05 * u; return s
 def music(n):
-    t = T(n); m = np.zeros(n); beat = 0.6
-    chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]   # Am F C G
-    arp = [0, 1, 2, 1, 2, 1, 0, 1]
-    # night/intro drone
-    m += np.sin(2 * np.pi * mid(33) * t) * 0.05 * np.clip((t - 2.0) / 1.0, 0, 1) * np.clip((40.6 - t) / 0.5, 0, 1)
-    # piano ostinato from sunrise, pads underneath
-    start = 3.4; bar = 4 * beat
-    for b in range(int((DUR - start) / bar) + 1):
-        tb = start + b * bar; ch = chords[b % 4]
-        if 38.6 <= tb < 42.6: continue
-        if tb < 46.8 or tb > 42.6:
+    m = np.zeros(n); pads = np.zeros(n); kicks = []
+    def K(tt, g=1.0): add(m, kick(1.0), tt, 0.36 * g); kicks.append(tt)
+    def groove(t0, t1, level, full=True, four=True, lead=True, chordfc=4200):
+        bar = 4 * BEAT; nb = int(math.ceil((t1 - t0) / bar))
+        for b in range(nb):
+            tb = t0 + b * bar; ci = b % 4
+            if tb >= t1: break
+            add(pads, supersaw(CH[ci], min(bar, t1 - tb) + 0.05, chordfc), tb, 0.8 * level)
             for k in range(8):
-                tt = tb + k * beat / 2
-                if tt >= DUR - 0.6 or (38.6 <= tt < 42.7): continue
-                nn = ch[arp[k]] + (12 if k in (2, 4) else 0); g = 0.11 if tt < 27 else 0.13
-                add(m, pluck(mid(nn), 1.2, 0.8), tt, g)
-        if tb + bar < DUR: add(m, pad([mid(c - 12) for c in ch], bar + 0.4, 0.5, 0.5), tb, 0.06 if tb < 27 else 0.08)
-        add(m, np.sin(2 * np.pi * mid(ch[0] - 24) * T(int(bar * SR))) * np.minimum(1, T(int(bar * SR)) / 0.05) * 0.12, tb, 1.0 if tb > 17 else 0.6)
-    # tension at day 365: heartbeat-like low pulses while the plates go on
-    for k in range(7): add(m, kick(0.8), 38.7 + k * beat, 0.55)
-    # drums: light from day 3, full from day 9, double-time drop at the lift
-    for k in range(int(DUR / (beat / 2))):
-        tt = k * beat / 2; on_beat = k % 2 == 0; bi = (k // 2) % 4
-        if 17.0 <= tt < 27.0 and on_beat and bi in (0, 2): add(m, kick(1.0), tt, 0.32)
-        if 23.0 <= tt < 27.0 and on_beat and bi == 3: add(m, tom(90), tt, 0.25)
-        if 27.0 <= tt < 38.6:
-            if on_beat: add(m, kick(1.0), tt, 0.38)
-            if on_beat and bi in (1, 3): add(m, snare(1.0), tt, 0.26)
-            add(m, hat(1.0), tt, 0.5 if on_beat else 0.3)
-        if 42.7 <= tt < 46.0:
-            add(m, kick(1.0), tt, 0.45); add(m, hat(1.0), tt, 0.4)
-            if bi in (1, 3) and on_beat: add(m, snare(1.0), tt, 0.32)
-            if not on_beat: add(m, tom(70 if bi % 2 else 85), tt, 0.3)
-    # intro after the hook: dark pad + first piano notes under the typed line
-    add(m, pad([mid(45), mid(52), mid(57)], 1.6, 0.25, 0.6), 2.0, 0.09)
-    for k, nn in enumerate([69, 72, 76]): add(m, pluck(mid(nn), 1.4, 0.7), 2.3 + k * 0.3, 0.09)
-    # riser into day 365, epic chord at the lift and at "PICK IT UP"
-    rs = T(int(2.0 * SR)); add(m, lp(RNG.standard_normal(len(rs)), 3000) * (rs / 2.0) ** 2 * 0.12, 36.6)
-    add(m, pad([mid(45), mid(52), mid(57), mid(60), mid(64)], 3.6, 0.05, 1.2), 42.7, 0.2)
-    add(m, pad([mid(41), mid(48), mid(53), mid(57), mid(60)], 2.0, 0.3, 1.5), 46.3, 0.12)
-    add(m, pad([mid(45), mid(52), mid(57), mid(60), mid(64)], 4.0, 0.03, 2.5), 48.4, 0.18)
-    ir_t = T(int(1.8 * SR)); ir = RNG.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.45); ir = lp(ir, 5000); ir /= np.sqrt(np.sum(ir ** 2))
-    return m * 0.85 + fftconvolve(m, ir)[:n] * 0.22
+                tt = tb + k * BEAT / 2
+                if tt >= t1: break
+                if k % 2 == 1: add(m, bass_note(mid(BASS[ci]), BEAT / 2 - 0.02), tt, 0.2 * level)
+                if lead: add(m, lead_pluck(mid(LEAD[ci][k])), tt, 0.32 * level)
+                add(m, hat(1.0), tt, (0.42 if k % 2 else 0.28) * level)
+            for q in range(4):
+                tt = tb + q * BEAT
+                if tt >= t1: break
+                if four or q in (0, 2): K(tt, level)
+                if full and q in (1, 3): add(m, clap(1.0), tt, 0.42 * level)
+                if full: add(m, hp(RNG.standard_normal(int(0.18 * SR)), 6000) * np.exp(-T(int(0.18 * SR)) * 14) * 0.2, tt + BEAT / 2, level)
+    def stab(tt, ci, g=1.0, dur=0.6): add(pads, supersaw(CH[ci], dur, 5000, 0.005, 0.4), tt, 0.9 * g)
+    def piano_chords(t0, t1, level=1.0):
+        bar = 4 * BEAT; b = 0
+        while t0 + b * bar < t1:
+            tb = t0 + b * bar; ci = b % 4
+            for k in range(8):
+                tt = tb + k * BEAT / 2
+                if tt >= t1: break
+                if k % 2 == 1 or k == 0:
+                    for nn in CH[ci]: add(m, pluck(mid(nn), 0.9, 0.7), tt, 0.09 * level)
+            add(m, bass_note(mid(BASS[ci]), bar * 0.95), tb, 0.18 * level); b += 1
+    # hook stinger + rewind swell
+    stab(0.0, 0, 1.3, 1.6); add(m, crash(2.4), 0.0, 1.0); K(0.0, 1.2)
+    rc = crash(1.25)[::-1]; add(m, rc, 0.9, 0.9)
+    # intro: name pops on D, A, Bm
+    add(pads, pad([mid(50), mid(57), mid(62)], 1.6, 0.4, 0.4), 2.85, 0.5)
+    for tp, ci in zip(EV["namePop"], [0, 1, 2]): stab(tp, ci, 1.0, 0.42); K(tp, 0.9); add(m, clap(1.0), tp, 0.3)
+    add(m, riser(0.5), 3.9, 0.6)
+    # groove A (gym days): half-time, then four on the floor
+    piano_chords(4.4, 17.4, 1.0)
+    for b in range(int((17.4 - 4.4) / BEAT)):
+        tt = 4.4 + b * BEAT
+        if tt < 11.6 and b % 2 == 0: K(tt, 0.7)
+        elif tt >= 11.6: K(tt, 0.75)
+        if tt >= 8.2 and b % 2 == 1: add(m, clap(1.0), tt, 0.22)
+        add(m, hat(1.0), tt + BEAT / 2, 0.22)
+    # injury: drop out to a pad + heartbeat feel, hopeful piano comes back
+    add(pads, pad([mid(47), mid(54), mid(61), mid(64)], 4.2, 0.2, 1.0), 17.4, 0.45)
+    for k, nn in enumerate([69, 71, 74, 76, 78, 76]): add(m, pluck(mid(nn), 1.4, 0.6), 19.8 + k * BEAT, 0.08)
+    # build into the golden door: arps up, kicks, snare roll, riser, gap
+    for k in range(int((25.55 - 21.6) / (BEAT / 4))):
+        tt = 21.6 + k * BEAT / 4; ci = int((tt - 21.6) / (4 * BEAT)) % 4; nn = CH[ci][k % 4] + 12 * ((k // 4) % 2)
+        add(m, lead_pluck(mid(nn), 0.25), tt, 0.05 + 0.07 * (tt - 21.6) / 4)
+    for b in range(int((25.55 - 22.6) / BEAT)): K(22.6 + b * BEAT, 0.7)
+    tt = 24.0
+    while tt < 25.5:
+        step = BEAT / 2 if tt < 24.8 else BEAT / 4 if tt < 25.2 else BEAT / 8; add(m, snare(1.0), tt, 0.12 + 0.2 * (tt - 24.0) / 1.5); tt += step
+    add(m, riser(2.0), 23.55, 0.9)
+    # drop: the hill reveal + climb
+    groove(25.7, 40.5, 1.0); add(m, crash(2.5), 25.7, 1.0)
+    for tc in (31.5, 34.5, 37.5): add(m, crash(1.6), tc, 0.8); add(m, crash(0.6)[::-1], tc - 0.6, 0.5)
+    # breakdown + build to the summit lift
+    add(pads, pad([mid(50), mid(57), mid(62), mid(66)], 4.9, 0.3, 0.6), 40.5, 0.5)
+    for k in range(int((45.3 - 40.5) / (BEAT / 2))): add(m, pluck(mid(CH[(k // 8) % 4][k % 4] + 12), 0.8, 0.7), 40.5 + k * BEAT / 2, 0.06)
+    for b in range(int((43.6 - 40.5) / BEAT)): K(40.5 + b * BEAT, 0.5)
+    tt = 43.6
+    while tt < 45.32:
+        step = BEAT / 2 if tt < 44.4 else BEAT / 4 if tt < 44.9 else BEAT / 8; add(m, snare(1.0), tt, 0.12 + 0.22 * (tt - 43.6) / 1.7); tt += step
+    add(m, riser(1.8), 43.55, 1.0)
+    # final drop + "PICK IT UP" hit + outro
+    groove(45.4, 49.5, 1.15, lead=True, chordfc=5200); add(m, crash(2.5), 45.4, 1.1)
+    add(pads, pad([mid(50), mid(57), mid(62), mid(66), mid(69)], 4.2, 0.02, 2.6), 49.5, 0.7); stab(49.5, 0, 1.2, 2.2); add(m, crash(3.0), 49.5, 0.9); K(49.5, 1.2)
+    for k, nn in enumerate([74, 78, 81, 86, 81, 78, 74, 78]): add(m, pluck(mid(nn), 1.2, 0.7), 50.2 + k * BEAT / 2, 0.06)
+    # sidechain the pads to the kicks (pumping energy)
+    env = np.ones(n)
+    for kt in kicks:
+        i0 = int(kt * SR); L = min(int(0.32 * SR), n - i0)
+        if L > 0: env[i0:i0 + L] = np.minimum(env[i0:i0 + L], 1 - 0.65 * np.exp(-np.arange(L) / SR / 0.09))
+    m += pads * env
+    ir_t = T(int(1.6 * SR)); ir = RNG.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.35); ir = lp(ir, 6000); ir /= np.sqrt(np.sum(ir ** 2))
+    return m * 0.9 + fftconvolve(m, ir)[:n] * 0.16
 
 def mix_bed():
     land, land2 = plan_sfx()
@@ -243,8 +339,8 @@ def mix_bed():
     print("  bed peak", round(peak, 3), "land", round(land, 3), round(land2, 3))
 
 def world_file():
-    js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_engine.js", "work/_gym.js", "work/_render.js"))
-    D = dict(EV=EV, DAYS=DAYS, SKY=SKY, FIG=FIG, KG=KG, FADE=FADE, BULK=BULK, GLOW=GLOW, LIGHTS=LIGHTS, ZK=ZK, PUNCH=PUNCH, SHAKES=SHAKES, FLASHES=FLASHES, TEXTS=TEXTS, CAMP=CAMP)
+    js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_engine.js", "work/_gym.js", "work/_hill.js", "work/_render.js"))
+    D = dict(EV=EV, WORLDS=WORLDS, DAYS=DAYS, SKY=SKY, FIG=FIG, KG=KG, FADE=FADE, BULK=BULK, GLOW=GLOW, LIGHTS=LIGHTS, CAMK=CAMK, ROLL=ROLL, PUNCH=PUNCH, SHAKES=SHAKES, FLASHES=FLASHES, TEXTS=TEXTS)
     consts = "".join(f"const {k} = {json.dumps(v)};\n" for k, v in D.items()) + f"const DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\nconst COVER_T = {COVER_T};\n"
     return f"""<template>
   <style>

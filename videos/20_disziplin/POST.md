@@ -1,6 +1,25 @@
 # Folge 20 – „The bar waited for all three.“ (Talent · Obsession · Discipline)
 
-**Datei:** `out/20_disziplin_final.mp4` (1080×1920, 30 fps, ≈ 52 s, −14 LUFS) · **Cover:** `out/20_disziplin_cover.png`
+**Datei:** `out/20_disziplin_final.mp4` (1080×1920, 30 fps, ≈ 53 s, −14 LUFS) · **Cover:** `out/20_disziplin_cover.png`
+
+> **v2 – nach Feedback („viel schöner, nicht nur eine Seite, anderer Raum mit Hügel und Gold, spannender, coolerer Anfang, motivierende Musik“):**
+> - **Kamera:** bewegt sich jetzt, mit Fahrten, Nahaufnahmen (Obsession beim Pumpen, Disziplin von unten), einem Schwenk auf die andere Gym-Seite und schrägem Bild bei der Verletzung.
+> - **Neuer Raum:**
+>   - An Tag 4 öffnet sich die Gym-Tür golden, Disziplin geht hindurch.
+>   - Dahinter liegt ein großer Hügel mit Pfad und einem goldenen Gipfel mit Strahlen und Gold-Partikeln.
+>   - Talent setzt sich unten mit dem Handy auf einen Stein.
+>   - Obsession sprintet los, stürzt, rollt den Hügel hinunter: **BURNED OUT**.
+>   - Disziplin steigt Tag für Tag (48 Nacht, 120 Regen, 280 Schnee), Fahnen markieren die Etappen, sein Weg leuchtet golden.
+>   - An Tag 365 erreicht er bei Sonnenaufgang den Gipfel, die goldenen Scheiben springen auf die Stange, er stemmt **180 kg in Gold**. Dazu kommen Gold-Explosion, Konfetti, Jubel und eine Kamerafahrt um ihn herum.
+> - **Anfang:**
+>   - Bild 1 zeigt den goldenen Gipfel an Tag 365 mit Konfetti-Explosion.
+>   - Dann fliegt die Kamera im Rücklauf den Hügel hinunter, durch die Tür ins dunkle Gym, der Zähler spult auf Tag 1.
+>   - Danach poppen die drei Namen einzeln mit Schlägen auf.
+> - **Musik:**
+>   - neu, motivierend in D-Dur (D–A–Hm–G), 124 BPM
+>   - im Gym Klavier mit Beat, bei der Verletzung kurze Stille
+>   - Aufbau zur goldenen Tür, beim Hügel ein großer Drop mit Melodie
+>   - zweiter, noch größerer Drop am Gipfel
 
 ## Was vom Referenzvideo übernommen wurde
 
@@ -61,7 +80,7 @@ Statt Betten stehen auf jeder Ebene eine Hantelstange, eine Bank und ein Gym-Tim
 
 ## Caption (kopieren)
 
-The bar waited for all three. Only one picked it up every day. 🏋️ Which one are you? 👇
+The bar waited for all three. The top waited for all three. Only one picked it up every day. 🏆 Which one are you? 👇
 
 #discipline #motivation #gymmotivation #mindset #consistency #selfimprovement #gymtok #fyp #foryou
 
@@ -79,10 +98,10 @@ Talent = 1 · Obsession = 2 · Discipline = 3. Which one were you this week? Be 
 
 - **Grafik:** komplett selbst erzeugt (Canvas, eigener 3D-Renderer), im Stil der Referenz.
 - **Musik und Effekte, selbst synthetisiert** (numpy/scipy in `build_hf.py`):
-  - Musik: Piano-Ostinato, Pads, Drums
+  - Musik: D-Dur-Track mit Supersaw-Akkorden, Lead-Melodie, Bass, Drums, Riser, Sidechain
   - Effekte: Timer-Piepen, Hantel-Klänge, Aufprall, Ticks
 - **SFX aus früheren Folgen:**
-  - Freesound CC0: Regen, Wind, Donner, Schnarchen, Kamera-Auslöser, Keuchen, Herzschlag, Uhr
-  - HyperFrames-SFX (Pixabay-Lizenz): Whoosh, Impact, Riser, Glitch, Benachrichtigung
+  - Freesound CC0: Regen, Wind, Donner, Schnarchen, Kamera-Auslöser, Keuchen, Herzschlag, Uhr, Jubel
+  - HyperFrames-SFX (Pixabay-Lizenz): Whoosh, Impact, Riser, Glitch, Benachrichtigung, Sparkle
 - **Schrift:** Chakra Petch (OFL).
 - **Render:** HyperFrames.
