@@ -207,6 +207,7 @@ def plan_sfx():
     syn(lambda: boom(0.9, 2.5), 49.5, 0.7); sfx("impact-bass-2", 49.5, 0.5); syn(lambda: shimmer(2.5, 1320), 49.52, 0.3)
     return land, 45.4
 
+USE_TRACK = True
 BEAT = 60 / 124
 CH = [[62, 66, 69, 74], [61, 64, 69, 73], [59, 62, 66, 71], [59, 62, 67, 71]]   # D A Bm G
 BASS = [38, 33, 35, 31]
@@ -314,6 +315,46 @@ def music(n):
     ir_t = T(int(1.6 * SR)); ir = RNG.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.35); ir = lp(ir, 6000); ir /= np.sqrt(np.sum(ir ** 2))
     return m * 0.9 + fftconvolve(m, ir)[:n] * 0.16
 
+# ---------------------------------------------------------------- real CC0 track, edited on its beats to the picture
+# "Uplifting Dramatic Soundtrack - War Around Us" by MusicByMisterbates (Freesound #608811, CC0), ~99.4 BPM
+TRACK = os.path.join(HERE, "assets", "music", "war_around_us_cc0.mp3")
+TBEAT = 60 / 99.38
+EDIT = [  # (video t0, video t1, track t0, mode)
+    (0.0, 0.9, 85.26, "fwd"), (0.9, 2.15, 86.16, "rev2"), (2.85, 17.4, 6.91, "fwd"), (17.4, 21.6, 46.88, "fwd"),
+    (21.6, 25.55, 4.85, "build"), (25.7, 45.33, 52.85, "fwd"), (45.4, 49.5, 82.27, "fwd"), (49.5, DUR + 0.5, 88.89, "fwd")]
+def track_music(n):
+    src = MB.load(TRACK); out = np.zeros(n); xf = int(0.04 * SR)
+    for v0, v1, s0, mode in EDIT:
+        L = int((v1 - v0) * SR)
+        if mode == "rev2":
+            a = int((s0 - 2 * (v1 - v0)) * SR); seg = src[a:int(s0 * SR)][::-1][::2].astype(float)
+            seg = seg[:L] * np.linspace(1.0, 0.0, min(L, len(seg)))[:len(seg[:L])]
+            seg = lp(seg, 3000)
+        else:
+            a = int(s0 * SR); seg = src[a:a + L].astype(float)
+            if mode == "build":
+                u = np.linspace(0, 1, len(seg)); seg = seg * (0.35 + 0.65 * u ** 1.5)
+                seg = seg - lp(seg, 120) * 0.6
+        seg = seg.copy(); f = min(xf, len(seg) // 4)
+        if f: seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        add(out, seg, v0, 1.0)
+    return out
+def build_fx(n):   # unpitched build-ups on the track's beat grid + crashes (no clashing notes)
+    m = np.zeros(n)
+    def roll(start, end, beat0):
+        tt = start
+        while tt < end:
+            p = (tt - start) / (end - start); step = TBEAT / 2 if p < 0.45 else TBEAT / 4 if p < 0.78 else TBEAT / 8
+            add(m, snare(1.0), tt, 0.1 + 0.22 * p); tt += step
+    b0 = 21.6 + (6.66 - 4.85); k = 0
+    while b0 + k * TBEAT < 25.5: add(m, kick(1.0), b0 + k * TBEAT, 0.3 + 0.03 * k); k += 1
+    roll(23.41, 25.5, 23.41); add(m, riser(2.2), 23.3, 0.8)
+    roll(43.55, 45.3, 43.55); add(m, riser(1.9), 43.4, 0.9)
+    for tc, g in ((0.0, 1.0), (25.7, 1.0), (45.4, 1.1), (49.5, 0.8)): add(m, crash(2.4), tc, g)
+    for tc in (31.5, 34.5, 37.5): add(m, crash(1.2), tc, 0.45)
+    add(m, crash(1.25)[::-1], 0.9, 0.6)
+    return m
+
 def mix_bed():
     land, land2 = plan_sfx()
     n = int((DUR + 0.5) * SR); fx = np.zeros(n, np.float32); sy = np.zeros(n)
@@ -322,7 +363,7 @@ def mix_bed():
         if f not in cache: cache[f] = MB.load(os.path.join(HERE, "assets", "sfx", f + ".mp3"))
         MB.place(fx, cache[f], st, vol, dur, fade)
     for fn, t0, g in SYN: add(sy, fn(), t0, g)
-    mus = music(n)
+    mus = track_music(n) * 0.85 + build_fx(n) if USE_TRACK else music(n)
     bed = mus + sy + fx
     # glue compression: lift quiet stretches, tame loud ones (±7 dB, 0.4 s RMS)
     from scipy.ndimage import uniform_filter1d as _uf

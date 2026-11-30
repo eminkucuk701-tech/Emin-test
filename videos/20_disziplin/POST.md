@@ -15,11 +15,14 @@
 >   - Bild 1 zeigt den goldenen Gipfel an Tag 365 mit Konfetti-Explosion.
 >   - Dann fliegt die Kamera im Rücklauf den Hügel hinunter, durch die Tür ins dunkle Gym, der Zähler spult auf Tag 1.
 >   - Danach poppen die drei Namen einzeln mit Schlägen auf.
-> - **Musik:**
->   - neu, motivierend in D-Dur (D–A–Hm–G), 124 BPM
->   - im Gym Klavier mit Beat, bei der Verletzung kurze Stille
->   - Aufbau zur goldenen Tür, beim Hügel ein großer Drop mit Melodie
->   - zweiter, noch größerer Drop am Gipfel
+> - **Musik (v3):**
+>   - echter epischer Motivations-Soundtrack „Uplifting Dramatic Soundtrack – War Around Us“ (CC0), im Takt auf das Bild geschnitten
+>   - Hook = Höhepunkt des Tracks, rückwärts beim Rücklauf
+>   - voller Einsatz bei Tag 1
+>   - Abbruch bei der Verletzung
+>   - Trommelwirbel zur goldenen Tür
+>   - stärkster Neueinsatz genau beim Hügel
+>   - Finale am Gipfel
 
 ## Was vom Referenzvideo übernommen wurde
 
@@ -98,8 +101,9 @@ Talent = 1 · Obsession = 2 · Discipline = 3. Which one were you this week? Be 
 
 - **Grafik:** komplett selbst erzeugt (Canvas, eigener 3D-Renderer), im Stil der Referenz.
 - **Musik und Effekte, selbst synthetisiert** (numpy/scipy in `build_hf.py`):
-  - Musik: D-Dur-Track mit Supersaw-Akkorden, Lead-Melodie, Bass, Drums, Riser, Sidechain
+  - Build-ups: Trommelwirbel, Riser, Becken (im Takt des Tracks)
   - Effekte: Timer-Piepen, Hantel-Klänge, Aufprall, Ticks
+- **Musik:** „Uplifting Dramatic Soundtrack – War Around Us“ von MusicByMisterbates, Freesound #608811, Lizenz CC0 (Public Domain). Keine Namensnennung nötig, Credit trotzdem nett: „Music: MusicByMisterbates (CC0)“.
 - **SFX aus früheren Folgen:**
   - Freesound CC0: Regen, Wind, Donner, Schnarchen, Kamera-Auslöser, Keuchen, Herzschlag, Uhr, Jubel
   - HyperFrames-SFX (Pixabay-Lizenz): Whoosh, Impact, Riser, Glitch, Benachrichtigung, Sparkle
