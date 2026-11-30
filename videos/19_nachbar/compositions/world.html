@@ -1,0 +1,252 @@
+<template>
+  <style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#06070C}
+  #w-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .fp{position:absolute;left:0;top:0;opacity:0;font-size:20px;font-family:Montserrat}
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920"></canvas>
+    <div class="fp" style="font-weight:900">ÄÖÜß KLOPF</div><div class="fp" style="font-weight:800">Folgen</div><div class="fp" style="font-weight:700">PERSONEN</div><div class="fp" style="font-weight:600">Mallorca</div>
+  </div>
+  <script>
+const SCENES = [{"s": 0.0, "id": "clock"}, {"s": 3.527, "id": "peep"}, {"s": 8.82, "id": "papers"}, {"s": 13.966, "id": "peep", "zoom": 0.62, "feet": true}, {"s": 17.792, "id": "you", "breath": true}, {"s": 20.04, "id": "door", "knocks": [20.287]}, {"s": 23.063, "id": "switch"}, {"s": 26.128, "id": "peep", "fog": 26.378}, {"s": 28.899, "id": "app", "n": 1, "follow": 32.159}, {"s": 34.913, "id": "chat", "vib": 35.063, "typing": [35.363, 36.511], "min": 3, "msgs": [[36.511, "Mach nicht auf."], [39.022, "Ich bin seit Montag auf Mallorca."], [40.851, "Wer klingelt da bei dir?", true]]}, {"s": 42.841, "id": "peep", "tags": [44.67, 45.589]}, {"s": 46.565, "id": "scare", "scare": 46.615}, {"s": 50.059, "id": "chat", "vib": 50.109, "min": 5, "msgs": [[50.413, "Ich sehe deine T\u00fcr auf meiner Kamera."], [53.248000000000005, "img"], [54.397, "Da steht niemand.", true]]}, {"s": 55.383, "id": "door", "knocks": [55.642]}, {"s": 56.984, "id": "peep", "zoom": 0.95, "look": [0, -0.3]}, {"s": 62.193, "id": "door", "hands": 62.543}, {"s": 64.295, "id": "chat", "vib": 64.848, "min": 6, "msgs": [[66.03, "Geh weg von der T\u00fcr. Jetzt.", true]]}, {"s": 68.633, "id": "door", "lock": 69.5, "noFeet": true}, {"s": 71.154, "id": "app", "n": 2, "alert": 72.616}, {"s": 73.516, "id": "you", "phone": true, "behind": 73.716}, {"s": 75.126, "id": "split"}, {"s": 78.777, "id": "poll"}];
+const CAPG = [{"t0": 0.86, "t1": 1.466, "w": [{"w": "Um", "t0": 0.9, "t1": 1.077, "key": false}, {"w": "3", "t0": 1.13, "t1": 1.308, "key": true}, {"w": "Uhr", "t0": 1.36, "t1": 1.454, "key": false}]}, {"t0": 1.466, "t1": 2.376, "w": [{"w": "12", "t0": 1.506, "t1": 1.821, "key": true}, {"w": "klingelt", "t0": 1.894, "t1": 2.197, "key": false}, {"w": "dein", "t0": 2.218, "t1": 2.364, "key": false}]}, {"t0": 2.376, "t1": 3.537, "w": [{"w": "Nachbar", "t0": 2.416, "t1": 2.751, "key": true}, {"w": "Sturm.", "t0": 2.793, "t1": 3.274, "key": false}]}, {"t0": 3.537, "t1": 4.197, "w": [{"w": "Du", "t0": 3.577, "t1": 3.703, "key": false}, {"w": "schaust", "t0": 3.745, "t1": 4.038, "key": false}, {"w": "durch", "t0": 4.059, "t1": 4.195, "key": false}]}, {"t0": 4.197, "t1": 5.128, "w": [{"w": "den", "t0": 4.237, "t1": 4.341, "key": false}, {"w": "Türspion.", "t0": 4.394, "t1": 5.115, "key": true}]}, {"t0": 5.128, "t1": 6.037, "w": [{"w": "Er", "t0": 5.168, "t1": 5.261, "key": false}, {"w": "flüstert:", "t0": 5.283, "t1": 5.816, "key": true}]}, {"t0": 6.037, "t1": 6.927, "w": [{"w": "Mach", "t0": 6.077, "t1": 6.245, "key": false}, {"w": "auf.", "t0": 6.297, "t1": 6.663, "key": false}]}, {"t0": 6.927, "t1": 7.554, "w": [{"w": "Sonst", "t0": 6.967, "t1": 7.239, "key": false}, {"w": "findet", "t0": 7.291, "t1": 7.489, "key": false}, {"w": "er", "t0": 7.532, "t1": 7.573, "key": false}]}, {"t0": 7.554, "t1": 8.83, "w": [{"w": "dich", "t0": 7.594, "t1": 7.698, "key": false}, {"w": "zuerst.", "t0": 7.751, "t1": 8.514, "key": true}]}, {"t0": 8.83, "t1": 9.551, "w": [{"w": "Herr", "t0": 8.87, "t1": 9.006, "key": false}, {"w": "Brandt", "t0": 9.026, "t1": 9.278, "key": true}, {"w": "wohnt", "t0": 9.33, "t1": 9.56, "key": false}]}, {"t0": 9.551, "t1": 10.556, "w": [{"w": "seit", "t0": 9.591, "t1": 9.79, "key": false}, {"w": "20", "t0": 9.822, "t1": 10.251, "key": false}, {"w": "Jahren", "t0": 10.272, "t1": 10.564, "key": false}]}, {"t0": 10.556, "t1": 11.444, "w": [{"w": "gegenüber.", "t0": 10.596, "t1": 11.223, "key": false}]}, {"t0": 11.444, "t1": 12.428, "w": [{"w": "Seit", "t0": 11.484, "t1": 11.715, "key": false}, {"w": "Montag", "t0": 11.788, "t1": 12.207, "key": true}, {"w": "liegt", "t0": 12.269, "t1": 12.436, "key": false}]}, {"t0": 12.428, "t1": 13.181, "w": [{"w": "seine", "t0": 12.468, "t1": 12.635, "key": false}, {"w": "Zeitung", "t0": 12.698, "t1": 13.033, "key": true}, {"w": "vor", "t0": 13.074, "t1": 13.2, "key": false}]}, {"t0": 13.181, "t1": 13.976, "w": [{"w": "der", "t0": 13.221, "t1": 13.294, "key": false}, {"w": "Tür.", "t0": 13.326, "t1": 13.712, "key": false}]}, {"t0": 13.976, "t1": 14.74, "w": [{"w": "Jetzt", "t0": 14.016, "t1": 14.381, "key": false}, {"w": "steht", "t0": 14.424, "t1": 14.654, "key": false}, {"w": "er", "t0": 14.696, "t1": 14.737, "key": false}]}, {"t0": 14.74, "t1": 15.294, "w": [{"w": "da.", "t0": 14.78, "t1": 15.166, "key": false}]}, {"t0": 15.294, "t1": 16.308, "w": [{"w": "Barfuß.", "t0": 15.334, "t1": 16.15, "key": true}]}, {"t0": 16.308, "t1": 17.802, "w": [{"w": "Im", "t0": 16.348, "t1": 16.463, "key": false}, {"w": "Bademantel.", "t0": 16.505, "t1": 17.489, "key": true}]}, {"t0": 17.802, "t1": 18.555, "w": [{"w": "Herr", "t0": 17.842, "t1": 18.009, "key": false}, {"w": "Brandt,", "t0": 18.041, "t1": 18.49, "key": false}]}, {"t0": 18.555, "t1": 19.088, "w": [{"w": "es", "t0": 18.595, "t1": 18.699, "key": false}, {"w": "ist", "t0": 18.741, "t1": 18.835, "key": false}, {"w": "mitten", "t0": 18.877, "t1": 19.087, "key": false}]}, {"t0": 19.088, "t1": 20.05, "w": [{"w": "in", "t0": 19.128, "t1": 19.17, "key": false}, {"w": "der", "t0": 19.201, "t1": 19.285, "key": false}, {"w": "Nacht.", "t0": 19.327, "t1": 19.735, "key": true}]}, {"t0": 20.05, "t1": 20.981, "w": [{"w": "Er", "t0": 20.09, "t1": 20.195, "key": false}, {"w": "klopft.", "t0": 20.237, "t1": 20.791, "key": true}]}, {"t0": 20.981, "t1": 21.922, "w": [{"w": "3-mal.", "t0": 21.021, "t1": 21.796, "key": false}]}, {"t0": 21.922, "t1": 23.073, "w": [{"w": "Ganz", "t0": 21.962, "t1": 22.225, "key": false}, {"w": "leise.", "t0": 22.287, "t1": 22.758, "key": true}]}, {"t0": 23.073, "t1": 24.234, "w": [{"w": "Mach", "t0": 23.113, "t1": 23.323, "key": false}, {"w": "kein", "t0": 23.385, "t1": 23.553, "key": false}, {"w": "Licht.", "t0": 23.616, "t1": 24.013, "key": true}]}, {"t0": 24.234, "t1": 24.987, "w": [{"w": "Sonst", "t0": 24.274, "t1": 24.609, "key": false}, {"w": "sieht", "t0": 24.651, "t1": 24.828, "key": false}, {"w": "er,", "t0": 24.912, "t1": 25.007, "key": false}]}, {"t0": 24.987, "t1": 25.511, "w": [{"w": "dass", "t0": 25.027, "t1": 25.163, "key": false}, {"w": "du", "t0": 25.205, "t1": 25.289, "key": false}, {"w": "wach", "t0": 25.341, "t1": 25.508, "key": true}]}, {"t0": 25.511, "t1": 26.138, "w": [{"w": "bist.", "t0": 25.551, "t1": 25.948, "key": false}]}, {"t0": 26.138, "t1": 26.818, "w": [{"w": "Dein", "t0": 26.178, "t1": 26.377, "key": false}, {"w": "Atem", "t0": 26.481, "t1": 26.806, "key": true}]}, {"t0": 26.818, "t1": 27.435, "w": [{"w": "beschlägt", "t0": 26.858, "t1": 27.297, "key": false}, {"w": "den", "t0": 27.318, "t1": 27.423, "key": false}]}, {"t0": 27.435, "t1": 28.909, "w": [{"w": "Türspion.", "t0": 27.475, "t1": 28.594, "key": false}]}, {"t0": 28.909, "t1": 29.882, "w": [{"w": "Deine", "t0": 28.949, "t1": 29.221, "key": false}, {"w": "Kamera-App", "t0": 29.284, "t1": 29.838, "key": false}]}, {"t0": 29.882, "t1": 30.572, "w": [{"w": "zeigt:", "t0": 29.922, "t1": 30.413, "key": false}]}, {"t0": 30.572, "t1": 31.45, "w": [{"w": "eine", "t0": 30.612, "t1": 30.873, "key": true}, {"w": "Person", "t0": 30.936, "t1": 31.322, "key": true}, {"w": "in", "t0": 31.386, "t1": 31.449, "key": false}]}, {"t0": 31.45, "t1": 32.119, "w": [{"w": "der", "t0": 31.49, "t1": 31.605, "key": false}, {"w": "Wohnung.", "t0": 31.647, "t1": 32.055, "key": false}]}, {"t0": 32.119, "t1": 32.779, "w": [{"w": "Folg", "t0": 32.159, "t1": 32.411, "key": true}, {"w": "uns.", "t0": 32.474, "t1": 32.756, "key": false}]}, {"t0": 32.779, "t1": 33.26, "w": [{"w": "Dann", "t0": 32.819, "t1": 32.955, "key": false}, {"w": "bist", "t0": 32.996, "t1": 33.153, "key": false}, {"w": "du", "t0": 33.174, "t1": 33.237, "key": false}]}, {"t0": 33.26, "t1": 33.929, "w": [{"w": "wenigstens", "t0": 33.3, "t1": 33.697, "key": false}, {"w": "nicht", "t0": 33.75, "t1": 33.917, "key": false}]}, {"t0": 33.929, "t1": 34.923, "w": [{"w": "allein.", "t0": 33.969, "t1": 34.596, "key": true}]}, {"t0": 34.923, "t1": 35.801, "w": [{"w": "Dann", "t0": 34.963, "t1": 35.224, "key": false}, {"w": "vibriert", "t0": 35.287, "t1": 35.653, "key": false}, {"w": "dein", "t0": 35.674, "t1": 35.789, "key": false}]}, {"t0": 35.801, "t1": 36.471, "w": [{"w": "Handy.", "t0": 35.841, "t1": 36.365, "key": true}]}, {"t0": 36.471, "t1": 36.91, "w": [{"w": "Herr", "t0": 36.511, "t1": 36.658, "key": false}, {"w": "Brandt", "t0": 36.689, "t1": 36.93, "key": false}]}, {"t0": 36.91, "t1": 37.81, "w": [{"w": "schreibt:", "t0": 36.95, "t1": 37.495, "key": false}]}, {"t0": 37.81, "t1": 38.982, "w": [{"w": "Mach", "t0": 37.85, "t1": 38.049, "key": false}, {"w": "nicht", "t0": 38.112, "t1": 38.321, "key": true}, {"w": "auf.", "t0": 38.394, "t1": 38.823, "key": true}]}, {"t0": 38.982, "t1": 39.431, "w": [{"w": "Ich", "t0": 39.022, "t1": 39.136, "key": false}, {"w": "bin", "t0": 39.178, "t1": 39.272, "key": false}, {"w": "seit", "t0": 39.304, "t1": 39.419, "key": false}]}, {"t0": 39.431, "t1": 39.944, "w": [{"w": "Montag", "t0": 39.471, "t1": 39.795, "key": false}, {"w": "auf", "t0": 39.837, "t1": 39.921, "key": false}]}, {"t0": 39.944, "t1": 40.811, "w": [{"w": "Mallorca.", "t0": 39.984, "t1": 40.59, "key": true}]}, {"t0": 40.811, "t1": 41.512, "w": [{"w": "Wer", "t0": 40.851, "t1": 41.019, "key": false}, {"w": "klingelt", "t0": 41.071, "t1": 41.386, "key": true}, {"w": "da", "t0": 41.406, "t1": 41.49, "key": false}]}, {"t0": 41.512, "t1": 42.851, "w": [{"w": "bei", "t0": 41.552, "t1": 41.657, "key": false}, {"w": "dir?", "t0": 41.688, "t1": 42.536, "key": false}]}, {"t0": 42.851, "t1": 43.604, "w": [{"w": "Du", "t0": 42.891, "t1": 43.059, "key": false}, {"w": "schaust", "t0": 43.1, "t1": 43.362, "key": false}, {"w": "wieder", "t0": 43.393, "t1": 43.602, "key": false}]}, {"t0": 43.604, "t1": 44.211, "w": [{"w": "raus.", "t0": 43.644, "t1": 44.084, "key": false}]}, {"t0": 44.211, "t1": 45.068, "w": [{"w": "Gleiche", "t0": 44.251, "t1": 44.617, "key": false}, {"w": "Brille.", "t0": 44.67, "t1": 45.035, "key": true}]}, {"t0": 45.068, "t1": 45.549, "w": [{"w": "Gleicher", "t0": 45.108, "t1": 45.527, "key": false}]}, {"t0": 45.549, "t1": 46.575, "w": [{"w": "Bademantel.", "t0": 45.589, "t1": 46.385, "key": true}]}, {"t0": 46.575, "t1": 47.192, "w": [{"w": "Wem", "t0": 46.615, "t1": 46.782, "key": false}, {"w": "schreibst", "t0": 46.824, "t1": 47.107, "key": true}, {"w": "du", "t0": 47.127, "t1": 47.18, "key": false}]}, {"t0": 47.192, "t1": 48.006, "w": [{"w": "da?", "t0": 47.232, "t1": 47.556, "key": false}]}, {"t0": 48.081, "t1": 48.521, "w": [{"w": "Er", "t0": 48.121, "t1": 48.236, "key": false}, {"w": "weiß,", "t0": 48.268, "t1": 48.539, "key": true}]}, {"t0": 48.521, "t1": 50.069, "w": [{"w": "dass", "t0": 48.561, "t1": 48.707, "key": false}, {"w": "du", "t0": 48.749, "t1": 48.853, "key": false}, {"w": "schreibst.", "t0": 48.906, "t1": 49.753, "key": false}]}, {"t0": 50.069, "t1": 51.492, "w": [{"w": "Neue", "t0": 50.109, "t1": 50.36, "key": false}, {"w": "Nachricht:", "t0": 50.413, "t1": 51.051, "key": false}]}, {"t0": 51.492, "t1": 52.297, "w": [{"w": "Ich", "t0": 51.532, "t1": 51.699, "key": false}, {"w": "sehe", "t0": 51.761, "t1": 52.002, "key": false}, {"w": "deine", "t0": 52.054, "t1": 52.274, "key": false}]}, {"t0": 52.297, "t1": 53.008, "w": [{"w": "Tür", "t0": 52.337, "t1": 52.567, "key": false}, {"w": "auf", "t0": 52.598, "t1": 52.693, "key": false}, {"w": "meiner", "t0": 52.755, "t1": 52.986, "key": false}]}, {"t0": 53.008, "t1": 53.856, "w": [{"w": "Kamera.", "t0": 53.048, "t1": 53.665, "key": true}]}, {"t0": 53.856, "t1": 55.319, "w": [{"w": "Da", "t0": 53.896, "t1": 54.021, "key": false}, {"w": "steht", "t0": 54.084, "t1": 54.334, "key": false}, {"w": "niemand.", "t0": 54.397, "t1": 54.869, "key": true}]}, {"t0": 55.393, "t1": 56.994, "w": [{"w": "Es", "t0": 55.433, "t1": 55.59, "key": false}, {"w": "klopft", "t0": 55.642, "t1": 55.987, "key": true}, {"w": "wieder.", "t0": 56.019, "t1": 56.678, "key": false}]}, {"t0": 56.994, "t1": 57.893, "w": [{"w": "Mein", "t0": 57.034, "t1": 57.264, "key": false}, {"w": "Handy", "t0": 57.338, "t1": 57.62, "key": false}, {"w": "wurde", "t0": 57.672, "t1": 57.892, "key": false}]}, {"t0": 57.893, "t1": 58.699, "w": [{"w": "geklaut,", "t0": 57.933, "t1": 58.572, "key": true}]}, {"t0": 58.699, "t1": 59.944, "w": [{"w": "flüstert", "t0": 58.739, "t1": 59.115, "key": false}, {"w": "er.", "t0": 59.179, "t1": 59.503, "key": false}]}, {"t0": 59.944, "t1": 60.697, "w": [{"w": "Wer", "t0": 59.984, "t1": 60.12, "key": false}, {"w": "dir", "t0": 60.152, "t1": 60.256, "key": false}, {"w": "schreibt,", "t0": 60.297, "t1": 60.706, "key": false}]}, {"t0": 60.697, "t1": 61.335, "w": [{"w": "ist", "t0": 60.737, "t1": 60.915, "key": false}, {"w": "in", "t0": 60.978, "t1": 61.041, "key": false}, {"w": "meiner", "t0": 61.093, "t1": 61.333, "key": false}]}, {"t0": 61.335, "t1": 62.203, "w": [{"w": "Wohnung.", "t0": 61.375, "t1": 61.824, "key": true}]}, {"t0": 62.203, "t1": 62.925, "w": [{"w": "Er", "t0": 62.243, "t1": 62.369, "key": false}, {"w": "drückt", "t0": 62.389, "t1": 62.62, "key": false}, {"w": "beide", "t0": 62.682, "t1": 62.913, "key": false}]}, {"t0": 62.925, "t1": 63.479, "w": [{"w": "Hände", "t0": 62.965, "t1": 63.226, "key": true}, {"w": "an", "t0": 63.279, "t1": 63.342, "key": false}, {"w": "die", "t0": 63.383, "t1": 63.467, "key": false}]}, {"t0": 63.479, "t1": 64.305, "w": [{"w": "Tür.", "t0": 63.519, "t1": 63.99, "key": false}]}, {"t0": 64.305, "t1": 65.237, "w": [{"w": "Trotzdem", "t0": 64.345, "t1": 64.796, "key": true}, {"w": "vibriert", "t0": 64.848, "t1": 65.255, "key": false}]}, {"t0": 65.237, "t1": 65.99, "w": [{"w": "dein", "t0": 65.277, "t1": 65.391, "key": false}, {"w": "Handy.", "t0": 65.454, "t1": 65.862, "key": false}]}, {"t0": 65.99, "t1": 66.565, "w": [{"w": "Geh", "t0": 66.03, "t1": 66.239, "key": false}, {"w": "weg", "t0": 66.26, "t1": 66.427, "key": false}, {"w": "von", "t0": 66.469, "t1": 66.584, "key": false}]}, {"t0": 66.565, "t1": 67.433, "w": [{"w": "der", "t0": 66.605, "t1": 66.688, "key": false}, {"w": "Tür.", "t0": 66.741, "t1": 67.17, "key": false}]}, {"t0": 67.433, "t1": 68.643, "w": [{"w": "Jetzt.", "t0": 67.473, "t1": 68.331, "key": true}]}, {"t0": 68.643, "t1": 69.46, "w": [{"w": "Dein", "t0": 68.683, "t1": 68.913, "key": false}, {"w": "Türschloss", "t0": 68.976, "t1": 69.437, "key": false}]}, {"t0": 69.46, "t1": 70.181, "w": [{"w": "klickt.", "t0": 69.5, "t1": 69.991, "key": true}]}, {"t0": 70.181, "t1": 71.164, "w": [{"w": "Von", "t0": 70.221, "t1": 70.399, "key": false}, {"w": "selbst.", "t0": 70.44, "t1": 70.943, "key": true}]}, {"t0": 71.164, "t1": 71.938, "w": [{"w": "Die", "t0": 71.204, "t1": 71.34, "key": false}, {"w": "App", "t0": 71.413, "t1": 71.57, "key": false}, {"w": "zeigt", "t0": 71.674, "t1": 71.915, "key": false}]}, {"t0": 71.938, "t1": 72.576, "w": [{"w": "jetzt:", "t0": 71.978, "t1": 72.386, "key": false}]}, {"t0": 72.576, "t1": 73.819, "w": [{"w": "2.", "t0": 72.616, "t1": 73.369, "key": true}]}, {"t0": 75.136, "t1": 76.13, "w": [{"w": "Herr", "t0": 75.176, "t1": 75.312, "key": false}, {"w": "Brandt", "t0": 75.344, "t1": 75.564, "key": false}, {"w": "sagt:", "t0": 75.605, "t1": 76.002, "key": false}]}, {"t0": 76.13, "t1": 76.998, "w": [{"w": "Mach", "t0": 76.17, "t1": 76.379, "key": false}, {"w": "auf.", "t0": 76.442, "t1": 76.871, "key": true}]}, {"t0": 76.998, "t1": 78.023, "w": [{"w": "Dein", "t0": 77.038, "t1": 77.205, "key": false}, {"w": "Handy", "t0": 77.268, "t1": 77.488, "key": false}, {"w": "sagt:", "t0": 77.529, "t1": 77.896, "key": false}]}, {"t0": 78.023, "t1": 78.787, "w": [{"w": "Bleib", "t0": 78.063, "t1": 78.303, "key": false}, {"w": "weg.", "t0": 78.346, "t1": 78.628, "key": true}]}, {"t0": 78.787, "t1": 80.438, "w": [{"w": "Wem", "t0": 78.827, "t1": 79.004, "key": false}, {"w": "vertraust", "t0": 79.056, "t1": 79.475, "key": true}, {"w": "du?", "t0": 79.496, "t1": 79.988, "key": false}]}];
+const BADGES = [[0.1, 3.477, "ES KLINGELT UM 3:12", "#D7263D"], [14.016, 17.741999999999997, "BARFUSS. IM BADEMANTEL.", "#3A4A7A"], [39.022, 42.791, "ER IST AUF MALLORCA", "#D7263D"], [54.397, 55.383, "VOR DER TÜR: NIEMAND", "#D7263D"], [69.5, 71.154, "VON SELBST", "#D7263D"], [72.616, 75.07600000000001, "PERSONEN: 2", "#D7263D"]];
+const NOCAP = 75.126;
+const SHAKES = [[20.287, 0.25, 8], [20.607, 0.25, 8], [20.927, 0.25, 8], [46.615, 0.5, 22], [55.642, 0.3, 12], [55.962, 0.3, 12], [56.282000000000004, 0.3, 12], [69.5, 0.35, 14], [72.616, 0.5, 18]];
+const FLASHES = [[46.615, 0.5, "rgba(255,255,255,A)"], [69.5, 0.35, "rgba(255,30,40,A)"], [72.616, 0.45, "rgba(255,30,40,A)"]];
+const DUR = 83.24;
+const COVER = false;
+
+// Folge 17 – What if the Earth started spinning faster? Low-poly 3D city (style of the user's reference), every pixel a function of t.
+// Injected by build_hf.py: SHOTS, CAPS, SPIN, SUNP, FADES, DUR, COVER, EV.
+const W = 1080, H = 1920;
+const cv = document.getElementById("w-canvas");
+const MAIN = cv.getContext("2d");
+const WC = document.createElement("canvas"); WC.width = W; WC.height = H; const WCTX = WC.getContext("2d");
+let ctx = MAIN;
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let markReady; window.__hf.buildReady["world"] = new Promise((r) => { markReady = r; });
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const eout = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const backOut = (u) => { u = clamp(u); const c = 1.8; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const on = (t, a, d = 0.35) => eout((t - a) / d);
+function rnd(i) { let x = (i | 0) ^ 0x9E3779B9; x = Math.imul(x ^ (x >>> 16), 0x85EBCA6B); x = Math.imul(x ^ (x >>> 13), 0xC2B2AE35); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+const hash = (i) => rnd(i) * 2 - 1;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shake(t, t0, d = 0.4, amp = 12) { const u = (t - t0) / d; if (u < 0 || u > 1) return [0, 0]; const f = Math.floor(t * 60), k = (1 - u) * amp; return [hash(f * 3 + 1) * k, hash(f * 5 + 2) * k]; }
+function mixc(a, b, u) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const r = lerp(pa >> 16, pb >> 16, u), g = lerp((pa >> 8) & 255, (pb >> 8) & 255, u), bl = lerp(pa & 255, pb & 255, u); return `rgb(${r | 0},${g | 0},${bl | 0})`; }
+const LG = (s) => `${s}px "League Gothic"`;
+const OS = (s, w = 600) => `${w} ${s}px Oswald`;
+
+// ---------------------------------------------------------------- primitives
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+function vgrad(y0, y1, stops) { const g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function txt(s, x, y, font, color = "#FFFFFF", o = {}) {
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.font = font; ctx.textAlign = o.align || "center"; ctx.textBaseline = "middle";
+  if (o.ls) ctx.letterSpacing = o.ls + "px";
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = o.glowR || 30; }
+  if (o.stroke) { ctx.lineJoin = "round"; ctx.lineWidth = o.stroke; ctx.strokeStyle = o.strokeColor || "#000"; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = color; ctx.fillText(s, x, y);
+  if (o.glow && o.glow2) { ctx.shadowBlur = (o.glowR || 30) * 2; ctx.fillText(s, x, y); }
+  ctx.restore();
+}
+
+
+// ---------------------------------------------------------------- creepy flat-vector night look
+const MS = (s, w = 800) => `${w} ${s}px Montserrat`;
+const NAVY = "#121829", NAVY2 = "#1B2340", SKINP = "#E7E2D4";
+function flick(t, seed = 1) { const f = Math.floor(t * 18); const r = rnd(f * 7 + seed); return r < 0.06 ? 0.25 : r < 0.1 ? 0.6 : 1; }
+function badge(s, a = 1, y = 215, col = "#D7263D") { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = MS(36, 900); const w = ctx.measureText(s).width + 56; ctx.translate(540, y); const sc = 0.9 + 0.1 * a; ctx.scale(sc, sc);
+  ctx.fillStyle = col; rr(-w / 2, -32, w, 64, 10); ctx.fill(); ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, 0, 2); ctx.restore(); }
+function creepyHead(x, y, s, t, o = {}) {   // pale face, big round eyes, tiny pupils
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (o.robe) { ctx.fillStyle = "#6E6A86"; rr(-190, 170, 380, 360, [120, 120, 20, 20]); ctx.fill(); ctx.fillStyle = "#575372"; poly([[-60, 170], [0, 300], [60, 170]]); ctx.fill(); ctx.strokeStyle = "#8C88A6"; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-70, 170); ctx.lineTo(0, 320); ctx.lineTo(70, 170); ctx.stroke();
+    ctx.fillStyle = SKINP; poly([[-40, 170], [0, 260], [40, 170]]); ctx.fill(); }
+  else if (o.shirt) { ctx.fillStyle = o.shirt; rr(-180, 175, 360, 360, [130, 130, 20, 20]); ctx.fill(); }
+  ctx.fillStyle = SKINP; rr(-42, 120, 84, 70, 10); ctx.fill();
+  ctx.fillStyle = SKINP; ctx.beginPath(); ctx.ellipse(0, 0, 120, 150, 0, 0, 7); ctx.fill(); ctx.fillStyle = "rgba(0,0,0,.07)"; ctx.beginPath(); ctx.ellipse(40, 20, 80, 130, 0, 0, 7); ctx.fill();
+  if (o.hair === "grey") { ctx.fillStyle = "#B9B6AE"; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 108, -30, 26, 60, sx * 0.2, 0, 7); ctx.fill(); } }
+  else if (o.hair) { ctx.fillStyle = o.hair; ctx.beginPath(); ctx.ellipse(0, -80, 128, 88, 0, Math.PI, Math.PI * 2); ctx.fill(); rr(-128, -84, 46, 120, 20); ctx.fill(); rr(82, -84, 46, 90, 20); ctx.fill(); }
+  const look = o.look || [0, 0], ew = o.wide ? 1.15 : 1;
+  for (const sx of [-1, 1]) { ctx.fillStyle = "rgba(90,80,110,.55)"; ctx.beginPath(); ctx.ellipse(sx * 48, -6, 42 * ew, 38 * ew, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.ellipse(sx * 48, -10, 32 * ew, 30 * ew, 0, 0, 7); ctx.fill(); ctx.fillStyle = "#14141A"; circle(sx * 48 + look[0] * 10, -10 + look[1] * 8, o.pin ? 4 : 8); ctx.fill(); }
+  if (o.glasses) { ctx.strokeStyle = "#22222A"; ctx.lineWidth = 7; for (const sx of [-1, 1]) { circle(sx * 48, -10, 44); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-6, -12); ctx.lineTo(6, -12); ctx.stroke(); }
+  ctx.strokeStyle = "#5A4A4A"; ctx.lineWidth = 6; ctx.lineCap = "round";
+  if (o.smile) { ctx.strokeStyle = "#6E2A2A"; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 40, 62, 0.25, Math.PI - 0.25); ctx.stroke(); }
+  else if (o.oh) { ctx.fillStyle = "#3A2626"; ctx.beginPath(); ctx.ellipse(0, 78, 18, 24, 0, 0, 7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.moveTo(-26, 82); ctx.lineTo(26, 82); ctx.stroke(); }
+  if (o.breath) { for (let k = 0; k < 3; k++) { const p = ((t * 0.7 + k / 3) % 1); ctx.fillStyle = `rgba(220,230,255,${0.35 * (1 - p)})`; ctx.beginPath(); ctx.ellipse(30 + p * 60, 110 - p * 40, 30 + p * 50, 18 + p * 30, 0, 0, 7); ctx.fill(); } }
+  ctx.restore();
+}
+const BRANDT = { robe: true, hair: "grey", glasses: true };
+const ME = { shirt: "#3E4A6E", hair: "#4A3628" };
+function corridor(t, o = {}) {   // dim apartment corridor seen from your door
+  const L = o.light ?? flick(t, 3); ctx.fillStyle = mixc("#0E1220", "#2C3350", L * 0.85); ctx.fillRect(-300, -300, W + 600, H + 600);
+  ctx.fillStyle = mixc("#151A2C", "#3A4266", L * 0.8); poly([[-300, -300], [W + 300, -300], [640, 620], [440, 620]]); ctx.fill();
+  ctx.fillStyle = mixc("#0F1322", "#2A3150", L * 0.8); poly([[-300, H + 300], [440, 980], [640, 980], [W + 300, H + 300]]); ctx.fill();
+  ctx.fillStyle = mixc("#121729", "#323A5C", L * 0.7); poly([[-300, -300], [440, 620], [440, 980], [-300, H + 300]]); ctx.fill(); poly([[W + 300, -300], [640, 620], [640, 980], [W + 300, H + 300]]); ctx.fill();
+  ctx.fillStyle = "#0A0D18"; ctx.fillRect(440, 620, 200, 360); ctx.fillStyle = mixc("#1E2236", "#4E3A2E", L * 0.6); poly([[90, 300], [300, 420], [300, 1180], [90, 1380]]); ctx.fill();
+  ctx.fillStyle = "#C9A23A"; circle(270, 820, 9); ctx.fill();
+  if (o.paper) { for (let k = 0; k < 5; k++) { ctx.fillStyle = k % 2 ? "#D9D4C6" : "#C9C3B4"; ctx.save(); ctx.translate(200 + k * 6, 1390 - k * 14); ctx.rotate(-0.15 + k * 0.05); rr(-90, -16, 180, 32, 4); ctx.fill(); ctx.restore(); } }
+  const g = ctx.createRadialGradient(540, 360, 10, 540, 360, 420); g.addColorStop(0, `rgba(255,236,190,${0.55 * L})`); g.addColorStop(1, "rgba(255,236,190,0)"); ctx.fillStyle = g; ctx.fillRect(-300, -300, W + 600, 1200);
+  ctx.fillStyle = `rgba(255,244,214,${0.9 * L})`; rr(480, 300, 120, 22, 8); ctx.fill();
+}
+function peephole(t, drawInside, o = {}) {
+  ctx.fillStyle = "#040508"; ctx.fillRect(0, 0, W, H); const R = o.R || 470, cx = 540, cy = 860;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip(); ctx.translate(cx, cy); ctx.scale(o.zoom || 0.82, o.zoom || 0.82); ctx.translate(-540, -860); drawInside(); ctx.restore();
+  const g = ctx.createRadialGradient(cx, cy, R * 0.45, cx, cy, R); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.8, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,.95)"); ctx.fillStyle = g; circle(cx, cy, R); ctx.fill();
+  if (o.fog) { ctx.save(); ctx.globalAlpha = o.fog; const fg = ctx.createRadialGradient(cx, cy + 120, 30, cx, cy + 120, R); fg.addColorStop(0, "rgba(220,228,240,.85)"); fg.addColorStop(1, "rgba(220,228,240,.25)"); ctx.fillStyle = fg; circle(cx, cy, R); ctx.fill(); ctx.restore(); }
+  ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 18; ctx.beginPath(); ctx.arc(cx, cy, R - 60, -2.4, -1.6); ctx.stroke();
+  ctx.strokeStyle = "#1E1F26"; ctx.lineWidth = 36; circle(cx, cy, R + 14); ctx.stroke();
+}
+function brandtInHall(t, o = {}) { corridor(t, o); creepyHead(540 + Math.sin(t * 0.8) * 6, 760, 1.55 * (o.k || 1), t, { ...BRANDT, look: o.look || [0, 0.1], smile: o.smile, pin: o.pin }); if (o.feet) { ctx.fillStyle = SKINP; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(540 + sx * 90, 1560, 70, 34, 0, 0, 7); ctx.fill(); } } }
+// ---------------------------------------------------------------- scenes
+function sceneClock(t, lt) {
+  ctx.fillStyle = "#06070C"; ctx.fillRect(0, 0, W, H); const ring = Math.floor(lt * 2.2) % 2 === 0 && lt < 1.6;
+  if (ring) { const g = ctx.createRadialGradient(540, 860, 10, 540, 860, 900); g.addColorStop(0, "rgba(255,220,150,.22)"); g.addColorStop(1, "rgba(255,220,150,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  const gl = lt < 0.5 || (lt > 0.9 && lt < 1.0) ? 1 : 0; ctx.save(); ctx.font = MS(260, 900); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (gl) { ctx.fillStyle = "rgba(255,40,60,.6)"; ctx.fillText("03:12", 540 - 10, 860); ctx.fillStyle = "rgba(60,200,255,.6)"; ctx.fillText("03:12", 540 + 10, 860); }
+  ctx.fillStyle = "#E8E6E0"; ctx.globalAlpha = 0.92; ctx.fillText("03:12", 540, 860); ctx.restore();
+  ctx.save(); ctx.translate(540, 1180); ctx.rotate(Math.sin(lt * 40) * 0.25 * (lt < 1.6 ? 1 : 0)); ctx.font = MS(110, 900); ctx.textAlign = "center"; ctx.fillStyle = "#FFD23F"; ctx.fillText("🔔", 0, 0); ctx.restore();
+}
+function sceneHallPeep(t, lt, S) { peephole(t, () => brandtInHall(t, { feet: S.feet, look: S.look }), { zoom: S.zoom || 0.82, fog: S.fog ? clamp((t - S.fog) / 1.5) * 0.8 : 0 }); }
+function sceneScare(t, lt, S) {
+  const u = clamp((t - S.scare) / 0.18); peephole(t, () => brandtInHall(t, { k: lerp(1, 2.5, eout(u)), look: [0, 0.4], smile: u > 0.5, pin: true }), { zoom: lerp(0.82, 1.15, eout(u)) });
+  if (t > S.scare && t < S.scare + 0.25) { ctx.fillStyle = `rgba(255,20,40,${0.35 * (1 - (t - S.scare) / 0.25)})`; ctx.fillRect(0, 0, W, H); }
+}
+function sceneNewspapers(t, lt) { corridor(t, { light: 0.7, paper: true }); const n = Math.min(5, 1 + Math.floor(lt * 2.4));
+  for (let k = 0; k < n; k++) { const x = 180 + (k % 3) * 250, y = 1330 + Math.floor(k / 3) * 150; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.12 + k * 0.07); ctx.fillStyle = "#DCD6C8"; rr(-110, -70, 220, 140, 6); ctx.fill(); ctx.fillStyle = "#2A2A30"; ctx.font = MS(30, 900); ctx.textAlign = "center"; ctx.fillText(["MO", "DI", "MI", "DO", "FR"][k], 0, -20); ctx.fillStyle = "#8A8478"; for (let j = 0; j < 3; j++) ctx.fillRect(-80, 5 + j * 16, 160, 7); ctx.restore(); }
+  badge("SEIT MONTAG", clamp(lt / 0.2), 215, "#3A4A7A"); }
+function sceneYou(t, lt, S) {   // you in the dark, lit by the phone / hallway
+  ctx.fillStyle = "#070910"; ctx.fillRect(0, 0, W, H); const L = S.phone ? 0.8 : 0.35 * flick(t, 9);
+  const g = ctx.createRadialGradient(540, 1100, 40, 540, 900, 900); g.addColorStop(0, `rgba(140,170,255,${0.35 * L})`); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  creepyHead(540, 820, 1.6, t, { ...ME, oh: true, breath: S.breath, look: S.look || [0.2, 0.3], wide: true });
+  if (S.behind) { const a = clamp((t - S.behind) / 0.6); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#020205"; ctx.beginPath(); ctx.ellipse(880, 520, 120, 150, 0, 0, 7); ctx.fill(); rr(720, 640, 320, 800, 120); ctx.fill();
+    ctx.fillStyle = "#F4F0E0"; for (const sx of [-1, 1]) { circle(880 + sx * 40, 500, 13); ctx.fill(); } ctx.fillStyle = "#000"; for (const sx of [-1, 1]) { circle(880 + sx * 40 - 4, 502, 4); ctx.fill(); } ctx.restore(); }
+}
+function sceneDoorInside(t, lt, S) {   // your door from inside: light through the peephole, feet shadows in the gap
+  ctx.fillStyle = "#0A0C14"; ctx.fillRect(0, 0, W, H); let jx = 0;
+  for (const kt of S.knocks || []) for (let k = 0; k < 3; k++) { const d = t - kt - k * 0.32; if (d > 0 && d < 0.12) jx = (1 - d / 0.12) * 16 * (k % 2 ? -1 : 1); }
+  ctx.save(); ctx.translate(jx, 0); ctx.fillStyle = "#1A1F30"; ctx.fillRect(220, 280, 640, 1300); ctx.fillStyle = "#232A42"; ctx.fillRect(250, 310, 580, 1270);
+  ctx.fillStyle = "rgba(0,0,0,.25)"; rr(310, 400, 460, 420, 8); ctx.fill(); rr(310, 900, 460, 560, 8); ctx.fill();
+  const pl = flick(t, 5); ctx.fillStyle = `rgba(255,236,190,${0.9 * pl})`; circle(540, 560, 14); ctx.fill(); const pg = ctx.createRadialGradient(540, 560, 4, 540, 560, 90); pg.addColorStop(0, `rgba(255,236,190,${0.35 * pl})`); pg.addColorStop(1, "rgba(255,236,190,0)"); ctx.fillStyle = pg; circle(540, 560, 90); ctx.fill();
+  ctx.fillStyle = "#B8963A"; circle(780, 980, 22); ctx.fill(); ctx.strokeStyle = "#8C8C96"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(800, 760); ctx.quadraticCurveTo(840, 820, 820, 900); ctx.stroke();
+  const lk = S.lock ? clamp((t - S.lock) / 0.25) : 0; ctx.save(); ctx.translate(780, 880); ctx.fillStyle = "#2E3448"; rr(-34, -60, 68, 120, 14); ctx.fill(); ctx.rotate(lk * Math.PI / 2); ctx.fillStyle = "#A9AEBA"; rr(-10, -40, 20, 80, 8); ctx.fill(); ctx.restore();
+  ctx.fillStyle = lk > 0.5 ? "#E5483B" : "#3CCB6E"; circle(780, 800, 7); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = `rgba(255,236,190,${0.55 * flick(t, 7)})`; ctx.fillRect(250, 1578, 580, 10);
+  if (!S.noFeet) { ctx.fillStyle = "#05060A"; for (const sx of [-1, 1]) rr(540 + sx * 90 - 60, 1576, 120, 14, 4), ctx.fill(); }
+  if (S.hands) { const a = clamp((t - S.hands) / 0.4); ctx.save(); ctx.globalAlpha = 0.55 * a; ctx.fillStyle = "#C8D0E6"; for (const sx of [-1, 1]) { const hx = 540 + sx * 150, hy = 760; ctx.beginPath(); ctx.ellipse(hx, hy + 60, 60, 74, 0, 0, 7); ctx.fill(); for (let f = 0; f < 4; f++) { rr(hx - 52 + f * 28, hy - 70 + Math.abs(f - 1.5) * 12, 20, 100, 10); ctx.fill(); } rr(hx + sx * 62 - 10, hy + 10, 22, 80, 11); ctx.fill(); } ctx.restore(); }
+  for (const kt of S.knocks || []) for (let k = 0; k < 3; k++) { const d = t - kt - k * 0.32; if (d < 0 || d > 0.6) continue; ctx.save(); ctx.globalAlpha = 1 - d / 0.6; ctx.translate(540 + (k - 1) * 250, 430 + k * 130); ctx.rotate((k - 1) * 0.12); ctx.scale(backOut(d / 0.2), backOut(d / 0.2)); ctx.font = MS(80, 900); ctx.textAlign = "center"; ctx.lineWidth = 12; ctx.strokeStyle = "#0A0A10"; ctx.strokeText("KLOPF", 0, 0); ctx.fillStyle = "#FFD23F"; ctx.fillText("KLOPF", 0, 0); ctx.restore(); }
+  if (S.lock && t > S.lock) { const d = t - S.lock; if (d < 0.8) { ctx.save(); ctx.globalAlpha = 1 - d / 0.8; ctx.font = MS(110, 900); ctx.textAlign = "center"; ctx.lineWidth = 12; ctx.strokeStyle = "#0A0A10"; ctx.strokeText("KLICK", 780, 700); ctx.fillStyle = "#FF5A5A"; ctx.fillText("KLICK", 780, 700); ctx.restore(); } }
+}
+function sceneSwitch(t, lt) { ctx.fillStyle = "#07080E"; ctx.fillRect(0, 0, W, H); ctx.fillStyle = "#1E2234"; rr(380, 640, 320, 440, 30); ctx.fill(); ctx.fillStyle = "#2C324A"; rr(450, 740, 180, 240, 20); ctx.fill(); ctx.fillStyle = "#3C445E"; rr(470, 760, 140, 100, 14); ctx.fill();
+  const reach = clamp(lt / 1.0); ctx.fillStyle = "#D9C7B8"; ctx.save(); ctx.translate(lerp(980, 700, eout(reach)), lerp(1500, 1050, eout(reach))); ctx.rotate(-0.6); rr(-50, -40, 100, 380, 50); ctx.fill(); rr(-60, -120, 40, 120, 20); ctx.fill(); ctx.restore();
+  if (lt > 0.9) { const a = clamp((lt - 0.9) / 0.2); ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "#E5483B"; ctx.lineWidth = 24; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(380, 640); ctx.lineTo(700, 1080); ctx.moveTo(700, 640); ctx.lineTo(380, 1080); ctx.stroke(); ctx.restore(); } }
+function appCard(t, n, alert, follow) {
+  ctx.fillStyle = "#0B0E18"; ctx.fillRect(0, 0, W, H); const x = 170, y = 420, w = 740, h = 980;
+  ctx.fillStyle = "#151A2A"; rr(x, y, w, h, 46); ctx.fill(); ctx.fillStyle = "#E9ECF4"; ctx.font = MS(30, 800); ctx.textAlign = "left"; ctx.fillText("ZUHAUSE · LIVE", x + 50, y + 80); ctx.fillStyle = "#E5483B"; circle(x + w - 70, y + 70, 12); ctx.fill();
+  ctx.fillStyle = "#05070C"; rr(x + 40, y + 120, w - 80, 420, 24); ctx.fill(); ctx.save(); rr(x + 40, y + 120, w - 80, 420, 24); ctx.clip();
+  ctx.fillStyle = "#1A2030"; ctx.fillRect(x + 40, y + 380, w - 80, 160); ctx.fillStyle = "#2A3046"; rr(x + 120, y + 260, 220, 160, 10); ctx.fill(); ctx.fillStyle = "rgba(160,200,255,.06)"; for (let k = 0; k < 40; k++) ctx.fillRect(x + 40, y + 120 + k * 11, w - 80, 2);
+  if (n >= 2) { ctx.fillStyle = "#010103"; ctx.beginPath(); ctx.ellipse(x + 520, y + 280, 46, 58, 0, 0, 7); ctx.fill(); rr(x + 460, y + 330, 120, 220, 50); ctx.fill(); ctx.strokeStyle = "#E5483B"; ctx.lineWidth = 5; ctx.strokeRect(x + 440, y + 210, 160, 330); }
+  ctx.strokeStyle = "#3CCB6E"; ctx.lineWidth = 5; ctx.strokeRect(x + 110, y + 230, 160, 300); ctx.restore();
+  ctx.fillStyle = "rgba(233,236,244,.7)"; ctx.font = MS(26, 700); ctx.fillText("PERSONEN IN DER WOHNUNG", x + 50, y + 620);
+  ctx.save(); ctx.font = MS(260, 900); ctx.fillStyle = alert ? "#FF4A4A" : "#FFFFFF"; ctx.textAlign = "center"; const pop = alert ? 1 + 0.25 * Math.max(0, 1 - (t - alert) / 0.4) : 1; ctx.translate(x + w / 2, y + 840); ctx.scale(pop, pop); ctx.fillText(String(n), 0, 0); ctx.restore();
+  if (follow) { const a = clamp((t - follow) / 0.3); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#FE2C55"; rr(x + w / 2 - 160, y + h - 110, 320, 76, 38); ctx.fill(); ctx.fillStyle = "#FFFFFF"; ctx.font = MS(34, 800); ctx.textAlign = "center"; ctx.fillText("+ Folgen", x + w / 2, y + h - 60); ctx.restore(); }
+}
+function sceneApp(t, lt, S) { appCard(t, S.n, S.alert, S.follow); }
+function phoneChat(t, msgs, o = {}) {
+  ctx.fillStyle = "#06070C"; ctx.fillRect(0, 0, W, H); const vib = o.vib && (t - o.vib) < 0.6 ? Math.sin((t - o.vib) * 90) * 10 * (1 - (t - o.vib) / 0.6) : 0;
+  ctx.save(); ctx.translate(vib, 0); const x = 540, y = 960, w = 640, h = 1240;
+  ctx.fillStyle = "#D9C7B8"; rr(250, 1250, 300, 520, 120); ctx.fill(); rr(700, 1150, 120, 300, 60); ctx.fill();
+  ctx.fillStyle = "#0E0E12"; rr(x - w / 2, y - h / 2, w, h, 70); ctx.fill(); ctx.fillStyle = "#121620"; rr(x - w / 2 + 18, y - h / 2 + 18, w - 36, h - 36, 54); ctx.fill();
+  ctx.save(); rr(x - w / 2 + 18, y - h / 2 + 18, w - 36, h - 36, 54); ctx.clip();
+  ctx.fillStyle = "#1A2030"; ctx.fillRect(x - w / 2, y - h / 2, w, 190); ctx.fillStyle = "#9AA4BC"; ctx.font = MS(24, 700); ctx.textAlign = "center"; ctx.fillText("03:1" + (o.min ?? 3), x, y - h / 2 + 60);
+  ctx.fillStyle = "#3A4466"; circle(x - w / 2 + 90, y - h / 2 + 125, 34); ctx.fill(); ctx.fillStyle = "#E9ECF4"; ctx.font = MS(30, 800); ctx.textAlign = "left"; ctx.fillText("Herr Brandt", x - w / 2 + 140, y - h / 2 + 118); ctx.fillStyle = "#8A93AA"; ctx.font = MS(20, 600); ctx.fillText("Nachbar · gegenüber", x - w / 2 + 140, y - h / 2 + 148);
+  let yy = y - h / 2 + 240; for (const m of msgs) { if (t < m[0]) continue; const a = clamp((t - m[0]) / 0.2);
+    if (m[1] === "img") { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#232A3E"; rr(x - w / 2 + 40, yy, 420, 320, 22); ctx.fill(); ctx.save(); rr(x - w / 2 + 52, yy + 12, 396, 250, 14); ctx.clip(); ctx.translate(x - w / 2 + 52, yy + 12); ctx.scale(396 / W, 250 / 640); ctx.translate(0, -560); corridor(t, { light: 0.55 }); ctx.restore();
+      ctx.fillStyle = "#E5483B"; ctx.font = MS(18, 800); ctx.fillText("● LIVE 03:15", x - w / 2 + 70, yy + 46); ctx.fillStyle = "#C9D0E4"; ctx.font = MS(20, 600); ctx.fillText("Flur · 2. OG", x - w / 2 + 60, yy + 295); ctx.restore(); yy += 340; continue; }
+    ctx.save(); ctx.globalAlpha = a; ctx.font = MS(27, 600); const tw = Math.min(560, ctx.measureText(m[1]).width + 50); ctx.fillStyle = m[2] ? "#3A1E26" : "#262E44"; rr(x - w / 2 + 40, yy, tw, 76, 26); ctx.fill(); if (m[2]) { ctx.strokeStyle = "#E5483B"; ctx.lineWidth = 3; rr(x - w / 2 + 40, yy, tw, 76, 26); ctx.stroke(); }
+    ctx.fillStyle = "#F0F2F8"; ctx.textAlign = "left"; ctx.fillText(m[1], x - w / 2 + 64, yy + 48); ctx.restore(); yy += 96; }
+  if (o.typing && t > o.typing[0] && t < o.typing[1]) { ctx.fillStyle = "#262E44"; rr(x - w / 2 + 40, yy, 120, 60, 26); ctx.fill(); for (let k = 0; k < 3; k++) { ctx.fillStyle = `rgba(240,242,248,${0.4 + 0.6 * Math.abs(Math.sin(t * 6 + k))})`; circle(x - w / 2 + 75 + k * 25, yy + 30, 7); ctx.fill(); } }
+  ctx.restore(); ctx.restore();
+}
+function sceneChat(t, lt, S) { phoneChat(t, S.msgs, { vib: S.vib, typing: S.typing, min: S.min }); }
+function sceneSplit(t, lt) {
+  ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 960); ctx.clip(); corridor(t, { light: 0.8 }); creepyHead(540, 600, 1.25, t, { ...BRANDT, look: [0, 0.2], smile: true }); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 960, W, 960); ctx.clip(); ctx.fillStyle = "#06070C"; ctx.fillRect(0, 960, W, 960); ctx.fillStyle = "#121620"; rr(330, 1080, 420, 760, 50); ctx.fill(); ctx.fillStyle = "#3A1E26"; rr(370, 1260, 340, 80, 24); ctx.fill(); ctx.fillStyle = "#F0F2F8"; ctx.font = MS(26, 600); ctx.textAlign = "center"; ctx.fillText("Bleib weg.", 540, 1310); ctx.restore();
+  ctx.fillStyle = "#D7263D"; ctx.fillRect(0, 952, W, 16); ctx.fillStyle = "#D7263D"; circle(540, 960, 54); ctx.fill(); ctx.fillStyle = "#FFFFFF"; ctx.font = MS(30, 900); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("ODER", 540, 962);
+  ctx.textBaseline = "alphabetic"; const a1 = clamp(lt / 0.3), a2 = clamp((lt - 1.2) / 0.3);
+  ctx.save(); ctx.globalAlpha = a1; ctx.fillStyle = "#FFD23F"; ctx.font = MS(30, 800); ctx.fillText("HERR BRANDT SAGT:", 540, 120); ctx.fillStyle = "#FFFFFF"; ctx.font = MS(110, 900); ctx.fillText("MACH AUF", 540, 240); ctx.restore();
+  ctx.save(); ctx.globalAlpha = a2; ctx.fillStyle = "#FFD23F"; ctx.font = MS(30, 800); ctx.fillText("DEIN HANDY SAGT:", 540, 1890 - 160); ctx.fillStyle = "#FFFFFF"; ctx.font = MS(110, 900); ctx.fillText("BLEIB WEG", 540, 1890 - 50); ctx.restore();
+}
+function scenePoll(t, lt) {
+  ctx.fillStyle = "#0C1020"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 0.35; creepyHead(300, 1500, 1.0, t, { ...BRANDT, smile: true }); ctx.save(); ctx.globalAlpha = 1; ctx.restore(); ctx.globalAlpha = 0.35; creepyHead(800, 1500, 1.0, t, { ...ME, oh: true }); ctx.globalAlpha = 1;
+  ctx.textAlign = "center"; ctx.fillStyle = "#FFFFFF"; ctx.font = MS(92, 900); ctx.fillText("WEM", 540, 560); ctx.fillStyle = "#FF3B4E"; ctx.fillText("VERTRAUST DU?", 540, 670);
+  [["A", "Tür aufmachen"], ["B", "Dem Handy glauben"]].forEach(([k, s], i) => { const a = clamp((lt - 0.3 - i * 0.25) / 0.25); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "#1C2440"; rr(190, 780 + i * 150, 700, 116, 24); ctx.fill(); ctx.fillStyle = "#FFD23F"; circle(260, 838 + i * 150, 34); ctx.fill();
+    ctx.fillStyle = "#14141A"; ctx.font = MS(38, 900); ctx.textBaseline = "middle"; ctx.fillText(k, 260, 840 + i * 150); ctx.fillStyle = "#FFFFFF"; ctx.font = MS(40, 800); ctx.textAlign = "left"; ctx.fillText(s, 320, 840 + i * 150); ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.restore(); });
+  ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.font = MS(30, 700); ctx.fillText("Schreib A oder B in die Kommentare", 540, 1150);
+}
+
+
+// ---------------------------------------------------------------- schedule, captions, badges, post
+const GRAIN = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const d = g.createImageData(256, 256); const r = rng(77); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
+function sceneAt(t) { let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1].s) i++; return i; }
+function tagLine(s, x, y, tx, ty, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = "#D7263D"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.fillStyle = "#D7263D"; circle(tx, ty, 9); ctx.fill();
+  ctx.font = MS(26, 900); const w = ctx.measureText(s).width + 30; rr(x - w / 2, y - 24, w, 48, 8); ctx.fill(); ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y + 1); ctx.restore(); }
+function drawScene(S, t) {
+  const lt = t - S.s;
+  switch (S.id) {
+    case "clock": sceneClock(t, lt); break;
+    case "peep": sceneHallPeep(t, lt, S); if (S.tags) { tagLine("GLEICHE BRILLE", 260, 560, 470, 800, clamp((t - S.tags[0]) / 0.25)); tagLine("GLEICHER BADEMANTEL", 760, 1360, 600, 1180, clamp((t - S.tags[1]) / 0.25)); } break;
+    case "scare": sceneScare(t, lt, S); break;
+    case "papers": sceneNewspapers(t, lt); break;
+    case "you": sceneYou(t, lt, S); break;
+    case "door": sceneDoorInside(t, lt, S); break;
+    case "switch": sceneSwitch(t, lt); break;
+    case "app": sceneApp(t, lt, S); break;
+    case "chat": sceneChat(t, lt, S); break;
+    case "split": sceneSplit(t, lt); break;
+    case "poll": scenePoll(t, lt); break;
+  }
+}
+function captions(t) {
+  if (t >= NOCAP) return; let G0 = null; for (const g of CAPG) if (t >= g.t0 && t < g.t1) G0 = g; if (!G0) return;
+  ctx.save(); ctx.font = MS(66, 900); ctx.textBaseline = "middle"; const vis = G0.w.filter((w) => t >= w.t0 - 0.03); if (!vis.length) { ctx.restore(); return; }
+  const sp = ctx.measureText(" ").width + 14, wd = vis.map((w) => ctx.measureText(w.w.toUpperCase()).width), total = wd.reduce((a, b) => a + b, 0) + sp * (vis.length - 1); let x = 540 - total / 2;
+  vis.forEach((w, i) => { const pop = 1 + 0.05 * Math.max(0, 1 - (t - w.t0) / 0.14); ctx.save(); ctx.translate(x + wd[i] / 2, 1330); ctx.scale(pop, pop); ctx.textAlign = "center"; ctx.lineJoin = "round";
+    ctx.lineWidth = 12; ctx.strokeStyle = "#07080C"; ctx.strokeText(w.w.toUpperCase(), 0, 0); ctx.fillStyle = w.key ? "#FFD23F" : "#FFFFFF"; ctx.fillText(w.w.toUpperCase(), 0, 0); ctx.restore(); x += wd[i] + sp; });
+  ctx.restore();
+}
+function render(t) {
+  const i = sceneAt(t), S = SCENES[i];
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.globalCompositeOperation = "source-over"; ctx.letterSpacing = "0px";
+  let sx = 0, sy = 0; for (const [st, d, a] of SHAKES) { const [p, q] = shake(t, st, d, a); sx += p; sy += q; }
+  const tr = t - S.s, settle = i > 0 && tr < 0.25 ? 0.05 * Math.pow(1 - tr / 0.25, 2) : 0, k = 1 + settle + 0.012 * Math.sin(t * 0.6);
+  ctx.save(); ctx.translate(540 + sx, 960 + sy); ctx.scale(k, k); ctx.translate(-540, -960); drawScene(S, t); ctx.restore();
+  for (const [ft, fa, col] of FLASHES) if (t >= ft && t < ft + 0.16) { ctx.fillStyle = col.replace("A", String(fa * (1 - (t - ft) / 0.16))); ctx.fillRect(0, 0, W, H); }
+  const vg = ctx.createRadialGradient(W / 2, H * 0.46, 380, W / 2, H * 0.46, 1150); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,6,.55)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  if (COVER) { coverOverlay(t); } else { for (const [a, b, s, c] of BADGES) if (t >= a && t < b) badge(s, Math.min(clamp((t - a) / 0.15), clamp((b - t) / 0.15)), 215, c); captions(t); }
+  ctx.save(); ctx.globalAlpha = 0.06; ctx.globalCompositeOperation = "overlay"; const f = Math.floor(t * 24); const ox = -Math.floor(rnd(f) * 256), oy = -Math.floor(rnd(f + 1) * 256);
+  for (let y = oy; y < H; y += 256) for (let x = ox; x < W; x += 256) ctx.drawImage(GRAIN, x, y); ctx.restore();
+  if (t > DUR - 0.3) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.3) / 0.3)})`; ctx.fillRect(0, 0, W, H); }
+}
+function coverOverlay(t) {
+  badge("ES KLINGELT UM 3:12", 1, 230); ctx.save(); ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.font = MS(100, 900);
+  for (const [s, y, c] of [["DEIN NACHBAR", 1380, "#FFFFFF"], ["IST AUF MALLORCA", 1500, "#FFD23F"]]) { ctx.lineWidth = 16; ctx.strokeStyle = "#07080C"; ctx.strokeText(s, 540, y); ctx.fillStyle = c; ctx.fillText(s, 540, y); }
+  ctx.font = MS(54, 800); ctx.lineWidth = 10; ctx.strokeText("Wer steht vor deiner Tür?", 540, 1610); ctx.fillStyle = "#FFFFFF"; ctx.fillText("Wer steht vor deiner Tür?", 540, 1610); ctx.restore();
+}
+Promise.all([document.fonts.load(MS(66, 900)), document.fonts.load(MS(30, 800)), document.fonts.load(MS(24, 700)), document.fonts.load(MS(26, 600))]).then(() => {
+  const tl = gsap.timeline({ paused: true }); const st = { t: 0 };
+  tl.fromTo(st, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(st.t) }, 0);
+  render(0); window.__timelines["world"] = tl; markReady();
+});
+
+  </script>
+</template>
