@@ -1,0 +1,1705 @@
+{
+ "duration": 73.136,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Du wohnst im zweiten Stock. Und gerade schwimmt ein Auto an deinem Fenster vorbei.",
+   "t0": 0.35,
+   "t1": 4.483
+  },
+  {
+   "id": "l01",
+   "text": "Acht Stunden vorher war das Beste daran der Blick auf den Fluss.",
+   "t0": 4.633,
+   "t1": 7.904
+  },
+  {
+   "id": "l02",
+   "text": "Um zwanzig nach acht kreischen alle Handys im Haus gleichzeitig.",
+   "t0": 8.044,
+   "t1": 11.319
+  },
+  {
+   "id": "l03",
+   "text": "Extreme Gefahr. Gehen Sie in höhere Stockwerke. Meiden Sie Keller und Tiefgaragen.",
+   "t0": 11.459,
+   "t1": 16.578
+  },
+  {
+   "id": "l04",
+   "text": "Unten auf der Kreuzung steht das Wasser schon knöcheltief.",
+   "t0": 16.718,
+   "t1": 19.443
+  },
+  {
+   "id": "l05",
+   "text": "Herr Wagner von gegenüber rennt zur Tiefgarage. Er will sein Auto retten.",
+   "t0": 19.583,
+   "t1": 23.546
+  },
+  {
+   "id": "l06",
+   "text": "Erstes Problem: Strom. Wasser und Steckdosen töten. Also: Sicherungen raus. Alle.",
+   "t0": 23.746,
+   "t1": 29.215
+  },
+  {
+   "id": "l07",
+   "text": "Zweites Problem: Trinkwasser. Draußen schwimmen Heizöl, Benzin und Abwasser.",
+   "t0": 29.355,
+   "t1": 34.315
+  },
+  {
+   "id": "l08",
+   "text": "Also lässt du die Badewanne volllaufen. 150 Liter. Dann jeden Topf, jede Flasche.",
+   "t0": 34.455,
+   "t1": 39.192
+  },
+  {
+   "id": "l09",
+   "text": "Um drei Uhr nachts ist das Erdgeschoss verschwunden.",
+   "t0": 39.332,
+   "t1": 41.818
+  },
+  {
+   "id": "l10",
+   "text": "Fünfzehn Zentimeter reißendes Wasser können dich umwerfen. Dreißig reißen ein kleines Auto mit.",
+   "t0": 41.958,
+   "t1": 47.511
+  },
+  {
+   "id": "l11",
+   "text": "Und Herr Wagner ist nicht zurückgekommen.",
+   "t0": 47.651,
+   "t1": 49.462
+  },
+  {
+   "id": "l12",
+   "text": "Regel eins: Nie ins Wasser. Regel zwei: Kein Keller. Regel drei: Kein Dachboden ohne Weg aufs Dach.",
+   "t0": 49.762,
+   "t1": 55.748
+  },
+  {
+   "id": "l13",
+   "text": "Tag eins. Der Regen hört auf. Das Wasser nicht.",
+   "t0": 55.888,
+   "t1": 58.689
+  },
+  {
+   "id": "l14",
+   "text": "Dann klopft es an deiner Tür.",
+   "t0": 58.829,
+   "t1": 60.636
+  },
+  {
+   "id": "l15",
+   "text": "Herr Wagner. Klatschnass. Ohne Auto. Aber am Leben.",
+   "t0": 60.886,
+   "t1": 64.5
+  },
+  {
+   "id": "l16",
+   "text": "Du hängst ein weißes Laken aus dem Fenster. Und dann hörst du ihn: den Hubschrauber.",
+   "t0": 64.64,
+   "t1": 68.815
+  },
+  {
+   "id": "l17",
+   "text": "Er hat Platz für einen. Ihr seid zu zweit.",
+   "t0": 68.955,
+   "t1": 70.767
+  },
+  {
+   "id": "l18",
+   "text": "Soll ich Teil zwei machen?",
+   "t0": 71.017,
+   "t1": 72.396
+  }
+ ],
+ "words": [
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 0.35,
+   "t1": 0.544,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "wohnst",
+   "src": "wohnst",
+   "t0": 0.597,
+   "t1": 0.856,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 0.909,
+   "t1": 0.973,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "zweiten",
+   "src": "zweiten",
+   "t0": 1.027,
+   "t1": 1.36,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "Stock.",
+   "src": "Stock.",
+   "t0": 1.404,
+   "t1": 1.758,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 2.07,
+   "t1": 2.199,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "gerade",
+   "src": "gerade",
+   "t0": 2.231,
+   "t1": 2.532,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "schwimmt",
+   "src": "schwimmt",
+   "t0": 2.565,
+   "t1": 2.801,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 2.844,
+   "t1": 2.941,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Auto",
+   "src": "Auto",
+   "t0": 3.006,
+   "t1": 3.22,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 3.263,
+   "t1": 3.317,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 3.349,
+   "t1": 3.532,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Fenster",
+   "src": "Fenster",
+   "t0": 3.575,
+   "t1": 3.844,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "vorbei.",
+   "src": "vorbei.",
+   "t0": 3.876,
+   "t1": 4.478,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "8",
+   "src": "Acht",
+   "t0": 4.633,
+   "t1": 4.869,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 4.934,
+   "t1": 5.321,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "vorher",
+   "src": "vorher",
+   "t0": 5.396,
+   "t1": 5.837,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "war",
+   "src": "war",
+   "t0": 6.009,
+   "t1": 6.116,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 6.149,
+   "t1": 6.245,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Beste",
+   "src": "Beste",
+   "t0": 6.3,
+   "t1": 6.536,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "daran",
+   "src": "daran",
+   "t0": 6.578,
+   "t1": 6.75,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 6.794,
+   "t1": 6.89,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Blick",
+   "src": "Blick",
+   "t0": 6.923,
+   "t1": 7.062,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 7.095,
+   "t1": 7.17,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 7.212,
+   "t1": 7.299,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Fluss.",
+   "src": "Fluss.",
+   "t0": 7.331,
+   "t1": 7.9,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Um",
+   "src": "Um",
+   "t0": 8.044,
+   "t1": 8.249,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "20",
+   "src": "zwanzig",
+   "t0": 8.313,
+   "t1": 8.786,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 8.819,
+   "t1": 8.958,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "8",
+   "src": "acht",
+   "t0": 9.033,
+   "t1": 9.238,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "kreischen",
+   "src": "kreischen",
+   "t0": 9.313,
+   "t1": 9.732,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "alle",
+   "src": "alle",
+   "t0": 9.807,
+   "t1": 10.001,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Handys",
+   "src": "Handys",
+   "t0": 10.033,
+   "t1": 10.291,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 10.334,
+   "t1": 10.399,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Haus",
+   "src": "Haus",
+   "t0": 10.442,
+   "t1": 10.603,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "gleichzeitig.",
+   "src": "gleichzeitig.",
+   "t0": 10.646,
+   "t1": 11.312,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Extreme",
+   "src": "Extreme",
+   "t0": 11.459,
+   "t1": 12.114,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Gefahr.",
+   "src": "Gefahr.",
+   "t0": 12.158,
+   "t1": 12.63,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Gehen",
+   "src": "Gehen",
+   "t0": 12.985,
+   "t1": 13.179,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 13.233,
+   "t1": 13.329,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 13.372,
+   "t1": 13.436,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "höhere",
+   "src": "höhere",
+   "t0": 13.501,
+   "t1": 13.77,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Stockwerke.",
+   "src": "Stockwerke.",
+   "t0": 13.813,
+   "t1": 14.511,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Meiden",
+   "src": "Meiden",
+   "t0": 14.684,
+   "t1": 14.973,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 15.017,
+   "t1": 15.103,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Keller",
+   "src": "Keller",
+   "t0": 15.157,
+   "t1": 15.414,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 15.447,
+   "t1": 15.544,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Tiefgaragen.",
+   "src": "Tiefgaragen.",
+   "t0": 15.64,
+   "t1": 16.575,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Unten",
+   "src": "Unten",
+   "t0": 16.718,
+   "t1": 17.062,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 17.116,
+   "t1": 17.212,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 17.255,
+   "t1": 17.331,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Kreuzung",
+   "src": "Kreuzung",
+   "t0": 17.384,
+   "t1": 17.728,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "steht",
+   "src": "steht",
+   "t0": 17.76,
+   "t1": 17.933,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 17.954,
+   "t1": 18.061,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 18.115,
+   "t1": 18.33,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 18.362,
+   "t1": 18.523,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "knöcheltief.",
+   "src": "knöcheltief.",
+   "t0": 18.578,
+   "t1": 19.427,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Herr",
+   "src": "Herr",
+   "t0": 19.583,
+   "t1": 19.734,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Wagner",
+   "src": "Wagner",
+   "t0": 19.755,
+   "t1": 20.045,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 20.077,
+   "t1": 20.196,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "gegenüber",
+   "src": "gegenüber",
+   "t0": 20.228,
+   "t1": 20.7,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "rennt",
+   "src": "rennt",
+   "t0": 20.819,
+   "t1": 21.012,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "zur",
+   "src": "zur",
+   "t0": 21.034,
+   "t1": 21.152,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Tiefgarage.",
+   "src": "Tiefgarage.",
+   "t0": 21.185,
+   "t1": 21.948,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 22.066,
+   "t1": 22.152,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "will",
+   "src": "will",
+   "t0": 22.185,
+   "t1": 22.292,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "sein",
+   "src": "sein",
+   "t0": 22.335,
+   "t1": 22.463,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Auto",
+   "src": "Auto",
+   "t0": 22.539,
+   "t1": 22.754,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "retten.",
+   "src": "retten.",
+   "t0": 22.808,
+   "t1": 23.538,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Erstes",
+   "src": "Erstes",
+   "t0": 23.746,
+   "t1": 24.101,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Problem:",
+   "src": "Problem:",
+   "t0": 24.144,
+   "t1": 24.627,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Strom.",
+   "src": "Strom.",
+   "t0": 24.886,
+   "t1": 25.423,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 25.595,
+   "t1": 25.896,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 25.95,
+   "t1": 26.036,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Steckdosen",
+   "src": "Steckdosen",
+   "t0": 26.078,
+   "t1": 26.563,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "töten.",
+   "src": "töten.",
+   "t0": 26.595,
+   "t1": 26.971,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Also:",
+   "src": "Also:",
+   "t0": 27.003,
+   "t1": 27.477,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sicherungen",
+   "src": "Sicherungen",
+   "t0": 27.67,
+   "t1": 28.132,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "raus.",
+   "src": "raus.",
+   "t0": 28.164,
+   "t1": 28.583,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Alle.",
+   "src": "Alle.",
+   "t0": 28.638,
+   "t1": 29.207,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Zweites",
+   "src": "Zweites",
+   "t0": 29.355,
+   "t1": 29.754,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Problem:",
+   "src": "Problem:",
+   "t0": 29.807,
+   "t1": 30.344,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Trinkwasser.",
+   "src": "Trinkwasser.",
+   "t0": 30.603,
+   "t1": 31.237,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Draußen",
+   "src": "Draußen",
+   "t0": 31.355,
+   "t1": 31.699,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "schwimmen",
+   "src": "schwimmen",
+   "t0": 31.731,
+   "t1": 32.011,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Heizöl,",
+   "src": "Heizöl,",
+   "t0": 32.054,
+   "t1": 32.569,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Benzin",
+   "src": "Benzin",
+   "t0": 32.667,
+   "t1": 33.15,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 33.247,
+   "t1": 33.387,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Abwasser.",
+   "src": "Abwasser.",
+   "t0": 33.505,
+   "t1": 34.301,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 34.455,
+   "t1": 34.659,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "lässt",
+   "src": "lässt",
+   "t0": 34.702,
+   "t1": 34.853,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 34.874,
+   "t1": 34.938,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 34.982,
+   "t1": 35.068,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Badewanne",
+   "src": "Badewanne",
+   "t0": 35.1,
+   "t1": 35.465,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "volllaufen.",
+   "src": "volllaufen.",
+   "t0": 35.497,
+   "t1": 35.992,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "150",
+   "src": "150",
+   "t0": 36.089,
+   "t1": 36.766,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Liter.",
+   "src": "Liter.",
+   "t0": 36.863,
+   "t1": 37.174,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 37.432,
+   "t1": 37.594,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "jeden",
+   "src": "jeden",
+   "t0": 37.691,
+   "t1": 37.906,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Topf,",
+   "src": "Topf,",
+   "t0": 37.959,
+   "t1": 38.293,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "jede",
+   "src": "jede",
+   "t0": 38.41,
+   "t1": 38.626,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Flasche.",
+   "src": "Flasche.",
+   "t0": 38.669,
+   "t1": 39.184,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Um",
+   "src": "Um",
+   "t0": 39.332,
+   "t1": 39.514,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 39.546,
+   "t1": 39.719,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Uhr",
+   "src": "Uhr",
+   "t0": 39.794,
+   "t1": 39.891,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "nachts",
+   "src": "nachts",
+   "t0": 39.945,
+   "t1": 40.213,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 40.256,
+   "t1": 40.364,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 40.385,
+   "t1": 40.503,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Erdgeschoss",
+   "src": "Erdgeschoss",
+   "t0": 40.6,
+   "t1": 41.009,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "verschwunden.",
+   "src": "verschwunden.",
+   "t0": 41.041,
+   "t1": 41.826,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "15",
+   "src": "Fünfzehn",
+   "t0": 41.958,
+   "t1": 42.453,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Zentimeter",
+   "src": "Zentimeter",
+   "t0": 42.518,
+   "t1": 42.991,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "reißendes",
+   "src": "reißendes",
+   "t0": 43.033,
+   "t1": 43.388,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 43.442,
+   "t1": 43.668,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "können",
+   "src": "können",
+   "t0": 43.71,
+   "t1": 43.915,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "dich",
+   "src": "dich",
+   "t0": 43.947,
+   "t1": 44.076,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "umwerfen.",
+   "src": "umwerfen.",
+   "t0": 44.13,
+   "t1": 44.71,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "30",
+   "src": "Dreißig",
+   "t0": 45.022,
+   "t1": 45.538,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "reißen",
+   "src": "reißen",
+   "t0": 45.635,
+   "t1": 45.925,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 45.957,
+   "t1": 46.044,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "kleines",
+   "src": "kleines",
+   "t0": 46.076,
+   "t1": 46.377,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Auto",
+   "src": "Auto",
+   "t0": 46.452,
+   "t1": 46.656,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "mit.",
+   "src": "mit.",
+   "t0": 46.71,
+   "t1": 47.506,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 47.651,
+   "t1": 47.78,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Herr",
+   "src": "Herr",
+   "t0": 47.823,
+   "t1": 47.941,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Wagner",
+   "src": "Wagner",
+   "t0": 47.973,
+   "t1": 48.274,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 48.306,
+   "t1": 48.425,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 48.468,
+   "t1": 48.63,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "zurückgekommen.",
+   "src": "zurückgekommen.",
+   "t0": 48.661,
+   "t1": 49.456,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Regel",
+   "src": "Regel",
+   "t0": 49.762,
+   "t1": 49.998,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "1:",
+   "src": "eins:",
+   "t0": 50.052,
+   "t1": 50.418,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Nie",
+   "src": "Nie",
+   "t0": 50.515,
+   "t1": 50.697,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "ins",
+   "src": "ins",
+   "t0": 50.751,
+   "t1": 50.87,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Wasser.",
+   "src": "Wasser.",
+   "t0": 50.912,
+   "t1": 51.31,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Regel",
+   "src": "Regel",
+   "t0": 51.483,
+   "t1": 51.719,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "2:",
+   "src": "zwei:",
+   "t0": 51.751,
+   "t1": 52.171,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 52.267,
+   "t1": 52.493,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Keller.",
+   "src": "Keller.",
+   "t0": 52.589,
+   "t1": 53.02,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Regel",
+   "src": "Regel",
+   "t0": 53.246,
+   "t1": 53.482,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "3:",
+   "src": "drei:",
+   "t0": 53.514,
+   "t1": 53.783,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 53.826,
+   "t1": 54.051,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Dachboden",
+   "src": "Dachboden",
+   "t0": 54.116,
+   "t1": 54.557,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "ohne",
+   "src": "ohne",
+   "t0": 54.61,
+   "t1": 54.772,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Weg",
+   "src": "Weg",
+   "t0": 54.815,
+   "t1": 54.976,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "aufs",
+   "src": "aufs",
+   "t0": 55.03,
+   "t1": 55.17,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Dach.",
+   "src": "Dach.",
+   "t0": 55.202,
+   "t1": 55.739,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 55.888,
+   "t1": 56.124,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "1.",
+   "src": "eins.",
+   "t0": 56.178,
+   "t1": 56.522,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 56.662,
+   "t1": 56.791,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Regen",
+   "src": "Regen",
+   "t0": 56.823,
+   "t1": 56.995,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "hört",
+   "src": "hört",
+   "t0": 57.028,
+   "t1": 57.167,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "auf.",
+   "src": "auf.",
+   "t0": 57.221,
+   "t1": 57.511,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 57.565,
+   "t1": 57.716,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 57.769,
+   "t1": 58.005,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "nicht.",
+   "src": "nicht.",
+   "t0": 58.049,
+   "t1": 58.683,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 58.829,
+   "t1": 59.044,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "klopft",
+   "src": "klopft",
+   "t0": 59.119,
+   "t1": 59.345,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 59.377,
+   "t1": 59.442,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 59.475,
+   "t1": 59.528,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 59.56,
+   "t1": 59.753,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Tür.",
+   "src": "Tür.",
+   "t0": 59.786,
+   "t1": 60.635,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Herr",
+   "src": "Herr",
+   "t0": 60.886,
+   "t1": 61.047,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Wagner.",
+   "src": "Wagner.",
+   "t0": 61.079,
+   "t1": 61.52,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Klatschnass.",
+   "src": "Klatschnass.",
+   "t0": 61.875,
+   "t1": 62.584,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 62.703,
+   "t1": 62.907,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Auto.",
+   "src": "Auto.",
+   "t0": 62.94,
+   "t1": 63.337,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 63.563,
+   "t1": 63.799,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 63.831,
+   "t1": 63.906,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Leben.",
+   "src": "Leben.",
+   "t0": 63.96,
+   "t1": 64.498,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 64.64,
+   "t1": 64.759,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "hängst",
+   "src": "hängst",
+   "t0": 64.812,
+   "t1": 65.027,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 65.06,
+   "t1": 65.156,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "weißes",
+   "src": "weißes",
+   "t0": 65.188,
+   "t1": 65.489,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Laken",
+   "src": "Laken",
+   "t0": 65.564,
+   "t1": 65.811,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 65.855,
+   "t1": 65.951,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 65.984,
+   "t1": 66.07,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Fenster.",
+   "src": "Fenster.",
+   "t0": 66.113,
+   "t1": 66.489,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 66.543,
+   "t1": 66.639,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "dann",
+   "src": "dann",
+   "t0": 66.672,
+   "t1": 66.855,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "hörst",
+   "src": "hörst",
+   "t0": 66.919,
+   "t1": 67.145,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 67.166,
+   "t1": 67.231,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "ihn:",
+   "src": "ihn:",
+   "t0": 67.327,
+   "t1": 67.618,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 67.811,
+   "t1": 67.984,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Hubschrauber.",
+   "src": "Hubschrauber.",
+   "t0": 68.059,
+   "t1": 68.811,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 68.955,
+   "t1": 69.041,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 69.074,
+   "t1": 69.191,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Platz",
+   "src": "Platz",
+   "t0": 69.224,
+   "t1": 69.417,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 69.45,
+   "t1": 69.547,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "einen.",
+   "src": "einen.",
+   "t0": 69.578,
+   "t1": 69.783,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Ihr",
+   "src": "Ihr",
+   "t0": 69.826,
+   "t1": 69.912,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "seid",
+   "src": "seid",
+   "t0": 69.934,
+   "t1": 70.063,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 70.084,
+   "t1": 70.159,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "zweit.",
+   "src": "zweit.",
+   "t0": 70.224,
+   "t1": 70.761,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Soll",
+   "src": "Soll",
+   "t0": 71.017,
+   "t1": 71.19,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "ich",
+   "src": "ich",
+   "t0": 71.243,
+   "t1": 71.329,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Teil",
+   "src": "Teil",
+   "t0": 71.383,
+   "t1": 71.544,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 71.609,
+   "t1": 71.813,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "machen?",
+   "src": "machen?",
+   "t0": 71.878,
+   "t1": 72.393,
+   "key": false,
+   "line": "l18"
+  }
+ ]
+}

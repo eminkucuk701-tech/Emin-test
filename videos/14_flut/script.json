@@ -1,0 +1,242 @@
+{
+ "title": "Hochwasser im zweiten Stock",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Du wohnst im zweiten Stock. Und gerade schwimmt ein Auto an deinem Fenster vorbei.",
+   "keys": [
+    "zweiten",
+    "Auto",
+    "Fenster"
+   ],
+   "red": [
+    "Auto"
+   ],
+   "gap": 0.15
+  },
+  {
+   "id": "l01",
+   "text": "Acht Stunden vorher war das Beste daran der Blick auf den Fluss.",
+   "keys": [
+    "Acht",
+    "Stunden",
+    "Fluss."
+   ],
+   "cool": [
+    "Fluss."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Um zwanzig nach acht kreischen alle Handys im Haus gleichzeitig.",
+   "keys": [
+    "kreischen",
+    "Handys",
+    "gleichzeitig."
+   ],
+   "red": [
+    "kreischen"
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Extreme Gefahr. Gehen Sie in höhere Stockwerke. Meiden Sie Keller und Tiefgaragen.",
+   "keys": [
+    "Extreme",
+    "Gefahr.",
+    "Keller",
+    "Tiefgaragen."
+   ],
+   "red": [
+    "Gefahr."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Unten auf der Kreuzung steht das Wasser schon knöcheltief.",
+   "keys": [
+    "Kreuzung",
+    "knöcheltief."
+   ],
+   "cool": [
+    "knöcheltief."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Herr Wagner von gegenüber rennt zur Tiefgarage. Er will sein Auto retten.",
+   "keys": [
+    "Wagner",
+    "Tiefgarage.",
+    "Auto",
+    "retten."
+   ],
+   "red": [
+    "Tiefgarage."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l06",
+   "text": "Erstes Problem: Strom. Wasser und Steckdosen töten. Also: Sicherungen raus. Alle.",
+   "keys": [
+    "Erstes",
+    "Strom.",
+    "töten.",
+    "Sicherungen",
+    "Alle."
+   ],
+   "red": [
+    "töten."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Zweites Problem: Trinkwasser. Draußen schwimmen Heizöl, Benzin und Abwasser.",
+   "keys": [
+    "Zweites",
+    "Trinkwasser.",
+    "Heizöl,",
+    "Benzin",
+    "Abwasser."
+   ],
+   "red": [
+    "Abwasser."
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Also lässt du die Badewanne volllaufen. 150 Liter. Dann jeden Topf, jede Flasche.",
+   "keys": [
+    "Badewanne",
+    "150",
+    "Topf,",
+    "Flasche."
+   ],
+   "cool": [
+    "150"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Um drei Uhr nachts ist das Erdgeschoss verschwunden.",
+   "keys": [
+    "drei",
+    "Erdgeschoss",
+    "verschwunden."
+   ],
+   "red": [
+    "verschwunden."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Fünfzehn Zentimeter reißendes Wasser können dich umwerfen. Dreißig reißen ein kleines Auto mit.",
+   "keys": [
+    "Fünfzehn",
+    "umwerfen.",
+    "Dreißig",
+    "Auto"
+   ],
+   "red": [
+    "umwerfen."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Und Herr Wagner ist nicht zurückgekommen.",
+   "keys": [
+    "Wagner",
+    "nicht",
+    "zurückgekommen."
+   ],
+   "red": [
+    "nicht"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l12",
+   "text": "Regel eins: Nie ins Wasser. Regel zwei: Kein Keller. Regel drei: Kein Dachboden ohne Weg aufs Dach.",
+   "keys": [
+    "eins:",
+    "Wasser.",
+    "zwei:",
+    "Keller.",
+    "drei:",
+    "Dachboden"
+   ],
+   "red": [
+    "Wasser."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Tag eins. Der Regen hört auf. Das Wasser nicht.",
+   "keys": [
+    "eins.",
+    "Regen",
+    "nicht."
+   ],
+   "red": [
+    "nicht."
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Dann klopft es an deiner Tür.",
+   "keys": [
+    "klopft",
+    "Tür."
+   ],
+   "red": [
+    "klopft"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l15",
+   "text": "Herr Wagner. Klatschnass. Ohne Auto. Aber am Leben.",
+   "keys": [
+    "Wagner.",
+    "Klatschnass.",
+    "Leben."
+   ],
+   "cool": [
+    "Leben."
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Du hängst ein weißes Laken aus dem Fenster. Und dann hörst du ihn: den Hubschrauber.",
+   "keys": [
+    "weißes",
+    "Laken",
+    "Hubschrauber."
+   ],
+   "cool": [
+    "Hubschrauber."
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Er hat Platz für einen. Ihr seid zu zweit.",
+   "keys": [
+    "einen.",
+    "zweit."
+   ],
+   "red": [
+    "zweit."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l18",
+   "text": "Soll ich Teil zwei machen?",
+   "keys": [
+    "Teil",
+    "zwei"
+   ]
+  }
+ ]
+}
