@@ -238,7 +238,7 @@ function render(t) {
   if (t > DUR - 0.3) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.3) / 0.3)})`; ctx.fillRect(0, 0, W, H); }
 }
 function coverOverlay(t) {
-  badge("ES KLINGELT UM 3:12", 1, 230); ctx.save(); ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.font = MS(100, 900);
+  badge("ES KLINGELT UM 3:12", 1, 230); ctx.save(); ctx.textAlign = "center"; ctx.lineJoin = "round"; ctx.font = MS(86, 900);
   for (const [s, y, c] of [["DEIN NACHBAR", 1380, "#FFFFFF"], ["IST AUF MALLORCA", 1500, "#FFD23F"]]) { ctx.lineWidth = 16; ctx.strokeStyle = "#07080C"; ctx.strokeText(s, 540, y); ctx.fillStyle = c; ctx.fillText(s, 540, y); }
   ctx.font = MS(54, 800); ctx.lineWidth = 10; ctx.strokeText("Wer steht vor deiner Tür?", 540, 1610); ctx.fillStyle = "#FFFFFF"; ctx.fillText("Wer steht vor deiner Tür?", 540, 1610); ctx.restore();
 }
