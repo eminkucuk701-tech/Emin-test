@@ -359,8 +359,10 @@ function sceneScalp(t, lt, S) {
 }
 // ---------------------------------------------------------------- S4/S5 scalp cross-section
 const SURF = (x) => 905 + 34 * Math.cos((x - 540) / 900 * Math.PI);
-function crossSection(t, S, st) {   // st: {oil, yeast, acid, red, speed, flake, foam, pop, labels}
+function crossSection(t, S, st) {   // st: {oil, yeast, acid, red, speed, flake, foam, pop, labels, cam}
   softBg("#121016", "#1A1513"); dust(t, 34, "rgba(255,255,255,.22)", 5);
+  const cam = st.cam || { k: 1, fx: 540, fy: 960 }; ctx.save(); ctx.translate(cam.fx, cam.fy); ctx.scale(cam.k, cam.k); ctx.translate(-cam.fx, -cam.fy);
+  const TP = (p) => p ? [cam.fx + (p[0] - cam.fx) * cam.k, cam.fy + (p[1] - cam.fy) * cam.k] : p;
   const red = st.red || 0;
   ctx.save(); ctx.beginPath(); ctx.moveTo(-10, SURF(-10)); for (let x = 0; x <= W + 10; x += 20) ctx.lineTo(x, SURF(x) + 300); ctx.lineTo(W + 10, H); ctx.lineTo(-10, H); ctx.closePath();
   ctx.fillStyle = vgrad(1150, 1600, [[0, mixc("#E7CFC2", "#EBA3A0", red)], [1, mixc("#CDB1A4", "#D58C8A", red)]]); ctx.fill(); ctx.clip();
@@ -394,7 +396,8 @@ function crossSection(t, S, st) {   // st: {oil, yeast, acid, red, speed, flake,
   if (st.foam > 0) { for (let k = 0; k < 90; k++) { const x = rnd(k * 3) * W, yb = SURF(x) - 10 - rnd(k * 5) * 230 * st.foam, r = 12 + rnd(k * 7) * 30; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.strokeStyle = "rgba(170,200,230,.7)"; ctx.lineWidth = 2; circle(x, yb, r * st.foam); ctx.fill(); ctx.stroke(); } }
   if (st.pop > 0) for (let k = 0; k < 7; k++) { const x = 120 + (k * 137) % 860, u = clamp((st.pop * 7 - k)), y = SURF(x) - 40; if (u <= 0 || u >= 1) continue; ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${1 - u})`; ctx.lineWidth = 4;
     for (let j = 0; j < 8; j++) { const a = j / 8 * 6.283; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * 30 * u, y + Math.sin(a) * 30 * u); ctx.lineTo(x + Math.cos(a) * 70 * u, y + Math.sin(a) * 70 * u); ctx.stroke(); } ctx.restore(); }
-  for (const L of st.labels || []) if (t >= L[0]) label(L[1], L[2], L[3], { a: clamp((t - L[0]) / 0.3), to: L[4], align: L[5] || "left", col: L[6], sub: L[7] });
+  ctx.restore();
+  for (const L of st.labels || []) if (t >= L[0]) label(L[1], L[2], L[3], { a: clamp((t - L[0]) / 0.3), to: TP(L[4]), align: L[5] || "left", col: L[6], sub: L[7] });
   for (const C of st.counters || []) if (t >= C[0]) counterBox(C[1], C[2], C[3], C[4], clamp((t - C[0]) / 0.25), 290);
 }
 // ---------------------------------------------------------------- small cards
@@ -516,11 +519,15 @@ function crossState(S, t) {
   const st = { oil: 1, yeast: 0, labels: [] }, E = S.ev || {};
   if (S.v === "intro") { st.labels = [[E.skin, 760, 1290, "SKIN", [640, 1150]], [E.hair, 330, 690, "HAIR", [250, 640], "left"], [E.oil, 700, 720, "OIL", [600, 880]]];
     if (t >= E.yeast) { st.yeast = 7; st.yeastA = clamp((t - E.yeast) / 0.8); } if (t >= E.mal) st.labels.push([E.mal, 120, 770, "MALASSEZIA", [300, 860], "left", "#FFD38A", "a tiny yeast"]);
-    if (t >= E.every) st.labels.push([E.every, 540, 1420, "ON ALMOST EVERY HEAD", null, "center"]);
+    if (t >= E.every) st.labels.push([E.every, 540, 1500, "ON ALMOST EVERY HEAD", null, "center"]);
     if (t >= E.eats) { st.eat = true; st.oil = lerp(1, 0.45, clamp((t - E.eats) / 2.2)); } if (t >= E.acid) { st.acid = clamp((t - E.acid) / 0.6); st.labels.push([E.acid, 760, 1250, "ACID", [700, 1060], "left", "#FF8A7A", "oleic acid"]); } }
   if (S.v === "red") { st.yeast = 7; st.eat = true; st.oil = 0.45; st.acid = 1; st.red = clamp((t - E.irr) / 0.8) * 0.9; st.speed = t >= E.twice ? lerp(1, 3.2, clamp((t - E.twice) / 0.8)) : 1;
     if (t >= E.irr) st.labels.push([E.irr, 540, 640, "IRRITATED", null, "center", "#FF8A7A"]); st.counters = [[S.s + 0.15, 90, 1180, "PEOPLE", "1 in 2"]]; if (t >= E.twice) st.counters.push([E.twice, 700, 1180, "RENEWAL", Math.round(lerp(28, 14, clamp((t - E.twice) / 0.9))) + " days"]); }
   if (S.v === "peel") { st.yeast = 7; st.oil = 0.45; st.acid = 1; st.red = 0.9; st.speed = 3.2; st.flake = clamp((t - S.s) / 1.6); st.labels.push([E.clump, 720, 560, "FLAKES", [600, 740], "left", "#FFD38A"]); }
+  const keys = { intro: [[S.s, 1, 540, 960], [E.yeast - 0.1, 1.08, 540, 960], [E.yeast + 0.5, 1.65, 560, 900], [E.every, 1.65, 560, 900], [E.every + 0.5, 1.2, 540, 960], [E.eats - 0.05, 1.2, 540, 960], [E.eats + 0.45, 2.0, 660, 885], [E.acid - 0.1, 2.0, 660, 885], [E.acid + 0.5, 1.45, 560, 1000], [S.e, 1.5, 560, 1000]],
+    red: [[S.s, 1.3, 540, 980], [E.irr, 1.15, 540, 980], [E.twice, 1.0, 540, 960], [S.e, 1.06, 540, 960]], peel: [[S.s, 1.06, 540, 960], [S.e, 1.25, 540, 900]], feed: [[S.s, 1.6, 600, 900], [S.e, 1.25, 560, 920]] }[S.v];
+  if (keys) { let a = keys[0], b = keys[keys.length - 1]; for (let i = 0; i + 1 < keys.length; i++) if (t >= keys[i][0] && t <= keys[i + 1][0]) { a = keys[i]; b = keys[i + 1]; break; }
+    const u = b[0] > a[0] ? eio(clamp((t - a[0]) / (b[0] - a[0]))) : 1; st.cam = { k: lerp(a[1], b[1], u), fx: lerp(a[2], b[2], u), fy: lerp(a[3], b[3], u) }; if (t >= keys[keys.length - 1][0]) st.cam = { k: b[1], fx: b[2], fy: b[3] }; }
   if (S.v === "feed") { st.yeast = 7; st.eat = true; st.oil = lerp(0.3, 1, clamp((t - S.s) / 1.2)); st.labels.push([S.s + 0.2, 540, 650, "IT FEEDS ON OIL", null, "center", "#FFD38A"]); }
   return st;
 }
