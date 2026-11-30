@@ -32,6 +32,23 @@ Kosten: 0 € → 19 € → 1.259 € → 48.300 € → 2,4 Mio. € → 2,9 M
 
 Eigene kleine 3D-Engine auf Canvas: Perspektiv-Kamera, flach schattierte Low-Poly-Körper, Schlagschatten, Clipping an der Kameraebene. WebGL steht beim Rendern hier nicht zur Verfügung.
 
+## v2 (Feedback des Nutzers)
+
+- **Nichts geht mehr ineinander:**
+  - Lange Körper (Auto, Zaunlatten, Hauswände) werden in kleine Stücke bzw. ein Raster zerlegt. So sortiert die Engine sie richtig neben Hunden, Fenstern und Türen.
+  - Fenster und Türen liegen sichtbar *auf* der Wand.
+- **Auto-Hund** steht mit Abstand neben dem Hinterrad statt im Auto.
+- **Zaun-Hunde** stehen draußen auf dem Gehweg (≈ 1 m vor dem Zaun), die Dogge vor den Kakteen.
+- **Finale:** Die Hunde am Haus stehen ebenfalls mit Abstand vor den Wänden.
+- **Schlange:** Alle Hunde stehen auf der Straße, nicht auf leerer Wiese. Die Straße reicht jetzt bis zum Horizont, die Luftaufnahme zeigt 200 Hunde auf der Fahrbahn.
+- **Realistischer:**
+  - Licht und Schatten
+  - Bordsteine, Fugen im Gehweg, Laternen, Hecken
+  - Häuser mit Sockel, Fensterbänken und Schornstein
+  - Auto mit Scheiben, Lichtern und runden Rädern
+  - Dunst in der Ferne, Wolken
+- Im Park stehen keine Bäume mehr vor dem Haus, und die Bänke stehen nicht mehr am Haus.
+
 ## Caption (kopieren)
 
 Jeder Hund pinkelt an deinen Gartenzaun 🐕💦 Also löst du das Problem. Richtig. 😅 Wie viel hättest DU ausgegeben? 👇
