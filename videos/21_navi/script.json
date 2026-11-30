@@ -1,0 +1,283 @@
+{
+ "title": "Um 2:07 schreibt dir dein Navi",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Stell dir vor, du fährst um zwei Uhr sieben allein über eine dunkle Landstraße.",
+   "keys": [
+    "vor,",
+    "allein",
+    "Landstraße."
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Plötzlich leuchtet dein Navi auf.",
+   "keys": [
+    "Navi"
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Eine neue Nachricht. Von dir selbst.",
+   "keys": [
+    "Nachricht.",
+    "selbst."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Dein Name. Deine Nummer.",
+   "keys": [
+    "Name.",
+    "Nummer."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Halt nicht an.",
+   "keys": [
+    "nicht"
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Ich bin du. Eine Nacht später.",
+   "keys": [
+    "du.",
+    "später."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Du lachst. Ein dummer Scherz.",
+   "keys": [
+    "Scherz."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Dann schaust du in den Rückspiegel.",
+   "keys": [
+    "Rückspiegel."
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Hinter dir ist alles dunkel. Kein einziges Licht.",
+   "keys": [
+    "dunkel.",
+    "Licht."
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Vor dir geht plötzlich eine Laterne an.",
+   "keys": [
+    "plötzlich",
+    "Laterne"
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Darunter steht etwas. Mitten auf der Straße.",
+   "keys": [
+    "etwas.",
+    "Straße."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Es dreht langsam seinen Kopf in Richtung deiner Scheinwerfer.",
+   "keys": [
+    "Kopf",
+    "Scheinwerfer."
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Dann geht die Laterne aus. Und bleibt aus.",
+   "keys": [
+    "aus."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Dein Navi piept.",
+   "keys": [
+    "piept."
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Regel eins.",
+   "keys": [
+    "eins."
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Mach niemals das Licht im Auto an.",
+   "keys": [
+    "niemals",
+    "Licht"
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Regel zwei.",
+   "keys": [
+    "zwei."
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Wenn jemand an die Scheibe klopft, mach nicht auf.",
+   "keys": [
+    "klopft,",
+    "nicht"
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Auch nicht, wenn ich es bin.",
+   "keys": [
+    "ich"
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Regel drei.",
+   "keys": [
+    "drei."
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Um zwei Uhr dreiunddreißig legst du dich auf die Rückbank. Und bleibst dort bis Sonnenaufgang.",
+   "keys": [
+    "Rückbank.",
+    "Sonnenaufgang."
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Zwei Uhr einunddreißig.",
+   "keys": [
+    "einunddreißig."
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "Dein Motor geht aus. Mitten im Wald.",
+   "keys": [
+    "Motor",
+    "Wald."
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "Schritte auf dem Asphalt.",
+   "keys": [
+    "Schritte"
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "Sie bleiben direkt neben deiner Tür stehen.",
+   "keys": [
+    "Tür"
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "Hey, ich bin's. Mach auf.",
+   "keys": [
+    "bin's.",
+    "auf."
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "Die Stimme ist deine.",
+   "keys": [
+    "deine."
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "Dein Navi piept.",
+   "keys": [
+    "piept."
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "Nicht. Das bin nicht ich.",
+   "keys": [
+    "Nicht.",
+    "ich."
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "Dann schickt es ein Foto.",
+   "keys": [
+    "Foto."
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "Wie du gerade am Steuer sitzt.",
+   "keys": [
+    "Steuer"
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Aufgenommen von deiner Rückbank.",
+   "keys": [
+    "Rückbank."
+   ]
+  },
+  {
+   "id": "l32",
+   "text": "Wer dir diese Nachrichten schickt, sitzt in deinem Auto.",
+   "keys": [
+    "sitzt",
+    "Auto."
+   ]
+  },
+  {
+   "id": "l33",
+   "text": "Und wer an deiner Scheibe klopft, hat deine Stimme.",
+   "keys": [
+    "Scheibe",
+    "Stimme."
+   ]
+  },
+  {
+   "id": "l34",
+   "text": "Also, wem vertraust du?",
+   "keys": [
+    "vertraust"
+   ]
+  },
+  {
+   "id": "l35",
+   "text": "Dem Navi oder der Scheibe?",
+   "keys": [
+    "Navi",
+    "Scheibe?"
+   ]
+  },
+  {
+   "id": "l36",
+   "text": "Folge für Nacht zwei.",
+   "keys": [
+    "Folge",
+    "zwei."
+   ]
+  }
+ ]
+}
