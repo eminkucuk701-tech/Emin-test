@@ -1,5 +1,5 @@
 {
- "title": "100 Tage im Bunker",
+ "title": "100 Tage im Bunker v2",
  "lines": [
   {
    "id": "l00",
@@ -18,14 +18,14 @@
   },
   {
    "id": "l02",
-   "text": "Das Problem: Da draußen lebt seit drei Monaten niemand mehr.",
+   "text": "Das Problem? Da draußen lebt seit drei Monaten niemand mehr.",
    "keys": [
     "niemand"
    ]
   },
   {
    "id": "l03",
-   "text": "Tag eins. Die Sirenen heulen, und du hast genau zehn Minuten.",
+   "text": "Tag eins. Die Sirenen heulen. Du hast genau zehn Minuten!",
    "keys": [
     "Sirenen",
     "zehn"
@@ -33,16 +33,17 @@
   },
   {
    "id": "l04",
-   "text": "Du rennst in den Bunker unter deinem Haus.",
+   "text": "Du rennst in den Bunker unter deinem Haus. Dann bebt die Erde!",
    "keys": [
-    "Bunker"
+    "Bunker",
+    "bebt"
    ]
   },
   {
    "id": "l05",
-   "text": "Die Tür hat ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf.",
+   "text": "Die Tür knallt zu. Ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf.",
    "keys": [
-    "Zeitschloss.",
+    "knallt",
     "hundert"
    ]
   },
@@ -86,16 +87,16 @@
   },
   {
    "id": "l11",
-   "text": "Danach nur noch Rauschen.",
+   "text": "Danach: nur noch Rauschen.",
    "keys": [
     "Rauschen."
    ]
   },
   {
    "id": "l12",
-   "text": "Tag vierzehn. Dein Körper verliert das Gefühl für Tag und Nacht.",
+   "text": "Tag vierzehn. Ohne Sonne verliert dein Körper das Gefühl für Tag und Nacht.",
    "keys": [
-    "Gefühl",
+    "Sonne",
     "Nacht."
    ]
   },
@@ -108,7 +109,7 @@
   },
   {
    "id": "l14",
-   "text": "Als man ihn rausholte, dachte er, es fehlt noch fast ein Monat.",
+   "text": "Als man ihn rausholte, war er sicher: Es fehlt noch fast ein Monat.",
    "keys": [
     "Monat."
    ]
@@ -122,9 +123,10 @@
   },
   {
    "id": "l16",
-   "text": "Tag einunddreißig. Der Strom fällt aus.",
+   "text": "Tag einunddreißig. Ein Schlag von oben. Der Strom ist weg!",
    "keys": [
-    "Strom"
+    "Schlag",
+    "weg!"
    ]
   },
   {
@@ -212,10 +214,10 @@
   },
   {
    "id": "l28",
-   "text": "Kevin rennt in die hinterste Ecke.",
+   "text": "Kevin rennt in die hinterste Ecke. Und Kevin hat vor nichts Angst.",
    "keys": [
-    "Kevin",
-    "Ecke."
+    "Ecke.",
+    "Angst."
    ]
   },
   {
@@ -228,15 +230,15 @@
   },
   {
    "id": "l30",
-   "text": "Die Tür ist offen. Und draußen ist es still. Zu still.",
+   "text": "Die Tür geht auf. Und draußen ist es still. Zu still.",
    "keys": [
-    "offen.",
+    "auf.",
     "still."
    ]
   },
   {
    "id": "l31",
-   "text": "Tür A: Du öffnest die Tür und gehst raus.",
+   "text": "Tür A: Du gehst raus.",
    "keys": [
     "A:",
     "raus."

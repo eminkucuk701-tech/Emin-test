@@ -1,6 +1,34 @@
-# Folge 23 – „100 Tage im Bunker“ (Serienformat wie Folge 22, Tür A / Tür B)
+# Folge 23 v2 – „100 Tage im Bunker“ (Tür A / Tür B)
 
-**Datei:** `out/23_bunker_final.mp4` (1080×1920, 30 fps, ≈ 113 s, −14 LUFS) · **Cover:** `out/23_bunker_cover.png`
+**Datei:** `out/23_bunker_final.mp4` (v2: 1080×1920 Vollbild, 30 fps, ≈ 119 s, −14 LUFS) · **Cover:** `out/23_bunker_cover.png`
+
+## Was in v2 anders ist (Feedback: spannender, keine langweilige Stimme, viel bessere Soundeffekte, mehr Wackeln, größeres Bild)
+
+- **Vollbild 9:16:**
+  - Kein Filmstreifen mit schwarzen Balken mehr. Das Bild füllt den ganzen Handybildschirm.
+  - Oben eine Infoleiste: Serientitel, großer Tageszähler „TAG 097“ und Balken für WASSER · ESSEN · LUFT · PSYCHE.
+  - Große Untertitel im unteren Drittel.
+- **Neue Stimme:**
+  - ElevenLabs „Chris“ mit dem ausdrucksstarken Modell eleven_v3.
+  - Er flüstert („Tag 97 …“, „Zu still.“), schreit („Dann bebt die Erde!“, „Der Strom ist weg!“), lacht bei Kevin und macht Pausen. Er ist schneller und lebendiger als der ruhige TV-Erzähler aus v1.
+- **Echte Soundeffekte statt Synthesizer:** 25 CC0-Aufnahmen von Freesound (Liste unten), darunter:
+  - Klopfen an einer Metalltür, Panzertür-Knall, Luftschutzsirene
+  - Explosion und Erdbeben-Grollen
+  - Tresor- und Türschlösser, Funkrauschen und Senderwechsel
+  - Atmen, Ratsche, Kreide, Funken, Dampf-Zischen
+  - Braam-Bläser-Impacts und Riser
+- **Musik:** orchestrale Spannungsmusik (Freesound, CC0). Sie setzt bewusst aus beim Stromausfall, beim Klopfen an Tag 97 und an der offenen Tür.
+- **Wackeln und Erschütterungen:**
+  - Kamera-Shake mit leichter Drehung bei jedem Treffer: Klopfen, Erdbeben an Tag 1, Türknall, Einschlag an Tag 31, Stempel, Schloss
+  - Die Deckenlampe schwingt danach aus, mit wanderndem Licht.
+  - Dosen und Flaschen klappern im Regal, Putzstaub rieselt von der Decke.
+  - Bei großen Treffern ein Farb-Versatz.
+- **Mehr Spannung:**
+  - neue Schockmomente: Erdbeben an Tag 1, „Ein Schlag von oben“ an Tag 31
+  - Zoom-Punches auf Schlüsselwörter
+  - 39 Schnitte statt 34
+  - zusätzliche Großaufnahmen, z. B. bei der Radio-Durchsage
+  - neuer Cliffhanger-Satz „Und Kevin hat vor nichts Angst.“
 
 ## Gleich wie Folge 22 („Allein auf der Welt“)
 
@@ -100,6 +128,13 @@ Laut Metricool für @zummitdenken **10:00 oder 18:00 Uhr** (Europe/Berlin). Nich
 
 ## Quellen der Marktanalyse
 
+**v2:**
+- 9:16-Vollbild statt Balken: https://www.descript.com/blog/article/tiktok-video-size · https://www.kapwing.com/resources/social-media-video-aspect-ratios-and-sizes-the-2025-guide/
+- Whoosh auf Schnitte, Glitch auf Bildverzerrungen, Musik leise unter der Stimme: https://www.epidemicsound.com/tiktok/tik-tok-sound-effects/ · https://voxbooster.com/blog/soundboard-meme-audios-tiktok-viral-2026/ · https://fluxnote.io/guides/how-to-make-ai-animated-stories-tiktok
+- Audio-Tags für dramatisches Erzählen (Flüstern, Rufen, Pausen): https://elevenlabs.io/blog/eleven-v3-audio-tags-enabling-narrative-intelligence-in-speech
+
+**v1:**
+
 - MrBeast „100 Days in a Bunker“ auf TikTok:
   - https://www.tiktok.com/discover/mr-beast-underground-bunker-100-days
   - https://www.tiktok.com/@simplyrayneofficial/video/7399377072185134382
@@ -111,12 +146,27 @@ Laut Metricool für @zummitdenken **10:00 oder 18:00 Uhr** (Europe/Berlin). Nich
 
 ## Ton-Nachweise
 
-- **Stimmen:** ElevenLabs „Alexander“ (Erzähler) und „Callum“ (Radio-Durchsage, Stimme hinter der Tür)
-- **Musik:** selbst synthetisiert
-  - Drone
-  - Klavier-Arpeggios
-  - Spannungs-Puls
-  - verspieltes Zupf-Motiv für Kevin
-- **Geräusche:**
-  - selbst synthetisiert: Klopfen an Stahl, Türknall, Luftschutzsirene, Zähler-Ticks, Kreide, Kurbel, Krabbeln, Löffel, Druckausgleich, Bumm und Riser
-  - aus dem CC0/Pixabay-Archiv der früheren Folgen: Wind, Rücklauf, Strom-Aus, Tropfen, Knarren, Einschläge, Whooshes
+- **Stimmen:**
+  - ElevenLabs „Chris“, eleven_v3 mit Audio-Tags (Erzähler)
+  - „Callum“ (Radio-Durchsage, Stimme hinter der Tür)
+- **Freesound (alle CC0):**
+  - 679321 gamer500 (Klopfen)
+  - 406197 kyles (Türknall)
+  - 45933 torn.rugged.audio.35 (Sirene)
+  - 258339 unfa (Grollen)
+  - 159402 noirenex (Explosion)
+  - 856173 brktkrgll und 697057 InMotionAudio (Braam)
+  - 736852 xkeril, 648534 AudioPapkin, 545798 eldiariosonoro_ (Hits und Riser)
+  - 428073 newagesoup und 59540 uzerx (Sub)
+  - 17804 Jace und 33685 cognito perceptu (Rauschen)
+  - 591529 Rudmer_Rotteveel (Ratsche)
+  - 447925 Breviceps (Kreide)
+  - 459965 und 683096 florianreichelt (Rennen, Woosh)
+  - 508390 haydenswift_1030 (Atmen)
+  - 556717 NachtmahrTV (Strom)
+  - 234782 wubitog (Zischen)
+  - 678254 Pixeliota und 734641 Vrymaa (Schlösser)
+  - 332003 LloydEvans09 (Whoosh)
+  - Musik: 387223 und 387221 awrmacd (Orchestral Suspense Loop 1 und 3)
+- **Zusätzlich selbst synthetisiert:** Drone, Zupf-Motiv für Kevin, Zähler-Ticks, Krabbeln, Löffel
+- **Aus dem CC0/Pixabay-Archiv der früheren Folgen:** Wind, Rücklauf, Strom-Aus, Tropfen, Knarren, Einschläge

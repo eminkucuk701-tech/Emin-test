@@ -1,5 +1,5 @@
 {
- "title": "100 Tage im Bunker",
+ "title": "100 Tage im Bunker v2",
  "lines": [
   {
    "id": "p0",
@@ -12,11 +12,13 @@
    "members": [
     "l00"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "[whispers] Tag siebenundneunzig. [pause] Jemand klopft an deine Bunkertür.",
+   "check": "Tag siebenundneunzig. Jemand klopft an deine Bunkertür."
   },
   {
    "id": "p1",
-   "text": "Von außen. Das Problem: Da draußen lebt seit drei Monaten niemand mehr.",
+   "text": "Von außen. Das Problem? Da draußen lebt seit drei Monaten niemand mehr.",
    "keys": [
     "außen.",
     "niemand"
@@ -26,28 +28,33 @@
     "l01",
     "l02"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "[gasps] Von außen. Das Problem? Da draußen lebt seit drei Monaten niemand mehr.",
+   "check": "Von außen. Das Problem? Da draußen lebt seit drei Monaten niemand mehr."
   },
   {
    "id": "p2",
-   "text": "Tag eins. Die Sirenen heulen, und du hast genau zehn Minuten. Du rennst in den Bunker unter deinem Haus.",
+   "text": "Tag eins. Die Sirenen heulen. Du hast genau zehn Minuten! Du rennst in den Bunker unter deinem Haus. Dann bebt die Erde!",
    "keys": [
     "Sirenen",
     "zehn",
-    "Bunker"
+    "Bunker",
+    "bebt"
    ],
    "gap": 0.35,
    "members": [
     "l03",
     "l04"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "[excited] Tag eins. Die Sirenen heulen. Du hast genau zehn Minuten! Du rennst in den Bunker unter deinem Haus. [shouts] Dann bebt die Erde!",
+   "check": "Tag eins. Die Sirenen heulen. Du hast genau zehn Minuten! Du rennst in den Bunker unter deinem Haus. Dann bebt die Erde!"
   },
   {
    "id": "p3",
-   "text": "Die Tür hat ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf. Egal, was passiert.",
+   "text": "Die Tür knallt zu. Ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf. Egal, was passiert.",
    "keys": [
-    "Zeitschloss.",
+    "knallt",
     "hundert",
     "passiert."
    ],
@@ -56,7 +63,9 @@
     "l05",
     "l06"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Die Tür knallt zu. Ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf. [whispers] Egal, was passiert.",
+   "check": "Die Tür knallt zu. Ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf. Egal, was passiert."
   },
   {
    "id": "p4",
@@ -71,7 +80,9 @@
     "l07",
     "l08"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Du checkst die Vorräte: Wasser für hundert Tage. Essen für achtzig. Merkst du das Problem?",
+   "check": "Du checkst die Vorräte: Wasser für hundert Tage. Essen für achtzig. Merkst du das Problem?"
   },
   {
    "id": "p5",
@@ -84,7 +95,9 @@
    "members": [
     "l09"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Tag drei. Das Radio rauscht. Dann eine letzte Durchsage:",
+   "check": "Tag drei. Das Radio rauscht. Dann eine letzte Durchsage:"
   },
   {
    "id": "p6",
@@ -101,10 +114,10 @@
   },
   {
    "id": "p7",
-   "text": "Danach nur noch Rauschen. Tag vierzehn. Dein Körper verliert das Gefühl für Tag und Nacht.",
+   "text": "Danach: nur noch Rauschen. Tag vierzehn. Ohne Sonne verliert dein Körper das Gefühl für Tag und Nacht.",
    "keys": [
     "Rauschen.",
-    "Gefühl",
+    "Sonne",
     "Nacht."
    ],
    "gap": 0.35,
@@ -112,11 +125,13 @@
     "l11",
     "l12"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Danach: nur noch Rauschen. Tag vierzehn. Ohne Sonne verliert dein Körper das Gefühl für Tag und Nacht.",
+   "check": "Danach: nur noch Rauschen. Tag vierzehn. Ohne Sonne verliert dein Körper das Gefühl für Tag und Nacht."
   },
   {
    "id": "p8",
-   "text": "Ein Forscher lebte neunzehnhundertzweiundsechzig zwei Monate allein in einer Höhle. Als man ihn rausholte, dachte er, es fehlt noch fast ein Monat. Also machst du jeden Morgen einen Strich an die Wand.",
+   "text": "Ein Forscher lebte neunzehnhundertzweiundsechzig zwei Monate allein in einer Höhle. Als man ihn rausholte, war er sicher: Es fehlt noch fast ein Monat. Also machst du jeden Morgen einen Strich an die Wand.",
    "keys": [
     "Höhle.",
     "Monat.",
@@ -128,13 +143,16 @@
     "l14",
     "l15"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Ein Forscher lebte neunzehnhundertzweiundsechzig zwei Monate allein in einer Höhle. Als man ihn rausholte, war er sicher: Es fehlt noch fast ein Monat. Also machst du jeden Morgen einen Strich an die Wand.",
+   "check": "Ein Forscher lebte neunzehnhundertzweiundsechzig zwei Monate allein in einer Höhle. Als man ihn rausholte, war er sicher: Es fehlt noch fast ein Monat. Also machst du jeden Morgen einen Strich an die Wand."
   },
   {
    "id": "p9",
-   "text": "Tag einunddreißig. Der Strom fällt aus. Ohne Lüftung steigt das Kohlendioxid. Langsam. Lautlos. Echte Schutzräume haben dafür eine Handkurbel. Also kurbelst du. Jeden Tag. Stundenlang.",
+   "text": "Tag einunddreißig. Ein Schlag von oben. Der Strom ist weg! Ohne Lüftung steigt das Kohlendioxid. Langsam. Lautlos. Echte Schutzräume haben dafür eine Handkurbel. Also kurbelst du. Jeden Tag. Stundenlang.",
    "keys": [
-    "Strom",
+    "Schlag",
+    "weg!",
     "Kohlendioxid.",
     "Lautlos.",
     "Handkurbel.",
@@ -147,7 +165,9 @@
     "l18",
     "l19"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "[shouts] Tag einunddreißig. Ein Schlag von oben. Der Strom ist weg! [whispers] Ohne Lüftung steigt das Kohlendioxid. Langsam. Lautlos. Echte Schutzräume haben dafür eine Handkurbel. Also kurbelst du. Jeden Tag. Stundenlang.",
+   "check": "Tag einunddreißig. Ein Schlag von oben. Der Strom ist weg! Ohne Lüftung steigt das Kohlendioxid. Langsam. Lautlos. Echte Schutzräume haben dafür eine Handkurbel. Also kurbelst du. Jeden Tag. Stundenlang."
   },
   {
    "id": "p10",
@@ -165,7 +185,9 @@
     "l21",
     "l22"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Tag zweiundfünfzig. Du bekommst Besuch. Eine Kakerlake. [laughs] Du nennst sie Kevin. Kevin ist jetzt dein bester Freund. Das ist völlig normal. [whispers] Glaubst du.",
+   "check": "Tag zweiundfünfzig. Du bekommst Besuch. Eine Kakerlake. Du nennst sie Kevin. Kevin ist jetzt dein bester Freund. Das ist völlig normal. Glaubst du."
   },
   {
    "id": "p11",
@@ -180,7 +202,9 @@
     "l23",
     "l24"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Tag siebenundsiebzig. Das Essen wird knapp. Nur noch eine halbe Dose am Tag. Kevin bekommt die Krümel.",
+   "check": "Tag siebenundsiebzig. Das Essen wird knapp. Nur noch eine halbe Dose am Tag. Kevin bekommt die Krümel."
   },
   {
    "id": "p12",
@@ -193,7 +217,9 @@
    "members": [
     "l25"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "[whispers] Tag siebenundneunzig. Es klopft.",
+   "check": "Tag siebenundneunzig. Es klopft."
   },
   {
    "id": "p13",
@@ -205,7 +231,9 @@
    "members": [
     "l26"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Dann eine Stimme:",
+   "check": "Dann eine Stimme:"
   },
   {
    "id": "p14",
@@ -222,13 +250,13 @@
   },
   {
    "id": "p15",
-   "text": "Kevin rennt in die hinterste Ecke. Tag hundert. Das Zeitschloss klickt. Die Tür ist offen. Und draußen ist es still. Zu still.",
+   "text": "Kevin rennt in die hinterste Ecke. Und Kevin hat vor nichts Angst. Tag hundert. Das Zeitschloss klickt. Die Tür geht auf. Und draußen ist es still. Zu still.",
    "keys": [
-    "Kevin",
     "Ecke.",
+    "Angst.",
     "hundert.",
     "klickt.",
-    "offen.",
+    "auf.",
     "still."
    ],
    "gap": 0.5,
@@ -237,11 +265,13 @@
     "l29",
     "l30"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Kevin rennt in die hinterste Ecke. Und Kevin hat vor nichts Angst. Tag hundert. [pause] Das Zeitschloss klickt. Die Tür geht auf. Und draußen ist es still. [whispers] Zu still.",
+   "check": "Kevin rennt in die hinterste Ecke. Und Kevin hat vor nichts Angst. Tag hundert. Das Zeitschloss klickt. Die Tür geht auf. Und draußen ist es still. Zu still."
   },
   {
    "id": "p16",
-   "text": "Tür A: Du öffnest die Tür und gehst raus. Tür B: Du bleibst unten. So wie das Radio gesagt hat.",
+   "text": "Tür A: Du gehst raus. Tür B: Du bleibst unten. So wie das Radio gesagt hat.",
    "keys": [
     "A:",
     "raus.",
@@ -253,7 +283,9 @@
     "l31",
     "l32"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Tür A: Du gehst raus. Tür B: Du bleibst unten. So wie das Radio gesagt hat.",
+   "check": "Tür A: Du gehst raus. Tür B: Du bleibst unten. So wie das Radio gesagt hat."
   },
   {
    "id": "p17",
@@ -267,7 +299,9 @@
    "members": [
     "l33"
    ],
-   "voice": "A"
+   "voice": "A",
+   "el_text": "Schreib A oder B in die Kommentare. Die Mehrheit entscheidet Tag hunderteins.",
+   "check": "Schreib A oder B in die Kommentare. Die Mehrheit entscheidet Tag hunderteins."
   }
  ]
 }

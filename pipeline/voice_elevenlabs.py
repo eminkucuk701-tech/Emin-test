@@ -212,6 +212,9 @@ def cmd_assemble(a):
     for ln in S["lines"]:
         al = json.load(open(os.path.join(a.voicedir, f"{ln['id']}.align.json")))
         ws = words_from_alignment(al)
+        tag = lambda w: re.fullmatch(r"\[[^\]]*\]", w) is not None   # eleven_v3 audio tags ([whispers] …) are aligned like words: drop them
+        if any(tag(w[0]) for w in ws):
+            ws = [w for w in ws if not tag(w[0])]
         tempo = float(ln.get("el_tempo", a.tempo))
         pre, post = float(os.environ.get("VOICE_PRE", "0.04")), float(os.environ.get("VOICE_POST", "0.12"))
         st = max(0.0, ws[0][1] - pre)
@@ -222,8 +225,8 @@ def cmd_assemble(a):
         if fo: w[-fo:] *= np.linspace(1, 0, fo)
         t0 = t
         meta.append({"id": ln["id"], "text": tts_text(ln), "t0": round(t0, 3), "t1": round(t0 + len(w) / SR, 3)})
-        toks = tts_text(ln).split()
-        show = ln.get("show", tts_text(ln)).split()
+        toks = [w for w in tts_text(ln).split() if not re.fullmatch(r"\[[^\]]*\]", w)]
+        show = [w for w in ln.get("show", tts_text(ln)).split() if not re.fullmatch(r"\[[^\]]*\]", w)]
         if len(show) != len(toks):
             show = toks
         src = ln["text"].split()

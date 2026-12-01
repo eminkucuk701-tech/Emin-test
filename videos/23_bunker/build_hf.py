@@ -33,58 +33,66 @@ def _hit(lid, sub, nth=0):
     return hits[nth]
 def wt(lid, sub, nth=0): return round(_hit(lid, sub, nth)["t0"], 3)
 def we(lid, sub, nth=0): return round(_hit(lid, sub, nth)["t1"], 3)
-ENDCARD = round(L0("l31") - 0.05, 3)
 ENDHOLD = round(L1("l33") + 0.25, 3)
 DUR = round(L1("l33") + 3.2, 2)
-COVER_T = 1.2
+COVER_T = 0.9
+KNOCK_ON = [0.093, 0.209, 0.534]   # onsets inside fs_knock.mp3 (Freesound 679321)
+KS0, KS1 = round(L1("l00") + 0.05, 3), round(L1("l25") + 0.08, 3)
 REW = [round(L1("l02") + 0.08, 3), round(L0("l03") - 0.08, 3)]
-KN0 = [0.08, round(L1("l00") + 0.12, 3), round(L1("l00") + 0.5, 3), round(L1("l00") + 0.88, 3)]
-KN1 = [round(L1("l25") + 0.15, 3), round(L1("l25") + 0.55, 3), round(L1("l25") + 0.95, 3)]
-CUT = round(wt("l16", "Strom") + 0.15, 3)
-SHUT = round(L1("l04") + 0.12, 3)
+KN0 = [0.0] + [round(KS0 + o, 3) for o in KNOCK_ON]
+KN1 = [round(KS1 + o, 3) for o in KNOCK_ON]
+QUAKE = round(wt("l04", "bebt") - 0.05, 3)
+SHUT = round(L1("l04") + 0.15, 3)
+HIT = round(wt("l16", "Schlag") - 0.05, 3)
+CUT = round(wt("l16", "Strom") + 0.05, 3)
 CLICK = wt("l29", "klickt")
 OPEN = round(L0("l30") + 0.1, 3)
 
 SC = []
 def scene(s, id, **kw): SC.append(dict(s=round(s, 3), id=id, **kw))
-scene(0.0, "room", p="hook", knocks=KN0, z0=1.3, z1=1.12, fx=1450, fy=600)
-scene(wt("l00", "klopft") - 0.1, "knock", knocks=KN0, lockTxt="003 TAGE", z0=1.0, z1=1.14)
-scene(wt("l02", "draußen") - 0.1, "ash", z0=1.0, z1=1.18, fy=520)
-scene(L0("l03") - 0.05, "siren", ra=L0("l03"), rb=L1("l04"), z0=1.0, z1=1.06)
-scene(L0("l04") - 0.05, "siren", ra=L0("l03"), rb=L1("l04"), z0=1.35, z1=1.6, fx=1350, fy=680)
-scene(L1("l04") - 0.35, "shut", shut=SHUT, lock=wt("l05", "hundert"), z0=1.0, z1=1.08)
-scene(L0("l06") - 0.05, "face", mood="scared", light="on", z0=1.0, z1=1.14, fy=470)
-scene(L0("l07") - 0.05, "stock", w=wt("l07", "Wasser"), f=wt("l07", "Essen"), q=L0("l08"), z0=1.0, z1=1.05)
-scene(L0("l09") - 0.05, "room", p="day3", z0=1.0, z1=1.1, fx=700, fy=560)
-scene(wt("l09", "Radio") - 0.1, "radio", ann=L0("l10"), annEnd=L1("l10"), z0=1.0, z1=1.15)
-scene(L0("l12") - 0.05, "clock", z0=1.0, z1=1.12)
-scene(L0("l13") - 0.05, "cave", cal=wt("l14", "dachte"), z0=1.0, z1=1.08, fx=1200)
-scene(L0("l15") - 0.05, "tally", z0=1.0, z1=1.12)
-scene(L0("l16") - 0.05, "room", p="power", cut=CUT, z0=1.0, z1=1.1, fx=1100, fy=560)
-scene(L0("l17") - 0.05, "co2", tally=30, z0=1.0, z1=1.08)
-scene(L0("l18") - 0.05, "room", p="crank", z0=1.9, z1=2.1, fx=1440, fy=600)
-scene(L0("l19") - 0.05, "room", p="crank", z0=1.15, z1=1.25, fx=1200, fy=600)
-scene(wt("l19", "Stundenlang") - 0.1, "face", mood="sad", light="red", sweat=1, z0=1.0, z1=1.1, fy=470)
-scene(L0("l20") - 0.05, "kevin", light="red", z0=1.0, z1=1.12, fx=1100, fy=700)
-scene(L0("l21") - 0.05, "kevin", here=1, name=wt("l21", "Kevin"), light="red", z0=1.3, z1=1.45, fx=1000, fy=600)
-scene(L0("l22") - 0.05, "buddies", mood="happy", z0=1.0, z1=1.1)
-scene(wt("l22", "Glaubst") - 0.1, "face", mood="wide", dart=1, light="red", z0=1.1, z1=1.3, fy=450)
-scene(L0("l23") - 0.05, "room", p="eat", z0=1.15, z1=1.3, fx=1150, fy=640)
-scene(wt("l23", "Nur") - 0.1, "food", kev=L0("l24") - 0.3, z0=1.35, z1=1.5, fx=1000, fy=640)
-scene(L0("l25") - 0.05, "knock", knocks=KN1, lockTxt="003 TAGE", z0=1.0, z1=1.14)
-scene(L0("l26") - 0.05, "face", mood="scared", light="red", z0=1.05, z1=1.22, fy=450)
-scene(L0("l27") - 0.05, "knock", voice=[L0("l27"), L1("l27")], lockTxt="003 TAGE", z0=1.25, z1=1.5)
-scene(L0("l28") - 0.05, "kevin", here=1, flee=L0("l28") + 0.6, light="red", z0=1.2, z1=1.3, fx=800, fy=650)
-scene(L0("l29") - 0.05, "unlock", click=CLICK, open=OPEN, z0=1.0, z1=1.1)
-scene(wt("l30", "still", 0) - 0.15, "ash", z0=1.15, z1=1.3, fy=560)
-scene(ENDCARD, "choice", z0=1.14, z1=1.0, fy=520)
-scene(L0("l31") + 0.5, "choice", z0=1.5, z1=1.6, fx=540, fy=430)
-scene(L0("l32") - 0.05, "choice", z0=1.5, z1=1.6, fx=1380, fy=430)
-scene(L0("l33") - 0.05, "choice", z0=1.1, z1=1.0, fy=520)
+scene(0.0, "room", p="hook", knocks=KN0, z0=1.35, z1=1.15, fx=1400, fy=640)
+scene(wt("l00", "klopft") - 0.1, "knock", knocks=KN0, lockTxt="003 TAGE", z0=1.0, z1=1.16, fy=560)
+scene(wt("l02", "draußen") - 0.1, "ash", z0=1.05, z1=1.25, fx=1100, fy=560)
+scene(L0("l03") - 0.05, "siren", ra=L0("l03"), rb=L1("l04"), boom=QUAKE, z0=1.0, z1=1.05, fx0=620, fx1=1150, fy=600)
+scene(wt("l04", "Bunker") - 0.1, "siren", ra=L0("l03"), rb=L1("l04"), boom=QUAKE, z0=1.3, z1=1.45, fx=1350, fy=680)
+scene(L1("l04") - 0.2, "shut", shut=SHUT, lock=wt("l05", "hundert"), z0=1.0, z1=1.1, fy=540)
+scene(wt("l05", "Sie") - 0.05, "shut", shut=SHUT, lock=wt("l05", "hundert"), z0=1.7, z1=1.9, fy=160)
+scene(L0("l06") - 0.05, "face", mood="scared", light="on", z0=1.0, z1=1.12, fy=760)
+scene(L0("l07") - 0.05, "stock", w=wt("l07", "Wasser"), f=wt("l07", "Essen"), q=L0("l08"), z0=1.0, z1=1.04, fy=470)
+scene(L0("l09") - 0.05, "room", p="day3", z0=1.05, z1=1.15, fx=560, fy=600)
+scene(wt("l09", "Radio") - 0.1, "radio", ann=L0("l10"), annEnd=L1("l10"), z0=1.0, z1=1.12, fy=560)
+scene(wt("l10", "Egal") - 0.05, "face", mood="scared", light="on", z0=1.15, z1=1.3, fy=760, dart=1)
+scene(L0("l11") - 0.05, "radio", ann=L0("l10"), annEnd=L1("l10"), z0=1.2, z1=1.3, fy=520)
+scene(L0("l12") - 0.05, "clock", z0=1.0, z1=1.1, fy=520)
+scene(L0("l13") - 0.05, "cave", cal=wt("l14", "sicher"), z0=1.0, z1=1.08, fx=1020, fy=560)
+scene(wt("l14", "sicher") - 0.1, "cave", cal=wt("l14", "sicher"), z0=1.3, z1=1.4, fx=1010, fy=330)
+scene(L0("l15") - 0.05, "tally", z0=1.0, z1=1.08, fy=500)
+scene(L0("l16") - 0.05, "room", p="power", cut=CUT, z0=1.05, z1=1.15, fx=1080, fy=600)
+scene(L0("l17") - 0.05, "co2", tally=30, z0=1.0, z1=1.08, fx=1300, fy=640)
+scene(L0("l18") - 0.05, "room", p="crank", z0=1.9, z1=2.1, fx=1440, fy=620)
+scene(L0("l19") - 0.05, "room", p="crank", z0=1.15, z1=1.25, fx=1300, fy=620)
+scene(wt("l19", "Stundenlang") - 0.1, "face", mood="sad", light="red", sweat=1, z0=1.0, z1=1.1, fy=760)
+scene(L0("l20") - 0.05, "kevin", light="red", z0=1.0, z1=1.12, fx=1100, fy=640)
+scene(L0("l21") - 0.05, "kevin", here=1, name=wt("l21", "Kevin"), light="red", z0=1.25, z1=1.4, fx=1000, fy=560)
+scene(L0("l22") - 0.05, "buddies", mood="happy", z0=1.0, z1=1.08, fy=880)
+scene(wt("l22", "Glaubst") - 0.1, "face", mood="wide", dart=1, light="red", z0=1.1, z1=1.3, fy=760)
+scene(L0("l23") - 0.05, "room", p="eat", z0=1.2, z1=1.35, fx=1200, fy=640)
+scene(wt("l23", "Nur") - 0.1, "food", kev=L0("l24") - 0.3, z0=1.0, z1=1.1, fx=900, fy=620)
+scene(L0("l25") - 0.05, "knock", knocks=KN1, lockTxt="003 TAGE", z0=1.0, z1=1.16, fy=560)
+scene(L0("l26") - 0.05, "face", mood="scared", light="red", z0=1.05, z1=1.22, fy=760)
+scene(L0("l27") - 0.05, "knock", voice=[L0("l27"), L1("l27")], lockTxt="003 TAGE", z0=1.25, z1=1.5, fy=540)
+scene(L0("l28") - 0.05, "kevin", here=1, flee=L0("l28") + 0.6, light="red", z0=1.2, z1=1.3, fx=880, fy=600)
+scene(wt("l28", "Und") - 0.05, "face", mood="scared", light="red", z0=1.1, z1=1.25, fy=760)
+scene(L0("l29") - 0.05, "unlock", click=CLICK, open=OPEN, z0=1.0, z1=1.1, fy=540)
+scene(wt("l30", "still", 0) - 0.15, "ash", z0=1.15, z1=1.35, fx=900, fy=560)
+ENDCARD = round(L0("l31") - 0.05, 3)
+scene(ENDCARD, "choice", z0=1.12, z1=1.0, fy=620)
+scene(L0("l31") + 0.5, "choice", z0=1.45, z1=1.55, fx=735, fy=520)
+scene(L0("l32") - 0.05, "choice", z0=1.45, z1=1.55, fx=1185, fy=520)
+scene(L0("l33") - 0.05, "choice", z0=1.1, z1=1.0, fy=620)
 for i, S in enumerate(SC): S["e"] = SC[i + 1]["s"] if i + 1 < len(SC) else DUR
 SCENES = SC
 
-# day counter: jumps at every "Tag N", rolls through the montages in between
 D = lambda lid: round(L0(lid) + 0.1, 3)
 DAYS = [[0, 97], [REW[0], 97], [REW[1], 1],
         [L0("l09") - 0.6, 1], [D("l09"), 3],
@@ -94,15 +102,20 @@ DAYS = [[0, 97], [REW[0], 97], [REW[1], 1],
         [wt("l22", "Glaubst"), 52], [L1("l22") + 0.2, 76], [L0("l23") - 0.1, 76], [D("l23"), 77],
         [L0("l24"), 77], [L1("l24") + 0.3, 96], [L0("l25") - 0.1, 96], [D("l25"), 97],
         [L0("l28") + 0.2, 97], [L1("l28") + 0.3, 99.4], [L0("l29") - 0.1, 99.4], [D("l29"), 100]]
-STAMPS = [[0.06, "TAG 97"], [L0("l03") - 0.05, "TAG 1"], [L0("l09") - 0.05, "TAG 3"], [L0("l12") - 0.05, "TAG 14"], [L0("l16") - 0.05, "TAG 31"],
+STAMPS = [[0.04, "TAG 97"], [L0("l03") - 0.05, "TAG 1"], [L0("l09") - 0.05, "TAG 3"], [L0("l12") - 0.05, "TAG 14"], [L0("l16") - 0.05, "TAG 31"],
           [L0("l20") - 0.05, "TAG 52"], [L0("l23") - 0.05, "TAG 77"], [L0("l25") - 0.05, "TAG 97"], [L0("l29") - 0.05, "TAG 100"]]
 def food_of(d): return float(np.interp(d, [1, 52, 77, 97, 100], [1.0, 0.38, 0.08, 0.02, 0.0]))
 def water_of(d): return 1 - (d - 1) / 100
 RES = {"water": [[0, water_of(97)], [REW[0], water_of(97)]] + [[t, water_of(d)] for t, d in DAYS if t >= REW[1]],
        "food": [[0, food_of(97)], [REW[0], food_of(97)]] + [[t, food_of(d)] for t, d in DAYS if t >= REW[1]],
        "air": [[0, 0.55], [REW[0], 0.55], [REW[1], 1.0], [CUT, 1.0], [L1("l17"), 0.28], [L0("l19"), 0.28], [L1("l19") + 0.3, 0.74], [L0("l25"), 0.7], [OPEN, 0.6], [OPEN + 1.5, 1.0]],
-       "mind": [[0, 0.18], [REW[0], 0.18], [REW[1], 1.0], [L0("l12"), 0.95], [L1("l15"), 0.7], [CUT, 0.62], [L1("l19"), 0.38], [wt("l21", "Kevin"), 0.38], [wt("l21", "Kevin") + 0.6, 0.72],
-                [L0("l23"), 0.6], [L0("l25"), 0.55], [L1("l27"), 0.15], [OPEN, 0.3]]}
+       "mind": [[0, 0.18], [REW[0], 0.18], [REW[1], 1.0], [QUAKE, 1.0], [QUAKE + 1.0, 0.85], [L0("l12"), 0.85], [L1("l15"), 0.65], [CUT, 0.6], [L1("l19"), 0.36], [wt("l21", "Kevin"), 0.36],
+                [wt("l21", "Kevin") + 0.6, 0.72], [L0("l23"), 0.6], [L0("l25"), 0.55], [L1("l27"), 0.15], [OPEN, 0.3]]}
+QUAKES = [[0.0, 0.9, 0.5]] + [[k, 0.55, 0.35] for k in KN0[1:] + KN1] + [[QUAKE, 1.0, 2.4], [SHUT, 0.8, 0.6], [HIT, 1.0, 1.6], [CUT, 0.35, 0.4], [CLICK, 0.3, 0.35],
+          [OPEN, 0.25, 1.0], [ENDCARD, 0.5, 0.5], [ENDHOLD, 0.6, 0.7]] + [[a, 0.28, 0.3] for a, s in STAMPS[1:]]
+QUAKES.sort()
+PUNCH = [wt("l01", "außen"), wt("l02", "niemand"), wt("l03", "zehn"), wt("l05", "knallt"), wt("l05", "hundert"), L0("l08"), wt("l10", "unten"), wt("l14", "Monat"), wt("l17", "Lautlos"),
+         wt("l21", "Kevin"), wt("l22", "Glaubst"), wt("l23", "halbe"), wt("l27", "wissen"), wt("l28", "Angst"), wt("l30", "still", 1)]
 
 KEYW = {}
 for lid, sl in SCRIPT.items():
@@ -111,7 +124,7 @@ def caption_groups():
     ws = [w for w in WORDS if w["w"]]; groups, cur = [], []
     for w in ws:
         if cur and (len(cur) >= 3 or cur[-1]["line"] != w["line"] or cur[-1]["w"][-1] in ".?!:,"
-                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 17 or w["t0"] - cur[-1]["t1"] > 0.25):
+                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 15 or w["t0"] - cur[-1]["t1"] > 0.25):
             groups.append(cur); cur = []
         cur.append(w)
     if cur: groups.append(cur)
@@ -123,9 +136,8 @@ def caption_groups():
     return out
 CAPG = caption_groups()
 CARDS = [[wt("l13", "Forscher"), L1("l14") + 0.1, "ECHTER FALL: MICHEL SIFFRE, 1962"], [L0("l18"), L1("l18") + 0.3, "FAKT: SCHUTZRÄUME HABEN EINE HANDKURBEL"]]
-SHAKES = [[k, 0.3, 14] for k in KN0] + [[k, 0.3, 12] for k in KN1] + [[SHUT, 0.45, 18], [CUT, 0.35, 8], [CLICK, 0.3, 8], [ENDCARD, 0.5, 12], [ENDHOLD, 0.6, 14]]
-FLASHES = [[0.0, 0.9, "rgba(255,255,255,A)"], [REW[1], 0.5, "rgba(255,255,255,A)"], [SHUT, 0.5, "rgba(255,255,255,A)"], [CUT, 0.5, "rgba(255,255,255,A)"], [OPEN, 0.7, "rgba(255,255,255,A)"],
-           [ENDCARD, 0.6, "rgba(255,255,255,A)"], [ENDHOLD, 0.5, "rgba(255,236,190,A)"]] + [[k, 0.35, "rgba(255,60,40,A)"] for k in KN0[1:] + KN1]
+FLASHES = [[0.0, 0.9, "rgba(255,255,255,A)"], [REW[1], 0.5, "rgba(255,255,255,A)"], [QUAKE, 0.85, "rgba(255,190,120,A)"], [SHUT, 0.5, "rgba(255,255,255,A)"], [HIT, 0.7, "rgba(255,255,255,A)"],
+           [CUT, 0.4, "rgba(255,255,255,A)"], [OPEN, 0.7, "rgba(255,255,255,A)"], [ENDCARD, 0.6, "rgba(255,255,255,A)"], [ENDHOLD, 0.5, "rgba(255,236,190,A)"]] + [[k, 0.35, "rgba(255,60,40,A)"] for k in KN0[1:] + KN1]
 
 # ---------------------------------------------------------------- audio
 SR = MB.SR
@@ -215,46 +227,50 @@ def sfx(f, t0, vol=0.4, dur=None, fade=0.0): SFX.append((f, round(max(0, t0), 3)
 SYN = []
 def syn(fn, t0, g=1.0): SYN.append((fn, t0, g))
 def plan_sfx():
-    # hook: BANG on frame 1, the red room, three more knocks after "Bunkertür"
-    sfx("impact-bass-2", 0.0, 0.22); syn(lambda: boom(1.0), 0.0, 0.1); sfx("tinnitus", 0.05, 0.05, 3.0, 0.8)
-    for k in KN0: syn(lambda: metal_knock(1.0), k, 0.28)
-    sfx("whoosh2", wt("l00", "klopft") - 0.15, 0.25); sfx("wind", wt("l02", "draußen") - 0.1, 0.3, REW[0] - wt("l02", "draußen") + 0.3, 0.3)
-    sfx("rewind", REW[0] - 0.05, 0.3, REW[1] - REW[0] + 0.1, 0.1); sfx("glitch", REW[0], 0.3); sfx("glitch", REW[1] - 0.12, 0.3)
-    sfx("impact-bass-1", REW[1], 0.35); syn(lambda: siren(L1("l04") - REW[1] + 1.0), REW[1] - 0.25, 0.3)
-    k = 0
-    while L0("l04") + k * 0.17 < L1("l04"): syn(lambda: thump(0.5, 90), L0("l04") + k * 0.17, 0.25); k += 1
-    syn(lambda: clang(1.0), SHUT, 0.35); sfx("impact-bass-2", SHUT, 0.3); sfx("creak", SHUT + 0.2, 0.35)
-    for j in range(3): syn(lambda: beep_sq(2100, 0.07), wt("l05", "hundert") - 0.15 + j * 0.12, 0.2)
-    sfx("whoosh2", L0("l06") - 0.15, 0.2)
-    st = wt("l07", "Wasser"); syn(lambda: np.concatenate([tick(1.0, 1400 + 6 * i) for i in range(1)]), st, 0.0)
-    for i in range(0, 100, 4): syn(lambda i=i: tick(1.0, 1200 + i * 8), wt("l07", "Wasser") + i * 0.012, 0.18)
-    for i in range(0, 80, 4): syn(lambda i=i: tick(1.0, 1100 + i * 8), wt("l07", "Essen") + i * 0.012, 0.18)
-    sfx("error", L0("l08") + 0.1, 0.3)
-    sfx("click", wt("l09", "Radio") - 0.1, 0.35); syn(lambda: static(L1("l11") - wt("l09", "Radio") + 0.2), wt("l09", "Radio") - 0.1, 0.05); sfx("click", L1("l11") + 0.05, 0.35)
-    sfx("clockfast", L0("l12"), 0.28, L1("l12") - L0("l12"), 0.3)
-    for k in (0.4, 1.9, 3.3, 5.1, 6.6): sfx("drip", L0("l13") + k, 0.28)
-    for tt in roll_times(): syn(lambda: tick(1.0, 1700), tt, 0.16)
-    for tt in [x for x in roll_times() if L0("l15") <= x <= L1("l15") + 0.2]: syn(lambda: chalk(1.0), tt - 0.02, 0.22)
-    sfx("powerdown", CUT - 0.1, 0.5); sfx("breaker", CUT, 0.5); sfx("electric", CUT - 0.05, 0.12, 0.5, 0.2)
-    sfx("heartbeat", L0("l17"), 0.3, L1("l17") - L0("l17"), 0.5)
-    syn(lambda: ratchet(L1("l19") - L0("l18") + 0.3), L0("l18") + 0.1, 0.22)
-    syn(lambda: skitter(1.6), L0("l20") + 0.1, 0.3); sfx("pop", wt("l21", "Kevin"), 0.45)
+    # hook: frame 1 is a knock + brass braam, then the real three knocks after "Bunkertür"
+    sfx("fs_knock", -0.093, 0.0); sfx("fs_braam", 0.0 - 0.22, 0.34); sfx("fs_sub", 0.0, 0.24); syn(lambda: metal_knock(1.0), 0.0, 0.3)
+    sfx("fs_knock", KS0, 0.45); [syn(lambda: metal_knock(1.0), k, 0.12) for k in KN0[1:]]
+    sfx("fs_breath", 0.4, 0.22, 3.2, 0.5); sfx("fs_woosh", wt("l00", "klopft") - 0.3, 0.35)
+    sfx("fs_rumble", wt("l02", "draußen") - 0.1, 0.15, REW[0] - wt("l02", "draußen") + 0.2, 0.3); sfx("wind", wt("l02", "draußen") - 0.1, 0.3, REW[0] - wt("l02", "draußen") + 0.3, 0.3)
+    sfx("rewind", REW[0] - 0.05, 0.35, REW[1] - REW[0] + 0.1, 0.1); sfx("glitch", REW[0], 0.3); sfx("fs_hitwhoosh", REW[1] - 0.69, 0.36)
+    sfx("fs_siren", REW[1] - 0.3, 0.45, 7.0, 0.4); sfx("fs_siren", REW[1] + 6.2, 0.45, QUAKE - REW[1] - 5.4, 0.6)
+    sfx("fs_run", wt("l04", "rennst") - 0.1, 0.55, 3.0, 0.3)
+    sfx("fs_explosion", QUAKE - 0.26, 0.56); sfx("fs_rumble", QUAKE, 0.51, 3.2, 1.2); sfx("fs_sub", QUAKE, 0.35); syn(lambda: boom(1.0), QUAKE, 0.25)
+    sfx("fs_slam", SHUT - 0.34, 0.62); sfx("fs_lock", SHUT + 0.55 - 0.97, 0.49); sfx("fs_vault", wt("l05", "Zeitschloss") - 0.6, 0.33)
+    for j in range(3): syn(lambda: beep_sq(2100, 0.07), wt("l05", "hundert") - 0.15 + j * 0.12, 0.18)
+    sfx("fs_whoosh", L0("l06") - 0.2, 0.35); sfx("heartbeat", L0("l06"), 0.35, 2.0, 0.4)
+    for i in range(0, 100, 4): syn(lambda i=i: tick(1.0, 1200 + i * 8), wt("l07", "Wasser") + i * 0.012, 0.2)
+    for i in range(0, 80, 4): syn(lambda i=i: tick(1.0, 1100 + i * 8), wt("l07", "Essen") + i * 0.012, 0.2)
+    sfx("error", L0("l08") + 0.1, 0.35); sfx("fs_sub", L0("l08"), 0.21)
+    sfx("fs_tune", wt("l09", "Radio") - 0.1, 0.19, L0("l10") - wt("l09", "Radio") + 0.1, 0.2); sfx("fs_static", L0("l10") - 0.05, 0.11, L1("l11") - L0("l10") + 0.3, 0.3)
+    sfx("fs_whoosh", wt("l10", "Egal") - 0.2, 0.3); sfx("click", L1("l11") + 0.05, 0.4)
+    sfx("clockfast", L0("l12"), 0.3, L1("l12") - L0("l12"), 0.3)
+    for k in (0.4, 1.9, 3.3, 5.1, 6.6): sfx("drip", L0("l13") + k, 0.3)
+    for tt in roll_times(): syn(lambda: tick(1.0, 1700), tt, 0.18)
+    for j, tt in enumerate([x for x in roll_times() if L0("l15") <= x <= L1("l15") + 0.2]): sfx("fs_chalk", tt - 0.02, 0.3 + 0.1 * (j % 2), 0.35, 0.05)
+    sfx("fs_explosion", HIT - 0.26, 0.5); sfx("fs_rumble", HIT, 0.42, 2.2, 0.9); sfx("fs_sub", HIT, 0.32)
+    sfx("fs_spark", CUT - 0.1, 0.45); sfx("powerdown", CUT - 0.1, 0.5); sfx("breaker", CUT, 0.5)
+    sfx("fs_breath", L0("l17"), 0.35, L1("l17") - L0("l17") + 0.2, 0.5); sfx("heartbeat", L0("l17"), 0.25, L1("l17") - L0("l17"), 0.5)
+    sfx("fs_ratchet", L0("l18") + 0.1, 0.45, L1("l19") - L0("l18"), 0.3)
+    syn(lambda: skitter(1.6), L0("l20") + 0.1, 0.35); sfx("pop", wt("l21", "Kevin"), 0.5)
     syn(lambda: squeak(1.0), wt("l23", "Nur"), 0.07); syn(lambda: squeak(1.0), wt("l23", "Nur") + 0.9, 0.06)
-    syn(lambda: skitter(0.8), L0("l24") - 0.3, 0.25)
-    for k in KN1: syn(lambda: metal_knock(1.0), k, 0.3)
-    sfx("impact-bass-1", KN1[-1], 0.3); sfx("heartslow", L0("l26"), 0.35, 2.0, 0.3)
-    syn(lambda: skitter(1.2), L0("l28") + 0.6, 0.35)
-    for j in range(3): syn(lambda: beep_sq(1800, 0.08), CLICK - 3.0 + j, 0.14)
-    sfx("breaker", CLICK, 0.6); syn(lambda: thump(1.0, 60), CLICK, 0.3); syn(lambda: hiss(1.8), OPEN - 0.1, 0.18); sfx("creak", OPEN + 0.2, 0.4)
-    sfx("wind", wt("l30", "still", 0) - 0.2, 0.18, 4.0, 1.0)
-    syn(lambda: riser(2.2), ENDCARD - 2.2, 0.25); syn(lambda: boom(1.0), ENDCARD, 0.18); sfx("impact-bass-2", ENDCARD, 0.35)
-    sfx("impact-bass-1", wt("l31", "A"), 0.4); sfx("impact-bass-1", wt("l32", "B"), 0.4)
-    syn(lambda: riser(2.4), ENDHOLD - 2.4, 0.3); syn(lambda: boom(1.0), ENDHOLD, 0.12); sfx("impact-bass-2", ENDHOLD, 0.18); sfx("tinnitus", ENDHOLD + 0.1, 0.06, 2.5, 1.0)
-    for a, s in STAMPS[1:]: sfx("whoosh", a - 0.12, 0.3); sfx("impact-bass-1", a, 0.35)
+    syn(lambda: skitter(0.8), L0("l24") - 0.3, 0.3)
+    sfx("fs_riser", L0("l25") - 3.72, 0.29); sfx("fs_braam2", L0("l25") - 0.5, 0.28)
+    sfx("fs_knock", KS1, 0.5); [syn(lambda: metal_knock(1.0), k, 0.12) for k in KN1]
+    sfx("heartslow", L0("l26"), 0.4, 2.0, 0.3); sfx("fs_breath", L0("l26"), 0.3, 2.5, 0.5)
+    syn(lambda: skitter(1.2), L0("l28") + 0.6, 0.4); sfx("fs_whoosh", wt("l28", "Und") - 0.2, 0.3)
+    for j in range(3): syn(lambda: beep_sq(1800, 0.08), CLICK - 2.6 + j * 0.8, 0.16)
+    sfx("fs_vault", CLICK - 0.88, 0.48); sfx("fs_lock", CLICK + 0.3, 0.42); sfx("fs_hiss", OPEN - 0.05, 0.36); sfx("creak", OPEN + 0.3, 0.45)
+    sfx("wind", wt("l30", "still", 0) - 0.2, 0.25, 4.0, 1.0)
+    sfx("fs_riserhit", ENDCARD - 1.75, 0.36); sfx("fs_braam", ENDCARD - 0.22, 0.28)
+    sfx("fs_hitwhoosh", wt("l31", "A") - 0.69, 0.26); sfx("fs_hitwhoosh", wt("l32", "B") - 0.69, 0.26)
+    sfx("fs_riser", ENDHOLD - 3.72, 0.29); sfx("fs_braam2", ENDHOLD - 0.5, 0.3); sfx("fs_sub", ENDHOLD, 0.28)
+    for a, s in STAMPS[1:]: sfx("fs_whoosh", a - 0.25, 0.4); sfx("impact-bass-1", a, 0.4)
+    for p in PUNCH: sfx("fs_woosh", p - 0.35, 0.18)
 
 def voice_eq():
     src = os.path.join(HERE, "assets", "audio", "voice.wav"); out = os.path.join(HERE, "assets", "audio", "voice_eq.wav")
-    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-af", "equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.8,aecho=0.8:0.4:35:0.08",
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-af", "acompressor=threshold=-30dB:ratio=3.5:attack=4:release=140:makeup=2.2,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=1.8,aecho=0.8:0.4:35:0.08,alimiter=limit=0.95:level=false",
                     "-ar", "44100", "-ac", "1", out], check=True)
     v, vsr = sf.read(out, dtype="float32"); v = v.astype(np.float64); assert vsr == SR
     a, b = int((L0("l10") - 0.05) * SR), int((L1("l10") + 0.15) * SR)   # the last broadcast: radio speaker
@@ -271,31 +287,46 @@ def mix_bed():
     voice = voice_eq()
     n = int((DUR + 0.5) * SR); t = T(n); music = np.zeros(n); fx = np.zeros(n, np.float32); sy = np.zeros(n)
     def ramp(a, b, d=0.6): return np.clip((t - a) / d, 0, 1) * np.clip((b - t) / d, 0, 1)
-    drone = (np.sin(2 * np.pi * 55 * t) + 0.6 * np.sin(2 * np.pi * 55.4 * t) + 0.45 * np.sin(2 * np.pi * 82.4 * t + np.sin(2 * np.pi * 0.09 * t)) + 0.2 * np.sin(2 * np.pi * 110.3 * t)) * 0.06
-    air = lp(RNG.standard_normal(n), 350) * 0.035
-    music += (drone + air) * (0.7 + 0.3 * ramp(L0("l25"), DUR + 1, 2.0))
-    hum = (np.sin(2 * np.pi * 50 * t) + 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 150 * t)) * 0.02 + lp(RNG.standard_normal(n), 900) * 0.02
+    # orchestral suspense (Freesound 387223 / 387221, CC0): loop 1 from Tag 1, loop 3 from the Kevin chapter
+    m1 = MB.load(os.path.join(HERE, "assets", "music", "suspense1.mp3")); m3 = MB.load(os.path.join(HERE, "assets", "music", "suspense3.mp3"))
+    def lay(x, src0, dst0, dur, g, fi=0.8, fo=1.2):
+        seg = x[int(src0 * SR):int((src0 + dur) * SR)].astype(np.float64).copy(); L = len(seg)
+        e = np.ones(L); fi_, fo_ = int(fi * SR), int(fo * SR); e[:fi_] = np.linspace(0, 1, fi_); e[-fo_:] *= np.linspace(1, 0, fo_); add(music, seg * e, dst0, g)
+    seg1 = min(66.0, L0("l20") - REW[1] + 0.6); lay(m1, 0.0, REW[1], seg1, 0.55, 0.3, 1.0)
+    seg3 = ENDHOLD + 2.5 - (L0("l20") - 0.4); lay(m3, 0.0, L0("l20") - 0.4, min(seg3, 68.0), 0.55, 1.0, 2.0)
+    drone = (np.sin(2 * np.pi * 55 * t) + 0.6 * np.sin(2 * np.pi * 55.4 * t) + 0.45 * np.sin(2 * np.pi * 82.4 * t + np.sin(2 * np.pi * 0.09 * t))) * 0.05
+    music += drone * (ramp(0, REW[0], 0.3) + 0.5)
+    hum = (np.sin(2 * np.pi * 50 * t) + 0.5 * np.sin(2 * np.pi * 100 * t)) * 0.015 + lp(RNG.standard_normal(n), 900) * 0.015
     music += hum * ramp(SHUT, CUT, 0.2)
-    arps(music, L0("l06") - 0.05, L0("l12") - 0.3, 0.5, 0.045)
-    pulse(music, L0("l12") - 0.1, L0("l20") - 0.15, 0.3, 0.05)
-    k = 0; seq = ["C5", "E5", "G5", "E5", "D5", "G4", "C5", "E5"]
-    tt = L0("l20") + 0.6
-    while tt < wt("l22", "Glaubst") - 0.2: add(music, pluck(NOTE[seq[k % 8]]), tt, 0.05); tt += 0.25; k += 1
-    pulse(music, L0("l23") - 0.1, L1("l24") + 0.2, 0.27, 0.055)
+    k = 0; seq = ["C5", "E5", "G5", "E5", "D5", "G4", "C5", "E5"]; tt = L0("l20") + 0.6
+    while tt < wt("l22", "Glaubst") - 0.2: add(music, pluck(NOTE[seq[k % 8]]), tt, 0.04); tt += 0.25; k += 1
     hi = (np.sin(2 * np.pi * 1760 * t) + np.sin(2 * np.pi * 1771 * t)) * 0.004 * (ramp(L0("l25"), CLICK, 0.8) + ramp(0, REW[0], 0.2)); music += hi
-    pad = sum(np.sin(2 * np.pi * f * t) for f in (220, 261.6, 329.6, 440)) * 0.012 * ramp(ENDCARD, ENDHOLD, 1.0); music += lp(pad, 1200)
-    cut = np.ones(n); cut[int(CUT * SR):int((CUT + 1.4) * SR)] = 0.2; cut[int((OPEN - 0.05) * SR):int((ENDCARD - 0.6) * SR)] = 0.3
+    # silence where it hurts: the power cut, the Tag-97 knocks + voice, the open door
+    cut = np.ones(n); cut[int(CUT * SR):int((CUT + 1.6) * SR)] = 0.12; cut[int((L0("l25") - 0.1) * SR):int((L1("l27") + 0.3) * SR)] = 0.2; cut[int((OPEN - 0.05) * SR):int((ENDCARD - 0.8) * SR)] = 0.25
+    cut[int((wt("l22", "Glaubst") - 0.05) * SR):int((L1("l22") + 0.1) * SR)] = 0.15
     music *= lp(cut, 6)
-    ir_t = T(int(2.5 * SR)); ir = RNG.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.7); ir = lp(ir, 3200); ir /= np.sqrt(np.sum(ir ** 2))
-    music = music * 0.8 + fftconvolve(music, ir)[:n] * 0.28
     cache = {}
     for f, st, vol, dur, fade in SFX:
         if f not in cache: cache[f] = MB.load(os.path.join(HERE, "assets", "sfx", f + ".mp3"))
-        MB.place(fx, cache[f], st, vol, dur, fade)
+        clip = cache[f]
+        if st < 0: clip = clip[int(-st * SR):]; st = 0.0
+        MB.place(fx, clip, st, vol, dur, fade)
     for fn, t0, g in SYN: add(sy, fn(), t0, g)
     act = MB.voice_activity(voice, n, release=0.9)
-    bed = BED_GAIN * (MB.duck(music.astype(np.float32), act, 0.4) + 0.9 * MB.duck((fx + sy).astype(np.float32), act, 0.3))
+    bed = BED_GAIN * (MB.duck(music.astype(np.float32), act, 0.45) + 0.9 * MB.duck((fx + sy).astype(np.float32), act, 0.3))
     bed = MB.protect_dialogue(bed, voice, gap_db=12.0)
+    # hit control: no effect may get louder than the speech level + 5 dB (short-term RMS), so the booms punch without burying the voice
+    hop = int(0.01 * SR); nv = min(len(voice), n) // hop
+    vrms = 20 * np.log10(np.sqrt(np.mean(voice[:nv * hop].reshape(nv, hop) ** 2, axis=1)) + 1e-9)
+    vsp = np.convolve(10 ** (vrms / 10), np.ones(40) / 40, "same"); vmed = float(np.median(10 * np.log10(vsp[vrms > -30] + 1e-12)))
+    target = 10 ** ((vmed + 11.0) / 20); nb = len(bed) // hop
+    env = np.sqrt(np.convolve(np.mean(bed[:nb * hop].reshape(nb, hop) ** 2, axis=1), np.ones(5) / 5, "same")) + 1e-9
+    want = np.minimum(1.0, target / env); gsm = np.ones(nb); gcur = 1.0
+    for i in range(nb):
+        gcur = want[i] if want[i] < gcur else gcur + (want[i] - gcur) * 0.04
+        gsm[i] = gcur
+    bed = (bed * np.interp(np.arange(len(bed)), np.arange(nb) * hop + hop / 2, gsm)).astype(np.float32)
+    print("  speech level", round(vmed, 1), "dB, hit ceiling", round(vmed + 11, 1), "dB")
     peak = float(np.max(np.abs(bed))) or 1; print("  raw bed peak", round(peak, 3))
     bed = np.where(np.abs(bed) > 0.7, np.sign(bed) * (0.7 + 0.28 * np.tanh((np.abs(bed) - 0.7) / 0.28)), bed)   # soft limiter on the booms only
     sf.write(os.path.join(HERE, "assets", "audio", "bed.wav"), np.stack([bed, bed], 1), SR)
@@ -304,7 +335,7 @@ def mix_bed():
 
 def world_file():
     js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_base.js", "work/_bunker.js", "work/_render.js"))
-    D_ = dict(SCENES=SCENES, CAPG=CAPG, DAYS=DAYS, RES=RES, STAMPS=STAMPS, CARDS=CARDS, SHAKES=SHAKES, FLASHES=FLASHES, REW=REW)
+    D_ = dict(SCENES=SCENES, CAPG=CAPG, DAYS=DAYS, RES=RES, STAMPS=STAMPS, CARDS=CARDS, QUAKES=QUAKES, PUNCH=PUNCH, FLASHES=FLASHES, REW=REW)
     consts = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in D_.items())
     consts += f"const ENDCARD = {ENDCARD};\nconst ENDHOLD = {ENDHOLD};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\nconst COVER_T = {COVER_T};\n"
     return f"""<template>
@@ -332,7 +363,7 @@ def index_file():
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Folge 23 – 100 Tage im Bunker</title>
+    <title>Folge 23 v2 – 100 Tage im Bunker</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
