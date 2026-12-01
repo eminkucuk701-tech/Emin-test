@@ -1,0 +1,261 @@
+{
+ "title": "ALLEIN – Tag 1",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Sieben Uhr zwei. Dein Wecker klingelt. Und zum ersten Mal in deinem Leben ist es draußen komplett still. Kein Verkehr. Keine Stimmen. Nicht mal ein Vogel.",
+   "keys": [
+    "Sieben",
+    "zwei.",
+    "komplett",
+    "still.",
+    "Verkehr.",
+    "Stimmen.",
+    "Vogel."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l00",
+    "l01",
+    "l02"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Auf deinem Handy: keine einzige neue Nachricht. Die letzte in deiner Familiengruppe ist von drei Uhr zwölf. Von Mama. Mitten im Satz abgebrochen.",
+   "keys": [
+    "keine",
+    "Nachricht.",
+    "drei",
+    "zwölf.",
+    "Mama.",
+    "abgebrochen."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Du gehst ans Fenster. Unten auf der Kreuzung stehen Autos. Türen offen, Motoren laufen noch. Aber in keinem einzigen sitzt ein Mensch.",
+   "keys": [
+    "Fenster.",
+    "Autos.",
+    "laufen",
+    "keinem",
+    "Mensch."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l06",
+    "l07",
+    "l08"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Im Bus gegenüber leuchtet die Anzeige: Linie zwölf, Hauptbahnhof. Auf einem Sitz liegt ein Kopfhörer. Und aus ihm kommt noch Musik.",
+   "keys": [
+    "Bus",
+    "Hauptbahnhof.",
+    "Kopfhörer.",
+    "Musik."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l09",
+    "l10"
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "Du rufst Mama an. Es klingelt. Und klingelt. Dann eine Computerstimme: Der Teilnehmer ist nicht erreichbar.",
+   "keys": [
+    "Mama",
+    "klingelt.",
+    "Computerstimme:",
+    "erreichbar."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l11",
+    "l12",
+    "l13"
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "Du rennst auf die Straße und schreist so laut du kannst: Hallo? Nur dein Echo antwortet. Von allen Hauswänden gleichzeitig.",
+   "keys": [
+    "schreist",
+    "Hallo?",
+    "Echo",
+    "gleichzeitig."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l14",
+    "l15"
+   ]
+  },
+  {
+   "id": "p6",
+   "text": "Im Supermarkt an der Ecke piepen noch die Kassen. Irgendwo läuft das Radio. Aber zwischen den Regalen: niemand.",
+   "keys": [
+    "Supermarkt",
+    "Kassen.",
+    "Radio.",
+    "niemand."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l16",
+    "l17"
+   ]
+  },
+  {
+   "id": "p7",
+   "text": "Und jetzt kommt der Teil, an den keiner denkt. Ohne Menschen, die sie steuern, schalten sich die Kraftwerke nach und nach ab. Viele Experten schätzen: Nach ein bis zwei Tagen ist in den meisten Städten der Strom weg.",
+   "keys": [
+    "keiner",
+    "Kraftwerke",
+    "ab.",
+    "zwei",
+    "Strom"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l18",
+    "l19",
+    "l20"
+   ]
+  },
+  {
+   "id": "p8",
+   "text": "Ohne Strom stehen die Pumpen still. Dann kommt kein Wasser mehr aus dem Hahn. Und dein Handy wird zu einer Taschenlampe mit Ablaufdatum. Du hast vielleicht achtundvierzig Stunden.",
+   "keys": [
+    "Pumpen",
+    "Wasser",
+    "Taschenlampe",
+    "Ablaufdatum.",
+    "achtundvierzig",
+    "Stunden."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l21",
+    "l22",
+    "l23"
+   ]
+  },
+  {
+   "id": "p9",
+   "text": "Also füllst du jede Flasche, die du findest. Du holst Powerbanks aus dem Elektroladen. Und eine Kurbel-Taschenlampe, die ohne Strom funktioniert.",
+   "keys": [
+    "Flasche",
+    "Powerbanks",
+    "Kurbel-Taschenlampe,"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l24",
+    "l25"
+   ]
+  },
+  {
+   "id": "p10",
+   "text": "Am Abend sitzt du auf dem Dach. Die Stadt leuchtet noch. Ohne ein einziges Auto. Ohne ein einziges Geräusch.",
+   "keys": [
+    "Dach.",
+    "leuchtet",
+    "Geräusch."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l26",
+    "l27"
+   ]
+  },
+  {
+   "id": "p11",
+   "text": "Um einundzwanzig Uhr zwölf flackert alles. Dann geht das Licht aus. Block für Block. Bis die ganze Stadt schwarz ist.",
+   "keys": [
+    "einundzwanzig",
+    "flackert",
+    "Block",
+    "schwarz"
+   ],
+   "gap": 0.5,
+   "members": [
+    "l28",
+    "l29"
+   ]
+  },
+  {
+   "id": "p12",
+   "text": "Totale Dunkelheit. Bis auf zwei Dinge. Ganz oben auf dem Fernsehturm blinkt ein Licht. Dreimal kurz. Dreimal lang. Dreimal kurz. Das ist kein Zufall. Das ist ein Notruf.",
+   "keys": [
+    "Dunkelheit.",
+    "zwei",
+    "Fernsehturm",
+    "Licht.",
+    "kurz.",
+    "lang.",
+    "Notruf."
+   ],
+   "gap": 0.45,
+   "members": [
+    "l30",
+    "l31",
+    "l32",
+    "l33"
+   ]
+  },
+  {
+   "id": "p13",
+   "text": "Und unten im Keller deines Hauses steht eine Tür offen, die immer verschlossen war. Dahinter brennt Licht. Und jemand summt das Lied, das Mama dir früher vorgesungen hat.",
+   "keys": [
+    "Keller",
+    "offen,",
+    "summt",
+    "Mama"
+   ],
+   "gap": 0.6,
+   "members": [
+    "l34",
+    "l35"
+   ]
+  },
+  {
+   "id": "p14",
+   "text": "Tür A: Du gehst zum Fernsehturm. Tür B: Du gehst in den Keller.",
+   "keys": [
+    "A:",
+    "Fernsehturm.",
+    "B:",
+    "Keller."
+   ],
+   "gap": 0.5,
+   "members": [
+    "l36",
+    "l37"
+   ]
+  },
+  {
+   "id": "p15",
+   "text": "Du entscheidest. Schreib A oder B in die Kommentare. Die Mehrheit bestimmt Tag zwei.",
+   "keys": [
+    "A",
+    "B",
+    "Mehrheit"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l38"
+   ]
+  }
+ ]
+}
