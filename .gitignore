@@ -34,3 +34,11 @@ videos/25_trailer/work/*
 videos/25_trailer/assets/audio/voice_eq.wav
 videos/25_trailer/assets/audio/voice_raw.wav
 videos/25_trailer/assets/audio/mix.wav
+# Folge 23 v3 (videos/26_bunker_v3): drawing code in work/, audio is reused from videos/23_bunker
+!videos/26_bunker_v3/work/
+videos/26_bunker_v3/work/*
+!videos/26_bunker_v3/work/_prims.js
+!videos/26_bunker_v3/work/_base.js
+!videos/26_bunker_v3/work/_bunker.js
+!videos/26_bunker_v3/work/_render.js
+videos/26_bunker_v3/assets/audio/*.wav
