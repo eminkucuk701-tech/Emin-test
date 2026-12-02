@@ -1,0 +1,1215 @@
+<title>Stempeluhr</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;700;800&display=swap">
+<style>
+/* Stempeluhr Pro – Oberfläche. Terminal: große Kacheln fürs Tablet am Eingang. Chef: Tabellen und Formulare für Handy und PC. */
+:root {
+  --bg: #F2F4F6; --surface: #FFFFFF; --sunk: #E8ECF0; --ink: #0F1720; --muted: #5A6573; --line: #D6DDE4;
+  --brand: #0F5E57; --brand-ink: #FFFFFF; --brand-soft: #DDEFEC;
+  --in: #12825A; --in-soft: #DDF3E9; --break: #A86A06; --break-soft: #FCEFD2; --out: #8893A1;
+  --plus: #12825A; --minus: #BF3326; --warn: #845700; --warn-bg: #FFF0CC; --focus: #2563EB;
+  --f-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0D1217; --surface: #151C24; --sunk: #1D2630; --ink: #E8EDF2; --muted: #9BA6B4; --line: #2A3542;
+    --brand: #4FB5A8; --brand-ink: #062320; --brand-soft: #143430; --in: #49C28F; --in-soft: #12302A; --break: #E9B24F; --break-soft: #3A2E14; --out: #7C8796;
+    --plus: #49C28F; --minus: #F08A7F; --warn: #F2C46B; --warn-bg: #392C10; --focus: #8AB0FF; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0D1217; --surface: #151C24; --sunk: #1D2630; --ink: #E8EDF2; --muted: #9BA6B4; --line: #2A3542;
+  --brand: #4FB5A8; --brand-ink: #062320; --brand-soft: #143430; --in: #49C28F; --in-soft: #12302A; --break: #E9B24F; --break-soft: #3A2E14; --out: #7C8796;
+  --plus: #49C28F; --minus: #F08A7F; --warn: #F2C46B; --warn-bg: #392C10; --focus: #8AB0FF; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.mono, .num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; line-height: 1.15; text-wrap: balance; letter-spacing: -0.01em; }
+.hint { color: var(--muted); font-size: .88rem; margin: 0; }
+.plus { color: var(--plus); font-weight: 700; } .minus { color: var(--minus); font-weight: 700; }
+
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.btn.danger { color: var(--minus); }
+.btn.quiet { background: transparent; border-color: transparent; }
+.btn.small { padding: 6px 11px; font-size: .88rem; border-radius: 8px; }
+.btn:disabled { opacity: .55; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: .8rem; font-weight: 700; background: var(--sunk); white-space: nowrap; }
+.pill.in { background: var(--in-soft); color: var(--in); } .pill.break { background: var(--break-soft); color: var(--break); }
+.pill.warn { background: var(--warn-bg); color: var(--warn); } .pill.minus { background: color-mix(in srgb, var(--minus) 14%, transparent); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.empty { padding: 28px; text-align: center; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
+.notice { padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn); font-weight: 600; }
+
+/* ---------------------------------------------------------------- terminal */
+.term { min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding-block: 16px 8px; }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.brand .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; flex: none; }
+.brand .logo svg { width: 26px; height: 26px; }
+.brand b { display: block; font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; }
+.brand span { color: var(--muted); font-size: .9rem; }
+.bigclock { text-align: right; }
+.bigclock b { display: block; font-family: var(--f-mono); font-weight: 600; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.bigclock span { color: var(--muted); font-size: .9rem; }
+.tmain { padding-block: 10px 20px; display: grid; gap: 14px; align-content: start; }
+.tmain h1 { font-size: clamp(1.4rem, 3.2vw, 2rem); font-weight: 800; }
+.search { width: min(420px, 100%); padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); gap: 12px; }
+.tile { position: relative; display: grid; gap: 4px; justify-items: start; text-align: left; padding: 16px 16px 14px; min-height: 140px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); cursor: pointer; overflow: hidden; }
+.tile::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 7px; background: var(--out); opacity: .5; }
+.tile.in { border-color: var(--in); background: var(--in-soft); } .tile.in::before { background: var(--in); opacity: 1; }
+.tile.break { border-color: var(--break); background: var(--break-soft); } .tile.break::before { background: var(--break); opacity: 1; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; color: #FFFFFF; background: var(--out); margin-bottom: 4px; }
+.tile b { font-size: 1.15rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.tile .st { font-weight: 700; font-size: .92rem; }
+.tile.in .st { color: var(--in); } .tile.break .st { color: var(--break); } .tile .st.out { color: var(--muted); font-weight: 600; }
+.tfoot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-block: 8px 14px; color: var(--muted); font-size: .88rem; }
+.badge-off { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 99px; background: var(--warn-bg); color: var(--warn); font-weight: 700; font-size: .88rem; }
+
+/* PIN pad */
+.dots { display: flex; gap: 16px; justify-content: center; margin: 4px 0; }
+.dots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--ink); }
+.dots i.on { background: var(--ink); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keys button { padding: 18px 0; font-size: 1.6rem; font-family: var(--f-mono); font-weight: 600; border-radius: 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; touch-action: manipulation; }
+.keys button:active { background: var(--sunk); }
+.keys .ok { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-family: var(--f-body); font-size: 1.1rem; font-weight: 800; }
+.err { color: var(--minus); font-weight: 700; margin: 0; min-height: 1.4em; text-align: center; }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+
+/* personal sheet */
+.who { display: flex; gap: 14px; align-items: center; }
+.who .avatar { width: 56px; height: 56px; margin: 0; }
+.who b { font-size: 1.45rem; font-weight: 800; display: block; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--bg); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.stat span { display: block; color: var(--muted); font-size: .78rem; font-weight: 600; }
+.stat b { font-family: var(--f-mono); font-size: 1.25rem; font-weight: 600; }
+.acts { display: grid; gap: 10px; }
+.acts.two { grid-template-columns: 1fr 1fr; }
+.big { border: 0; border-radius: 16px; padding: 22px 12px; font-size: 1.35rem; font-weight: 800; cursor: pointer; color: #FFFFFF; touch-action: manipulation; }
+.big.in { background: var(--in); } .big.break { background: var(--break); } .big.out { background: #3E4A59; }
+.big small { display: block; font-size: .85rem; font-weight: 600; opacity: .9; }
+.done { display: grid; place-items: center; gap: 6px; text-align: center; padding: 8px 0; }
+.done svg { width: 84px; height: 84px; }
+.done b { font-size: 1.6rem; font-weight: 800; }
+.done .t { font-family: var(--f-mono); font-size: 2.2rem; font-weight: 600; }
+.daylist { display: grid; gap: 6px; max-height: 50vh; overflow: auto; }
+.dayrow { display: grid; grid-template-columns: 5.5em 1fr auto; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg); align-items: center; font-size: .92rem; }
+.dayrow .t { color: var(--muted); font-family: var(--f-mono); font-size: .85rem; }
+
+/* ---------------------------------------------------------------- modal, toast */
+.modal { position: fixed; inset: 0; z-index: 40; background: rgba(5,9,13,.6); display: grid; place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) max(12px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(12px, env(safe-area-inset-left, 0px)); }
+.modal-in { background: var(--surface); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; max-height: 100%; overflow: auto; display: grid; gap: 14px; }
+.modal-in.wide { max-width: 640px; }
+.modal-in h2 { font-size: 1.45rem; font-weight: 800; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); z-index: 50; background: var(--ink); color: var(--bg); padding: 11px 18px; border-radius: 12px; font-weight: 700; max-width: calc(100% - 32px); }
+
+/* ---------------------------------------------------------------- forms */
+.form { display: grid; gap: 12px; }
+.form label, .lbl { display: grid; gap: 5px; font-weight: 700; font-size: .9rem; min-width: 0; }
+.form input:not([type="checkbox"]):not([type="color"]), .form select, .form textarea { width: 100%; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-weight: 500; }
+.form textarea { min-height: 70px; resize: vertical; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.check { display: flex !important; gap: 10px; align-items: center; font-weight: 600 !important; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); }
+.days { display: flex; gap: 6px; flex-wrap: wrap; }
+.days label { display: inline-flex; align-items: center; gap: 4px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; font-weight: 600; cursor: pointer; }
+.days label:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.days input { accent-color: var(--brand); }
+.breakrow { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: end; }
+
+/* ---------------------------------------------------------------- chef */
+.chef { min-height: 100dvh; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px); }
+.cbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); border-bottom: 1px solid var(--line); }
+body.mode-chef::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 11; background: var(--surface); }
+.cbar-in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding-block: 10px; }
+.cbar .brand .logo { width: 36px; height: 36px; border-radius: 10px; } .cbar .brand b { font-size: 1.1rem; }
+.tabs { max-width: 1240px; margin: 0 auto; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.tabs button { border: 0; background: transparent; padding: 10px 12px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
+.tabs .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: var(--minus); color: #FFFFFF; font-size: .75rem; }
+.cmain { max-width: 1240px; margin: 0 auto; padding-block: 18px; display: grid; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.panel h2 { font-size: 1.2rem; font-weight: 800; }
+.phead { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.kpi span { color: var(--muted); font-size: .82rem; font-weight: 700; display: block; }
+.kpi b { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.kpi.alert { border-color: var(--minus); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.plist { display: grid; gap: 6px; }
+.prow { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--bg); min-width: 0; }
+.prow > span:first-child { display: flex; gap: 8px; align-items: center; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.monthbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.monthbar b { min-width: 9em; text-align: center; font-size: 1.15rem; font-weight: 800; }
+.tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 800; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--bg); }
+tr.today td { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+tr.off td { color: var(--muted); }
+.namecell { display: flex; gap: 8px; align-items: center; font-weight: 800; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 4px 8px; font-family: var(--f-mono); font-size: .84rem; cursor: pointer; white-space: nowrap; }
+.chip.edited { border-style: dashed; } .chip.open { border-color: var(--in); color: var(--in); } .chip.offline { border-color: var(--break); }
+td select { padding: 5px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); max-width: 12em; }
+.emphead { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.emphead .avatar { margin: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 6px; background: var(--surface); }
+.card.inactive { opacity: .65; }
+.qr { background: #FFFFFF; padding: 10px; border-radius: 10px; width: 200px; max-width: 100%; }
+.qr svg { display: block; width: 100%; height: auto; }
+.copyrow { display: flex; gap: 8px; } .copyrow input { flex: 1; min-width: 0; font-size: .85rem; }
+.audit td { font-size: .86rem; }
+
+/* ---------------------------------------------------------------- print: time sheet */
+.print { display: none; }
+@media print {
+  body > *:not(.print) { display: none !important; }
+  .print { display: block !important; color: #000; background: #fff; font-family: var(--f-body); }
+  .print table { font-size: 10pt; } .print th, .print td { border-bottom: 1px solid #999; padding: 4px 6px; }
+  .print .sign { display: flex; gap: 40px; margin-top: 40px; } .print .sign div { flex: 1; border-top: 1px solid #000; padding-top: 4px; font-size: 9pt; }
+}
+.printview { background: #FFFFFF; color: #111; border-radius: 10px; padding: 18px; }
+.printview table { font-size: .85rem; } .printview th, .printview td { border-bottom: 1px solid #CCC; padding: 5px 6px; color: #111; }
+.printview .sign { display: flex; gap: 40px; margin-top: 36px; } .printview .sign div { flex: 1; border-top: 1px solid #111; padding-top: 4px; font-size: .8rem; }
+@media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+.linkbtn { display: inline; width: auto; min-height: 0; text-align: left; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-weight: 800; }
+
+</style>
+<div id="app"><p class="hint" style="padding:24px">Lade …</p></div>
+  <div class="modal" id="modal" hidden><div class="modal-in" id="modalIn" role="dialog" aria-modal="true" aria-labelledby="mt"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="print" id="print"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>window.SU_CONFIG = {}; window.SU_FORCE_DEMO = true;</script>
+<script>
+/* Stempeluhr Pro – Rechenkern.
+   Reine Funktionen ohne Seiteneffekte: Arbeitszeit, Pausen, Soll/Ist, Stundenkonto, Urlaub,
+   Nacht-/Sonntags-/Feiertagsstunden, Minijob-Verdienst und Hinweise nach dem Arbeitszeitgesetz.
+   Läuft im Browser (window.SUCalc) und in Node (require) für die Tests. Alle Zeiten in Millisekunden,
+   Kalendertage als "JJJJ-MM-TT" in der Ortszeit des Geräts. */
+(function (root) {
+  "use strict";
+  const MIN = 60000;
+  const STALE_MS = 16 * 3600e3;   // an open shift older than this was forgotten: it stops counting until the chef corrects it
+  const isStale = (sh, now) => sh.end == null && now - sh.start > STALE_MS;
+  const pad = (n) => String(n).padStart(2, "0");
+  const dkey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parseKey = (k) => { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
+  const at = (k, hhmm) => { const d = parseKey(k); const [h, m] = (hhmm || "0:0").split(":").map(Number); return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime(); };
+  const monthDays = (ym) => { const [y, m] = ym.split("-").map(Number); const out = []; for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) out.push(`${ym}-${pad(d)}`); return out; };
+  const overlap = (a, b, c, d) => Math.max(0, Math.min(b, d) - Math.max(a, c));
+
+  // ---------------------------------------------------------------- public holidays per Bundesland
+  function easter(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(y, month - 1, day);
+  }
+  const LAENDER = { BW: "Baden-Württemberg", BY: "Bayern", BE: "Berlin", BB: "Brandenburg", HB: "Bremen", HH: "Hamburg", HE: "Hessen", MV: "Mecklenburg-Vorpommern",
+    NI: "Niedersachsen", NW: "Nordrhein-Westfalen", RP: "Rheinland-Pfalz", SL: "Saarland", SN: "Sachsen", ST: "Sachsen-Anhalt", SH: "Schleswig-Holstein", TH: "Thüringen" };
+  const holCache = {};
+  function holidays(year, land) {
+    const ck = year + land; if (holCache[ck]) return holCache[ck];
+    const h = {}, add = (d, name) => (h[dkey(d)] = name);
+    const fix = (m, d, name, lands) => { if (!lands || lands.includes(land)) add(new Date(year, m - 1, d), name); };
+    const e = easter(year), rel = (n) => { const d = new Date(e); d.setDate(d.getDate() + n); return d; };
+    fix(1, 1, "Neujahr"); fix(1, 6, "Heilige Drei Könige", ["BW", "BY", "ST"]); fix(3, 8, "Frauentag", ["BE", "MV"]);
+    add(rel(-2), "Karfreitag"); if (land === "BB") add(e, "Ostersonntag"); add(rel(1), "Ostermontag");
+    fix(5, 1, "Tag der Arbeit"); add(rel(39), "Christi Himmelfahrt"); if (land === "BB") add(rel(49), "Pfingstsonntag"); add(rel(50), "Pfingstmontag");
+    if (["BW", "BY", "HE", "NW", "RP", "SL"].includes(land)) add(rel(60), "Fronleichnam");
+    fix(8, 15, "Mariä Himmelfahrt", ["SL"]); fix(9, 20, "Weltkindertag", ["TH"]); fix(10, 3, "Tag der Deutschen Einheit");
+    fix(10, 31, "Reformationstag", ["BB", "HB", "HH", "MV", "NI", "SN", "ST", "SH", "TH"]); fix(11, 1, "Allerheiligen", ["BW", "BY", "NW", "RP", "SL"]);
+    if (land === "SN") { const d = new Date(year, 10, 22); while (d.getDay() !== 3) d.setDate(d.getDate() - 1); add(d, "Buß- und Bettag"); }
+    fix(12, 25, "1. Weihnachtstag"); fix(12, 26, "2. Weihnachtstag");
+    return (holCache[ck] = h);
+  }
+  const holidayName = (k, land) => holidays(Number(k.slice(0, 4)), land)[k] || null;
+
+  // ---------------------------------------------------------------- absences
+  // credit: the day's target hours count as worked (paid). off: no target, unpaid. keep: target stays (taking overtime off).
+  const ABSENCES = {
+    urlaub: { label: "Urlaub", kind: "credit" }, krank: { label: "Krank", kind: "credit" }, schule: { label: "Berufsschule", kind: "credit" },
+    sonder: { label: "Sonderurlaub", kind: "credit" }, unbezahlt: { label: "Unbezahlt frei", kind: "off" }, abbau: { label: "Überstunden-Abbau", kind: "keep" },
+  };
+
+  // ---------------------------------------------------------------- one shift
+  // shift: {id, start, end|null, breaks:[{s, e|null}], source, offline}
+  function shiftParts(sh, now) {
+    const stale = isStale(sh, now), end = sh.end == null ? (stale ? sh.start : Math.max(sh.start, now)) : sh.end;
+    const brks = (sh.breaks || []).map((b) => [Math.max(sh.start, b.s), Math.min(end, b.e == null ? now : b.e)]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+    const segs = []; let cur = sh.start, breakMs = 0;
+    for (const [a, b] of brks) { if (a > cur) segs.push([cur, a]); if (b > cur) breakMs += b - Math.max(a, cur); cur = Math.max(cur, b); }
+    if (end > cur) segs.push([cur, end]);
+    const gross = Math.max(0, end - sh.start) / MIN, breakMin = breakMs / MIN;
+    return { segs, gross, breakMin, net: Math.max(0, gross - breakMin), open: sh.end == null, stale, onBreak: (sh.breaks || []).some((b) => b.e == null) && sh.end == null && !stale };
+  }
+  // legal minimum break (ArbZG §4): 30 min above 6 h, 45 min above 9 h; never deduct below the threshold itself
+  function autoDeduct(net, pause) {
+    let d = 0;
+    if (net > 360 && pause < 30) d = Math.min(30 - pause, net - 360);
+    const n = net - d, p = pause + d;
+    if (n > 540 && p < 45) d += Math.min(45 - p, n - 540);
+    return d;
+  }
+
+  // ---------------------------------------------------------------- employee helpers
+  const dailyTarget = (emp, k) => {
+    if (emp.start && k < emp.start) return 0;
+    const days = emp.workdays || []; if (!days.includes(parseKey(k).getDay())) return 0;
+    return ((Number(emp.weekly) || 0) * 60) / Math.max(1, days.length);
+  };
+  function statusOf(shifts, now) {   // "in" | "break" | "out", since
+    const openAll = shifts.filter((s) => s.end == null).sort((a, b) => b.start - a.start);
+    const open = openAll.find((s) => !isStale(s, now)), stale = openAll.find((s) => isStale(s, now)) || null;
+    if (!open) return { status: "out", since: null, shift: null, stale };
+    const br = (open.breaks || []).find((b) => b.e == null);
+    return br ? { status: "break", since: br.s, shift: open, stale } : { status: "in", since: open.start, shift: open, stale };
+  }
+
+  // ---------------------------------------------------------------- day view (all shifts that START on that day)
+  function buildDays(emp, shifts, absences, settings, now) {
+    const land = (settings && settings.land) || "NW", auto = !settings || settings.autoBreak !== false;
+    const nightFrom = (settings && settings.night && settings.night.from) || "20:00", nightTo = (settings && settings.night && settings.night.to) || "06:00";
+    const byDay = {};
+    for (const sh of shifts) { const k = dkey(new Date(sh.start)); (byDay[k] || (byDay[k] = [])).push(sh); }
+    const day = (k) => {
+      const list = (byDay[k] || []).slice().sort((a, b) => a.start - b.start), parts = list.map((s) => shiftParts(s, now));
+      const recNet = parts.reduce((s, p) => s + p.net, 0);
+      const first = list.length ? list[0].start : null, last = list.length ? Math.max(...list.map((s, i) => (s.end == null ? Math.max(s.start, now) : s.end))) : null;
+      const pause = list.length ? Math.max(0, (last - first) / MIN - recNet) : 0;
+      const open = parts.some((p) => p.open);
+      const deduct = auto && !open ? autoDeduct(recNet, pause) : 0;
+      const net = recNet - deduct;
+      let night = 0, sunday = 0, holiday = 0;
+      for (const p of parts) for (const [a, b] of p.segs) {
+        for (let kk = addDays(dkey(new Date(a)), -1); kk <= dkey(new Date(b)); kk = addDays(kk, 1)) {
+          const s0 = at(kk, nightFrom), e0 = nightFrom > nightTo ? at(addDays(kk, 1), nightTo) : at(kk, nightTo);
+          night += overlap(a, b, s0, e0) / MIN;
+          const ds = at(kk, "0:0"), de = at(addDays(kk, 1), "0:0");
+          if (parseKey(kk).getDay() === 0) sunday += overlap(a, b, ds, de) / MIN;
+          if (holidayName(kk, land)) holiday += overlap(a, b, ds, de) / MIN;
+        }
+      }
+      if (deduct && recNet > 0) { const f = net / recNet; night *= f; sunday *= f; holiday *= f; }   // spread the deducted break evenly
+      const hol = holidayName(k, land), abs = absences[k] || null, base = dailyTarget(emp, k);
+      const kind = abs && ABSENCES[abs] ? ABSENCES[abs].kind : null;
+      const target = hol || kind === "credit" || kind === "off" ? 0 : base;
+      const paidAbsence = base && (hol || kind === "credit") ? base : 0;
+      const warn = [];
+      if (list.length && !open) {
+        if (net > 600) warn.push("über 10 Std.");
+        if (!auto && recNet > 360 && pause < (recNet > 540 ? 45 : 30)) warn.push(`Pause unter ${recNet > 540 ? 45 : 30} Min.`);
+      }
+      if (list.some((s) => isStale(s, now))) warn.push("Ausstempeln vergessen: zählt erst nach Korrektur");
+      else if (list.some((s) => s.end == null && now - s.start > 12 * 3600e3)) warn.push("Ausstempeln vergessen?");
+      return { key: k, shifts: list, parts, net, recNet, deduct, pause, first, last, open, night, sunday, holiday, holidayName: hol, absence: abs, base, target, paidAbsence, warn };
+    };
+    return day;
+  }
+  // rest period between two working days (ArbZG §5: 11 h; hospitality may shorten to 10 h)
+  function restWarning(prev, cur) {
+    if (!prev || !cur || !prev.shifts.length || !cur.shifts.length || prev.open) return null;
+    const gap = (cur.first - prev.last) / 3600e3;
+    return gap >= 0 && gap < 11 ? `Ruhezeit nur ${gap.toFixed(1).replace(".", ",")} Std.` : null;
+  }
+
+  // ---------------------------------------------------------------- month report for one employee
+  // data: {shifts:[...this employee], absences:{key:type}}; today: "JJJJ-MM-TT"
+  function monthReport(emp, data, ym, settings, now, today) {
+    const day = buildDays(emp, data.shifts || [], data.absences || {}, settings, now);
+    const yesterday = addDays(today, -1);
+    const days = []; let prev = day(addDays(`${ym}-01`, -1));
+    const t = { ist: 0, soll: 0, istToDate: 0, sollToDate: 0, today: 0, sollMonth: 0, night: 0, sunday: 0, holiday: 0, vacationDays: 0, sickDays: 0, paidAbsence: 0, deduct: 0, warnDays: 0 };
+    for (const k of monthDays(ym)) {
+      const d = day(k), rw = restWarning(prev, d); if (rw) d.warn.push(rw); prev = d;
+      if (k > today && !d.shifts.length && !d.absence && !d.holidayName && !d.base) continue;
+      days.push(d);
+      t.sollMonth += d.target;
+      if (k <= today) { t.ist += d.net; t.night += d.night; t.sunday += d.sunday; t.holiday += d.holiday; t.paidAbsence += d.paidAbsence; t.deduct += d.deduct; if (d.warn.length) t.warnDays++; }
+      if (k <= yesterday) { t.istToDate += d.net; t.sollToDate += d.target; }
+      if (k === today) t.today = d.net;
+      if (d.absence === "urlaub" && d.base) t.vacationDays++;
+      if (d.absence === "krank" && d.base && k <= today) t.sickDays++;
+    }
+    t.saldo = t.istToDate - t.sollToDate;
+    const wage = Number(emp.wage) || 0;
+    t.earnings = wage ? Math.round(((t.ist + t.paidAbsence) / 60) * wage * 100) / 100 : null;
+    t.projected = wage ? Math.round(((t.ist + t.paidAbsence) / 60 + days.filter((d) => d.key > today).reduce((s, d) => s + d.target, 0) / 60) * wage * 100) / 100 : null;
+    return { days, totals: t };
+  }
+
+  // ---------------------------------------------------------------- hour account since the start date (through yesterday) incl. carried-over balance
+  function balance(emp, data, settings, now, today) {
+    const day = buildDays(emp, data.shifts || [], data.absences || {}, settings, now);
+    const shiftsFrom = (data.shifts || []).reduce((m, s) => Math.min(m, s.start), Infinity);
+    let from = emp.start || (isFinite(shiftsFrom) ? dkey(new Date(shiftsFrom)) : today);
+    const to = addDays(today, -1); let ist = 0, soll = 0;
+    for (let k = from; k <= to; k = addDays(k, 1)) { const d = day(k); ist += d.net; soll += d.target; }
+    return { ist, soll, saldo: ist - soll + (Number(emp.startBalance) || 0) };
+  }
+  function vacation(emp, data, year, today, land) {
+    let taken = 0, planned = 0; const ab = data.absences || {};
+    for (const [k, v] of Object.entries(ab)) if (v === "urlaub" && k.startsWith(String(year)) && dailyTarget(emp, k) && !holidayName(k, land || "NW")) { if (k <= today) taken++; else planned++; }
+    const ent = Number(emp.vacationDays) || 0;
+    return { entitlement: ent, taken, planned, rest: ent - taken - planned };
+  }
+
+  // ---------------------------------------------------------------- formatting
+  const fmtDur = (min) => { const m = Math.max(0, Math.round(min)); return `${Math.floor(m / 60)}:${pad(m % 60)}`; };
+  const fmtSigned = (min) => { const m = Math.round(min); return (m < 0 ? "−" : m > 0 ? "+" : "±") + fmtDur(Math.abs(m)); };
+  const fmtTime = (ms) => { const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const fmtHoursDec = (min) => (Math.round(min / 60 * 100) / 100).toFixed(2).replace(".", ",");
+  const fmtEuro = (v) => (v == null ? "–" : v.toFixed(2).replace(".", ",") + " €");
+
+  const api = { MIN, STALE_MS, isStale, pad, dkey, parseKey, addDays, at, monthDays, easter, holidays, holidayName, LAENDER, ABSENCES, shiftParts, autoDeduct, dailyTarget, statusOf, buildDays,
+    monthReport, balance, vacation, fmtDur, fmtSigned, fmtTime, fmtHoursDec, fmtEuro };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SUCalc = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+/* Stempeluhr Pro – Demo-Speicher im Browser (localStorage).
+   Gleiche Schnittstelle wie store-supabase.js, gleiche Regeln wie supabase/schema.sql
+   (PIN-Sperre nach 5 Fehlversuchen, Stempel-Zustände, Änderungsprotokoll mit Grund).
+   Erzeugt beim ersten Start eine Beispiel-Bäckerei mit Zeiten der letzten Wochen. */
+(function (root) {
+  "use strict";
+  const C = root.SUCalc;
+  const KEY = "stempeluhr-pro.demo.v1";
+  function cyrb53(str, seed = 0) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  const hashPin = (id, pin) => cyrb53("pin|" + id + "|" + pin).toString(36);
+  const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-5);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const fail = (code) => { const e = new Error(code); e.code = code; throw e; };
+
+  // ---------------------------------------------------------------- example bakery, generated around "today"
+  function seed() {
+    const now = Date.now(), today = C.dkey(new Date()), first = C.addDays(today, -40);
+    const loc1 = "l-haupt", loc2 = "l-markt";
+    const E = [
+      { id: "e-murat", name: "Murat Yilmaz", employment: "vollzeit", weekly: 40, workdays: [1, 2, 3, 4, 5], wage: null, vacationDays: 28, color: "#C2410C", pin: "1111", shift: ["03:30", "12:00", "08:00", 30], loc: loc1 },
+      { id: "e-anna", name: "Anna Becker", employment: "teilzeit", weekly: 25, workdays: [2, 3, 4, 5, 6], wage: null, vacationDays: 25, color: "#0F766E", pin: "2222", shift: ["06:00", "11:00", "", 0], loc: loc1 },
+      { id: "e-lena", name: "Lena Wolf", employment: "minijob", weekly: 10, workdays: [6, 0], wage: 13.9, vacationDays: 10, color: "#7C3AED", pin: "3333", shift: ["07:00", "12:00", "", 0], loc: loc2 },
+      { id: "e-jonas", name: "Jonas Klein", employment: "azubi", weekly: 40, workdays: [1, 2, 3, 4, 5], wage: null, vacationDays: 27, color: "#2563EB", pin: "4444", shift: ["04:00", "12:30", "08:30", 30], loc: loc1 },
+      { id: "e-sofia", name: "Sofia Romano", employment: "aushilfe", weekly: 15, workdays: [5, 6, 0], wage: 14.5, vacationDays: 12, color: "#DB2777", pin: "5555", shift: ["12:30", "17:30", "", 0], loc: loc2 },
+    ];
+    const jit = (k, i, r) => { const h = cyrb53(k + i) % (2 * r + 1); return h - r; };
+    const shifts = [], absences = [];
+    const vac = { "e-anna": [C.addDays(today, -15), C.addDays(today, -14), C.addDays(today, -13)], "e-murat": [C.addDays(today, -9), C.addDays(today, -8)] };
+    for (let k = first; k <= today; k = C.addDays(k, 1)) {
+      const wd = C.parseKey(k).getDay();
+      for (const e of E) {
+        if (!e.workdays.includes(wd) || C.holidayName(k, "NW")) continue;
+        if ((vac[e.id] || []).includes(k)) { absences.push({ employeeId: e.id, day: k, type: e.id === "e-anna" ? "urlaub" : "krank" }); continue; }
+        if (e.id === "e-jonas" && wd === 1) { absences.push({ employeeId: e.id, day: k, type: "schule" }); continue; }
+        const [from, to, brk, bl] = e.shift;
+        const s = C.at(k, from) + jit(k, e.id + "a", 7) * 60000, en = C.at(k, to) + jit(k, e.id + "b", 25) * 60000;
+        if (s > now) continue;
+        const breaks = brk ? [{ s: C.at(k, brk) + jit(k, e.id + "c", 10) * 60000, e: null }] : [];
+        if (breaks.length) { breaks[0].e = breaks[0].s + bl * 60000; if (breaks[0].s > now) breaks.length = 0; else if (breaks[0].e > now) breaks[0].e = null; }
+        const missingBreak = e.id === "e-murat" && k === C.addDays(today, -3);
+        shifts.push({ id: uid(), employeeId: e.id, locationId: e.loc, start: s, end: en > now ? null : en, breaks: missingBreak ? [] : breaks, source: "terminal", offline: false });
+      }
+    }
+    const emps = E.map((e, i) => ({ id: e.id, name: e.name, employment: e.employment, weekly: e.weekly, workdays: e.workdays, wage: e.wage, vacationDays: e.vacationDays,
+      start: first, startBalance: e.id === "e-murat" ? 135 : e.id === "e-anna" ? -60 : 0, color: e.color, active: true, sort: i, pinHash: hashPin(e.id, e.pin) }));
+    const requests = [{ id: uid(), employeeId: "e-anna", day: C.addDays(today, -1), start: "06:00", end: "11:45", note: "Ich habe gestern vergessen auszustempeln.", status: "offen", created: now - 3600e3 * 18 }];
+    const y = shifts.filter((s) => s.employeeId === "e-anna" && C.dkey(new Date(s.start)) === C.addDays(today, -1))[0];
+    if (y) { y.end = null; if (now - y.start < 12 * 3600e3) y.end = y.start + 5.5 * 3600e3; }
+    return { company: { id: "c-demo", name: "Bäckerei Morgenrot", settings: { land: "NW", autoBreak: true, night: { from: "20:00", to: "06:00" }, minijobLimit: 603 } },
+      employees: emps, shifts, absences, requests, devices: [{ id: "d-demo", name: "Tablet Theke", locationId: loc1, lastSeen: now }],
+      locations: [{ id: loc1, name: "Hauptgeschäft" }, { id: loc2, name: "Filiale am Markt" }], audit: [], attempts: {}, created: now };
+  }
+
+  function create() {
+    let db = null;
+    const load = () => { if (db) return db; try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; } if (!db || !db.company) { db = seed(); save(); } return db; };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* storage blocked: keep the demo in memory */ } };
+    const wait = (v) => new Promise((r) => setTimeout(() => r(v), 60));   // behave like a network call
+    const emp = (id) => load().employees.find((e) => e.id === id && e.active);
+    const audit = (action, employeeId, detail, reason) => { load().audit.unshift({ at: Date.now(), actor: "Chef (Demo)", action, employeeId, detail, reason: reason || null }); load().audit.length = Math.min(load().audit.length, 300); };
+    function checkPin(id, pin) {
+      const a = load().attempts[id] || { fails: 0, lockedUntil: 0 };
+      if (a.lockedUntil > Date.now()) return { error: "locked", wait: Math.ceil((a.lockedUntil - Date.now()) / 1000) };
+      const e = emp(id); if (e && e.pinHash === hashPin(id, pin)) { delete load().attempts[id]; save(); return null; }
+      a.fails = a.lockedUntil ? 1 : a.fails + 1; a.lockedUntil = 0; if (a.fails >= 5) { a.lockedUntil = Date.now() + 5 * 60000; a.fails = 0; }
+      load().attempts[id] = a; save(); return { error: "pin" };
+    }
+    const openShift = (id, t) => load().shifts.filter((s) => s.employeeId === id && s.end == null && t - s.start <= C.STALE_MS).sort((a, b) => b.start - a.start)[0] || null;
+    const closeBreaks = (s, t) => (s.breaks || []).map((b) => (b.e == null ? { s: b.s, e: t } : b));
+    const absMap = (id) => { const m = {}; for (const a of load().absences) if (a.employeeId === id) m[a.day] = a.type; return m; };
+
+    const terminal = {
+      configured: () => true,
+      async info() {
+        const d = load();
+        return wait({ company: { name: d.company.name, settings: d.company.settings }, location: d.locations[0] || null,
+          employees: d.employees.filter((e) => e.active).sort((a, b) => a.sort - b.sort).map((e) => { const st = C.statusOf(d.shifts.filter((s) => s.employeeId === e.id), Date.now()); return { id: e.id, name: e.name, color: e.color, status: st.status, since: st.since }; }) });
+      },
+      async identify(id, pin) {
+        const e = emp(id); if (!e) return wait({ error: "employee" });
+        const bad = checkPin(id, pin); if (bad) return wait(bad);
+        const pub = clone(e); delete pub.pinHash;
+        return wait({ ok: true, employee: pub, settings: load().company.settings, shifts: clone(load().shifts.filter((s) => s.employeeId === id)), absences: absMap(id),
+          requests: load().requests.filter((r) => r.employeeId === id).map((r) => ({ id: r.id, day: r.day, status: r.status, note: r.note })) });
+      },
+      async punch(id, pin, action, atMs) {
+        const e = emp(id); if (!e) return wait({ error: "employee" });
+        const bad = checkPin(id, pin); if (bad) return wait(bad);
+        const t = atMs || Date.now(); if (t > Date.now() + 120000) return wait({ error: "future" });
+        const s = openShift(id, t), onBreak = !!(s && (s.breaks || []).some((b) => b.e == null));
+        if (action === "in") { if (s) return wait({ error: "state", status: onBreak ? "break" : "in" }); load().shifts.push({ id: uid(), employeeId: id, locationId: load().locations[0] ? load().locations[0].id : null, start: t, end: null, breaks: [], source: "terminal", offline: false }); }
+        else if (action === "break_start") { if (!s || onBreak) return wait({ error: "state", status: s ? "break" : "out" }); s.breaks = (s.breaks || []).concat([{ s: t, e: null }]); }
+        else if (action === "break_end") { if (!s || !onBreak) return wait({ error: "state", status: s ? "in" : "out" }); s.breaks = closeBreaks(s, t); }
+        else if (action === "out") { if (!s) return wait({ error: "state", status: "out" }); if (t < s.start) return wait({ error: "order" }); s.breaks = closeBreaks(s, t); s.end = t; }
+        else return wait({ error: "action" });
+        save(); return wait({ ok: true, at: t, action, offline: false });
+      },
+      async request(id, pin, r) {
+        const bad = checkPin(id, pin); if (bad) return wait(bad);
+        load().requests.unshift({ id: uid(), employeeId: id, day: r.day, start: r.start || null, end: r.end || null, note: (r.note || "").slice(0, 300), status: "offen", created: Date.now() }); save(); return wait({ ok: true });
+      },
+    };
+
+    const manager = {
+      async session() { return { user: { email: "demo@stempeluhr.app" } }; },
+      async login() { return { ok: true }; }, async signup() { return { ok: true }; }, async logout() { return { ok: true }; }, async resetPassword() { return { ok: true }; }, async updatePassword() { return { ok: true }; }, onRecovery() {},
+      async bootstrap() { return { companyId: load().company.id }; },
+      async load() { const d = clone(load()); d.employees.forEach((e) => delete e.pinHash); delete d.attempts; return wait(d); },
+      async saveEmployee(p, pin) {
+        const d = load(); if (pin != null && !/^\d{4}$/.test(pin)) fail("pin_format");
+        if (pin != null && d.employees.some((e) => e.active && e.id !== p.id && e.pinHash === hashPin(e.id, pin))) fail("pin_taken");
+        let e = p.id ? d.employees.find((x) => x.id === p.id) : null;
+        if (!e) { if (pin == null) fail("pin_required"); e = { id: "e-" + uid(), active: true, sort: d.employees.length }; d.employees.push(e); audit("Mitarbeiter angelegt", e.id, { name: p.name }); }
+        else audit(pin == null ? "Mitarbeiter geändert" : "Mitarbeiter geändert (neue PIN)", e.id, { name: p.name });
+        Object.assign(e, { name: p.name, employment: p.employment, weekly: Number(p.weekly) || 0, workdays: p.workdays || [], wage: p.wage === "" || p.wage == null ? null : Number(p.wage),
+          vacationDays: Number(p.vacationDays) || 0, start: p.start || C.dkey(new Date()), startBalance: Number(p.startBalance) || 0, color: p.color || e.color || null, active: p.active !== false });
+        if (pin != null) e.pinHash = hashPin(e.id, pin);
+        save(); return wait(e.id);
+      },
+      async saveShift(p, reason) {
+        const d = load(); if (!d.employees.some((e) => e.id === p.employeeId)) fail("not_found");
+        if (p.end != null && p.end < p.start) fail("order"); if (p.end != null && p.end - p.start > 16 * 3600e3) fail("too_long");
+        if (!p.id) { const s = { id: uid(), employeeId: p.employeeId, locationId: p.locationId || null, start: p.start, end: p.end, breaks: p.breaks || [], source: p.source || "chef", offline: false }; d.shifts.push(s); audit("Zeit nachgetragen", p.employeeId, { neu: clone(s) }, reason || "nachgetragen"); save(); return wait(s.id); }
+        if (!(reason || "").trim()) fail("reason_required");
+        const s = d.shifts.find((x) => x.id === p.id); if (!s) fail("not_found"); const before = clone(s);
+        Object.assign(s, { start: p.start, end: p.end, breaks: p.breaks || [], source: "chef" }); audit("Zeit geändert", p.employeeId, { vorher: before, nachher: clone(s) }, reason); save(); return wait(s.id);
+      },
+      async deleteShift(id, reason) {
+        if (!(reason || "").trim()) fail("reason_required"); const d = load(), s = d.shifts.find((x) => x.id === id); if (!s) fail("not_found");
+        d.shifts = d.shifts.filter((x) => x.id !== id); audit("Zeit gelöscht", s.employeeId, { vorher: s }, reason); save(); return wait(null);
+      },
+      async setAbsence(empId, day, type, reason) {
+        const d = load(), prev = (d.absences.find((a) => a.employeeId === empId && a.day === day) || {}).type || null;
+        d.absences = d.absences.filter((a) => !(a.employeeId === empId && a.day === day)); if (type) d.absences.push({ employeeId: empId, day, type });
+        if (prev !== (type || null)) audit("Abwesenheit", empId, { tag: day, vorher: prev, nachher: type || null }, reason); save(); return wait(null);
+      },
+      async resolveRequest(id, status) { const r = load().requests.find((x) => x.id === id); if (r) { r.status = status; save(); } return wait(null); },
+      async saveCompany(name, settings) { const c = load().company; c.name = name || c.name; c.settings = settings || c.settings; save(); return wait(null); },
+      async saveLocation(id, name) { const d = load(); let l = id && d.locations.find((x) => x.id === id); if (!l) { l = { id: "l-" + uid(), name }; d.locations.push(l); } else l.name = name; save(); return wait(l.id); },
+      async createDevice(name, loc) { const d = load(), tok = uid() + uid(); d.devices.push({ id: "d-" + uid(), name: name || "Terminal", locationId: loc || null, lastSeen: null }); audit("Terminal eingerichtet", null, { name }); save(); return wait(tok); },
+      async revokeDevice(id) { const d = load(); d.devices = d.devices.filter((x) => x.id !== id); audit("Terminal entfernt", null, { id }); save(); return wait(null); },
+      async eraseEmployee(id) { const d = load(); d.employees = d.employees.filter((e) => e.id !== id); d.shifts = d.shifts.filter((s) => s.employeeId !== id); d.absences = d.absences.filter((a) => a.employeeId !== id); d.requests = d.requests.filter((r) => r.employeeId !== id); d.audit.forEach((a) => { if (a.employeeId === id) a.detail = null; }); audit("Person endgültig gelöscht", null, null); save(); return wait(null); },
+      async resetDemo() { db = seed(); save(); return wait(null); },
+    };
+    return { mode: "demo", terminal, manager, demoPins: "Murat 1111 · Anna 2222 · Lena 3333 · Jonas 4444 · Sofia 5555" };
+  }
+  root.SUStoreLocal = { create };
+})(window);
+
+/* Stempeluhr Pro – Speicher in Supabase (echter Betrieb).
+   Alle Zugriffe laufen über die Datenbankfunktionen aus supabase/schema.sql:
+   das Terminal mit Geräte-Token + PIN (t_*), der Chef angemeldet mit E-Mail und Passwort (m_*). */
+(function (root) {
+  "use strict";
+  const TOKEN_KEY = "stempeluhr-pro.terminal-token";
+  function create(cfg) {
+    if (!root.supabase || !root.supabase.createClient) throw new Error("supabase-js fehlt");
+    const sb = root.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, { auth: { persistSession: true, autoRefreshToken: true } });
+    const isNet = (msg) => /fetch|network|load failed|timeout|offline/i.test(String(msg || ""));
+    async function rpc(fn, args) {
+      let res;
+      try { res = await sb.rpc(fn, args); } catch (e) { const err = new Error("offline"); err.code = "offline"; throw err; }
+      if (res.error) {
+        const m = res.error.message || "", err = new Error(m);
+        err.code = isNet(m) || res.status === 0 ? "offline" : (m.match(/^[a-z_]+$/) ? m : (res.error.code === "42501" ? "forbidden" : "server"));
+        throw err;
+      }
+      return res.data;
+    }
+    const token = () => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } };
+    const terminal = {
+      configured: () => !!token(),
+      setToken(t) { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ } },
+      info: () => rpc("t_info", { p_token: token() }),
+      identify: (emp, pin) => rpc("t_identify", { p_token: token(), p_emp: emp, p_pin: pin }),
+      punch: (emp, pin, action, at) => rpc("t_punch", { p_token: token(), p_emp: emp, p_pin: pin, p_action: action, p_at: at || null }),
+      request: (emp, pin, r) => rpc("t_request", { p_token: token(), p_emp: emp, p_pin: pin, p_day: r.day, p_start: r.start || "", p_end: r.end || "", p_note: r.note || "" }),
+    };
+    const manager = {
+      async session() { const { data } = await sb.auth.getSession(); return data.session ? { user: data.session.user } : null; },
+      async login(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) { const e = new Error(error.message); e.code = /invalid/i.test(error.message) ? "login" : isNet(error.message) ? "offline" : "server"; throw e; } return { ok: true }; },
+      async signup(email, password) { const { data, error } = await sb.auth.signUp({ email, password }); if (error) { const e = new Error(error.message); e.code = /already/i.test(error.message) ? "exists" : /password/i.test(error.message) ? "weak" : "server"; throw e; } return { ok: true, confirm: !data.session }; },
+      async logout() { await sb.auth.signOut(); return { ok: true }; },
+      async resetPassword(email) { const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + "#chef" }); if (error) { const e = new Error(error.message); e.code = isNet(error.message) ? "offline" : "server"; throw e; } return { ok: true }; },
+      async updatePassword(password) { const { error } = await sb.auth.updateUser({ password }); if (error) { const e = new Error(error.message); e.code = /password/i.test(error.message) ? "weak" : "server"; throw e; } return { ok: true }; },
+      onRecovery(cb) { sb.auth.onAuthStateChange((ev) => { if (ev === "PASSWORD_RECOVERY") cb(); }); },
+      bootstrap: (name, land) => rpc("m_bootstrap", { p_name: name, p_land: land }),
+      async load() {
+        const d = await rpc("m_load", { p_from: null });
+        return Object.assign(d, { absences: d.absences || [] });
+      },
+      saveEmployee: (p, pin) => rpc("m_save_employee", { p, p_pin: pin == null ? null : pin }),
+      saveShift: (p, reason) => rpc("m_save_shift", { p, p_reason: reason || null }),
+      deleteShift: (id, reason) => rpc("m_delete_shift", { p_id: id, p_reason: reason }),
+      setAbsence: (emp, day, type, reason) => rpc("m_set_absence", { p_emp: emp, p_day: day, p_type: type || "", p_reason: reason || null }),
+      resolveRequest: (id, status) => rpc("m_resolve_request", { p_id: id, p_status: status }),
+      saveCompany: (name, settings) => rpc("m_save_company", { p_name: name, p_settings: settings }),
+      saveLocation: (id, name) => rpc("m_save_location", { p_id: id || null, p_name: name }),
+      createDevice: (name, loc) => rpc("m_create_device", { p_name: name, p_location: loc || null }),
+      revokeDevice: (id) => rpc("m_revoke_device", { p_id: id }),
+      eraseEmployee: (id) => rpc("m_erase_employee", { p_id: id }),
+    };
+    return { mode: "live", terminal, manager, demoPins: "" };
+  }
+  root.SUStoreSupabase = { create, TOKEN_KEY };
+})(window);
+
+/* Stempeluhr Pro – Oberfläche: Terminal (Tablet im Laden) und Chef-Bereich (Handy/PC). */
+(function () {
+  "use strict";
+  const C = window.SUCalc;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cfg = window.SU_CONFIG || {};
+  const params = new URLSearchParams(location.search);
+  const SB_URL = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.3l2.6 1.7M9.5 2.8h5M12 2.8V5"/></svg>';
+  const CHECK = (col) => `<svg viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>`;
+  const EMPLOYMENT = { vollzeit: "Vollzeit", teilzeit: "Teilzeit", minijob: "Minijob", aushilfe: "Aushilfe", azubi: "Azubi", werkstudent: "Werkstudent" };
+  const WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  const monthName = (ym) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
+  const shiftMonth = (ym, n) => { const [y, m] = ym.split("-").map(Number); const d = new Date(y, m - 1 + n, 1); return `${d.getFullYear()}-${C.pad(d.getMonth() + 1)}`; };
+  const todayKey = () => C.dkey(new Date());
+  const dmy = (k) => `${k.slice(8, 10)}.${k.slice(5, 7)}.${k.slice(0, 4)}`;
+  const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  const avatar = (e, cls = "") => `<span class="avatar ${cls}" style="background:${esc(e.color || "#6B7785")}" aria-hidden="true">${esc(initials(e.name))}</span>`;
+  const firstName = (n) => String(n || "").split(/\s+/)[0];
+  const ERR = {
+    pin: "Falsche PIN.", employee: "Diese Person ist nicht mehr freigeschaltet.", device: "Dieses Gerät ist nicht mehr als Terminal freigeschaltet.",
+    state: "Der Stempel-Status hat sich geändert. Bitte noch einmal versuchen.", future: "Die Uhrzeit des Geräts stimmt nicht.", too_old: "Die Buchung ist älter als 3 Tage.",
+    order: "Das Ende liegt vor dem Anfang.", too_long: "Mehr als 16 Stunden am Stück. Bitte prüfen.", reason_required: "Bitte einen Grund angeben.",
+    pin_taken: "Diese PIN hat schon jemand anderes.", pin_format: "Die PIN braucht genau 4 Ziffern.", pin_required: "Bitte eine PIN vergeben.",
+    offline: "Keine Internetverbindung.", login: "E-Mail oder Passwort stimmt nicht.", exists: "Für diese E-Mail gibt es schon ein Konto. Bitte anmelden.",
+    weak: "Das Passwort ist zu kurz (mindestens 8 Zeichen).", no_company: "Noch keine Firma angelegt.", not_found: "Nicht gefunden.", day: "Das Datum liegt zu weit zurück.",
+    too_many: "Es gibt schon viele offene Anträge. Bitte beim Chef melden.", forbidden: "Keine Berechtigung.", server: "Da ist etwas schiefgelaufen. Bitte noch einmal versuchen.",
+  };
+  const errText = (e) => (e && (ERR[e.code] || ERR[e.error])) || (e && e.message) || ERR.server;
+  let store = null;
+  const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return ss.mem[k] || null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { ss.mem[k] = v; } }, mem: {} };
+
+  // ---------------------------------------------------------------- small UI kit
+  let toastT = 0;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3200); }
+  let onModalClose = null, idleT = 0;
+  function openModal(html, opts = {}) {
+    const m = $("modalIn"); m.className = "modal-in" + (opts.wide ? " wide" : ""); m.onclick = null; m.onkeydown = null; m.innerHTML = html; $("modal").hidden = false;
+    onModalClose = opts.onClose || null; const f = m.querySelector("[data-autofocus]") || m.querySelector("input, select, button"); if (f) f.focus({ preventScroll: true }); armIdle();
+  }
+  function closeModal() { if ($("modal").hidden) return; $("modal").hidden = true; $("modalIn").innerHTML = ""; clearTimeout(idleT); const c = onModalClose; onModalClose = null; if (c) c(); }
+  function armIdle() { clearTimeout(idleT); if (document.body.classList.contains("mode-terminal")) idleT = setTimeout(closeModal, 30000); }   // terminal: never leave a personal screen open
+  $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });
+  ["pointerdown", "keydown"].forEach((ev) => document.addEventListener(ev, () => { if (!$("modal").hidden) armIdle(); }, true));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+  function saveFile(name, text, mime) {
+    const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
+    if (window.claude && typeof window.claude.use === "function") {
+      window.claude.use("downloads").then((d) => { if (!d) return toast("Dateien speichern geht in dieser Ansicht nicht."); return d.save({ filename: name, data: blob }).then(() => toast("Gespeichert."), (e) => toast(e && e.code === "declined" ? "Abgebrochen." : "Speichern hat nicht geklappt.")); });
+      return;
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+  const greet = () => { const h = new Date().getHours(); return h < 11 ? "Guten Morgen" : h < 17 ? "Hallo" : "Guten Abend"; };
+
+  // PIN pad: onSubmit(pin) resolves {ok:true} or {error, wait}
+  function pinPad(title, sub, onSubmit) {
+    let pin = "", busy = false;
+    openModal(`<h2 id="mt">${esc(title)}</h2><p class="hint">${esc(sub)}</p><div class="dots" id="dots">${"<i></i>".repeat(4)}</div><p class="err" id="pinErr" role="alert"></p>
+      <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" data-k="${n}">${n}</button>`).join("")}<button type="button" data-k="back" aria-label="Ziffer löschen">⌫</button><button type="button" data-k="0">0</button><button type="button" class="ok" data-k="ok">OK</button></div>
+      <button type="button" class="btn quiet" data-k="cancel">Abbrechen</button>`);
+    const box = $("modalIn"), draw = () => box.querySelectorAll("#dots i").forEach((d, i) => d.classList.toggle("on", i < pin.length));
+    const submit = async () => {
+      if (busy) return; if (pin.length < 4) { $("pinErr").textContent = "Die PIN hat 4 Ziffern."; return; }
+      busy = true; let r; try { r = await onSubmit(pin); } catch (e) { r = { error: e.code || "server" }; } busy = false;
+      if (!r || r.ok || !$("pinErr")) return;
+      pin = ""; draw(); $("pinErr").textContent = r.error === "locked" ? `Zu viele Versuche. Bitte ${Math.max(1, Math.ceil((r.wait || 60) / 60))} Min. warten.` : errText(r);
+      const d = $("dots"); d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake");
+    };
+    const press = (k) => { if (k === "cancel") return closeModal(); if (k === "ok") return submit(); if (k === "back") pin = pin.slice(0, -1); else if (pin.length < 4) pin += k; draw(); $("pinErr").textContent = ""; if (pin.length === 4) setTimeout(submit, 100); };
+    box.onclick = (e) => { const b = e.target.closest("[data-k]"); if (b) press(b.dataset.k); };
+    box.onkeydown = (e) => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === "Backspace") press("back"); else if (e.key === "Enter") { e.preventDefault(); press("ok"); } };
+    box.tabIndex = -1; box.focus();
+  }
+
+  // ---------------------------------------------------------------- TERMINAL
+  const QKEY = "stempeluhr-pro.queue", FKEY = "stempeluhr-pro.failed", IKEY = "stempeluhr-pro.info";
+  const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } } };
+  const Terminal = {
+    info: null, offline: false, filter: "", timers: [],
+    async open() {
+      document.body.className = "mode-terminal"; Chef.stopTimers();
+      $("app").innerHTML = `<div class="term wrap"><header class="tbar"><div class="brand"><span class="logo">${LOGO}</span><div><b id="tCompany">Stempeluhr</b><span id="tLoc"></span></div></div>
+        <div class="bigclock"><b id="tClock">--:--</b><span id="tDate"></span></div></header>
+        <main class="tmain" id="tMain"><p class="hint">Lade …</p></main>
+        <footer class="tfoot"><span id="tQueue"></span><span class="row">${store.mode === "demo" ? `<span>Demo-PINs: ${esc(store.demoPins)}</span>` : ""}<button type="button" class="btn small" id="toChef">Chef-Bereich</button></span></footer></div>`;
+      $("toChef").onclick = () => (location.hash = "chef");
+      this.tick(); this.stop(); this.timers = [setInterval(() => this.tick(), 1000), setInterval(() => this.refresh(), 30000), setInterval(() => this.sync(), 20000)];
+      window.addEventListener("online", () => this.sync());
+      this.keepAwake(); await this.refresh(); this.sync();
+    },
+    stop() { this.timers.forEach(clearInterval); this.timers = []; },
+    tick() { const d = new Date(); if (!$("tClock")) return; $("tClock").textContent = `${C.pad(d.getHours())}:${C.pad(d.getMinutes())}`; $("tDate").textContent = d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }); },
+    async keepAwake() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") await navigator.wakeLock.request("screen"); } catch (e) { /* not allowed here */ } document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") this.keepAwake(); }, { once: true }); },
+    async refresh() {
+      try { const r = await store.terminal.info(); if (r.error) return this.blocked(r.error); this.info = r; this.offline = false; ls.set(IKEY, r); }
+      catch (e) { this.offline = true; this.info = this.info || ls.get(IKEY, null); }
+      this.render();
+    },
+    blocked() { $("tMain").innerHTML = `<div class="panel"><h2>Dieses Gerät ist kein Terminal mehr</h2><p class="hint">Der Chef hat es entfernt. Melde dich als Chef an und richte es unter Einstellungen → Terminals neu ein.</p><div class="row"><button type="button" class="btn primary" id="bChef">Zum Chef-Bereich</button></div></div>`; $("bChef").onclick = () => (location.hash = "chef"); },
+    render() {
+      const i = this.info, main = $("tMain"); if (!main) return;
+      if (!i) { main.innerHTML = `<div class="notice">Keine Verbindung. Sobald das Internet wieder da ist, geht es weiter.</div>`; return; }
+      $("tCompany").textContent = i.company.name; $("tLoc").textContent = i.location ? i.location.name : "";
+      const list = i.employees.filter((e) => !this.filter || e.name.toLowerCase().includes(this.filter.toLowerCase()));
+      const tiles = list.map((e) => {
+        const st = e.status === "in" ? `Da seit ${C.fmtTime(e.since)}` : e.status === "break" ? `Pause seit ${C.fmtTime(e.since)}` : "Nicht da";
+        return `<button type="button" class="tile ${e.status === "out" ? "" : e.status}" data-emp="${esc(e.id)}">${avatar(e)}<b>${esc(e.name)}</b><span class="st ${e.status === "out" ? "out" : ""}">${st}</span></button>`;
+      }).join("");
+      const focused = document.activeElement && document.activeElement.id === "tSearch";
+      main.innerHTML = `${this.offline ? `<div class="notice">Offline. Stempeln geht trotzdem: Die Buchungen werden gesendet, sobald das Internet wieder da ist.</div>` : ""}
+        <h1>${greet()}! Tippe auf deinen Namen.</h1>
+        ${i.employees.length > 12 ? `<input type="search" class="search" id="tSearch" placeholder="Name suchen" value="${esc(this.filter)}" aria-label="Name suchen">` : ""}
+        ${i.employees.length ? `<div class="tiles">${tiles}</div>` : `<div class="empty">Noch keine Mitarbeiter angelegt. Das geht im Chef-Bereich unter „Team“.</div>`}`;
+      if ($("tSearch")) { $("tSearch").oninput = (e) => { this.filter = e.target.value; this.render(); }; if (focused) { const s = $("tSearch"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
+      main.querySelectorAll("[data-emp]").forEach((b) => (b.onclick = () => this.tap(b.dataset.emp)));
+      this.renderQueue();
+    },
+    renderQueue() {
+      const q = ls.get(QKEY, []), f = ls.get(FKEY, []), el = $("tQueue"); if (!el) return;
+      el.innerHTML = (q.length ? `<span class="badge-off">${q.length} Buchung${q.length === 1 ? "" : "en"} warten auf Internet</span> ` : "") +
+        (f.length ? `<span class="badge-off">${f.length} Offline-Buchung${f.length === 1 ? "" : "en"} abgelehnt, bitte Chef informieren</span>` : "");
+    },
+    tap(id) {
+      const e = this.info.employees.find((x) => x.id === id); if (!e) return;
+      pinPad(`${greet()}, ${firstName(e.name)}`, "Gib deine PIN ein.", async (pin) => {
+        let r; try { r = await store.terminal.identify(id, pin); } catch (err) { if (err.code === "offline") { this.offlineSheet(e, pin); return { ok: true }; } throw err; }
+        if (r.ok) this.sheet(e, pin, r); return r;
+      });
+    },
+    sheet(e, pin, data) {
+      const now = Date.now(), today = todayKey(), emp = data.employee, settings = data.settings || {};
+      const d = { shifts: data.shifts, absences: data.absences }, st = C.statusOf(data.shifts, now), rep = C.monthReport(emp, d, today.slice(0, 7), settings, now, today);
+      const bal = C.balance(emp, d, settings, now, today), vac = C.vacation(emp, d, Number(today.slice(0, 4)), today, settings.land);
+      const acts = st.status === "out" ? `<div class="acts"><button type="button" class="big in" data-act="in" data-autofocus>Kommen</button></div>`
+        : st.status === "in" ? `<div class="acts two"><button type="button" class="big break" data-act="break_start">Pause</button><button type="button" class="big out" data-act="out">Gehen</button></div>`
+        : `<div class="acts two"><button type="button" class="big in" data-act="break_end" data-autofocus>Pause beenden</button><button type="button" class="big out" data-act="out">Gehen</button></div>`;
+      const stLine = st.status === "in" ? `Eingestempelt seit ${C.fmtTime(st.since)}` : st.status === "break" ? `In Pause seit ${C.fmtTime(st.since)}` : "Nicht eingestempelt";
+      const staleNote = st.stale ? `<div class="notice">Am ${dmy(C.dkey(new Date(st.stale.start)))} hast du nicht ausgestempelt. Tippe auf „Stempeln vergessen?“ und schreib, wann du gegangen bist.</div>` : "";
+      openModal(`<div class="who">${avatar(emp)}<div><b id="mt">${esc(emp.name)}</b><span class="hint">${stLine}</span></div></div>
+        <div class="stats"><div class="stat"><span>Heute</span><b>${C.fmtDur(rep.totals.today)}</b></div><div class="stat"><span>Stundenkonto</span><b class="${bal.saldo > 0.5 ? "plus" : bal.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(bal.saldo)}</b></div>
+          <div class="stat"><span>Diesen Monat</span><b>${C.fmtDur(rep.totals.ist)}</b></div><div class="stat"><span>Resturlaub ${today.slice(0, 4)}</span><b>${vac.rest} Tage</b></div></div>
+        ${staleNote}${acts}
+        <div class="row"><button type="button" class="btn" data-x="times">Meine Zeiten</button><button type="button" class="btn" data-x="fix">Stempeln vergessen?</button><button type="button" class="btn quiet" data-x="close">Fertig</button></div>`);
+      $("modalIn").onclick = (ev) => {
+        const a = ev.target.closest("[data-act]"); if (a) return this.punch(e, pin, a.dataset.act, a);
+        const x = ev.target.closest("[data-x]"); if (!x) return;
+        if (x.dataset.x === "close") closeModal(); else if (x.dataset.x === "times") this.myTimes(e, pin, data, today.slice(0, 7)); else this.fixForm(e, pin);
+      };
+    },
+    offlineSheet(e, pin) {
+      const st = e.status;
+      const acts = st === "out" ? `<button type="button" class="big in" data-act="in">Kommen</button>` : st === "in" ? `<div class="acts two"><button type="button" class="big break" data-act="break_start">Pause</button><button type="button" class="big out" data-act="out">Gehen</button></div>`
+        : `<div class="acts two"><button type="button" class="big in" data-act="break_end">Pause beenden</button><button type="button" class="big out" data-act="out">Gehen</button></div>`;
+      openModal(`<div class="who">${avatar(e)}<div><b id="mt">${esc(e.name)}</b><span class="hint">Offline: Die PIN wird geprüft, sobald das Internet wieder da ist.</span></div></div>${acts}<button type="button" class="btn quiet" data-x="close">Abbrechen</button>`);
+      $("modalIn").onclick = (ev) => { const a = ev.target.closest("[data-act]"); if (a) return this.queuePunch(e, pin, a.dataset.act); if (ev.target.closest("[data-x]")) closeModal(); };
+    },
+    async punch(e, pin, action, btn) {
+      $("modalIn").querySelectorAll("button").forEach((b) => (b.disabled = true));
+      let r; try { r = await store.terminal.punch(e.id, pin, action); } catch (err) { if (err.code === "offline") return this.queuePunch(e, pin, action); r = { error: err.code || "server" }; }
+      if (!r.ok) { toast(errText(r)); closeModal(); return this.refresh(); }
+      this.confirm(e, action, r.at, false); this.refresh();
+    },
+    queuePunch(e, pin, action) {
+      const q = ls.get(QKEY, []); q.push({ emp: e.id, name: e.name, pin, action, at: Date.now() }); ls.set(QKEY, q);
+      const next = { in: "in", break_start: "break", break_end: "in", out: "out" }[action]; if (this.info) { const x = this.info.employees.find((y) => y.id === e.id); if (x) { x.status = next; x.since = Date.now(); } }
+      this.confirm(e, action, Date.now(), true); this.render();
+    },
+    confirm(e, action, at, offline) {
+      const words = { in: ["Eingestempelt", "Schönen Arbeitstag!"], break_start: ["Pause gestartet", "Gute Pause!"], break_end: ["Pause beendet", "Weiter geht's!"], out: ["Ausgestempelt", "Schönen Feierabend!"] }[action];
+      openModal(`<div class="done">${CHECK(action === "break_start" ? "var(--break)" : action === "out" ? "var(--muted)" : "var(--in)")}<b id="mt">${words[0]}</b><span class="t">${C.fmtTime(at)} Uhr</span>
+        <span>${esc(firstName(e.name))}, ${words[1]}</span>${offline ? `<span class="pill warn">Offline gespeichert, wird später gesendet</span>` : ""}</div><button type="button" class="btn" data-autofocus>OK</button>`);
+      $("modalIn").onclick = (ev) => { if (ev.target.closest("button")) closeModal(); };
+      setTimeout(() => { if ($("modalIn").querySelector(".done")) closeModal(); }, 3200);
+    },
+    myTimes(e, pin, data, ym) {
+      const now = Date.now(), today = todayKey(), settings = data.settings || {}, rep = C.monthReport(data.employee, { shifts: data.shifts, absences: data.absences }, ym, settings, now, today);
+      const rows = rep.days.filter((d) => d.shifts.length || d.absence || d.holidayName).map((d) => {
+        const times = d.shifts.map((s) => `${C.fmtTime(s.start)}–${s.end == null ? "jetzt" : C.fmtTime(s.end)}`).join(", ");
+        const label = d.absence ? C.ABSENCES[d.absence].label : d.holidayName || "";
+        return `<div class="dayrow"><span class="mono">${WD[C.parseKey(d.key).getDay()]} ${d.key.slice(8)}.${d.key.slice(5, 7)}.</span><span class="t">${esc(times || label)}</span><b class="mono">${d.net ? C.fmtDur(d.net) : ""}</b></div>`;
+      }).join("");
+      openModal(`<h2 id="mt">Meine Zeiten</h2><div class="monthbar"><button type="button" class="btn small" data-m="-1" aria-label="Vormonat">‹</button><b>${monthName(ym)}</b><button type="button" class="btn small" data-m="1" aria-label="Nächster Monat" ${ym >= today.slice(0, 7) ? "disabled" : ""}>›</button></div>
+        <div class="stats"><div class="stat"><span>Gearbeitet</span><b>${C.fmtDur(rep.totals.ist)}</b></div><div class="stat"><span>Saldo (bis gestern)</span><b class="${rep.totals.saldo > 0.5 ? "plus" : rep.totals.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(rep.totals.saldo)}</b></div></div>
+        <div class="daylist">${rows || '<p class="hint">Keine Einträge in diesem Monat.</p>'}</div>
+        <p class="hint">Fehlt etwas? Mit „Stempeln vergessen?“ schickst du dem Chef eine Korrektur.</p><button type="button" class="btn" data-x="back">Zurück</button>`, { wide: true });
+      $("modalIn").onclick = (ev) => { const m = ev.target.closest("[data-m]"); if (m) return this.myTimes(e, pin, data, shiftMonth(ym, Number(m.dataset.m))); if (ev.target.closest("[data-x]")) this.sheet(e, pin, data); };
+    },
+    fixForm(e, pin) {
+      const t = todayKey(), min = C.addDays(t, -60);
+      openModal(`<h2 id="mt">Stempeln vergessen?</h2><p class="hint">Der Chef bekommt eine Nachricht und trägt die Zeit nach.</p>
+        <form class="form" id="fixF" novalidate><label for="fxDay">Tag<input type="date" id="fxDay" value="${t}" min="${min}" max="${t}"></label>
+          <div class="grid2"><label for="fxIn">Gekommen um<input type="time" id="fxIn"></label><label for="fxOut">Gegangen um<input type="time" id="fxOut"></label></div>
+          <label for="fxNote">Nachricht<textarea id="fxNote" maxlength="300" placeholder="z. B. Ausstempeln vergessen, war bis 14 Uhr da."></textarea></label>
+          <p class="err" id="fxErr" role="alert"></p><div class="row"><button class="btn primary">Senden</button><button type="button" class="btn quiet" id="fxCancel">Abbrechen</button></div></form>`);
+      $("fxCancel").onclick = closeModal;
+      $("fixF").onsubmit = async (ev) => {
+        ev.preventDefault(); const day = $("fxDay").value; if (!day) return void ($("fxErr").textContent = "Bitte den Tag wählen.");
+        if (!$("fxIn").value && !$("fxOut").value && !$("fxNote").value.trim()) return void ($("fxErr").textContent = "Bitte eine Uhrzeit oder eine Nachricht angeben.");
+        let r; try { r = await store.terminal.request(e.id, pin, { day, start: $("fxIn").value, end: $("fxOut").value, note: $("fxNote").value.trim() }); } catch (err) { r = { error: err.code || "server" }; }
+        if (!r.ok) return void ($("fxErr").textContent = errText(r));
+        closeModal(); toast("Gesendet. Der Chef kümmert sich darum.");
+      };
+    },
+    async sync() {
+      let q = ls.get(QKEY, []); if (!q.length || store.mode === "demo") return this.renderQueue();
+      const failed = ls.get(FKEY, []);
+      while (q.length) {
+        const it = q[0]; let r;
+        try { r = await store.terminal.punch(it.emp, it.pin, it.action, it.at); } catch (e) { if (e.code === "offline") break; r = { error: e.code || "server" }; }
+        if (!r.ok && r.error !== "state") failed.push({ name: it.name, action: it.action, at: it.at, error: r.error });
+        q.shift(); ls.set(QKEY, q);
+      }
+      ls.set(FKEY, failed.slice(-30)); this.renderQueue(); if (!q.length) this.refresh();
+    },
+  };
+
+  // ---------------------------------------------------------------- CHEF
+  const Chef = {
+    D: null, tab: "today", month: todayKey().slice(0, 7), emp: null, timers: [],
+    stopTimers() { this.timers.forEach(clearInterval); this.timers = []; },
+    async open() {
+      document.body.className = "mode-chef"; Terminal.stop(); this.stopTimers();
+      if (store.mode === "demo" && !ss.get("su.demoChef")) return this.demoGate();
+      let s = null; try { s = await store.manager.session(); } catch (e) { /* offline */ }
+      if (!s) return this.loginView();
+      try { await this.reload(); } catch (e) { if (e.code === "no_company") return this.setupView(); $("app").innerHTML = `<div class="wrap cmain"><div class="notice">${esc(errText(e))}</div></div>`; return; }
+      this.render(); this.timers = [setInterval(() => { if ($("modal").hidden && this.tab === "today") this.reload().then(() => this.render()).catch(() => {}); }, 60000)];
+    },
+    demoGate() {
+      $("app").innerHTML = `<div class="wrap cmain" style="max-width:460px"><div class="panel"><div class="brand"><span class="logo">${LOGO}</span><div><b>Chef-Bereich</b><span>Demo</span></div></div>
+        <p class="hint">In der Demo ist die Chef-PIN 0000. In der echten App meldest du dich mit E-Mail und Passwort an.</p><button type="button" class="btn primary" id="dg">Chef-PIN eingeben</button><button type="button" class="btn quiet" id="dgBack">Zurück zum Terminal</button></div></div>`;
+      $("dgBack").onclick = () => (location.hash = "terminal");
+      $("dg").onclick = () => pinPad("Chef-Bereich", "Demo-PIN: 0000", async (p) => { if (p !== "0000") return { error: "pin" }; ss.set("su.demoChef", "1"); closeModal(); this.open(); return { ok: true }; });
+    },
+    loginView(mode = "login") {
+      $("app").innerHTML = `<div class="wrap cmain" style="max-width:460px"><div class="panel"><div class="brand"><span class="logo">${LOGO}</span><div><b>Stempeluhr</b><span>${mode === "login" ? "Chef-Anmeldung" : "Neues Konto für deinen Betrieb"}</span></div></div>
+        <form class="form" id="lf" novalidate><label for="lfMail">E-Mail<input type="email" id="lfMail" autocomplete="email" required></label>
+          <label for="lfPw">Passwort<input type="password" id="lfPw" autocomplete="${mode === "login" ? "current-password" : "new-password"}" minlength="8" required></label>
+          <p class="err" id="lfErr" role="alert"></p><button class="btn primary">${mode === "login" ? "Anmelden" : "Konto anlegen"}</button></form>
+        ${mode === "login" ? `<button type="button" class="btn quiet" id="lfForgot">Passwort vergessen?</button>` : ""}
+        <button type="button" class="btn quiet" id="lfSwitch">${mode === "login" ? "Noch kein Konto? Jetzt registrieren" : "Schon registriert? Anmelden"}</button>
+        ${store.terminal.configured() ? `<button type="button" class="btn quiet" id="lfTerm">Zurück zum Terminal</button>` : ""}</div></div>`;
+      $("lfSwitch").onclick = () => this.loginView(mode === "login" ? "signup" : "login");
+      if ($("lfForgot")) $("lfForgot").onclick = async () => {
+        const mail = $("lfMail").value.trim(); if (!mail) return void ($("lfErr").textContent = "Bitte zuerst die E-Mail-Adresse eintragen.");
+        try { await store.manager.resetPassword(mail); $("lfErr").textContent = ""; toast("Falls es das Konto gibt, kommt gleich eine E-Mail mit einem Link."); } catch (e) { $("lfErr").textContent = errText(e); }
+      };
+      if ($("lfTerm")) $("lfTerm").onclick = () => (location.hash = "terminal");
+      $("lf").onsubmit = async (ev) => {
+        ev.preventDefault(); const mail = $("lfMail").value.trim(), pw = $("lfPw").value;
+        if (!mail || pw.length < 8) return void ($("lfErr").textContent = "Bitte E-Mail und ein Passwort mit mindestens 8 Zeichen eingeben.");
+        try {
+          if (mode === "login") { await store.manager.login(mail, pw); this.open(); }
+          else { const r = await store.manager.signup(mail, pw); if (r.confirm) { $("lfErr").textContent = ""; toast("Fast fertig: Bitte bestätige die E-Mail, dann anmelden."); this.loginView("login"); } else this.open(); }
+        } catch (e) { $("lfErr").textContent = errText(e); }
+      };
+    },
+    newPasswordView() {
+      document.body.className = "mode-chef"; Terminal.stop(); this.stopTimers();
+      $("app").innerHTML = `<div class="wrap cmain" style="max-width:460px"><div class="panel"><h2>Neues Passwort festlegen</h2>
+        <form class="form" id="npF" novalidate><label for="npPw">Neues Passwort<input type="password" id="npPw" autocomplete="new-password" minlength="8"></label>
+          <p class="err" id="npErr" role="alert"></p><button class="btn primary">Speichern</button></form></div></div>`;
+      $("npF").onsubmit = async (ev) => { ev.preventDefault(); const pw = $("npPw").value; if (pw.length < 8) return void ($("npErr").textContent = ERR.weak);
+        try { await store.manager.updatePassword(pw); toast("Passwort geändert."); history.replaceState(null, "", location.pathname + "#chef"); this.open(); } catch (e) { $("npErr").textContent = errText(e); } };
+    },
+    setupView() {
+      $("app").innerHTML = `<div class="wrap cmain" style="max-width:520px"><div class="panel"><h2>Willkommen! Richte deinen Betrieb ein.</h2>
+        <form class="form" id="su" novalidate><label for="suName">Name des Betriebs<input type="text" id="suName" maxlength="60" placeholder="z. B. Salon Haarmonie"></label>
+          <label for="suLand">Bundesland (für die Feiertage)<select id="suLand">${Object.entries(C.LAENDER).map(([k, v]) => `<option value="${k}" ${k === "NW" ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+          <p class="err" id="suErr" role="alert"></p><button class="btn primary">Weiter</button></form></div></div>`;
+      $("su").onsubmit = async (ev) => { ev.preventDefault(); try { await store.manager.bootstrap($("suName").value.trim(), $("suLand").value); this.tab = "team"; this.open(); } catch (e) { $("suErr").textContent = errText(e); } };
+    },
+    async reload() {
+      const D = await store.manager.load(); this.D = D;
+      this.absBy = {}; for (const a of D.absences || []) (this.absBy[a.employeeId] || (this.absBy[a.employeeId] = {}))[a.day] = a.type;
+      this.shiftsBy = {}; for (const s of D.shifts || []) (this.shiftsBy[s.employeeId] || (this.shiftsBy[s.employeeId] = [])).push(s);
+    },
+    data(id) { return { shifts: this.shiftsBy[id] || [], absences: this.absBy[id] || {} }; },
+    S() { return Object.assign({ land: "NW", autoBreak: true, night: { from: "20:00", to: "06:00" }, minijobLimit: 603 }, this.D.company.settings || {}); },
+    active() { return this.D.employees.filter((e) => e.active !== false); },
+    render() {
+      const open = (this.D.requests || []).filter((r) => r.status === "offen").length;
+      const tabs = [["today", "Heute"], ["month", "Monat"], ["requests", `Anträge${open ? `<span class="count">${open}</span>` : ""}`], ["team", "Team"], ["settings", "Einstellungen"], ["audit", "Protokoll"]];
+      $("app").innerHTML = `<div class="chef"><header class="cbar"><div class="cbar-in wrap"><div class="brand"><span class="logo">${LOGO}</span><div><b>${esc(this.D.company.name)}</b><span>Chef-Bereich${store.mode === "demo" ? " · Demo" : ""}</span></div></div>
+          <div class="row"><button type="button" class="btn small" id="cTerm">Terminal</button>${store.mode === "live" ? `<button type="button" class="btn small quiet" id="cOut">Abmelden</button>` : ""}</div></div>
+          <nav class="tabs wrap" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${this.tab === k || (k === "month" && this.tab === "emp")}">${l}</button>`).join("")}</nav></header>
+        <main class="cmain wrap" id="cMain">${this.view()}</main></div>`;
+      $("cTerm").onclick = () => (location.hash = "terminal");
+      if ($("cOut")) $("cOut").onclick = async () => { await store.manager.logout(); this.loginView(); };
+      document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { this.tab = b.dataset.tab; this.render(); }));
+      this.wire();
+    },
+    view() { return { today: () => this.vToday(), month: () => this.vMonth(), emp: () => this.vEmp(), requests: () => this.vRequests(), team: () => this.vTeam(), settings: () => this.vSettings(), audit: () => this.vAudit() }[this.tab](); },
+
+    // ---- today
+    vToday() {
+      const now = Date.now(), today = todayKey(), S = this.S(), act = this.active();
+      const st = act.map((e) => ({ e, s: C.statusOf(this.data(e.id).shifts, now), day: C.buildDays(e, this.data(e.id).shifts, this.data(e.id).absences, S, now)(today) }));
+      const inn = st.filter((x) => x.s.status === "in"), brk = st.filter((x) => x.s.status === "break");
+      const planned = st.filter((x) => x.s.status === "out" && x.day.target > 0 && !x.day.shifts.length), away = st.filter((x) => x.day.absence);
+      const forgot = act.flatMap((e) => this.data(e.id).shifts.filter((s) => s.end == null && now - s.start > 12 * 3600e3).map((s) => ({ e, s })));
+      const reqs = (this.D.requests || []).filter((r) => r.status === "offen");
+      const ym = today.slice(0, 7), mj = act.filter((e) => e.employment === "minijob" && e.wage).map((e) => ({ e, r: C.monthReport(e, this.data(e.id), ym, S, now, today).totals })).filter((x) => x.r.projected > S.minijobLimit || x.r.earnings > S.minijobLimit * 0.85);
+      const yday = C.addDays(today, -1), warnY = act.map((e) => { const r = C.monthReport(e, this.data(e.id), yday.slice(0, 7), S, now, today); const d = r.days.find((x) => x.key === yday); return d && d.warn.length ? { e, w: d.warn } : null; }).filter(Boolean);
+      const loc = (s) => { const l = (this.D.locations || []).find((x) => s && x.id === s.locationId); return l && (this.D.locations || []).length > 1 ? ` · ${esc(l.name)}` : ""; };
+      const prow = (x, right) => `<div class="prow"><span>${avatar(x.e, "sm")}<span>${esc(x.e.name)}</span></span>${right}</div>`;
+      return `<div class="kpis"><div class="kpi"><span>Jetzt da</span><b>${inn.length}</b></div><div class="kpi"><span>In Pause</span><b>${brk.length}</b></div>
+          <div class="kpi"><span>Heute eingeplant, noch nicht da</span><b>${planned.length}</b></div><div class="kpi ${reqs.length ? "alert" : ""}"><span>Offene Anträge</span><b>${reqs.length}</b></div></div>
+        ${forgot.length ? `<div class="notice">Ausstempeln vergessen? ${forgot.map((x) => `<button type="button" class="linkbtn" data-fix="${esc(x.s.id)}">${esc(x.e.name)} (seit ${C.fmtTime(x.s.start)} Uhr am ${dmy(C.dkey(new Date(x.s.start)))})</button>`).join(", ")}. Tippe auf den Namen, um das Ende einzutragen. Nach 16 Stunden zählt eine offene Schicht nicht mehr, bis sie korrigiert ist.</div>` : ""}
+        ${mj.map((x) => `<div class="notice">Minijob-Grenze: ${esc(x.e.name)} liegt bei ${C.fmtEuro(x.r.earnings)}, bis Monatsende voraussichtlich ${C.fmtEuro(x.r.projected)} (Grenze ${C.fmtEuro(S.minijobLimit)}).</div>`).join("")}
+        <div class="cols"><div class="panel"><h2>Anwesend</h2><div class="plist">${inn.map((x) => prow(x, `<span class="pill in">seit ${C.fmtTime(x.s.since)}${loc(x.s.shift)}</span>`)).join("") || '<p class="hint">Gerade niemand.</p>'}</div>
+            ${brk.length ? `<h2>In Pause</h2><div class="plist">${brk.map((x) => prow(x, `<span class="pill break">seit ${C.fmtTime(x.s.since)}</span>`)).join("")}</div>` : ""}</div>
+          <div class="panel"><h2>Noch nicht da</h2><div class="plist">${planned.map((x) => prow(x, `<span class="pill">Soll ${C.fmtDur(x.day.target)}</span>`)).join("") || '<p class="hint">Alle Eingeplanten sind da oder waren schon da.</p>'}</div>
+            ${away.length ? `<h2>Abwesend</h2><div class="plist">${away.map((x) => prow(x, `<span class="pill">${C.ABSENCES[x.day.absence].label}</span>`)).join("")}</div>` : ""}</div>
+          <div class="panel"><h2>Hinweise von gestern</h2><div class="plist">${warnY.map((x) => prow(x, x.w.map((w) => `<span class="pill warn">${esc(w)}</span>`).join(" "))).join("") || '<p class="hint">Keine Auffälligkeiten.</p>'}</div>
+            ${reqs.length ? `<button type="button" class="btn" data-go="requests">${reqs.length} offene Anträge ansehen</button>` : ""}</div></div>`;
+    },
+
+    // ---- month (team table)
+    vMonth() {
+      const now = Date.now(), today = todayKey(), S = this.S(), ym = this.month;
+      const rows = this.active().map((e) => {
+        const d = this.data(e.id), r = C.monthReport(e, d, ym, S, now, today).totals, b = C.balance(e, d, S, now, today), v = C.vacation(e, d, Number(ym.slice(0, 4)), today, S.land);
+        const mjWarn = e.employment === "minijob" && r.projected != null && r.projected > S.minijobLimit;
+        return `<tr class="click" data-emp="${esc(e.id)}"><td><span class="namecell">${avatar(e, "sm")}${esc(e.name)}</span></td><td>${EMPLOYMENT[e.employment] || ""}</td>
+          <td class="num">${C.fmtDur(r.ist)}</td><td class="num">${C.fmtDur(r.sollToDate)}</td><td class="num ${r.saldo > 0.5 ? "plus" : r.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(r.saldo)}</td>
+          <td class="num ${b.saldo > 0.5 ? "plus" : b.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(b.saldo)}</td><td class="num">${v.rest}</td><td class="num">${r.sickDays || ""}</td>
+          <td class="num">${r.night ? C.fmtDur(r.night) : ""}</td><td class="num">${r.sunday ? C.fmtDur(r.sunday) : ""}</td><td class="num">${r.holiday ? C.fmtDur(r.holiday) : ""}</td>
+          <td class="num">${r.earnings != null ? C.fmtEuro(r.earnings) : ""}${mjWarn ? ' <span class="pill warn">Grenze</span>' : ""}</td><td>${r.warnDays ? `<span class="pill warn">${r.warnDays} ${r.warnDays === 1 ? "Tag" : "Tage"}</span>` : ""}</td></tr>`;
+      }).join("");
+      return `<div class="panel"><div class="phead"><div class="monthbar"><button type="button" class="btn small" data-m="-1" aria-label="Vormonat">‹</button><b>${monthName(ym)}</b><button type="button" class="btn small" data-m="1" aria-label="Nächster Monat">›</button></div>
+          <div class="row"><button type="button" class="btn small" id="csvPay">Lohn-Übersicht (CSV)</button><button type="button" class="btn small" id="csvAll">Alle Buchungen (CSV)</button></div></div>
+        ${rows ? `<div class="tablewrap"><table><thead><tr><th>Mitarbeiter</th><th>Art</th><th class="num">Ist</th><th class="num">Soll</th><th class="num">Saldo</th><th class="num">Stundenkonto</th><th class="num">Resturlaub</th><th class="num">Krank</th><th class="num">Nacht</th><th class="num">Sonntag</th><th class="num">Feiertag</th><th class="num">Verdienst</th><th>Hinweise</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <p class="hint">Ist, Soll und Saldo zählen bis gestern. Urlaub, Krankheit, Berufsschule und Feiertage gelten als gearbeitet. Nachtstunden: ${esc(S.night.from)}–${esc(S.night.to)} Uhr. Tippe auf eine Person für die Tage.</p>`
+          : `<div class="empty">Noch keine Mitarbeiter. Leg sie unter „Team“ an.</div>`}</div>`;
+    },
+
+    // ---- one employee, one month
+    vEmp() {
+      const e = this.D.employees.find((x) => x.id === this.emp); if (!e) { this.tab = "month"; return this.vMonth(); }
+      const now = Date.now(), today = todayKey(), S = this.S(), ym = this.month, d = this.data(e.id), rep = C.monthReport(e, d, ym, S, now, today), t = rep.totals, b = C.balance(e, d, S, now, today);
+      const opts = (sel) => `<option value="">—</option>` + Object.entries(C.ABSENCES).map(([k, v]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${v.label}</option>`).join("");
+      const rows = rep.days.map((x) => {
+        const wd = C.parseKey(x.key).getDay(), future = x.key > today;
+        const chips = x.shifts.map((s) => { const p = C.shiftParts(s, now); return `<button type="button" class="chip ${s.end == null ? "open" : ""} ${s.source !== "terminal" ? "edited" : ""} ${s.offline ? "offline" : ""}" data-shift="${esc(s.id)}" title="${s.source !== "terminal" ? "vom Chef nachgetragen oder geändert" : s.offline ? "offline gestempelt" : "am Terminal gestempelt"}">${C.fmtTime(s.start)}–${s.end == null ? "läuft" : C.fmtTime(s.end)}${p.breakMin ? ` · P ${Math.round(p.breakMin)}` : ""}</button>`; }).join("");
+        const notes = x.warn.map((w) => `<span class="pill warn">${esc(w)}</span>`).concat(x.deduct ? [`<span class="pill">${Math.round(x.deduct)} Min. Pause abgezogen</span>`] : []).concat(x.holidayName ? [`<span class="pill">${esc(x.holidayName)}</span>`] : []).join(" ");
+        return `<tr class="${x.key === today ? "today" : ""} ${!x.base && !x.shifts.length ? "off" : ""}"><td class="mono">${WD[wd]} ${x.key.slice(8)}.${x.key.slice(5, 7)}.</td><td><div class="chips">${chips || (future ? "" : '<span class="hint">—</span>')}</div></td>
+          <td class="num">${x.shifts.length ? C.fmtDur(x.net) : ""}</td><td class="num">${x.target ? C.fmtDur(x.target) : ""}</td>
+          <td><select data-abs="${x.key}" aria-label="Abwesenheit am ${dmy(x.key)}">${opts(x.absence)}</select></td><td>${notes}</td></tr>`;
+      }).join("");
+      return `<div class="panel"><div class="phead"><div class="emphead">${avatar(e)}<div><h2>${esc(e.name)}</h2><span class="hint">${EMPLOYMENT[e.employment] || ""} · ${String(e.weekly).replace(".", ",")} Std./Woche · ${(e.workdays || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((x) => WD[x]).join(", ")}</span></div></div>
+          <div class="row"><button type="button" class="btn small" data-go="month">← Team</button><button type="button" class="btn small" id="printSheet">Stundenzettel</button><button type="button" class="btn small primary" id="addShift">Zeit nachtragen</button></div></div>
+        <div class="monthbar"><button type="button" class="btn small" data-m="-1" aria-label="Vormonat">‹</button><b>${monthName(ym)}</b><button type="button" class="btn small" data-m="1" aria-label="Nächster Monat">›</button></div>
+        <div class="kpis"><div class="kpi"><span>Ist</span><b class="mono">${C.fmtDur(t.ist)}</b></div><div class="kpi"><span>Saldo Monat (bis gestern)</span><b class="mono ${t.saldo > 0.5 ? "plus" : t.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(t.saldo)}</b></div>
+          <div class="kpi"><span>Stundenkonto gesamt</span><b class="mono ${b.saldo > 0.5 ? "plus" : b.saldo < -0.5 ? "minus" : ""}">${C.fmtSigned(b.saldo)}</b></div>${t.earnings != null ? `<div class="kpi"><span>Verdienst bisher</span><b class="mono">${C.fmtEuro(t.earnings)}</b></div>` : ""}</div>
+        <div class="tablewrap"><table><thead><tr><th>Tag</th><th>Zeiten</th><th class="num">Ist</th><th class="num">Soll</th><th>Abwesend</th><th>Hinweise</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="hint">Tippe auf eine Zeit, um sie zu ändern. Gestrichelt: vom Chef nachgetragen oder geändert. Jede Änderung steht mit Grund im Protokoll.</p></div>`;
+    },
+
+    // ---- requests
+    vRequests() {
+      const list = (this.D.requests || []).slice().sort((a, b) => (a.status === "offen" ? 0 : 1) - (b.status === "offen" ? 0 : 1) || b.created - a.created);
+      const name = (id) => (this.D.employees.find((e) => e.id === id) || { name: "Gelöscht" }).name;
+      return `<div class="panel"><h2>Korrektur-Anträge</h2>${list.length ? `<div class="tablewrap"><table><thead><tr><th>Mitarbeiter</th><th>Tag</th><th>Zeiten</th><th>Nachricht</th><th>Status</th><th></th></tr></thead><tbody>${list.map((r) => `<tr><td><b>${esc(name(r.employeeId))}</b></td><td class="mono">${dmy(r.day)}</td>
+          <td class="mono">${esc(r.start || "?")}–${esc(r.end || "?")}</td><td>${esc(r.note || "")}</td><td><span class="pill ${r.status === "offen" ? "warn" : ""}">${esc(r.status)}</span></td>
+          <td>${r.status === "offen" ? `<div class="row"><button type="button" class="btn small primary" data-req="${esc(r.id)}">Übernehmen</button><button type="button" class="btn small" data-rej="${esc(r.id)}">Ablehnen</button></div>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+        : `<div class="empty">Keine Anträge. Mitarbeiter schicken sie am Terminal mit „Stempeln vergessen?“.</div>`}</div>`;
+    },
+
+    // ---- team
+    vTeam() {
+      const list = this.D.employees.slice().sort((a, b) => (a.active === false) - (b.active === false) || a.sort - b.sort);
+      return `<div class="panel"><div class="phead"><h2>Team</h2><button type="button" class="btn primary small" id="addEmp">Mitarbeiter anlegen</button></div>
+        ${list.length ? `<div class="cards">${list.map((e) => `<div class="card ${e.active === false ? "inactive" : ""}"><div class="emphead">${avatar(e)}<div><b>${esc(e.name)}</b><span class="hint">${EMPLOYMENT[e.employment] || ""}${e.active === false ? " · ausgeschieden" : ""}</span></div></div>
+            <span class="hint">${String(e.weekly).replace(".", ",")} Std./Woche · ${(e.workdays || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((x) => WD[x]).join(", ") || "keine festen Tage"}${e.wage ? ` · ${C.fmtEuro(Number(e.wage))}/Std.` : ""} · ${e.vacationDays} Urlaubstage</span>
+            <div class="row"><button type="button" class="btn small" data-editemp="${esc(e.id)}">Bearbeiten</button>${e.active !== false ? `<button type="button" class="btn small" data-openemp="${esc(e.id)}">Zeiten</button>` : `<button type="button" class="btn small danger" data-erase="${esc(e.id)}">Endgültig löschen</button>`}</div></div>`).join("")}</div>`
+          : `<div class="empty">Leg hier dein Team an: Name, PIN, Wochenstunden und Arbeitstage.</div>`}</div>`;
+    },
+
+    // ---- settings
+    vSettings() {
+      const S = this.S(), base = location.origin + location.pathname;
+      return `<div class="cols"><div class="panel"><h2>Betrieb</h2><form class="form" id="coF" novalidate>
+            <label for="coName">Name<input type="text" id="coName" maxlength="60" value="${esc(this.D.company.name)}"></label>
+            <label for="coLand">Bundesland (Feiertage)<select id="coLand">${Object.entries(C.LAENDER).map(([k, v]) => `<option value="${k}" ${k === S.land ? "selected" : ""}>${v}</option>`).join("")}</select></label>
+            <label class="check" for="coAuto"><input type="checkbox" id="coAuto" ${S.autoBreak ? "checked" : ""}>Gesetzliche Pause automatisch abziehen, wenn keine gestempelt wurde (ab 6 Std. 30 Min., ab 9 Std. 45 Min.)</label>
+            <div class="grid2"><label for="coNf">Nachtstunden ab<input type="time" id="coNf" value="${esc(S.night.from)}"></label><label for="coNt">bis<input type="time" id="coNt" value="${esc(S.night.to)}"></label></div>
+            <label for="coMj">Minijob-Grenze pro Monat (€)<input type="number" id="coMj" min="0" step="1" value="${esc(S.minijobLimit)}"></label>
+            <p class="hint">2026 liegt die Minijob-Grenze bei 603 €, ab 2027 bei 633 €. Nachtstunden für steuerfreie Zuschläge: meist 20–6 Uhr.</p>
+            <button class="btn primary">Speichern</button></form></div>
+          <div class="panel"><h2>Standorte</h2><div class="plist">${(this.D.locations || []).map((l) => `<div class="prow"><span>${esc(l.name)}</span><button type="button" class="btn small" data-renloc="${esc(l.id)}">Umbenennen</button></div>`).join("")}</div>
+            <button type="button" class="btn small" id="addLoc">Standort hinzufügen</button></div>
+          <div class="panel"><h2>Terminals</h2><p class="hint">Ein Terminal ist ein Tablet oder Handy im Laden, auf dem das Team stempelt. Es braucht kein Chef-Passwort.</p>
+            <div class="plist">${(this.D.devices || []).map((v) => `<div class="prow"><span>${esc(v.name)}</span><span class="row"><span class="hint">${v.lastSeen ? "zuletzt " + new Date(v.lastSeen).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) : "noch nie benutzt"}</span><button type="button" class="btn small danger" data-revoke="${esc(v.id)}">Entfernen</button></span></div>`).join("") || '<p class="hint">Noch kein Terminal.</p>'}</div>
+            <button type="button" class="btn small primary" id="addDev">Neues Terminal einrichten</button></div>
+          ${store.mode === "demo" ? `<div class="panel"><h2>Demo</h2><p class="hint">Setzt die Beispiel-Bäckerei mit frischen Zeiten zurück.</p><button type="button" class="btn small" id="resetDemo">Demo zurücksetzen</button></div>` : ""}</div>
+        <p class="hint">Adresse dieser App: ${esc(base)}</p>`;
+    },
+
+    // ---- audit
+    vAudit() {
+      const name = (id) => (id ? (this.D.employees.find((e) => e.id === id) || { name: "Gelöscht" }).name : "");
+      const sh = (s) => (s && s.start ? `${dmy(C.dkey(new Date(s.start)))} ${C.fmtTime(s.start)}–${s.end ? C.fmtTime(s.end) : "offen"}` : "");
+      const det = (a) => { const d = a.detail || {}; if (d.vorher && d.nachher && d.vorher.start) return `${sh(d.vorher)} → ${sh(d.nachher)}`; if (d.neu) return sh(d.neu); if (d.vorher && d.vorher.start) return sh(d.vorher); if (d.tag) return `${dmy(d.tag)}: ${d.vorher ? C.ABSENCES[d.vorher].label : "—"} → ${d.nachher ? C.ABSENCES[d.nachher].label : "—"}`; return d.name ? esc(d.name) : ""; };
+      const list = this.D.audit || [];
+      return `<div class="panel"><h2>Änderungsprotokoll</h2><p class="hint">Jede Änderung an Zeiten und Abwesenheiten wird mit Uhrzeit, Person und Grund festgehalten. Das schützt dich und dein Team bei Streit und bei Prüfungen.</p>
+        ${list.length ? `<div class="tablewrap"><table class="audit"><thead><tr><th>Wann</th><th>Wer</th><th>Was</th><th>Mitarbeiter</th><th>Details</th><th>Grund</th></tr></thead><tbody>${list.map((a) => `<tr><td class="mono">${new Date(a.at).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(name(a.employeeId))}</td><td class="mono">${det(a)}</td><td>${esc(a.reason || "")}</td></tr>`).join("")}</tbody></table></div>`
+          : `<div class="empty">Noch keine Änderungen.</div>`}</div>`;
+    },
+
+    // ---- events
+    wire() {
+      const m = $("cMain");
+      m.onclick = (ev) => {
+        const t = ev.target;
+        const go = t.closest("[data-go]"); if (go) { this.tab = go.dataset.go; return this.render(); }
+        const mb = t.closest("[data-m]"); if (mb) { this.month = shiftMonth(this.month, Number(mb.dataset.m)); return this.render(); }
+        const row = t.closest("[data-emp]"); if (row) { this.emp = row.dataset.emp; this.tab = "emp"; return this.render(); }
+        const oe = t.closest("[data-openemp]"); if (oe) { this.emp = oe.dataset.openemp; this.tab = "emp"; return this.render(); }
+        const fx = t.closest("[data-fix]"); if (fx) { const s = this.D.shifts.find((x) => x.id === fx.dataset.fix); if (s) this.shiftEditor(this.D.employees.find((e) => e.id === s.employeeId), s); return; }
+        const ch = t.closest("[data-shift]"); if (ch) { const s = this.D.shifts.find((x) => x.id === ch.dataset.shift); if (s) this.shiftEditor(this.D.employees.find((e) => e.id === s.employeeId), s); return; }
+        if (t.closest("#addShift")) return this.shiftEditor(this.D.employees.find((e) => e.id === this.emp), null);
+        if (t.closest("#printSheet")) return this.timeSheet(this.D.employees.find((e) => e.id === this.emp));
+        if (t.closest("#csvPay")) return this.csvPay(); if (t.closest("#csvAll")) return this.csvAll();
+        const rq = t.closest("[data-req]"); if (rq) return this.takeRequest(rq.dataset.req);
+        const rj = t.closest("[data-rej]"); if (rj) return this.act(() => store.manager.resolveRequest(rj.dataset.rej, "abgelehnt"), "Abgelehnt.");
+        if (t.closest("#addEmp")) return this.empEditor(null);
+        const ee = t.closest("[data-editemp]"); if (ee) return this.empEditor(this.D.employees.find((e) => e.id === ee.dataset.editemp));
+        const er = t.closest("[data-erase]"); if (er) return this.eraseEmp(er.dataset.erase);
+        if (t.closest("#addLoc")) return this.locEditor(null); const rl = t.closest("[data-renloc]"); if (rl) return this.locEditor((this.D.locations || []).find((l) => l.id === rl.dataset.renloc));
+        if (t.closest("#addDev")) return this.devEditor(); const rv = t.closest("[data-revoke]"); if (rv) return this.confirmBox("Terminal entfernen?", "Auf diesem Gerät kann danach niemand mehr stempeln.", "Entfernen", () => this.act(() => store.manager.revokeDevice(rv.dataset.revoke), "Terminal entfernt."));
+        if (t.closest("#resetDemo")) return this.confirmBox("Demo zurücksetzen?", "Alle Änderungen in der Demo gehen verloren.", "Zurücksetzen", () => this.act(() => store.manager.resetDemo(), "Demo zurückgesetzt."));
+      };
+      m.onchange = (ev) => { const s = ev.target.closest("[data-abs]"); if (s) this.act(() => store.manager.setAbsence(this.emp, s.dataset.abs, s.value || null, null), "Gespeichert."); };
+      const coF = $("coF"); if (coF) coF.onsubmit = (ev) => { ev.preventDefault();
+        const settings = Object.assign(this.S(), { land: $("coLand").value, autoBreak: $("coAuto").checked, night: { from: $("coNf").value || "20:00", to: $("coNt").value || "06:00" }, minijobLimit: Number($("coMj").value) || 603 });
+        this.act(() => store.manager.saveCompany($("coName").value.trim(), settings), "Gespeichert."); };
+    },
+    async act(fn, msg) { try { await fn(); closeModal(); await this.reload(); this.render(); if (msg) toast(msg); return true; } catch (e) { toast(errText(e)); return false; } },
+    confirmBox(title, text, okLabel, onOk) {
+      openModal(`<h2 id="mt">${esc(title)}</h2><p>${esc(text)}</p><div class="row"><button type="button" class="btn primary" id="cbOk">${esc(okLabel)}</button><button type="button" class="btn quiet" id="cbNo">Abbrechen</button></div>`);
+      $("cbOk").onclick = () => onOk(); $("cbNo").onclick = closeModal;
+    },
+
+    // ---- shift editor (times, breaks, reason)
+    shiftEditor(e, s, prefill) {
+      if (!e) return; const isNew = !s, day = s ? C.dkey(new Date(s.start)) : (prefill && prefill.day) || todayKey();
+      const brs = s ? (s.breaks || []).map((b) => [C.fmtTime(b.s), b.e == null ? "" : C.fmtTime(b.e)]) : [];
+      const locs = this.D.locations || [];
+      const brRow = (a = "", b = "") => `<div class="breakrow"><label>Pause von<input type="time" data-bs value="${a}"></label><label>bis<input type="time" data-be value="${b}"></label><button type="button" class="btn small quiet" data-delbr aria-label="Pause entfernen">✕</button></div>`;
+      openModal(`<h2 id="mt">${isNew ? "Zeit nachtragen" : "Zeit ändern"}</h2><p class="hint">${esc(e.name)}</p>
+        <form class="form" id="shF" novalidate><label for="shDay">Tag<input type="date" id="shDay" value="${day}" ${isNew ? "" : "disabled"}></label>
+          <div class="grid2"><label for="shIn">Kommen<input type="time" id="shIn" value="${s ? C.fmtTime(s.start) : (prefill && prefill.start) || ""}"></label><label for="shOut">Gehen<input type="time" id="shOut" value="${s && s.end != null ? C.fmtTime(s.end) : (prefill && prefill.end) || ""}"></label></div>
+          <div id="brs">${brs.map(([a, b]) => brRow(a, b)).join("")}</div><button type="button" class="btn small" id="addBr">Pause hinzufügen</button>
+          ${isNew && locs.length > 1 ? `<label for="shLoc">Standort<select id="shLoc">${locs.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join("")}</select></label>` : ""}
+          <label for="shWhy">Grund ${isNew ? "(freiwillig)" : "(Pflicht, steht im Protokoll)"}<input type="text" id="shWhy" maxlength="200" value="${esc((prefill && prefill.reason) || "")}" placeholder="z. B. Ausstempeln vergessen, laut Dienstplan"></label>
+          <p class="hint">„Gehen“ leer lassen, wenn die Person noch da ist. Liegt eine Uhrzeit vor „Kommen“, zählt sie zum nächsten Tag (Nachtschicht).</p>
+          <p class="err" id="shErr" role="alert"></p>
+          <div class="row"><button class="btn primary">Speichern</button>${isNew ? "" : '<button type="button" class="btn danger" id="shDel">Löschen</button>'}<button type="button" class="btn quiet" id="shNo">Abbrechen</button></div></form>`, { wide: true });
+      $("addBr").onclick = () => $("brs").insertAdjacentHTML("beforeend", brRow());
+      $("brs").onclick = (ev) => { const x = ev.target.closest("[data-delbr]"); if (x) x.parentElement.remove(); };
+      $("shNo").onclick = closeModal;
+      if (!isNew) $("shDel").onclick = () => { const why = $("shWhy").value.trim(); if (!why) return void ($("shErr").textContent = "Bitte zuerst einen Grund für das Löschen angeben."); this.act(() => store.manager.deleteShift(s.id, why), "Zeit gelöscht."); };
+      $("shF").onsubmit = (ev) => {
+        ev.preventDefault(); const k = $("shDay").value, a = $("shIn").value, b = $("shOut").value, why = $("shWhy").value.trim();
+        if (!k || !a) return void ($("shErr").textContent = "Tag und Kommen-Zeit fehlen.");
+        if (!isNew && !why) return void ($("shErr").textContent = ERR.reason_required);
+        const start = C.at(k, a); let end = b ? C.at(k, b) : null; if (end != null && end <= start) end = C.at(C.addDays(k, 1), b);
+        if (end == null && start > Date.now()) return void ($("shErr").textContent = "Eine offene Zeit darf nicht in der Zukunft beginnen.");
+        const breaks = []; for (const r of $("brs").querySelectorAll(".breakrow")) {
+          const bs = r.querySelector("[data-bs]").value, be = r.querySelector("[data-be]").value; if (!bs) continue;
+          let s0 = C.at(k, bs); if (s0 < start) s0 = C.at(C.addDays(k, 1), bs); let e0 = be ? C.at(k, be) : null; if (e0 != null && e0 <= s0) e0 = C.at(C.addDays(k, 1), be);
+          if (end != null && (s0 > end || (e0 != null && e0 > end))) return void ($("shErr").textContent = "Eine Pause liegt außerhalb der Arbeitszeit.");
+          if (e0 == null && end != null) return void ($("shErr").textContent = "Bitte das Ende der Pause angeben.");
+          breaks.push({ s: s0, e: e0 });
+        }
+        const p = { id: s ? s.id : null, employeeId: e.id, locationId: s ? s.locationId : ($("shLoc") ? $("shLoc").value : (locs[0] && locs[0].id) || null), start, end, breaks, source: prefill && prefill.request ? "antrag" : "chef" };
+        this.act(async () => { await store.manager.saveShift(p, why || (prefill && prefill.reason) || null); if (prefill && prefill.request) await store.manager.resolveRequest(prefill.request, "erledigt"); }, isNew ? "Zeit nachgetragen." : "Zeit geändert.");
+      };
+    },
+    takeRequest(id) {
+      const r = (this.D.requests || []).find((x) => x.id === id); if (!r) return; const e = this.D.employees.find((x) => x.id === r.employeeId); if (!e) return;
+      const open = (this.shiftsBy[e.id] || []).find((s) => s.end == null && C.dkey(new Date(s.start)) === r.day);
+      if (open) return this.shiftEditor(e, open, { end: r.end || "", reason: "Korrektur auf Antrag: " + (r.note || "Ausstempeln vergessen"), request: id });
+      this.shiftEditor(e, null, { day: r.day, start: r.start || "", end: r.end || "", reason: "Korrektur auf Antrag: " + (r.note || ""), request: id });
+    },
+
+    // ---- employee editor
+    empEditor(e) {
+      const isNew = !e, x = e || { name: "", employment: "teilzeit", weekly: 20, workdays: [1, 2, 3, 4, 5], wage: "", vacationDays: 24, start: todayKey(), startBalance: 0, color: ["#0F766E", "#C2410C", "#7C3AED", "#2563EB", "#DB2777", "#65A30D"][this.D.employees.length % 6], active: true };
+      openModal(`<h2 id="mt">${isNew ? "Mitarbeiter anlegen" : "Mitarbeiter bearbeiten"}</h2>
+        <form class="form" id="emF" novalidate><label for="emName">Name<input type="text" id="emName" maxlength="60" value="${esc(x.name)}"></label>
+          <div class="grid2"><label for="emPin">PIN zum Stempeln<input type="password" id="emPin" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="${isNew ? "4 Ziffern" : "leer = bleibt gleich"}"></label>
+            <label for="emType">Beschäftigung<select id="emType">${Object.entries(EMPLOYMENT).map(([k, v]) => `<option value="${k}" ${k === x.employment ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>
+          <div class="grid2"><label for="emWeek">Stunden pro Woche<input type="number" id="emWeek" min="0" max="60" step="0.5" value="${esc(x.weekly)}"></label><label for="emWage">Stundenlohn € (freiwillig)<input type="number" id="emWage" min="0" step="0.01" value="${esc(x.wage == null ? "" : x.wage)}"></label></div>
+          <div><span class="lbl" id="emDaysL">Arbeitstage</span><div class="days" role="group" aria-labelledby="emDaysL">${[1, 2, 3, 4, 5, 6, 0].map((d) => `<label for="emD${d}"><input type="checkbox" id="emD${d}" value="${d}" ${(x.workdays || []).includes(d) ? "checked" : ""}>${WD[d]}</label>`).join("")}</div></div>
+          <div class="grid2"><label for="emVac">Urlaubstage pro Jahr<input type="number" id="emVac" min="0" max="60" step="0.5" value="${esc(x.vacationDays)}"></label><label for="emStart">Zeiterfassung ab<input type="date" id="emStart" value="${esc(x.start)}"></label></div>
+          <div class="grid2"><label for="emBal">Übertrag Stundenkonto (Std.)<input type="number" id="emBal" step="0.25" value="${esc((Number(x.startBalance) || 0) / 60)}"></label><label for="emCol">Farbe<input type="color" id="emCol" value="${esc(x.color || "#0F766E")}"></label></div>
+          ${isNew ? "" : `<label class="check" for="emAct"><input type="checkbox" id="emAct" ${x.active === false ? "checked" : ""}>Ausgeschieden (nicht mehr am Terminal)</label>`}
+          <p class="err" id="emErr" role="alert"></p><div class="row"><button class="btn primary">Speichern</button><button type="button" class="btn quiet" id="emNo">Abbrechen</button></div></form>`, { wide: true });
+      $("emNo").onclick = closeModal;
+      $("emF").onsubmit = (ev) => {
+        ev.preventDefault(); const name = $("emName").value.trim(), pin = $("emPin").value.trim(), days = [1, 2, 3, 4, 5, 6, 0].filter((d) => $("emD" + d).checked), weekly = Number($("emWeek").value);
+        if (!name) return void ($("emErr").textContent = "Der Name fehlt.");
+        if ((isNew || pin) && !/^\d{4}$/.test(pin)) return void ($("emErr").textContent = ERR.pin_format);
+        if (weekly > 0 && !days.length) return void ($("emErr").textContent = "Bitte mindestens einen Arbeitstag wählen.");
+        const p = { id: e ? e.id : null, name, employment: $("emType").value, weekly, workdays: days, wage: $("emWage").value === "" ? null : Number($("emWage").value), vacationDays: Number($("emVac").value) || 0,
+          start: $("emStart").value || todayKey(), startBalance: Math.round((Number($("emBal").value) || 0) * 60), color: $("emCol").value, active: isNew ? true : !$("emAct").checked, sort: e ? e.sort : this.D.employees.length };
+        this.act(() => store.manager.saveEmployee(p, pin || null), isNew ? `${name} angelegt.` : "Gespeichert.").then((ok) => { if (!ok) { /* keep modal: re-open with message */ } });
+      };
+    },
+    eraseEmp(id) {
+      const e = this.D.employees.find((x) => x.id === id); if (!e) return;
+      this.confirmBox(`${e.name} endgültig löschen?`, "Alle Zeiten, Abwesenheiten und Anträge dieser Person werden gelöscht. Arbeitszeiten musst du meist zwei Jahre aufbewahren: Exportiere sie vorher als CSV.", "Endgültig löschen", () => this.act(() => store.manager.eraseEmployee(id), "Gelöscht."));
+    },
+    locEditor(l) {
+      openModal(`<h2 id="mt">${l ? "Standort umbenennen" : "Standort hinzufügen"}</h2><form class="form" id="loF" novalidate><label for="loName">Name<input type="text" id="loName" maxlength="60" value="${esc(l ? l.name : "")}" placeholder="z. B. Filiale Bahnhof"></label>
+        <div class="row"><button class="btn primary">Speichern</button><button type="button" class="btn quiet" id="loNo">Abbrechen</button></div></form>`);
+      $("loNo").onclick = closeModal; $("loF").onsubmit = (ev) => { ev.preventDefault(); const n = $("loName").value.trim(); if (n) this.act(() => store.manager.saveLocation(l ? l.id : null, n), "Gespeichert."); };
+    },
+    devEditor() {
+      const locs = this.D.locations || [];
+      openModal(`<h2 id="mt">Neues Terminal</h2><form class="form" id="dvF" novalidate><label for="dvName">Name<input type="text" id="dvName" maxlength="40" value="Tablet ${esc(locs[0] ? locs[0].name : "")}"></label>
+        ${locs.length > 1 ? `<label for="dvLoc">Standort<select id="dvLoc">${locs.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join("")}</select></label>` : ""}
+        <div class="row"><button class="btn primary">Erstellen</button><button type="button" class="btn quiet" id="dvNo">Abbrechen</button></div></form>`);
+      $("dvNo").onclick = closeModal;
+      $("dvF").onsubmit = async (ev) => {
+        ev.preventDefault(); let tok; try { tok = await store.manager.createDevice($("dvName").value.trim(), $("dvLoc") ? $("dvLoc").value : (locs[0] && locs[0].id)); } catch (e) { return toast(errText(e)); }
+        const link = store.mode === "demo" ? `${location.origin}${location.pathname}?demo=1#terminal` : `${location.origin}${location.pathname}?t=${encodeURIComponent(tok)}#terminal`;
+        let qr = ""; if (window.qrcode) { const q = window.qrcode(0, "M"); q.addData(link); q.make(); qr = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+        openModal(`<h2 id="mt">Terminal bereit</h2><p>Öffne diesen Link auf dem Tablet im Laden oder scanne den QR-Code. Danach dort „Zum Startbildschirm hinzufügen“.</p><div class="qr" aria-label="QR-Code zum Terminal-Link">${qr}</div>
+          <div class="copyrow"><input type="text" id="dvLink" readonly value="${esc(link)}" aria-label="Terminal-Link"><button type="button" class="btn small" id="dvCopy">Kopieren</button></div>
+          <p class="hint">${store.mode === "demo" ? "Demo: In der echten App öffnet dieser Link das Terminal eures Ladens. " : ""}Der Link ist wie ein Schlüssel: Teile ihn nicht öffentlich. Ein verlorenes Tablet entfernst du hier unter „Terminals“.</p>
+          <div class="row">${store.mode === "live" ? `<button type="button" class="btn" id="dvHere">Dieses Gerät als Terminal nutzen</button>` : ""}<button type="button" class="btn primary" id="dvOk">Fertig</button></div>`, { onClose: () => this.reload().then(() => this.render()) });
+        $("dvCopy").onclick = () => { const i = $("dvLink"); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(() => toast("Kopiert."), () => { i.focus(); i.select(); toast("Markiert, jetzt kopieren."); }); };
+        $("dvOk").onclick = closeModal; if ($("dvHere")) $("dvHere").onclick = () => { store.terminal.setToken(tok); closeModal(); location.hash = "terminal"; };
+      };
+    },
+
+    // ---- exports
+    csvPay() {
+      const now = Date.now(), today = todayKey(), S = this.S(), ym = this.month, q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const lines = [["Mitarbeiter", "Beschäftigung", "Monat", "Ist (Std.)", "Soll (Std.)", "Saldo Monat (Std.)", "Stundenkonto (Std.)", "Urlaubstage", "Krankheitstage", "Nachtstunden", "Sonntagsstunden", "Feiertagsstunden", "Stundenlohn", "Verdienst (€)"].map(q).join(";")];
+      for (const e of this.active()) {
+        const d = this.data(e.id), r = C.monthReport(e, d, ym, S, now, today).totals, b = C.balance(e, d, S, now, today);
+        const sgn = (m) => (m < 0 ? "-" : "") + C.fmtHoursDec(Math.abs(m));
+        lines.push([e.name, EMPLOYMENT[e.employment] || "", ym, C.fmtHoursDec(r.ist), C.fmtHoursDec(r.sollToDate), sgn(r.saldo), sgn(b.saldo), r.vacationDays, r.sickDays, C.fmtHoursDec(r.night), C.fmtHoursDec(r.sunday), C.fmtHoursDec(r.holiday),
+          e.wage ? String(e.wage).replace(".", ",") : "", r.earnings != null ? r.earnings.toFixed(2).replace(".", ",") : ""].map(q).join(";"));
+      }
+      saveFile(`lohn-uebersicht-${ym}.csv`, "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+    },
+    csvAll() {
+      const now = Date.now(), today = todayKey(), S = this.S(), ym = this.month, q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+      const lines = [["Mitarbeiter", "Datum", "Kommen", "Gehen", "Pause (Min.)", "Arbeitszeit (Std.)", "Abwesenheit", "Quelle", "Hinweise"].map(q).join(";")];
+      for (const e of this.active()) for (const d of C.monthReport(e, this.data(e.id), ym, S, now, today).days) {
+        if (!d.shifts.length && !d.absence) continue;
+        if (!d.shifts.length) { lines.push([e.name, dmy(d.key), "", "", "", "", C.ABSENCES[d.absence].label, "", ""].map(q).join(";")); continue; }
+        d.shifts.forEach((s, i) => { const p = C.shiftParts(s, now); lines.push([e.name, dmy(d.key), C.fmtTime(s.start), s.end == null ? "" : C.fmtTime(s.end), Math.round(p.breakMin + (i === 0 ? d.deduct : 0)), C.fmtHoursDec(p.net - (i === 0 ? d.deduct : 0)),
+          d.absence ? C.ABSENCES[d.absence].label : "", s.source === "terminal" ? (s.offline ? "Terminal (offline)" : "Terminal") : "Chef", d.warn.join(", ")].map(q).join(";")); });
+      }
+      saveFile(`buchungen-${ym}.csv`, "﻿" + lines.join("\r\n") + "\r\n", "text/csv;charset=utf-8");
+    },
+    timeSheet(e) {
+      if (!e) return; const now = Date.now(), today = todayKey(), S = this.S(), ym = this.month, rep = C.monthReport(e, this.data(e.id), ym, S, now, today);
+      const rows = rep.days.filter((d) => d.shifts.length || d.absence || d.holidayName).map((d) => {
+        const p = d.shifts.map((s) => C.shiftParts(s, now)), brk = Math.round(p.reduce((a, x) => a + x.breakMin, 0) + d.deduct);
+        return `<tr><td>${WD[C.parseKey(d.key).getDay()]} ${dmy(d.key)}</td><td>${d.shifts.length ? C.fmtTime(d.shifts[0].start) : ""}</td><td>${d.shifts.length ? (d.shifts[d.shifts.length - 1].end ? C.fmtTime(d.shifts[d.shifts.length - 1].end) : "offen") : ""}</td><td>${d.shifts.length ? brk : ""}</td><td>${d.shifts.length ? C.fmtDur(d.net) : ""}</td><td>${d.absence ? C.ABSENCES[d.absence].label : esc(d.holidayName || "")}</td></tr>`;
+      }).join("");
+      const html = `<div class="printview"><h2>Stundenzettel ${monthName(ym)}</h2><p>${esc(this.D.company.name)} · ${esc(e.name)} · ${EMPLOYMENT[e.employment] || ""}</p>
+        <table><thead><tr><th>Tag</th><th>Beginn</th><th>Ende</th><th>Pause (Min.)</th><th>Dauer</th><th>Bemerkung</th></tr></thead><tbody>${rows}</tbody></table>
+        <p>Summe: <b>${C.fmtDur(rep.totals.ist)} Std.</b>${rep.totals.earnings != null ? ` · Verdienst: ${C.fmtEuro(rep.totals.earnings)}` : ""} · Erstellt am ${dmy(today)}</p>
+        <p style="font-size:.8rem">Aufzeichnung von Beginn, Ende und Dauer der täglichen Arbeitszeit (u. a. nach § 17 Mindestlohngesetz).</p><div class="sign"><div>Datum, Unterschrift Arbeitnehmer/in</div><div>Datum, Unterschrift Arbeitgeber</div></div></div>`;
+      $("print").innerHTML = html;
+      const file = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Stundenzettel ${esc(e.name)} ${ym}</title><style>body{font-family:system-ui,sans-serif;margin:24px;color:#111}table{width:100%;border-collapse:collapse;font-size:10pt}th,td{border-bottom:1px solid #999;padding:4px 6px;text-align:left}.sign{display:flex;gap:40px;margin-top:40px}.sign div{flex:1;border-top:1px solid #000;padding-top:4px;font-size:9pt}</style></head><body>${html}</body></html>`;
+      const canPrint = !window.SU_FORCE_DEMO;
+      openModal(`${html}<div class="row">${canPrint ? '<button type="button" class="btn primary" id="prGo">Drucken</button>' : ""}<button type="button" class="btn ${canPrint ? "" : "primary"}" id="prSave">Als Datei speichern</button><button type="button" class="btn quiet" id="prNo">Schließen</button></div>`, { wide: true });
+      $("prNo").onclick = closeModal; $("prSave").onclick = () => saveFile(`stundenzettel-${e.name.replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, "-")}-${ym}.html`, file, "text/html;charset=utf-8");
+      if ($("prGo")) $("prGo").onclick = () => { try { window.print(); } catch (err) { toast("Drucken geht in dieser Ansicht nicht."); } };
+    },
+  };
+
+  // ---------------------------------------------------------------- landing for a live app that is not a terminal yet
+  function landing() {
+    document.body.className = "mode-chef"; Terminal.stop();
+    $("app").innerHTML = `<div class="wrap cmain" style="max-width:560px"><div class="panel"><div class="brand"><span class="logo">${LOGO}</span><div><b>Stempeluhr</b><span>Zeiterfassung für dein Team</span></div></div>
+      <p>Dieses Gerät ist noch kein Terminal. Melde dich als Chef an und richte es unter <b>Einstellungen → Terminals</b> ein, oder öffne den Terminal-Link, den du dort bekommst.</p>
+      <div class="row"><button type="button" class="btn primary" id="lgChef">Zum Chef-Bereich</button></div></div></div>`;
+    $("lgChef").onclick = () => (location.hash = "chef");
+  }
+
+  // ---------------------------------------------------------------- boot + routing
+  function route() {
+    closeModal(); const h = location.hash.replace("#", "");
+    if (h === "chef") return Chef.open();
+    if (store.mode === "demo" || store.terminal.configured()) return Terminal.open();
+    return landing();
+  }
+  async function boot() {
+    const demo = params.has("demo") || !cfg.supabaseUrl || !cfg.supabaseAnonKey || window.SU_FORCE_DEMO;
+    if (demo) store = window.SUStoreLocal.create();
+    else {
+      try { if (!window.supabase) await loadScript(SB_URL); store = window.SUStoreSupabase.create(cfg); }
+      catch (e) { $("app").innerHTML = `<div class="wrap cmain"><div class="notice">Die App konnte nicht starten. Prüfe die Internetverbindung und lade die Seite neu.</div></div>`; return; }
+      const t = params.get("t"); if (t) { store.terminal.setToken(t); history.replaceState(null, "", location.pathname + "#terminal"); }
+    }
+    if (store.mode === "live") { const recovering = /type=recovery/.test(location.hash); store.manager.onRecovery(() => Chef.newPasswordView()); if (recovering) return Chef.newPasswordView(); }
+    window.addEventListener("hashchange", route); route();
+    if ("serviceWorker" in navigator && location.protocol === "https:" && !window.SU_FORCE_DEMO) navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+  boot();
+})();
+
+</script>
