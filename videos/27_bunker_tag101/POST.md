@@ -1,6 +1,6 @@
 # Folge 27 – „100 Tage im Bunker“ Teil 2 (Tag 101)
 
-**Zum Hochladen:** `out/27_bunker_tag101_final.mp4` (9:16, 1080×1920, −14 LUFS)
+**Zum Hochladen:** `out/27_bunker_tag101_final.mp4` (64 s, 9:16, 1080×1920, −14 LUFS)
 **Cover:** `out/27_bunker_tag101_cover.png`, zugleich das erste Bild im Video. Im Profil-Set liegt es als `branding/cover/16_bunker_teil2.png`.
 
 **Gleich wie Teil 1** (`videos/26_bunker_v3`):

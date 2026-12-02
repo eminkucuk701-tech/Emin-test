@@ -620,10 +620,10 @@ function glove(x, y, s, ang) {   // gloved fist with a coat sleeve coming from b
   for (let k = 0; k < 3; k++) line(-54, -14 + k * 22, 10, -14 + k * 22, 3, "rgba(80,90,80,.6)"); ctx.restore();
 }
 function boot(x, y, s, a) {   // a fresh boot print in the ash (sole + heel + tread)
-  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s * 0.55);
-  ctx.fillStyle = "rgba(235,232,225,.35)"; ctx.beginPath(); ctx.ellipse(3, -3, 24, 44, 0, 0, 7); ctx.fill();   // raised ash rim
-  ctx.fillStyle = "#3A3E46"; ctx.beginPath(); ctx.ellipse(0, -14, 20, 30, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, 30, 16, 16, 0, 0, 7); ctx.fill();
-  ctx.strokeStyle = "rgba(150,155,165,.55)"; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-14, -34 + k * 10); ctx.lineTo(14, -30 + k * 10); ctx.stroke(); } ctx.restore();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s * 0.85, s * 0.85);
+  ctx.fillStyle = "rgba(235,232,225,.35)"; ctx.beginPath(); ctx.ellipse(3, 2, 22, 58, 0, 0, 7); ctx.fill();   // raised ash rim
+  ctx.fillStyle = "#3A3E46"; ctx.beginPath(); ctx.ellipse(0, -16, 17, 34, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, 36, 14, 15, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(150,155,165,.55)"; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-13, -38 + k * 11); ctx.lineTo(13, -34 + k * 11); ctx.stroke(); } ctx.restore();
 }
 function chair(x, y, s) {   // folding chair with a grey blanket
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -722,10 +722,11 @@ function fTracks(t, lt, S) {   // boot prints in the ash – fresh – leading s
   nightSky(); ruins(420); ashGround(400);
   const ex = 1560, ey = 880; concreteWall(ex - 330, 330, ex + 330, ey, "#4A5262"); ctx.fillStyle = "#0D121C"; poly([[ex - 330, 330], [ex - 250, 300], [ex - 160, 345], [ex - 60, 290], [ex + 40, 340], [ex + 150, 285], [ex + 260, 330], [ex + 330, 300], [ex + 330, 250], [ex - 330, 250]]); ctx.fill();
   blastDoor(ex, 660, 165, t, S, { open: 0.85, night: true }); for (let k = 0; k < 3; k++) rbox(ex - 230 + k * 20, ey + k * 26, 460 - k * 40, 26, 4, "#59647A", 3);
-  for (let i = 0; i < 18; i++) { const u = i / 17, px = lerp(380, ex - 80, u) + Math.sin(u * 5) * 40, py = lerp(1400, ey + 50, Math.pow(u, 0.9)), sc = lerp(1.9, 0.8, u), side = i % 2 ? 1 : -1, a = Math.atan2(ey + 50 - 1400, ex - 460) + Math.PI / 2;
-    boot(px + side * 30 * sc, py, sc, a); }
   const u = eio(clamp(lt / Math.max(0.8, S.e - S.s))), tx = lerp(S.fx0 ?? 700, S.fx1 ?? 1500, u), ty = lerp(S.ty0 ?? 1250, S.ty1 ?? 950, u);
   lighting(t, { light: "dark", torch: [300, 1780, Math.atan2(ty - 1780, tx - 300) + Math.sin(t * 1.4) * 0.03, 1800, 0.26] });
+  for (let i = 0; i < 11; i++) { const v = i / 10, px = lerp(380, ex - 80, v) + Math.sin(v * 5) * 40, py = lerp(1400, ey + 50, Math.pow(v, 0.9)), sc = lerp(1.25, 0.55, v), side = i % 2 ? 1 : -1, a = Math.atan2(ey + 50 - 1400, ex - 460) + Math.PI / 2;
+    const d = Math.hypot(px - tx, py - ty), lit = 0.45 + 0.55 * clamp(1 - d / 520);   // prints sit on top of the light, brightest inside the beam
+    ctx.save(); ctx.globalAlpha = lit; boot(px + side * 40 * sc, py - side * 14 * sc, sc, a); ctx.restore(); }
   ashFall(t, 110, 0.8);
 }
 function fCamp(t, lt, S) {   // next to the door: a chair, empty cans, and 100 strokes scratched into the wall
