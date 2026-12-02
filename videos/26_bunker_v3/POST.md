@@ -55,9 +55,27 @@ Der fertige Ton wird aus `out/23_bunker_final.mp4` übernommen.
 - **Kevin:** segmentierter Panzer mit Glanz und Beinen mit Gelenken
 - **Draußen:** Fassaden mit Fensterrahmen, Fensterbänken, Balkonen und Regenrinnen, dazu Mond und Dunst
 
-## Caption und Kommentar
+## Caption
 
-Wie v2 (`videos/23_bunker/POST.md`).
+```
+100 Tage im Bunker – Teil 1: An Tag 97 klopft es an deine Bunkertür. Von außen. 😳
+Das Problem: Da draußen lebt seit 3 Monaten niemand mehr.
+Tür A oder Tür B? Die Mehrheit entscheidet Tag 101 👇
+
+#100tageimbunker #bunker #survival #serie #animation
+```
+
+## Angepinnter Kommentar
+
+```
+📌 ABSTIMMUNG FÜR TAG 101
+A = Raus 🚪 (wer hat da geklopft?)
+B = Unten bleiben 📻 (wie das Radio gesagt hat)
+Schreib nur A oder B – die Mehrheit wird verfilmt.
+Und: Kevin muss überleben. Wer ist Team Kevin? 🪳
+```
+
+Zweiter Kommentar: `Neu hier? 👀 Meine zweite Serie „Allein auf der Welt“ – Tag 1 ist oben angepinnt 📌`
 
 ## Posten
 
