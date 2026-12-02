@@ -1,0 +1,727 @@
+{
+ "duration": 37.317,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Deine Heizung gluckert und wird oben nicht richtig warm? Dann ist Luft drin. Und die kostet dich bei jedem Heizen Geld. So entlüftest du in drei Schritten.",
+   "t0": 0.35,
+   "t1": 10.081
+  },
+  {
+   "id": "p1",
+   "text": "Erstens: Thermostat voll aufdrehen, Umwälzpumpe ausschalten und eine Stunde warten. Zweitens: Mit dem Entlüftungsschlüssel das Ventil öffnen. Es zischt. Kommt Wasser, sofort zudrehen. Tuch drunter nicht vergessen.",
+   "t0": 10.381,
+   "t1": 23.664
+  },
+  {
+   "id": "p2",
+   "text": "Drittens: Am Kessel den Wasserdruck prüfen. Meist sollte er zwischen eins und zwei Bar liegen.",
+   "t0": 23.964,
+   "t1": 29.012
+  },
+  {
+   "id": "p3",
+   "text": "Immer noch kalt? Dann ruf uns an. Werner Haustechnik. In Musterstadt meist innerhalb von achtundvierzig Stunden bei dir.",
+   "t0": 29.312,
+   "t1": 36.417
+  }
+ ],
+ "words": [
+  {
+   "w": "Deine",
+   "src": "Deine",
+   "t0": 0.35,
+   "t1": 0.657,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Heizung",
+   "src": "Heizung",
+   "t0": 0.711,
+   "t1": 1.094,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "gluckert",
+   "src": "gluckert",
+   "t0": 1.15,
+   "t1": 1.588,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 1.741,
+   "t1": 1.927,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 1.992,
+   "t1": 2.158,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "oben",
+   "src": "oben",
+   "t0": 2.223,
+   "t1": 2.442,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 2.464,
+   "t1": 2.639,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "richtig",
+   "src": "richtig",
+   "t0": 2.683,
+   "t1": 2.957,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "warm?",
+   "src": "warm?",
+   "t0": 2.99,
+   "t1": 3.351,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 3.592,
+   "t1": 3.844,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 3.942,
+   "t1": 4.107,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Luft",
+   "src": "Luft",
+   "t0": 4.173,
+   "t1": 4.413,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "drin.",
+   "src": "drin.",
+   "t0": 4.436,
+   "t1": 4.775,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 5.016,
+   "t1": 5.224,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 5.323,
+   "t1": 5.421,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "kostet",
+   "src": "kostet",
+   "t0": 5.465,
+   "t1": 5.76,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "dich",
+   "src": "dich",
+   "t0": 5.783,
+   "t1": 5.914,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 5.991,
+   "t1": 6.111,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "jedem",
+   "src": "jedem",
+   "t0": 6.166,
+   "t1": 6.461,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Heizen",
+   "src": "Heizen",
+   "t0": 6.527,
+   "t1": 6.878,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Geld.",
+   "src": "Geld.",
+   "t0": 6.933,
+   "t1": 7.338,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 7.677,
+   "t1": 7.908,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "entlüftest",
+   "src": "entlüftest",
+   "t0": 7.974,
+   "t1": 8.521,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 8.542,
+   "t1": 8.685,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 8.761,
+   "t1": 8.86,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 8.915,
+   "t1": 9.134,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Schritten.",
+   "src": "Schritten.",
+   "t0": 9.189,
+   "t1": 10.076,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Erstens:",
+   "src": "Erstens:",
+   "t0": 10.381,
+   "t1": 11.06,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Thermostat",
+   "src": "Thermostat",
+   "t0": 11.246,
+   "t1": 11.892,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "voll",
+   "src": "voll",
+   "t0": 11.958,
+   "t1": 12.155,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "aufdrehen,",
+   "src": "aufdrehen,",
+   "t0": 12.221,
+   "t1": 12.845,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Umwälzpumpe",
+   "src": "Umwälzpumpe",
+   "t0": 12.977,
+   "t1": 13.645,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "ausschalten",
+   "src": "ausschalten",
+   "t0": 13.689,
+   "t1": 14.27,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 14.346,
+   "t1": 14.489,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 14.554,
+   "t1": 14.729,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Stunde",
+   "src": "Stunde",
+   "t0": 14.762,
+   "t1": 15.047,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "warten.",
+   "src": "warten.",
+   "t0": 15.08,
+   "t1": 15.562,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Zweitens:",
+   "src": "Zweitens:",
+   "t0": 15.945,
+   "t1": 16.668,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Mit",
+   "src": "Mit",
+   "t0": 16.876,
+   "t1": 17.019,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 17.04,
+   "t1": 17.15,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Entlüftungsschlüssel",
+   "src": "Entlüftungsschlüssel",
+   "t0": 17.205,
+   "t1": 18.015,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 18.059,
+   "t1": 18.169,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Ventil",
+   "src": "Ventil",
+   "t0": 18.212,
+   "t1": 18.563,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "öffnen.",
+   "src": "öffnen.",
+   "t0": 18.628,
+   "t1": 19.012,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Es",
+   "src": "Es",
+   "t0": 19.044,
+   "t1": 19.198,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "zischt.",
+   "src": "zischt.",
+   "t0": 19.264,
+   "t1": 19.713,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Kommt",
+   "src": "Kommt",
+   "t0": 19.921,
+   "t1": 20.162,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Wasser,",
+   "src": "Wasser,",
+   "t0": 20.195,
+   "t1": 20.6,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "sofort",
+   "src": "sofort",
+   "t0": 20.676,
+   "t1": 21.082,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "zudrehen.",
+   "src": "zudrehen.",
+   "t0": 21.115,
+   "t1": 21.684,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Tuch",
+   "src": "Tuch",
+   "t0": 21.838,
+   "t1": 22.144,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "drunter",
+   "src": "drunter",
+   "t0": 22.209,
+   "t1": 22.549,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 22.582,
+   "t1": 22.746,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "vergessen.",
+   "src": "vergessen.",
+   "t0": 22.779,
+   "t1": 23.655,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Drittens:",
+   "src": "Drittens:",
+   "t0": 23.964,
+   "t1": 24.577,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Am",
+   "src": "Am",
+   "t0": 24.731,
+   "t1": 24.84,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Kessel",
+   "src": "Kessel",
+   "t0": 24.905,
+   "t1": 25.169,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 25.223,
+   "t1": 25.333,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Wasserdruck",
+   "src": "Wasserdruck",
+   "t0": 25.387,
+   "t1": 25.815,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "prüfen.",
+   "src": "prüfen.",
+   "t0": 25.859,
+   "t1": 26.275,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Meist",
+   "src": "Meist",
+   "t0": 26.615,
+   "t1": 26.899,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "sollte",
+   "src": "sollte",
+   "t0": 26.965,
+   "t1": 27.217,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 27.283,
+   "t1": 27.337,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "zwischen",
+   "src": "zwischen",
+   "t0": 27.37,
+   "t1": 27.655,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "1",
+   "src": "eins",
+   "t0": 27.72,
+   "t1": 27.929,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 27.994,
+   "t1": 28.082,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 28.126,
+   "t1": 28.356,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Bar",
+   "src": "Bar",
+   "t0": 28.411,
+   "t1": 28.553,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "liegen.",
+   "src": "liegen.",
+   "t0": 28.608,
+   "t1": 29.003,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Immer",
+   "src": "Immer",
+   "t0": 29.312,
+   "t1": 29.542,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 29.575,
+   "t1": 29.718,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "kalt?",
+   "src": "kalt?",
+   "t0": 29.761,
+   "t1": 30.134,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 30.517,
+   "t1": 30.692,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "ruf",
+   "src": "ruf",
+   "t0": 30.747,
+   "t1": 30.9,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "uns",
+   "src": "uns",
+   "t0": 30.955,
+   "t1": 31.087,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "an.",
+   "src": "an.",
+   "t0": 31.141,
+   "t1": 31.405,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Werner",
+   "src": "Werner",
+   "t0": 31.59,
+   "t1": 31.952,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Haustechnik.",
+   "src": "Haustechnik.",
+   "t0": 32.018,
+   "t1": 32.784,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 32.916,
+   "t1": 33.036,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Musterstadt",
+   "src": "Musterstadt",
+   "t0": 33.09,
+   "t1": 33.705,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "meist",
+   "src": "meist",
+   "t0": 33.77,
+   "t1": 34.022,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "innerhalb",
+   "src": "innerhalb",
+   "t0": 34.088,
+   "t1": 34.438,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 34.493,
+   "t1": 34.635,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "48",
+   "src": "achtundvierzig",
+   "t0": 34.701,
+   "t1": 35.336,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 35.369,
+   "t1": 35.708,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 35.763,
+   "t1": 35.884,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "dir.",
+   "src": "dir.",
+   "t0": 35.917,
+   "t1": 36.409,
+   "key": false,
+   "line": "p3"
+  }
+ ]
+}

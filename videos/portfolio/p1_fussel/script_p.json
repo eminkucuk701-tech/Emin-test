@@ -1,0 +1,74 @@
+{
+ "title": "p1_fussel",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Stopp! Wirf diesen Pulli nicht weg. Diese Knötchen sind keine Altersschwäche. Das sind nur Fusseln. Und die sind in zehn Sekunden weg. Schau.",
+   "el_text": "[excited] Stopp! Wirf diesen Pulli nicht weg. Diese Knötchen sind keine Altersschwäche. Das sind nur Fusseln. Und die sind in zehn Sekunden weg. [pause] Schau.",
+   "check": "Stopp! Wirf diesen Pulli nicht weg. Diese Knötchen sind keine Altersschwäche. Das sind nur Fusseln. Und die sind in zehn Sekunden weg. Schau.",
+   "keys": [
+    "Stopp!",
+    "weg.",
+    "Fusseln.",
+    "zehn",
+    "Schau."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l00",
+    "l01",
+    "l02"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Sechs Klingen. Akku mit USB-C. Und der Auffangbehälter ist in einer Sekunde leer. Funktioniert bei Wolle, Baumwolle, Sofas und sogar Autositzen. Vorher. Nachher.",
+   "el_text": "Sechs Klingen. Akku mit USB-C. Und der Auffangbehälter ist in einer Sekunde leer. Funktioniert bei Wolle, Baumwolle, Sofas und sogar Autositzen. Vorher. [pause] Nachher.",
+   "check": "Sechs Klingen. Akku mit USB-C. Und der Auffangbehälter ist in einer Sekunde leer. Funktioniert bei Wolle, Baumwolle, Sofas und sogar Autositzen. Vorher. Nachher.",
+   "keys": [
+    "Klingen.",
+    "USB-C.",
+    "leer.",
+    "Sofas",
+    "Autositzen.",
+    "Vorher.",
+    "Nachher."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Statt neuem Pulli für sechzig Euro: einmal neunzehn neunundneunzig.",
+   "el_text": "[excited] Statt neuem Pulli für sechzig Euro: einmal neunzehn neunundneunzig.",
+   "check": "Statt neuem Pulli für sechzig Euro: einmal neunzehn neunundneunzig.",
+   "keys": [
+    "sechzig",
+    "neunundneunzig."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l06"
+   ],
+   "show": "Statt neuem Pulli für 60 Euro: einmal 19,99 €."
+  },
+  {
+   "id": "p3",
+   "text": "Tipp auf den Warenkorb, solange der Rabatt noch läuft.",
+   "el_text": "Tipp auf den Warenkorb, solange der Rabatt noch läuft.",
+   "check": "Tipp auf den Warenkorb, solange der Rabatt noch läuft.",
+   "keys": [
+    "Warenkorb,",
+    "Rabatt"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l07"
+   ]
+  }
+ ]
+}

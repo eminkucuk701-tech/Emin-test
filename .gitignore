@@ -10,3 +10,11 @@ node_modules/
 # Folge 5+: intermediate cut-outs and raw downloads (prepared images live in assets/img, credits in assets/raw/credits.json)
 videos/*/work/
 videos/*/assets/raw/*.jpg
+
+# portfolio spots (one level deeper)
+videos/portfolio/*/.hyperframes/
+videos/portfolio/*/renders/
+videos/portfolio/*/work/voice/
+videos/portfolio/*/work/*.log
+!videos/portfolio/*/work/
+!videos/portfolio/*/work/_scenes.js
