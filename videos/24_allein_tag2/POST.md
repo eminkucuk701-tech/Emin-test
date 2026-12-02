@@ -79,11 +79,20 @@ Die Geschichte deckt **beide Türen aus Teil 1** ab: erst den Keller (B), dann d
 ## Caption
 
 ```
-Tag 2: Oben auf dem Fernsehturm antwortet jemand auf dein SOS. 📻 Und dann meldet sich Mama… 😳
-Wem folgst du? Schreib FUNK, MAMA oder KEKS – die Mehrheit entscheidet Tag 3 👇
+Teil 2: Du bist der letzte Mensch auf der Erde – und plötzlich antwortet jemand auf dein SOS 📻
+Doch dann meldet sich eine zweite Stimme… 😳
+Wem folgst du? FUNK, MAMA oder KEKS 👇 Die Mehrheit entscheidet Tag 3.
 
-#alleinaufderwelt #teil2 #storytime #serie #survival #wasistwenn #animation #gruselig #fyp #fürdich
+#alleinaufderwelt #letztermensch #storytime #animation #teil2
 ```
+
+**Titel (Metricool `tiktokData.title`):** `Allein auf der Welt – Teil 2: Jemand antwortet`
+
+Warum so:
+- **Erste Zeile:** Sie ist vor „mehr“ sichtbar. Sie enthält die Suchbegriffe „Teil 2“ und „letzter Mensch auf der Erde“ und passt zum Text im Video („JEMAND ANTWORTET!“).
+- **Zweite Zeile:** Sie macht neugierig, verrät aber nicht, dass Mama flüstert.
+- **Dritte Zeile:** Sie ist die Kommentar-Aufgabe mit genau den drei Wörtern aus dem Video.
+- **Länge und Hashtags:** etwa 200 Zeichen und 5 gezielte Hashtags statt 10 allgemeiner wie #fyp.
 
 ## Angepinnter Kommentar
 
