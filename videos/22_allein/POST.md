@@ -69,7 +69,25 @@ Vorlage ist das Referenzvideo des Nutzers „Zombie Apokalypse – Tag 1“ (169
   - Das ist längeres Storytelling (60–180 s) mit hoher Abschlussrate.
   - Über 1 Minute zählt außerdem fürs Creator Rewards Program.
 
-## Caption
+## Caption (neu ab 02.12.2026, Tag 2 ist online)
+
+```
+Allein auf der Welt – Tag 1: Du wachst auf und bist der letzte Mensch auf der Erde. 🌍
+Um 21:12 geht überall das Licht aus … bis auf ein SOS. 😳
+Tag 2 ist schon online 👉 auf meinem Profil
+Was hättest du als Erstes gemacht? 👇
+
+#alleinaufderwelt #letztermensch #serie #storytime #animation
+```
+
+Angepinnter Kommentar dazu:
+
+```
+📌 Tag 2 ist online! Jemand antwortet auf das SOS … und dann meldet sich eine zweite Stimme 😳
+Schau auf meinem Profil – und stimm dort ab: FUNK, MAMA oder KEKS?
+```
+
+## Caption (ursprünglich)
 
 ```
 Du wachst auf – und bist der letzte Mensch auf der Erde. 🌍
