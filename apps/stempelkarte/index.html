@@ -1,0 +1,418 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0E6E73"><meta name="apple-mobile-web-app-capable" content="yes"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Stempelkarte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+/* Layout: setup on the left, counter tablet + customer phone on the right (tabs on phones); real links open one role full screen */
+:root {
+  --bg: #F3F4F6; --surface: #FFFFFF; --sunk: #E7E9EE; --ink: #15181E; --muted: #5B6270; --line: #D7DBE2;
+  --paper: #FFFDF8; --paper-ink: #1D1A16; --slot: #C9C3B8; --good: #17804A; --bad: #B3261E; --focus: #2457D6;
+  --shop: #0E6E73;
+  --f-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0F1115; --surface: #181B21; --sunk: #22262E; --ink: #ECEEF2; --muted: #A2A9B6; --line: #2E333D;
+    --paper: #F7F2E8; --paper-ink: #1D1A16; --slot: #BDB5A8; --good: #3CC07A; --bad: #F2867E; --focus: #84A6FF; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0F1115; --surface: #181B21; --sunk: #22262E; --ink: #ECEEF2; --muted: #A2A9B6; --line: #2E333D;
+  --paper: #F7F2E8; --paper-ink: #1D1A16; --slot: #BDB5A8; --good: #3CC07A; --bad: #F2867E; --focus: #84A6FF; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+.top { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; justify-content: space-between; }
+.top h1 { font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.top p { margin: 8px 0 0; color: var(--muted); max-width: 60ch; }
+.top > div { min-width: 0; flex: 1 1 360px; }
+.tag { padding: 6px 12px; border-radius: 999px; background: var(--sunk); font-size: .86rem; font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } .stage { order: -1; } }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.box h2 { font-size: 1.3rem; }
+label { display: grid; gap: 5px; font-weight: 600; font-size: .92rem; min-width: 0; }
+input[type="text"], select { width: 100%; min-width: 0; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; font-weight: 400; }
+.legend { font-weight: 600; font-size: .92rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); cursor: pointer; font-weight: 400; font-size: .92rem; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:has(input:checked) { border-color: var(--ink); font-weight: 700; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.dot { width: 18px; height: 18px; border-radius: 50%; }
+.chip svg { width: 20px; height: 20px; }
+.btn { border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.solid { background: var(--shop); border-color: var(--shop); color: #FFFFFF; }
+.btn.small { padding: 7px 12px; font-size: .9rem; }
+.hint { margin: 0; color: var(--muted); font-size: .88rem; }
+
+.stage { display: grid; gap: 14px; min-width: 0; }
+.tabs { display: none; gap: 6px; background: var(--sunk); padding: 4px; border-radius: 11px; }
+.tabs button { flex: 1; border: 0; border-radius: 8px; padding: 9px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); }
+.devices { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.device { display: grid; gap: 8px; min-width: 0; }
+.device > span { font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.frame { background: #0E1014; border-radius: 26px; padding: 12px; min-width: 0; }
+.frame .screen { background: var(--bg); border-radius: 16px; overflow: hidden; min-height: 520px; display: grid; }
+.frame.phone { border-radius: 34px; max-width: 340px; width: 100%; justify-self: center; }
+.frame.phone .screen { border-radius: 24px; }
+@media (max-width: 760px) {
+  .tabs { display: flex; }
+  .devices { grid-template-columns: minmax(0, 1fr); }
+  .device[hidden-on-phone] { display: none; }
+}
+
+/* counter (tablet at the till) */
+.counter { --c: var(--shop); display: grid; grid-template-rows: auto 1fr auto; background: var(--c); color: #FFFFFF; min-height: 100%; }
+.ctop { display: flex; gap: 12px; align-items: center; padding: 18px 20px; }
+.ctop svg { width: 34px; height: 34px; flex: none; }
+.ctop b { font-family: var(--f-display); font-size: 1.35rem; line-height: 1.1; display: block; }
+.ctop small { opacity: .8; }
+.codebox { display: grid; place-items: center; align-content: center; gap: 10px; padding: 10px 20px 20px; text-align: center; }
+.codelabel { font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; opacity: .85; }
+.code { font-family: var(--f-mono); font-weight: 700; font-size: clamp(3.6rem, 11vw, 6.5rem); line-height: 1; letter-spacing: .12em; font-variant-numeric: tabular-nums; background: rgba(255,255,255,.12); padding: 14px 18px 14px 30px; border-radius: 16px; }
+.bar { width: min(320px, 100%); height: 8px; background: rgba(255,255,255,.22); border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #FFFFFF; border-radius: 99px; }
+.secs { font-size: .9rem; opacity: .85; font-variant-numeric: tabular-nums; }
+.chint { margin: 0; padding: 14px 20px 18px; font-size: .9rem; background: rgba(0,0,0,.16); }
+
+/* customer (phone) */
+.cust { display: grid; gap: 14px; align-content: start; padding: 16px; min-width: 0; }
+.card { background: var(--paper); color: var(--paper-ink); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.14); position: relative; }
+.card::before { content: ""; position: absolute; left: 0; top: 62px; bottom: 0; width: 10px; background: radial-gradient(circle at 0 8px, var(--bg) 5px, transparent 5.5px) 0 0 / 10px 16px repeat-y; }
+.card-top { background: var(--shop); color: #FFFFFF; display: flex; gap: 10px; align-items: center; padding: 14px 16px; min-height: 62px; }
+.card-top svg { width: 30px; height: 30px; flex: none; }
+.card-top b { font-family: var(--f-display); font-size: 1.15rem; line-height: 1.1; display: block; overflow-wrap: anywhere; }
+.card-top small { opacity: .9; font-size: .8rem; display: block; }
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 18px 16px 8px 22px; }
+.slot { aspect-ratio: 1; max-width: 100%; border: 2px dashed var(--slot); border-radius: 50%; display: grid; place-items: center; position: relative; color: var(--slot); font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.slot.free { border-style: solid; border-color: var(--shop); color: var(--shop); }
+.slot.ink { border: 0; color: var(--shop); background: color-mix(in srgb, var(--shop) 12%, transparent); border-radius: 50%; }
+.slot.ink::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 3px solid currentColor; opacity: .85; }
+.slot.ink svg { width: 58%; height: 58%; opacity: .9; }
+.slot.fresh { animation: thump .38s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes thump { 0% { transform: scale(1.9) rotate(var(--r)); opacity: 0; } 100% { transform: scale(1) rotate(var(--r)); opacity: 1; } }
+.count { padding: 6px 16px 16px 22px; font-size: .92rem; }
+.count b { font-family: var(--f-display); font-size: 1.4rem; }
+.full { margin: 0 16px 16px 22px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--shop) 14%, transparent); font-weight: 700; }
+.codeform { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.codeform input { font-family: var(--f-mono); font-size: 2rem; letter-spacing: .4em; text-align: center; padding: 8px 8px 8px 18px; width: 100%; min-width: 0; border-radius: 10px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row .btn { flex: 1 1 120px; }
+.msg { margin: 0; font-size: .9rem; min-height: 1.35em; }
+.msg.bad { color: var(--bad); } .msg.good { color: var(--good); }
+.voucher { display: grid; place-items: center; gap: 6px; text-align: center; padding: 22px 16px; border-radius: 16px; background: var(--good); color: #FFFFFF; }
+.voucher svg { width: 64px; height: 64px; }
+.voucher b { font-family: var(--f-display); font-size: 1.8rem; line-height: 1.1; }
+.voucher .clock { font-family: var(--f-mono); font-size: 1.5rem; font-variant-numeric: tabular-nums; background: rgba(0,0,0,.18); padding: 4px 12px; border-radius: 8px; }
+.meta { margin: 0; color: var(--muted); font-size: .85rem; text-align: center; }
+
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.how section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-width: 0; }
+.how h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.how ol, .how ul { margin: 0; padding-left: 1.2em; }
+.links { display: grid; gap: 12px; }
+.linkrow { display: flex; gap: 8px; }
+.linkrow input { flex: 1; min-width: 0; font-size: .85rem; }
+.qr { background: #FFFFFF; padding: 10px; border-radius: 10px; width: 180px; max-width: 100%; }
+.qr svg { display: block; width: 100%; height: auto; }
+
+/* real use: one role full screen */
+body.real { padding-block: 0; }
+.solo { max-width: 520px; margin: 0 auto; min-height: 100dvh; display: grid; }
+.solo.wide { max-width: none; }
+.solo .counter { border-radius: 0; }
+.solo .cust { padding-block: 20px 40px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 30; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: reduce) { .slot.fresh { animation: none; } }
+</style>
+
+<div class="wrap" id="demo">
+  <header class="top">
+    <div>
+      <h1>Stempelkarte</h1>
+      <p>Die Bonuskarte fürs Handy: Kunden sammeln Stempel ohne App und ohne Papier. An der Theke zeigt ein Tablet einen Code, der alle 30 Sekunden wechselt. Wer ihn eingibt, bekommt einen Stempel.</p>
+    </div>
+    <span class="tag" id="modeTag">Demo zum Ausprobieren</span>
+  </header>
+
+  <div class="grid">
+    <form class="box" id="setup" autocomplete="off">
+      <h2>Laden einrichten</h2>
+      <label for="sName">Name des Ladens<input type="text" id="sName" maxlength="40"></label>
+      <label for="sPrize">Prämie<input type="text" id="sPrize" maxlength="60"></label>
+      <label for="sNeed">Stempel bis zur Prämie
+        <select id="sNeed"><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select>
+      </label>
+      <div class="legend" id="colorLabel">Farbe</div>
+      <div class="chips" role="radiogroup" aria-labelledby="colorLabel" id="colors"></div>
+      <div class="legend" id="iconLabel">Stempel-Motiv</div>
+      <div class="chips" role="radiogroup" aria-labelledby="iconLabel" id="icons"></div>
+      <div class="row">
+        <button type="button" class="btn small" id="resetCard">Kundenkarte zurücksetzen</button>
+        <button type="button" class="btn small" id="newSecret">Neuen Code-Schlüssel</button>
+      </div>
+      <p class="hint" id="secretHint">Ein neuer Code-Schlüssel macht alle alten Links ungültig. Gesammelte Stempel der Kunden zählen dann nicht mehr weiter.</p>
+    </form>
+
+    <div class="stage">
+      <div class="tabs" role="tablist" aria-label="Gerät wählen">
+        <button type="button" role="tab" id="tabCounter" aria-selected="true" aria-controls="devCounter">Theke</button>
+        <button type="button" role="tab" id="tabCust" aria-selected="false" aria-controls="devCust">Kunde</button>
+      </div>
+      <div class="devices">
+        <div class="device" id="devCounter" role="tabpanel" aria-labelledby="tabCounter"><span>Theke · Tablet</span><div class="frame"><div class="screen" id="counterScreen"></div></div></div>
+        <div class="device" id="devCust" role="tabpanel" aria-labelledby="tabCust"><span>Kunde · Handy</span><div class="frame phone"><div class="screen" id="custScreen"></div></div></div>
+      </div>
+      <p class="hint">Probier es aus: Lies den Code links ab und tippe ihn rechts beim Kunden ein. Jeder Code gibt einem Handy genau einen Stempel.</p>
+    </div>
+  </div>
+
+  <div class="how">
+    <section>
+      <h3>So läuft es im Laden</h3>
+      <ol>
+        <li>Am Eingang hängt ein Plakat mit QR-Code. Der Kunde scannt ihn mit der Handy-Kamera.</li>
+        <li>Die Karte öffnet sich im Browser und kommt auf den Startbildschirm. Keine App, keine Anmeldung.</li>
+        <li>Beim Bezahlen nennt das Personal den Code vom Tablet. Der Kunde tippt ihn ein und hat den Stempel.</li>
+        <li>Ist die Karte voll, löst er die Prämie an der Theke mit dem aktuellen Code ein.</li>
+      </ol>
+    </section>
+    <section>
+      <h3>Warum besser als Papier</h3>
+      <ul>
+        <li>Keine verlorenen oder vergessenen Karten, das Handy hat jeder dabei.</li>
+        <li>Stempel lassen sich nicht nachmachen: Der Code wechselt alle 30 Sekunden.</li>
+        <li>Keine Kundendaten: Die Stempel liegen auf dem Handy des Kunden, ohne Name und E-Mail.</li>
+        <li>Nichts zu drucken außer einem Plakat.</li>
+      </ul>
+    </section>
+    <section id="realBox">
+      <h3>Für den echten Laden</h3>
+      <p class="hint" id="realHint">Diese Seite ist die Demo. Für echte Kunden läuft dieselbe Karte unter einer eigenen Internet-Adresse. Dann erzeugt sie hier den Kunden-Link mit QR-Code und das Plakat für die Theke.</p>
+      <div class="links" id="links" hidden>
+        <label for="custLink">Kunden-Link (für den QR-Code)<span class="linkrow"><input type="text" id="custLink" readonly><button type="button" class="btn small" data-copy="custLink">Kopieren</button></span></label>
+        <div class="qr" id="qrBox" aria-label="QR-Code zum Kunden-Link"></div>
+        <label for="counterLink">Theken-Link (nur aufs Tablet)<span class="linkrow"><input type="text" id="counterLink" readonly><button type="button" class="btn small" data-copy="counterLink">Kopieren</button></span></label>
+        <button type="button" class="btn solid" id="poster">Plakat herunterladen (PNG)</button>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="solo" class="solo" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const store = { get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: keep working in memory */ } } };
+
+  const COLORS = [["#0E6E73", "Petrol"], ["#6B3E26", "Espresso"], ["#9E2A5B", "Beere"], ["#24304F", "Nacht"], ["#B8501A", "Orange"]];
+  const ICONS = {
+    cup: ["Becher", '<path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"/><path d="M16 11h1.6a2.4 2.4 0 0 1 0 4.8H16"/><path d="M8 3.5c0 1.2 1.2 1.2 1.2 2.5M12 3.5c0 1.2 1.2 1.2 1.2 2.5"/>'],
+    scissors: ["Schere", '<circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/><path d="M8.6 15.4 19 4M15.4 15.4 5 4"/>'],
+    star: ["Stern", '<path d="M12 3.2l2.7 5.5 6 .9-4.4 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.4-4.2 6-.9z"/>'],
+    drop: ["Tropfen", '<path d="M12 3.2c3.2 4.3 6.2 7.7 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3.5 3-6.9 6.2-11.2z"/><path d="M9.2 14.6a2.8 2.8 0 0 0 2.8 2.8"/>'],
+    bowl: ["Teller", '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M8 19.5h8"/><path d="M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/>'],
+  };
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  const icon = (name, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra || ""}>${(ICONS[name] || ICONS.star)[1]}</svg>`;
+
+  // ---------------------------------------------------------------- codes: 4 digits from a keyed hash of the 30-second window
+  function cyrb53(str, seed = 0) {
+    let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+  }
+  const STEP = 30000;
+  const windowNow = () => Math.floor(Date.now() / STEP);
+  const codeFor = (secret, w) => String(cyrb53(secret + "|" + w) % 10000).padStart(4, "0");
+  function checkCode(secret, code) { const w = windowNow(); for (const k of [w, w - 1]) if (codeFor(secret, k) === code) return k; return null; }   // the last code still counts while the customer types
+  function newSecret() { const a = new Uint8Array(12); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 256); return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join(""); }
+  const shopId = (shop) => cyrb53("id|" + shop.secret).toString(36);
+
+  // ---------------------------------------------------------------- shop + card state
+  const DEFAULT = { name: "Café Morgenrot", prize: "1 Kaffee nach Wahl gratis", need: 10, color: COLORS[0][0], icon: "cup" };
+  function cleanShop(s) {
+    const need = [5, 6, 8, 10, 12].includes(+s.need) ? +s.need : 10;
+    return { name: String(s.name || "").slice(0, 40), prize: String(s.prize || "").slice(0, 60), need, color: /^#[0-9a-fA-F]{6}$/.test(s.color) ? s.color : COLORS[0][0],
+      icon: ICONS[s.icon] ? s.icon : "star", secret: /^[0-9a-f]{8,64}$/.test(s.secret || "") ? s.secret : newSecret() };
+  }
+  const cardKey = (shop) => "stempelkarte.card." + shopId(shop);
+  const loadCard = (shop) => Object.assign({ stamps: 0, used: [], prizes: 0 }, store.get(cardKey(shop)) || {});
+  const saveCard = (shop, c) => { c.used = c.used.slice(-40); store.set(cardKey(shop), c); };
+
+  // ---------------------------------------------------------------- real-use links: ?laden=<base64url json>&rolle=kunde|theke
+  const b64 = { enc(str) { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); },
+    dec(s) { const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/")); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); } };
+  const packShop = (s) => b64.enc(JSON.stringify({ n: s.name, p: s.prize, k: s.need, c: s.color, i: s.icon, s: s.secret }));
+  function unpackShop(str) { try { const o = JSON.parse(b64.dec(str)); return cleanShop({ name: o.n, prize: o.p, need: o.k, color: o.c, icon: o.i, secret: o.s }); } catch (e) { return null; } }
+  const inArtifact = !!(window.claude && typeof window.claude.use === "function");
+  const params = new URLSearchParams(location.search);
+  const realShop = params.get("laden") ? unpackShop(params.get("laden")) : null;
+  const realRole = params.get("rolle") === "theke" ? "theke" : "kunde";
+  const baseUrl = location.origin + location.pathname;
+
+  // ---------------------------------------------------------------- counter view
+  function renderCounter(el, shop) {
+    el.innerHTML = `<div class="counter" style="--c:${shop.color}">
+      <div class="ctop">${icon(shop.icon)}<div><b>${esc(shop.name || "Dein Laden")}</b><small>Theke · Stempel-Code</small></div></div>
+      <div class="codebox"><div class="codelabel">Code für den Stempel</div><div class="code" data-code>----</div>
+        <div class="bar"><i data-bar style="width:100%"></i></div><div class="secs" data-secs></div></div>
+      <p class="chint">Sag den Code an oder dreh das Tablet zum Kunden. Nach ${shop.need} Stempeln gibt es: ${esc(shop.prize || "eine Prämie")}.</p></div>`;
+    el.__shop = shop; tickCounters();
+  }
+  function tickCounters() {
+    document.querySelectorAll("[data-code]").forEach((c) => {
+      const host = c.closest(".counter").parentElement, shop = host.__shop; if (!shop) return;
+      const left = STEP - (Date.now() % STEP), code = codeFor(shop.secret, windowNow());
+      if (c.textContent !== code) c.textContent = code;
+      host.querySelector("[data-bar]").style.width = (left / STEP * 100).toFixed(1) + "%";
+      host.querySelector("[data-secs]").textContent = `neuer Code in ${Math.ceil(left / 1000)} s`;
+    });
+    document.querySelectorAll("[data-clock]").forEach((c) => (c.textContent = new Date().toLocaleTimeString("de-DE")));
+  }
+  setInterval(tickCounters, 250);
+
+  // ---------------------------------------------------------------- customer view
+  const rot = (i) => ((i * 47) % 25) - 12;   // fixed tilt per slot, like a hand-pressed stamp
+  function renderCustomer(el, shop, opts = {}) {
+    const card = loadCard(shop), full = card.stamps >= shop.need, mode = el.__mode || "card";
+    const slots = Array.from({ length: shop.need }, (_, i) => {
+      if (i < card.stamps) return `<div class="slot ink${opts.fresh === i ? " fresh" : ""}" style="--r:${rot(i)}deg;transform:rotate(${rot(i)}deg)" aria-label="Stempel ${i + 1}">${icon(shop.icon)}</div>`;
+      return i === shop.need - 1 ? `<div class="slot free" aria-label="Prämie">gratis</div>` : `<div class="slot" aria-label="leer"></div>`;
+    }).join("");
+    const top = `<div class="card" style="--shop:${shop.color}">
+      <div class="card-top">${icon(shop.icon)}<div><b>${esc(shop.name || "Dein Laden")}</b><small>Nach ${shop.need} Stempeln: ${esc(shop.prize || "eine Prämie")}</small></div></div>
+      <div class="slots">${slots}</div>
+      ${full ? `<div class="full">Karte voll! Lös deine Prämie an der Theke ein.</div>` : `<div class="count"><b>${card.stamps}</b> von ${shop.need} Stempeln</div>`}</div>`;
+    let body = "";
+    if (mode === "code") body = `<form class="codeform" data-form="${full ? "redeem" : "stamp"}" novalidate>
+        <label for="${el.id}-code">${full ? "Code von der Theke zum Einlösen" : "Code von der Theke"}</label>
+        <input id="${el.id}-code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="0000">
+        <div class="row"><button class="btn solid" style="--shop:${shop.color}">${full ? "Einlösen" : "Stempeln"}</button><button type="button" class="btn" data-act="cancel">Abbrechen</button></div>
+        <p class="msg" data-msg role="status"></p></form>`;
+    else if (mode === "voucher") body = `<div class="voucher">${CHECK}<b>Eingelöst</b><span>${esc(shop.prize || "Prämie")}</span>
+        <span class="clock" data-clock>${new Date().toLocaleTimeString("de-DE")}</span><span>Zeig diesen Bildschirm an der Theke.</span>
+        <button type="button" class="btn" data-act="done">Fertig</button></div>`;
+    else body = `<button type="button" class="btn solid" style="--shop:${shop.color}" data-act="open">${full ? "Prämie einlösen" : "Stempel holen"}</button>`;
+    el.innerHTML = `<div class="cust">${mode === "voucher" ? "" : top}${body}<p class="meta">${card.prizes ? `Bisher eingelöst: ${card.prizes} ${card.prizes === 1 ? "Prämie" : "Prämien"}` : "Die Stempel bleiben auf diesem Handy gespeichert."}</p></div>`;
+    el.__shop = shop;
+    if (mode === "code") { const inp = el.querySelector("input"); inp.focus({ preventScroll: true }); }
+    tickCounters();
+  }
+  function wireCustomer(el) {
+    el.addEventListener("click", (e) => {
+      const act = e.target.closest("[data-act]"); if (!act) return; const shop = el.__shop;
+      if (act.dataset.act === "open") { el.__mode = "code"; renderCustomer(el, shop); }
+      else if (act.dataset.act === "cancel" || act.dataset.act === "done") { el.__mode = "card"; renderCustomer(el, shop); }
+    });
+    el.addEventListener("input", (e) => { if (e.target.matches(".codeform input")) e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4); });
+    el.addEventListener("submit", (e) => {
+      const form = e.target.closest(".codeform"); if (!form) return; e.preventDefault();
+      const shop = el.__shop, card = loadCard(shop), code = form.querySelector("input").value.trim(), msg = form.querySelector("[data-msg]");
+      const say = (t, ok) => { msg.textContent = t; msg.className = "msg " + (ok ? "good" : "bad"); };
+      if (!/^\d{4}$/.test(code)) return say("Bitte die 4 Ziffern von der Theke eingeben.");
+      const w = checkCode(shop.secret, code);
+      if (w === null) return say("Der Code stimmt nicht. Er wechselt alle 30 Sekunden, schau noch einmal auf das Display.");
+      if (card.used.includes(w)) return say("Mit diesem Code hast du schon gestempelt. Warte auf den nächsten Code.");
+      card.used.push(w);
+      if (form.dataset.form === "redeem") { card.stamps = 0; card.prizes += 1; saveCard(shop, card); el.__mode = "voucher"; renderCustomer(el, shop); return; }
+      card.stamps = Math.min(shop.need, card.stamps + 1); saveCard(shop, card); el.__mode = "card"; renderCustomer(el, shop, { fresh: card.stamps - 1 });
+    });
+  }
+
+  // ---------------------------------------------------------------- toast + copy
+  let tt = 0;
+  function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), 2600); }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return; const inp = $(b.dataset.copy);
+    const fallback = () => { inp.focus(); inp.select(); toast("Markiert. Jetzt kopieren."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(() => toast("Kopiert."), fallback); else fallback();
+  });
+
+  // ---------------------------------------------------------------- real use: one role, full screen
+  if (realShop) {
+    document.body.classList.add("real"); $("demo").hidden = true; const solo = $("solo"); solo.hidden = false;
+    document.title = (realShop.name || "Stempelkarte") + (realRole === "theke" ? " · Theke" : " · Stempelkarte");
+    const screen = document.createElement("div"); screen.id = "soloScreen"; screen.style.display = "grid"; solo.append(screen);
+    if (realRole === "theke") {
+      solo.classList.add("wide"); renderCounter(screen, realShop);
+      let lock = null; const keepAwake = async () => { try { if ("wakeLock" in navigator && document.visibilityState === "visible") lock = await navigator.wakeLock.request("screen"); } catch (e) { lock = null; } };
+      keepAwake(); document.addEventListener("visibilitychange", keepAwake);
+    } else { wireCustomer(screen); renderCustomer(screen, realShop); }
+    return;
+  }
+
+  // ---------------------------------------------------------------- demo + setup
+  let shop = cleanShop(Object.assign({}, DEFAULT, store.get("stempelkarte.shop") || {}));
+  store.set("stempelkarte.shop", shop);
+  const colorsBox = $("colors"), iconsBox = $("icons");
+  COLORS.forEach(([hex, name], i) => { const l = document.createElement("label"); l.className = "chip";
+    l.innerHTML = `<input type="radio" name="color" id="col${i}" value="${hex}"><span class="dot" style="background:${hex}"></span>${name}`; colorsBox.append(l); });
+  Object.entries(ICONS).forEach(([key, [name]]) => { const l = document.createElement("label"); l.className = "chip";
+    l.innerHTML = `<input type="radio" name="icon" id="ic-${key}" value="${key}">${icon(key)}${name}`; iconsBox.append(l); });
+  function toSetup() { $("sName").value = shop.name; $("sPrize").value = shop.prize; $("sNeed").value = String(shop.need);
+    document.querySelectorAll('input[name="color"]').forEach((r) => (r.checked = r.value === shop.color)); document.querySelectorAll('input[name="icon"]').forEach((r) => (r.checked = r.value === shop.icon)); }
+  const counterScreen = $("counterScreen"), custScreen = $("custScreen");
+  wireCustomer(custScreen);
+  function renderAll() {
+    document.documentElement.style.setProperty("--shop", shop.color);
+    renderCounter(counterScreen, shop); renderCustomer(custScreen, shop); renderLinks();
+  }
+  $("setup").addEventListener("input", () => {
+    const col = document.querySelector('input[name="color"]:checked'), ic = document.querySelector('input[name="icon"]:checked');
+    shop = cleanShop(Object.assign({}, shop, { name: $("sName").value, prize: $("sPrize").value, need: $("sNeed").value, color: col ? col.value : shop.color, icon: ic ? ic.value : shop.icon }));
+    store.set("stempelkarte.shop", shop); custScreen.__mode = "card"; renderAll();
+  });
+  $("setup").addEventListener("submit", (e) => e.preventDefault());
+  $("resetCard").addEventListener("click", () => { store.set(cardKey(shop), { stamps: 0, used: [], prizes: 0 }); custScreen.__mode = "card"; renderAll(); toast("Kundenkarte ist wieder leer."); });
+  $("newSecret").addEventListener("click", () => { shop = cleanShop(Object.assign({}, shop, { secret: newSecret() })); store.set("stempelkarte.shop", shop); custScreen.__mode = "card"; renderAll(); toast("Neuer Code-Schlüssel erzeugt."); });
+
+  // phone tabs
+  const tabs = [[$("tabCounter"), $("devCounter")], [$("tabCust"), $("devCust")]];
+  function selectTab(i) { tabs.forEach(([t, d], j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; if (i === j) d.removeAttribute("hidden-on-phone"); else d.setAttribute("hidden-on-phone", ""); }); }
+  tabs.forEach(([t], i) => { t.addEventListener("click", () => selectTab(i)); t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = (i + 1) % 2; selectTab(n); tabs[n][0].focus(); } }); });
+  selectTab(0);
+
+  // links, QR and poster: only where the page runs at its own address (not inside the demo viewer)
+  function renderLinks() {
+    if (inArtifact || location.protocol === "file:") return;
+    $("modeTag").textContent = "Einrichtung"; $("realHint").textContent = "Druck das Plakat aus und häng es an die Theke. Den Theken-Link öffnest du auf dem Tablet und speicherst ihn dort auf dem Startbildschirm.";
+    $("links").hidden = false; const p = packShop(shop);
+    $("custLink").value = `${baseUrl}?laden=${p}&rolle=kunde`; $("counterLink").value = `${baseUrl}?laden=${p}&rolle=theke`;
+    if (window.qrcode) { const q = window.qrcode(0, "M"); q.addData($("custLink").value); q.make(); $("qrBox").innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+  }
+  $("poster").addEventListener("click", () => {
+    if (!window.qrcode) { toast("QR-Code konnte nicht geladen werden."); return; }
+    const W = 1240, H = 1754, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, W, H); x.fillStyle = shop.color; x.fillRect(0, 0, W, 330);
+    x.fillStyle = "#FFFFFF"; x.textBaseline = "top"; x.font = '800 96px Archivo, Arial, sans-serif'; x.fillText(shop.name || "Dein Laden", 90, 90);
+    x.font = '600 46px Inter, Arial, sans-serif'; x.fillText("Stempel sammeln – direkt im Handy", 92, 215);
+    const q = window.qrcode(0, "M"); q.addData($("custLink").value); q.make(); const n = q.getModuleCount(), size = 760, cell = size / n, qx = (W - size) / 2, qy = 430;
+    x.fillStyle = "#111111"; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(qx + c * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
+    x.fillStyle = "#15181E"; x.font = '700 52px Inter, Arial, sans-serif'; x.textAlign = "center"; x.fillText(`Nach ${shop.need} Stempeln: ${shop.prize || "eine Prämie"}`, W / 2, 1250, W - 160);
+    x.font = '400 40px Inter, Arial, sans-serif'; x.fillStyle = "#3A404C";
+    ["1. QR-Code mit der Handy-Kamera scannen", "2. Seite zum Startbildschirm hinzufügen", "3. An der Kasse nach dem Code fragen"].forEach((t, i) => x.fillText(t, W / 2, 1370 + i * 70, W - 160));
+    x.font = '400 28px Inter, Arial, sans-serif'; x.fillStyle = "#6A7180"; x.fillText("Ohne App · ohne Anmeldung · keine persönlichen Daten", W / 2, 1650);
+    const a = document.createElement("a"); a.download = "stempelkarte-plakat.png"; a.href = cv.toDataURL("image/png"); document.body.append(a); a.click(); a.remove();
+  });
+
+  toSetup(); renderAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { /* repaint with web fonts */ });
+})();
+</script>
+</body></html>
