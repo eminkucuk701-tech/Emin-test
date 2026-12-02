@@ -27,3 +27,10 @@ videos/24_allein_tag2/assets/audio/voice_eq.wav
 videos/24_allein_tag2/assets/audio/voice_raw.wav
 videos/24_allein_tag2/assets/audio/voice_fx.wav
 videos/24_allein_tag2/assets/audio/mix.wav
+# Trailer (videos/25_trailer): scene source in work/, generated audio stays local
+!videos/25_trailer/work/
+videos/25_trailer/work/*
+!videos/25_trailer/work/_trailer.js
+videos/25_trailer/assets/audio/voice_eq.wav
+videos/25_trailer/assets/audio/voice_raw.wav
+videos/25_trailer/assets/audio/mix.wav

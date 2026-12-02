@@ -1,0 +1,55 @@
+{
+ "title": "Starte hier",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Du bist der letzte Mensch auf der Welt.",
+   "keys": [
+    "letzte",
+    "Welt."
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Alle anderen? Weg. Über Nacht.",
+   "keys": [
+    "Weg.",
+    "Nacht."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Jede Folge ist ein neuer Tag.",
+   "keys": [
+    "Folge",
+    "Tag."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Ein Funkspruch. Ein Hund namens Keks. Mamas Stimme.",
+   "keys": [
+    "Funkspruch.",
+    "Keks.",
+    "Stimme."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Und am Ende entscheidest du, wie es weitergeht.",
+   "keys": [
+    "entscheidest",
+    "du,"
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Fang bei Tag eins an. Und folg mir, damit du Tag drei nicht verpasst.",
+   "keys": [
+    "eins",
+    "folg",
+    "drei"
+   ]
+  }
+ ]
+}

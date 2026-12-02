@@ -1,0 +1,69 @@
+{
+ "title": "Starte hier",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Du bist der letzte Mensch auf der Welt. Alle anderen? Weg. Über Nacht.",
+   "keys": [
+    "letzte",
+    "Welt.",
+    "Weg.",
+    "Nacht."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l00",
+    "l01"
+   ],
+   "el_text": "[whispers] Du bist der letzte Mensch auf der Welt. Alle anderen? Weg. Über Nacht.",
+   "check": "Du bist der letzte Mensch auf der Welt. Alle anderen? Weg. Über Nacht."
+  },
+  {
+   "id": "p1",
+   "text": "Jede Folge ist ein neuer Tag. Ein Funkspruch. Ein Hund namens Keks. Mamas Stimme.",
+   "keys": [
+    "Folge",
+    "Tag.",
+    "Funkspruch.",
+    "Keks.",
+    "Stimme."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l02",
+    "l03"
+   ],
+   "el_text": "[excited] Jede Folge ist ein neuer Tag. Ein Funkspruch. Ein Hund namens Keks. Mamas Stimme.",
+   "check": "Jede Folge ist ein neuer Tag. Ein Funkspruch. Ein Hund namens Keks. Mamas Stimme."
+  },
+  {
+   "id": "p2",
+   "text": "Und am Ende entscheidest du, wie es weitergeht.",
+   "keys": [
+    "entscheidest",
+    "du,"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l04"
+   ],
+   "el_text": "Und am Ende entscheidest du, wie es weitergeht.",
+   "check": "Und am Ende entscheidest du, wie es weitergeht."
+  },
+  {
+   "id": "p3",
+   "text": "Fang bei Tag eins an. Und folg mir, damit du Tag drei nicht verpasst.",
+   "keys": [
+    "eins",
+    "folg",
+    "drei"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l05"
+   ],
+   "el_text": "Fang bei Tag eins an. Und folg mir, damit du Tag drei nicht verpasst.",
+   "check": "Fang bei Tag eins an. Und folg mir, damit du Tag drei nicht verpasst."
+  }
+ ]
+}

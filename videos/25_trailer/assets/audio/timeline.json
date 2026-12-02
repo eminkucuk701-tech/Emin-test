@@ -1,0 +1,423 @@
+{
+ "duration": 18.795,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "[whispers] Du bist der letzte Mensch auf der Welt. Alle anderen? Weg. Über Nacht.",
+   "t0": 0.0,
+   "t1": 4.905
+  },
+  {
+   "id": "p1",
+   "text": "[excited] Jede Folge ist ein neuer Tag. Ein Funkspruch. Ein Hund namens Keks. Mamas Stimme.",
+   "t0": 5.205,
+   "t1": 10.848
+  },
+  {
+   "id": "p2",
+   "text": "Und am Ende entscheidest du, wie es weitergeht.",
+   "t0": 11.148,
+   "t1": 13.004
+  },
+  {
+   "id": "p3",
+   "text": "Fang bei Tag eins an. Und folg mir, damit du Tag drei nicht verpasst.",
+   "t0": 13.304,
+   "t1": 17.895
+  }
+ ],
+ "words": [
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 0.129,
+   "t1": 0.148,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "bist",
+   "src": "bist",
+   "t0": 0.207,
+   "t1": 0.444,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 0.463,
+   "t1": 0.519,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "letzte",
+   "src": "letzte",
+   "t0": 0.593,
+   "t1": 1.037,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Mensch",
+   "src": "Mensch",
+   "t0": 1.081,
+   "t1": 1.333,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 1.37,
+   "t1": 1.481,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 1.519,
+   "t1": 1.63,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Welt.",
+   "src": "Welt.",
+   "t0": 1.689,
+   "t1": 2.37,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Alle",
+   "src": "Alle",
+   "t0": 2.459,
+   "t1": 2.815,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "anderen?",
+   "src": "anderen?",
+   "t0": 2.852,
+   "t1": 3.481,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Weg.",
+   "src": "Weg.",
+   "t0": 3.574,
+   "t1": 3.926,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Über",
+   "src": "Über",
+   "t0": 4.03,
+   "t1": 4.444,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Nacht.",
+   "src": "Nacht.",
+   "t0": 4.506,
+   "t1": 4.889,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Jede",
+   "src": "Jede",
+   "t0": 5.316,
+   "t1": 5.427,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Folge",
+   "src": "Folge",
+   "t0": 5.501,
+   "t1": 5.798,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 5.853,
+   "t1": 6.02,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 6.057,
+   "t1": 6.168,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "neuer",
+   "src": "neuer",
+   "t0": 6.217,
+   "t1": 6.464,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Tag.",
+   "src": "Tag.",
+   "t0": 6.557,
+   "t1": 7.279,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Ein",
+   "src": "Ein",
+   "t0": 7.316,
+   "t1": 7.427,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Funkspruch.",
+   "src": "Funkspruch.",
+   "t0": 7.464,
+   "t1": 8.094,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Ein",
+   "src": "Ein",
+   "t0": 8.186,
+   "t1": 8.464,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Hund",
+   "src": "Hund",
+   "t0": 8.509,
+   "t1": 8.686,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "namens",
+   "src": "namens",
+   "t0": 8.724,
+   "t1": 8.983,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Keks.",
+   "src": "Keks.",
+   "t0": 9.057,
+   "t1": 9.649,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Mamas",
+   "src": "Mamas",
+   "t0": 9.761,
+   "t1": 10.094,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Stimme.",
+   "src": "Stimme.",
+   "t0": 10.138,
+   "t1": 10.835,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 11.148,
+   "t1": 11.222,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 11.271,
+   "t1": 11.37,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Ende",
+   "src": "Ende",
+   "t0": 11.415,
+   "t1": 11.593,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "entscheidest",
+   "src": "entscheidest",
+   "t0": 11.637,
+   "t1": 12.111,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "du,",
+   "src": "du,",
+   "t0": 12.136,
+   "t1": 12.222,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 12.232,
+   "t1": 12.259,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 12.308,
+   "t1": 12.407,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "weitergeht.",
+   "src": "weitergeht.",
+   "t0": 12.45,
+   "t1": 13.0,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Fang",
+   "src": "Fang",
+   "t0": 13.304,
+   "t1": 13.526,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "bei",
+   "src": "bei",
+   "t0": 13.563,
+   "t1": 13.674,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 13.73,
+   "t1": 13.896,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "1",
+   "src": "eins",
+   "t0": 13.956,
+   "t1": 14.193,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "an.",
+   "src": "an.",
+   "t0": 14.292,
+   "t1": 14.563,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 14.73,
+   "t1": 15.23,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "folg",
+   "src": "folg",
+   "t0": 15.285,
+   "t1": 15.526,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "mir,",
+   "src": "mir,",
+   "t0": 15.581,
+   "t1": 16.119,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "damit",
+   "src": "damit",
+   "t0": 16.156,
+   "t1": 16.341,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 16.39,
+   "t1": 16.489,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 16.544,
+   "t1": 16.711,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 16.785,
+   "t1": 17.081,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 17.119,
+   "t1": 17.304,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "verpasst.",
+   "src": "verpasst.",
+   "t0": 17.341,
+   "t1": 17.896,
+   "key": false,
+   "line": "p3"
+  }
+ ]
+}
