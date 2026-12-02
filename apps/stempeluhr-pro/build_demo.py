@@ -8,7 +8,7 @@ body = html[html.index("<body>") + 6: html.index("</body>")]
 body = re.sub(r'\s*<script src="js/[^"]+"></script>', "", body)
 fonts = re.search(r'<link rel="stylesheet" href="(https://fonts[^"]+)">', html).group(1)
 js = "\n".join(read("js/" + f) for f in ["calc.js", "store-local.js", "store-supabase.js", "app.js"])
-out = (f'<title>Stempeluhr</title>\n<link rel="stylesheet" href="{fonts}">\n<style>\n{read("css/app.css")}\n</style>\n'
+out = (f'<title>Stempeluhr Pro</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="{fonts}">\n<style>\n{read("css/app.css")}\n</style>\n'
        + body.strip() + '\n<script>window.SU_CONFIG = {}; window.SU_FORCE_DEMO = true;</script>\n<script>\n' + js + '\n</script>\n')
 os.makedirs(os.path.join(here, "demo"), exist_ok=True)
 open(os.path.join(here, "demo", "stempeluhr-demo.html"), "w", encoding="utf-8").write(out)
