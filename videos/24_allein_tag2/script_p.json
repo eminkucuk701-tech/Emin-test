@@ -1,0 +1,259 @@
+{
+ "title": "Allein auf der Welt – Tag 2",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Tag zwei. Ganz oben auf dem Fernsehturm. Das Funkgerät knackt. Und eine fremde Stimme sagt:",
+   "keys": [
+    "zwei.",
+    "Fernsehturm.",
+    "knackt.",
+    "fremde"
+   ],
+   "gap": 0.25,
+   "members": [
+    "l00",
+    "l01"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Tag zwei. Ganz oben auf dem Fernsehturm. Das Funkgerät knackt. Und eine fremde Stimme sagt:",
+   "check": "Tag zwei. Ganz oben auf dem Fernsehturm. Das Funkgerät knackt. Und eine fremde Stimme sagt:",
+   "pre": 0.242
+  },
+  {
+   "id": "p1",
+   "text": "Ich sehe dein Licht.",
+   "keys": [
+    "sehe",
+    "Licht."
+   ],
+   "gap": 1.0,
+   "members": [
+    "l02"
+   ],
+   "voice": "C",
+   "el_text": "Ich sehe dein Licht.",
+   "check": "Ich sehe dein Licht."
+  },
+  {
+   "id": "p2",
+   "text": "Zwölf Stunden vorher. Sechs Uhr früh. Zuerst der Keller. Die Tür steht noch offen. Und das Summen kommt aus einem alten Kassettenrekorder.",
+   "keys": [
+    "Zwölf",
+    "Sechs",
+    "Keller.",
+    "offen.",
+    "Kassettenrekorder."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Zwölf Stunden vorher. Sechs Uhr früh. Zuerst der Keller. Die Tür steht noch offen. Und das Summen kommt aus einem alten Kassettenrekorder.",
+   "check": "Zwölf Stunden vorher. Sechs Uhr früh. Zuerst der Keller. Die Tür steht noch offen. Und das Summen kommt aus einem alten Kassettenrekorder."
+  },
+  {
+   "id": "p3",
+   "text": "Mamas Stimme. Aufgenommen. In Endlosschleife. Daneben ein Zettel in ihrer Schrift:",
+   "keys": [
+    "Aufgenommen.",
+    "Endlosschleife.",
+    "Zettel"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l06",
+    "l07"
+   ],
+   "voice": "A",
+   "el_text": "[gasps] Mamas Stimme. Aufgenommen. In Endlosschleife. Daneben ein Zettel in ihrer Schrift:",
+   "check": "Mamas Stimme. Aufgenommen. In Endlosschleife. Daneben ein Zettel in ihrer Schrift:"
+  },
+  {
+   "id": "p4",
+   "text": "Geh zum Turm. Und geh nach drei Uhr zwölf nie mehr raus.",
+   "keys": [
+    "Turm.",
+    "zwölf"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l08"
+   ],
+   "voice": "M",
+   "el_text": "Geh zum Turm. Und geh nach drei Uhr zwölf nie mehr raus.",
+   "check": "Geh zum Turm. Und geh nach drei Uhr zwölf nie mehr raus."
+  },
+  {
+   "id": "p5",
+   "text": "Drei Uhr zwölf. Schon wieder. Also los. Die Stadt ist tot. Aber du bist nicht allein. Ein Hund läuft dir hinterher. Auf seinem Halsband steht: Keks. Keks frisst dir sofort die halbe Packung Kekse weg. Passt.",
+   "keys": [
+    "zwölf.",
+    "wieder.",
+    "tot.",
+    "allein.",
+    "Hund",
+    "Keks.",
+    "Kekse",
+    "Passt."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l09",
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Drei Uhr zwölf. Schon wieder. Also los. Die Stadt ist tot. Aber du bist nicht allein. Ein Hund läuft dir hinterher. Auf seinem Halsband steht: Keks. Keks frisst dir sofort die halbe Packung Kekse weg. [laughs] Passt.",
+   "check": "Drei Uhr zwölf. Schon wieder. Also los. Die Stadt ist tot. Aber du bist nicht allein. Ein Hund läuft dir hinterher. Auf seinem Halsband steht: Keks. Keks frisst dir sofort die halbe Packung Kekse weg. Passt."
+  },
+  {
+   "id": "p6",
+   "text": "Mittag. Der Fernsehturm. Der Aufzug ist tot. Also die Treppe. Fast tausend Stufen. Oben: niemand. Nur eine Autobatterie, eine Zeitschaltuhr und die Lampe. Das SOS sendet sich selbst.",
+   "keys": [
+    "Aufzug",
+    "tot.",
+    "tausend",
+    "Stufen.",
+    "niemand.",
+    "Zeitschaltuhr",
+    "SOS",
+    "selbst."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l13",
+    "l14",
+    "l15",
+    "l16"
+   ],
+   "voice": "A",
+   "el_text": "Mittag. Der Fernsehturm. Der Aufzug ist tot. Also die Treppe. Fast tausend Stufen. [gasps] Oben: niemand. Nur eine Autobatterie, eine Zeitschaltuhr und die Lampe. Das SOS sendet sich selbst.",
+   "check": "Mittag. Der Fernsehturm. Der Aufzug ist tot. Also die Treppe. Fast tausend Stufen. Oben: niemand. Nur eine Autobatterie, eine Zeitschaltuhr und die Lampe. Das SOS sendet sich selbst."
+  },
+  {
+   "id": "p7",
+   "text": "Aber auf dem Tisch steht ein Becher Kaffee. Und er ist noch warm. Daneben ein Funkgerät auf Kanal neun. Im CB-Funk gilt der als Notrufkanal. Du drückst die Taste. Ist da jemand?",
+   "keys": [
+    "Kaffee.",
+    "warm.",
+    "neun.",
+    "Notrufkanal.",
+    "jemand?"
+   ],
+   "gap": 0.6,
+   "members": [
+    "l17",
+    "l18",
+    "l19",
+    "l20"
+   ],
+   "voice": "A",
+   "el_text": "Aber auf dem Tisch steht ein Becher Kaffee. [whispers] Und er ist noch warm. Daneben ein Funkgerät auf Kanal neun. Im CB-Funk gilt der als Notrufkanal. Du drückst die Taste. Ist da jemand?",
+   "check": "Aber auf dem Tisch steht ein Becher Kaffee. Und er ist noch warm. Daneben ein Funkgerät auf Kanal neun. Im CB-Funk gilt der als Notrufkanal. Du drückst die Taste. Ist da jemand?"
+  },
+  {
+   "id": "p8",
+   "text": "Ich sehe dein Licht. Komm zum Hauptbahnhof. Allein. Und lass den Hund da.",
+   "keys": [
+    "Hauptbahnhof.",
+    "Hund"
+   ],
+   "gap": 0.45,
+   "members": [
+    "l21"
+   ],
+   "voice": "C",
+   "el_text": "Ich sehe dein Licht. Komm zum Hauptbahnhof. Allein. Und lass den Hund da.",
+   "check": "Ich sehe dein Licht. Komm zum Hauptbahnhof. Allein. Und lass den Hund da."
+  },
+  {
+   "id": "p9",
+   "text": "Keks knurrt. Zum ersten Mal. Und dann, auf einem anderen Kanal, ganz leise:",
+   "keys": [
+    "knurrt.",
+    "ersten",
+    "anderen",
+    "leise:"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l22",
+    "l23"
+   ],
+   "voice": "A",
+   "el_text": "Keks knurrt. Zum ersten Mal. Und dann, auf einem anderen Kanal, ganz leise:",
+   "check": "Keks knurrt. Zum ersten Mal. Und dann, auf einem anderen Kanal, ganz leise:"
+  },
+  {
+   "id": "p10",
+   "text": "Schatz? Glaub ihm nicht.",
+   "keys": [
+    "Schatz?",
+    "nicht."
+   ],
+   "gap": 0.45,
+   "members": [
+    "l24"
+   ],
+   "voice": "M",
+   "el_text": "[whispers] Schatz? Glaub ihm nicht.",
+   "check": "Schatz? Glaub ihm nicht."
+  },
+  {
+   "id": "p11",
+   "text": "Das ist Mama. Sie lebt. Du hast eine Nacht. Wem folgst du?",
+   "keys": [
+    "Mama.",
+    "lebt.",
+    "Nacht.",
+    "folgst"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l25",
+    "l26"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Das ist Mama. Sie lebt. Du hast eine Nacht. Wem folgst du?",
+   "check": "Das ist Mama. Sie lebt. Du hast eine Nacht. Wem folgst du?"
+  },
+  {
+   "id": "p12",
+   "text": "Eins: Funk. Du gehst zum Hauptbahnhof. Zwei: Mama. Du suchst ihr Signal. Drei: Keks. Du folgst dem Hund. Er zieht in die andere Richtung.",
+   "keys": [
+    "Funk.",
+    "Mama.",
+    "Keks."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l27"
+   ],
+   "voice": "A",
+   "el_text": "Eins: Funk. Du gehst zum Hauptbahnhof. Zwei: Mama. Du suchst ihr Signal. Drei: Keks. Du folgst dem Hund. Er zieht in die andere Richtung.",
+   "check": "Eins: Funk. Du gehst zum Hauptbahnhof. Zwei: Mama. Du suchst ihr Signal. Drei: Keks. Du folgst dem Hund. Er zieht in die andere Richtung."
+  },
+  {
+   "id": "p13",
+   "text": "Schreib Funk, Mama oder Keks in die Kommentare. Die Mehrheit entscheidet Tag drei.",
+   "keys": [
+    "Funk,",
+    "Mama",
+    "Keks",
+    "Mehrheit"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l28"
+   ],
+   "voice": "A",
+   "el_text": "Schreib Funk, Mama oder Keks in die Kommentare. Die Mehrheit entscheidet Tag drei.",
+   "check": "Schreib Funk, Mama oder Keks in die Kommentare. Die Mehrheit entscheidet Tag drei."
+  }
+ ]
+}

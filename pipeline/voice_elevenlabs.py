@@ -216,10 +216,29 @@ def cmd_assemble(a):
         if any(tag(w[0]) for w in ws):
             ws = [w for w in ws if not tag(w[0])]
         tempo = float(ln.get("el_tempo", a.tempo))
-        pre, post = float(os.environ.get("VOICE_PRE", "0.04")), float(os.environ.get("VOICE_POST", "0.12"))
+        pre, post = float(ln.get("pre", os.environ.get("VOICE_PRE", "0.04"))), float(ln.get("post", os.environ.get("VOICE_POST", "0.12")))   # per-line override, e.g. a whispered first consonant
         st = max(0.0, ws[0][1] - pre)
         en = ws[-1][2] + post
         w = load_pcm(os.path.join(a.voicedir, f"{ln['id']}.mp3"), st, en, tempo)
+        maxp = float(ln.get("maxpause", os.environ.get("VOICE_MAXPAUSE", "0")))   # shorten long pauses between words (0 = keep)
+        cuts = []   # (start, length) in source seconds relative to st
+        if maxp > 0:
+            for k in range(len(ws) - 1):
+                g0, g1 = ws[k][2] - st, ws[k + 1][1] - st
+                if (g1 - g0) / tempo > maxp:
+                    c0, c1 = g0 + (maxp * tempo) / 2, g1 - (maxp * tempo) / 2
+                    cuts.append((c0, c1 - c0))
+            if cuts:
+                xf = int(0.012 * SR); out, prev = [], 0
+                for c0, cl in cuts:
+                    i0, i1 = int(c0 / tempo * SR), int((c0 + cl) / tempo * SR)
+                    seg = w[prev:i0].copy()
+                    if out and xf and len(seg) > xf and len(out[-1]) > xf:
+                        seg[:xf] = seg[:xf] * np.linspace(0, 1, xf) + out[-1][-xf:] * np.linspace(1, 0, xf); out[-1] = out[-1][:-xf]
+                    out.append(seg); prev = i1
+                out.append(w[prev:]); w = np.concatenate(out)
+        def shift(x):   # source seconds (relative to st) -> seconds removed before x
+            return sum(min(cl, max(0.0, x - c0)) for c0, cl in cuts)
         fi, fo = min(len(w) // 4, int(0.006 * SR)), min(len(w) // 4, int(0.03 * SR))   # short fades: no clicks where lines are joined
         if fi: w[:fi] *= np.linspace(0, 1, fi)
         if fo: w[-fo:] *= np.linspace(1, 0, fo)
@@ -239,8 +258,8 @@ def cmd_assemble(a):
                 _, ws0, ws1 = ws[k]
             else:
                 ws0 = ws1 = ws[-1][2]
-            w0 = t0 + (ws0 - st) / tempo
-            w1 = t0 + (ws1 - st) / tempo
+            w0 = t0 + (ws0 - st - shift(ws0 - st)) / tempo
+            w1 = t0 + (ws1 - st - shift(ws1 - st)) / tempo
             shw = show[k]
             bare = re.sub(r"[^\wäöüÄÖÜß]", "", shw)
             lkeep = keep | set(ln.get("keep", []))

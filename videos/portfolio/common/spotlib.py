@@ -40,6 +40,7 @@ class Spot:
         self.cover = []
         self.title = "Spot"
         self.voice_fx = []       # (t0, t1, kind)
+        self.voice_src = "voice.wav"   # voice file in assets/audio the mix starts from
 
     # timing helpers
     def L0(self, i): return round(self.lines[i]["t0"], 3)
@@ -78,7 +79,7 @@ class Spot:
         for i, g in enumerate(groups):
             t0 = max(0.05, g[0]["t0"] - 0.04); nxt = groups[i + 1][0]["t0"] - 0.04 if i + 1 < len(groups) else g[-1]["t1"] + 0.6
             out.append(dict(t0=round(t0, 3), t1=round(min(nxt, g[-1]["t1"] + 0.45, self.last + 0.3), 3),
-                            w=[dict(w=x["w"], t0=round(x["t0"], 3), t1=round(x["t1"], 3), key=x["src"].lower() in KEYW.get(x["line"], set())) for x in g]))
+                            w=[dict(w=x["w"], t0=round(x["t0"], 3), t1=round(x["t1"], 3), key=x["src"].lower() in KEYW.get(x["line"], set()), line=x["line"]) for x in g]))
         return out
 
 
@@ -155,7 +156,7 @@ def soft_corporate(d, bpm=96, g=1.0):
 
 # ---------------------------------------------------------------- mix
 def voice_eq(sp):
-    src = os.path.join(sp.here, "assets", "audio", "voice.wav"); out = os.path.join(sp.here, "assets", "audio", "voice_eq.wav")
+    src = os.path.join(sp.here, "assets", "audio", sp.voice_src); out = os.path.join(sp.here, "assets", "audio", "voice_eq.wav")
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-af",
                     "acompressor=threshold=-30dB:ratio=3:attack=4:release=140:makeup=2,equalizer=f=140:t=q:w=1:g=1.5,equalizer=f=3200:t=q:w=1.2:g=2,alimiter=limit=0.95:level=false",
                     "-ar", str(SR), "-ac", "1", out], check=True)
@@ -209,9 +210,12 @@ def world_file(sp, js_files, cover):
     D = dict(SCENES=sp.scenes, CAPG=sp.captions(), OVL=sp.ovl, QUAKES=sorted(sp.quakes), PUNCH=sorted(sp.punch), FLASHES=sp.flashes, COVERTXT=sp.cover, SPOTK=sp.consts)
     consts = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in D.items())
     consts += f"const DUR = {sp.dur};\nconst LAST = {round(sp.last, 3)};\nconst COVER = {'true' if cover else 'false'};\nconst COVER_T = {sp.cover_t};\n"
+    fonts = os.path.join(sp.here, "assets", "fonts"); extra = ""   # project-local fonts (variable TTFs), used when present
+    for fam, fn, wr in (("Montserrat", "Montserrat.ttf", "100 900"), ("Caveat", "Caveat.ttf", "400 700")):
+        if os.path.exists(os.path.join(fonts, fn)): extra += f'  @font-face{{font-family:"{fam}";font-weight:{wr};src:url("assets/fonts/{fn}") format("truetype")}}\n'
     return f"""<template>
   <style>
-  @font-face{{font-family:"JetBrains Mono";font-weight:700;src:url("assets/fonts/JetBrainsMono-Bold.ttf") format("truetype")}}
+{extra}  @font-face{{font-family:"JetBrains Mono";font-weight:700;src:url("assets/fonts/JetBrainsMono-Bold.ttf") format("truetype")}}
   #root{{position:absolute;inset:0;overflow:hidden;background:#000}}
   #w-canvas{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
   .fp{{position:absolute;left:0;top:0;opacity:0;font-size:20px}}
@@ -219,7 +223,7 @@ def world_file(sp, js_files, cover):
   <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
     <canvas id="w-canvas" width="1080" height="1920"></canvas>
     <div class="fp" style="font-family:Montserrat;font-weight:900">ÄÖÜß STOPP €</div><div class="fp" style="font-family:Montserrat;font-weight:800">Werner Haustechnik</div><div class="fp" style="font-family:Montserrat;font-weight:700">Café Morgenrot</div>
-    <div class="fp" style="font-family:Montserrat;font-weight:600">Warenkorb</div><div class="fp" style="font-family:'JetBrains Mono';font-weight:700">07:40 19,99</div>
+    <div class="fp" style="font-family:Montserrat;font-weight:600">Warenkorb</div><div class="fp" style="font-family:'JetBrains Mono';font-weight:700">07:40 19,99</div><div class="fp" style="font-family:Caveat;font-weight:700">Geh zum Turm</div>
   </div>
   <script>
 {consts}

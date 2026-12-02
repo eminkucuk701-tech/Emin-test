@@ -18,3 +18,12 @@ videos/portfolio/*/work/voice/
 videos/portfolio/*/work/*.log
 !videos/portfolio/*/work/
 !videos/portfolio/*/work/_scenes.js
+
+# Folge 24+: scene source lives in work/ (voice takes and logs stay local)
+!videos/24_allein_tag2/work/
+videos/24_allein_tag2/work/*
+!videos/24_allein_tag2/work/_scenes.js
+videos/24_allein_tag2/assets/audio/voice_eq.wav
+videos/24_allein_tag2/assets/audio/voice_raw.wav
+videos/24_allein_tag2/assets/audio/voice_fx.wav
+videos/24_allein_tag2/assets/audio/mix.wav
