@@ -1,11 +1,11 @@
 ---
 name: tiktok-video-produktion
-description: Produziert fertige faceless TikTok-Videos (9:16) – eigene Folgen, Serien mit A/B-Ende und Kundenvideos – mit ElevenLabs-Stimme, HyperFrames-Canvas-Animation, dichtem CC0-Sounddesign, Untertiteln, Cover und Posttext, immer nach dem Viral-Master-Prompt (Überraschung in Sekunde 1, Dopamin-Kurve ohne Durchhänger). Verwenden, wenn ein neues Video, eine Folge, ein Referenz-Nachbau, ein Kunden-/Portfolio-Spot oder eine Überarbeitung gewünscht ist.
+description: Produziert fertige faceless TikTok-Videos (9:16, 60–70 s, höchstens 1:10) – eigene Folgen, Serien mit Abstimmungs-Ende und Kundenvideos – im Nachtblau-Look (Taschenlampen-Licht, detaillierte Figur) mit ElevenLabs-Stimme, HyperFrames-Canvas-Animation, dichtem CC0-Sounddesign, Untertiteln, Cover und Posttext, immer nach dem Viral-Master-Prompt (Überraschung in Sekunde 1, Dopamin-Kurve ohne Durchhänger). Verwenden, wenn ein neues Video, eine Folge, ein Referenz-Nachbau, ein Kunden-/Portfolio-Spot oder eine Überarbeitung gewünscht ist.
 ---
 
 # TikTok-Video-Produktion (Alltag Simuliert)
 
-> **Zuerst `VIRAL_PROMPT.md` (gleicher Ordner) lesen und dessen Selbstprüfung (Abschnitt 9) vor jedem Render abhaken.** Das ist der verbindliche Maßstab für Hook, Dopamin-Kurve, Animation, Stimme und Ton; alles hier unten ist das Handwerk dazu.
+> **Zuerst `VIRAL_PROMPT.md` und `STIL_NACHTBLAU.md` (gleicher Ordner) lesen.** Jedes Video 60–70 s, höchstens 1:10. Look wie `videos/26_bunker_v3`. Selbstprüfung (Abschnitt 9) vor jedem Render abhaken. Das ist der verbindliche Maßstab für Hook, Dopamin-Kurve, Animation, Stimme und Ton; alles hier unten ist das Handwerk dazu.
 
 ### Stand Dezember 2026 (Folgen 19–23, Portfolio) – ersetzt ältere Angaben, wo sie sich widersprechen
 - Standard ist **Vollbild 9:16** (keine Letterbox-Balken): Szenen im 1920×1080-Filmraum mit 1080/960 skalieren (Ausschnitt 960×1707) oder direkt im Hochformat zeichnen; HUD oben (y 150–470), Untertitel y 1250–1450. Beispiel: `videos/23_bunker` (v2), Kundenspots `videos/portfolio`.

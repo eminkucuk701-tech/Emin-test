@@ -1,9 +1,30 @@
 # Folge 23 v3 – „100 Tage im Bunker“ im Animationsstil der neuen Referenz
 
-**Datei:** `out/26_bunker_v3_final.mp4` (1080×1920 Vollbild, 30 fps, 119 s, −14 LUFS)
+**Zum Hochladen:** `out/26_bunker_v3_70s.mp4` (67,9 s, −14 LUFS). Seit 02.12.2026 gilt: jedes Video 60–70 s.
+**Langfassung:** `out/26_bunker_v3_final.mp4` (119 s)
 **Cover:** `out/26_bunker_v3_cover.png`. Das ist zugleich das erste Bild im Video.
 
 **Referenz:** „Zombie Apokalypse Tag 3 / Part 14“ (animierte.storiesde)
+
+## 70-Sekunden-Fassung
+
+Geschnitten an Szenengrenzen, jeder Sprung landet auf einem TAG-Stempel.
+
+**Bleibt drin:**
+- Hook „Tag 97, es klopft von außen“
+- Tag 1: Sirenen, Erdbeben, Tür mit 100-Tage-Schloss
+- Tag 3: die Radio-Durchsage „Bleiben Sie unten“
+- Tag 52: Kevin
+- Tag 97: Klopfen und Stimme
+- Tag 100: die Tür geht auf
+- Ende mit Tür A / B
+
+**Rausgeschnitten:**
+- Vorräte
+- Siffre-Fakt, Uhr, Strichliste
+- Stromausfall, CO₂ und Handkurbel
+- „Kevin ist dein bester Freund“
+- halbe Dose
 
 ## Gleich wie v2
 

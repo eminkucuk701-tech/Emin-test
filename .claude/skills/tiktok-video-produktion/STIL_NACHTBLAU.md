@@ -1,0 +1,90 @@
+# Standard-Look „Nachtblau“ (ab Dezember 2026)
+
+**Gilt für jede eigene Folge**, solange der Nutzer nichts anderes verlangt. Der Look stammt aus der Referenz des Nutzers („Zombie Apokalypse Tag 3 / Part 14“, Kanal animierte.storiesde). Wir zeichnen ihn selbst im Canvas-Code nach, ohne KI-Bilder (Entscheidung des Nutzers: kostenlos).
+
+**Vorlage zum Kopieren:** `videos/26_bunker_v3`. Die Folge „100 Tage im Bunker“ in diesem Look gefiel dem Nutzer.
+
+**Code:**
+- `work/_base.js`: Figur (`kid`, `kidHead`) und Fassaden (`building`)
+- `work/_bunker.js`: Set, Licht, Tür, Kevin
+- `work/_render.js`: Grading, HUD, Untertitel
+
+## Format und Länge (Pflicht)
+
+- **Vollbild 9:16, 60–70 s, nie länger als 1:10.**
+  - Längere Geschichten an Satzgrenzen kürzen, nicht schneller sprechen.
+  - Behalten: Hook, die stärksten 3–4 Wendepunkte, Höhepunkt, Ende.
+- **Skript:** etwa 150–175 Wörter (Chris v3 mit Tempo 1.08 ≈ 2,4–2,6 Wörter/s).
+- **Ende:** Kommentar-Abstimmung, höchstens 1,5 s Standbild danach.
+- **Schnitt-Regel:** Wird eine fertige Folge gekürzt, nur an Szenengrenzen schneiden, am besten genau auf einem „TAG X“-Stempel. Sonst blitzt die alte Szene 1–4 Frames lang auf. Beispiel: `out/26_bunker_v3_70s.mp4`, vier Teile, 67,9 s.
+
+## Farbe und Licht
+
+- **Grading über dem fertigen Szenenbild** (`grade()` in `_render.js`), in dieser Reihenfolge:
+  1. `color` mit `rgba(40,66,112,0.42)`
+  2. `multiply` mit `#BFCBE0`
+  3. `soft-light` mit `rgba(18,28,58,.35)`
+  - Infografiken bekommen nur 0.22, rote Außenszenen 0.15.
+  - Ergebnis: kaltes Nachtblau, Akzente (gelbe Mütze, rotes Rad, Warnlicht) bleiben gedämpft farbig.
+- **Taschenlampen als Hauptlicht** in jeder dunklen Szene (`torchBeam(x, y, Winkel, Länge, Breite, Stärke)`):
+  - drei additive Kegel (weich, Kern, Mitte) mit hellem Fleck am Ziel, Lichtpunkt an der Lampe und Staub im Strahl
+  - Lampe mit leichtem Zittern (Sinus) halten
+  - bei Treffern zittert der Strahl mit
+- **Raumlicht:**
+  - Lichtkegel der Deckenlampe mit Staubteilchen
+  - rotes Warnlicht nur als Akzent: kleiner Schein und rotierender Strahl, nie als Rotfilter über dem ganzen Bild
+- **Dunkelheit:** `rgba(3,7,16,0.62)` statt Schwarz, damit Formen lesbar bleiben.
+- **Schatten in Ecken und Kanten:** Verläufe unter der Decke, über und unter der Bodenkante.
+- **Nahaufnahmen:** kaltes Seitenlicht von rechts (`rimLight`).
+
+## Figur (Mützen-Kind)
+
+- **Kopf:**
+  - runder Kopf mit Verlauf (hell oben links, kühler Schatten rechts), dicke Kontur `#121823`
+  - braune Locken unter der Mütze, seitlich Haarbüschel, drei Strähnen in der Stirn
+  - von hinten: brauner Lockenkopf
+- **Mütze:** Strickmütze mit Verlauf, Maschenlinien, Glanz, geripptem Bündchen und Bommel.
+- **Gesicht je Stimmung:**
+  - Augen mit Weiß und kleiner Pupille
+  - Augenbrauen nach Stimmung (`scared`, `sad`, `shout`, `wide`, `happy`, `calm`)
+  - kleine Nase
+  - Mund: offen mit Zähnen und Zunge beim Schreien, kleines „o“ bei Angst
+- **Schweißtropfen** bei Angst oder `sweat: 1`.
+- **Ab Größe `s ≥ 2.2` (Nahaufnahme):** Hoodie statt Strichkörper, mit Faltenlinien, Kapuzenrand und Kordeln.
+- **Weite Einstellungen:** Strichkörper in Konturfarbe mit weichem Bodenschatten.
+
+## Sets und Requisiten
+
+- **Wände:**
+  - Betonblöcke mit Tonwert-Unterschieden
+  - Laufspuren, Risse, Rohre mit Halterungen und Glanzlinie
+  - Warnstreifen, Feuerlöscher
+- **Requisiten:** immer Kontur, Verlauf und eine helle Kante oben, z. B.:
+  - Dosen mit Etikett
+  - durchscheinende Flaschen
+  - Metallregale mit Stütze
+  - Matratze mit Falten
+- **Türen und Metall:**
+  - verschraubter Rahmen, Rostspuren, abgenutzte Farbe
+  - Handrad mit Tiefe (Schatten-Ring versetzt, Glanzbogen)
+- **Außen:** Fassaden mit Fensterrahmen, Fensterbank, Mittelsprosse, Balkongeländer, Regenrinne, dazu Mond mit Schein und Bodennebel.
+- **Tiere:** z. B. Kevin mit segmentiertem Panzer, Glanzlicht und Beinen mit Gelenken.
+
+## Kamera und Dopamin (zusätzlich zu `VIRAL_PROMPT.md`)
+
+- **Hook:** Vorblende auf den Höhepunkt (z. B. TAG 97, es klopft), Taschenlampe auf die Gefahr, Knall, Stempel. Danach VHS-Rücklauf.
+- **Taktung:**
+  - alle 1,5–2 s ein neuer Reiz (Schnitt, Zoom-Stoß, Stempel, Lichtwechsel)
+  - alle 8–10 s ein Zeitsprung-Stempel oder eine Wendung
+  - Höhepunkt bei 75–85 % (bei 65 s also etwa 50–55 s)
+- **Nahaufnahmen der Figur:** mindestens alle 10–15 s eine (Angst, Schweiß). Sie tragen die Emotion wie in der Referenz.
+- **Licht reagiert auf Treffer:** Lampe schwingt, Staub fällt, Taschenlampe zittert, Weißblitz.
+
+## Cover
+
+- Erstes Bild im Video = gestaltetes Cover. Beim persönlichen TikTok-Konto ist das erste Bild das Profil-Cover.
+- Cover-Vorlage: `branding/tools/make_covers.py`
+  - oben das Bild
+  - darunter Plakette und zwei riesige Zeilen
+  - alles im 3:4-Ausschnitt y 240–1680
+- **Hintergrund:** ein sauberes Szenenbild ohne Infoleiste und Untertitel (Skript `branding/tools/clean26.js`: lädt `compositions/world.html` und ruft `film(t)` direkt auf).
