@@ -1,0 +1,200 @@
+{
+ "title": "100 Tage im Bunker – Teil 2 (Tag 101)",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Tag hunderteins. Eine Taschenlampe. Direkt in dein Gesicht.",
+   "keys": [
+    "hunderteins.",
+    "Taschenlampe."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l00"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Tag hunderteins. Eine Taschenlampe. Direkt in dein Gesicht.",
+   "check": "Tag hunderteins. Eine Taschenlampe. Direkt in dein Gesicht.",
+   "pre": 0.242
+  },
+  {
+   "id": "p1",
+   "text": "Da ist er. Der aus dem Bunker.",
+   "keys": [
+    "Bunker."
+   ],
+   "gap": 0.9,
+   "members": [
+    "l01"
+   ],
+   "voice": "C",
+   "el_text": "Da ist er. Der aus dem Bunker.",
+   "check": "Da ist er. Der aus dem Bunker."
+  },
+  {
+   "id": "p2",
+   "text": "Tag hundert. Die Tür geht auf. Aber du ziehst sie wieder zu. So wie das Radio gesagt hat.",
+   "keys": [
+    "hundert.",
+    "auf.",
+    "zu.",
+    "Radio"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l02",
+    "l03"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Tag hundert. Die Tür geht auf. Aber du ziehst sie wieder zu. So wie das Radio gesagt hat.",
+   "check": "Tag hundert. Die Tür geht auf. Aber du ziehst sie wieder zu. So wie das Radio gesagt hat."
+  },
+  {
+   "id": "p3",
+   "text": "Am nächsten Morgen: der letzte Schluck Wasser. Wasser für hundert Tage. Und heute ist Tag hunderteins.",
+   "keys": [
+    "letzte",
+    "Wasser.",
+    "hundert",
+    "hunderteins."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l04",
+    "l05"
+   ],
+   "voice": "A",
+   "el_text": "Am nächsten Morgen: der letzte Schluck Wasser. Wasser für hundert Tage. Und heute ist Tag hunderteins.",
+   "check": "Am nächsten Morgen: der letzte Schluck Wasser. Wasser für hundert Tage. Und heute ist Tag hunderteins."
+  },
+  {
+   "id": "p4",
+   "text": "Also gehst du raus. Kevin sitzt in deiner Tasche. Er wurde nicht gefragt.",
+   "keys": [
+    "raus.",
+    "Kevin",
+    "nicht"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l06",
+    "l07"
+   ],
+   "voice": "A",
+   "el_text": "Also gehst du raus. Kevin sitzt in deiner Tasche. Er wurde nicht gefragt.",
+   "check": "Also gehst du raus. Kevin sitzt in deiner Tasche. Er wurde nicht gefragt."
+  },
+  {
+   "id": "p5",
+   "text": "Draußen: Asche. Überall. Und kein einziges Geräusch.",
+   "keys": [
+    "Asche.",
+    "Geräusch."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l08"
+   ],
+   "voice": "A",
+   "el_text": "Draußen. Asche. Überall. [whispers] Und kein einziges Geräusch.",
+   "check": "Draußen: Asche. Überall. Und kein einziges Geräusch."
+  },
+  {
+   "id": "p6",
+   "text": "Im Licht deiner Lampe: Fußspuren. Ganz frisch. Sie führen direkt zu deiner Bunkertür.",
+   "keys": [
+    "Fußspuren.",
+    "frisch.",
+    "Bunkertür."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l09",
+    "l10"
+   ],
+   "voice": "A",
+   "el_text": "Im Licht deiner Lampe: Fußspuren. Ganz frisch. Sie führen direkt zu deiner Bunkertür.",
+   "check": "Im Licht deiner Lampe: Fußspuren. Ganz frisch. Sie führen direkt zu deiner Bunkertür."
+  },
+  {
+   "id": "p7",
+   "text": "Daneben ein Stuhl. Und hundert Striche an der Wand. Jemand hat hier draußen gewartet. Die ganzen hundert Tage.",
+   "keys": [
+    "Stuhl.",
+    "Striche",
+    "gewartet.",
+    "hundert"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l11",
+    "l12"
+   ],
+   "voice": "A",
+   "el_text": "Daneben ein Stuhl. Und hundert Striche an der Wand. [whispers] Jemand hat hier draußen gewartet. Die ganzen hundert Tage.",
+   "check": "Daneben ein Stuhl. Und hundert Striche an der Wand. Jemand hat hier draußen gewartet. Die ganzen hundert Tage."
+  },
+  {
+   "id": "p8",
+   "text": "Dann gehen drei Lichter an. Drei Gestalten mit Gasmasken.",
+   "keys": [
+    "Lichter",
+    "Gasmasken."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l13"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Dann gehen drei Lichter an. Drei Gestalten mit Gasmasken.",
+   "check": "Dann gehen drei Lichter an. Drei Gestalten mit Gasmasken."
+  },
+  {
+   "id": "p9",
+   "text": "Ganz ruhig. Wir bringen dich in die Zone. Dort gibt es Wasser.",
+   "keys": [
+    "Zone.",
+    "Wasser."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l14"
+   ],
+   "voice": "C",
+   "el_text": "Ganz ruhig. Wir bringen dich in die Zone. Dort gibt es Wasser.",
+   "check": "Ganz ruhig. Wir bringen dich in die Zone. Dort gibt es Wasser."
+  },
+  {
+   "id": "p10",
+   "text": "Kevin verkriecht sich ganz tief in deine Tasche. Und Kevin hat vor nichts Angst.",
+   "keys": [
+    "Kevin",
+    "nichts"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l15"
+   ],
+   "voice": "A",
+   "el_text": "Kevin verkriecht sich ganz tief in deine Tasche. Und Kevin hat vor nichts Angst.",
+   "check": "Kevin verkriecht sich ganz tief in deine Tasche. Und Kevin hat vor nichts Angst."
+  },
+  {
+   "id": "p11",
+   "text": "Gehst du mit? Schreib JA oder NEIN in die Kommentare. Die Mehrheit entscheidet Tag hundertzwei.",
+   "keys": [
+    "JA",
+    "NEIN",
+    "hundertzwei."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l16",
+    "l17"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Gehst du mit? Schreib JA oder NEIN in die Kommentare. Die Mehrheit entscheidet Tag hundertzwei.",
+   "check": "Gehst du mit? Schreib JA oder NEIN in die Kommentare. Die Mehrheit entscheidet Tag hundertzwei."
+  }
+ ]
+}

@@ -80,6 +80,16 @@
 - **Nahaufnahmen der Figur:** mindestens alle 10–15 s eine (Angst, Schweiß). Sie tragen die Emotion wie in der Referenz.
 - **Licht reagiert auf Treffer:** Lampe schwingt, Staub fällt, Taschenlampe zittert, Weißblitz.
 
+## Bildaufbau im Hochformat (gelernt bei Folge 27)
+
+- **Freie Fläche:** Die Infoleiste belegt oben 0–470 px, die Untertitel sitzen bei 1262 px. Gesicht und wichtige Details gehören dazwischen, kleine Dinge (z. B. Kevin) knapp darüber.
+- **Kamera:** Die Kamera aus `_render.js` begrenzt den Bildausschnitt. Bei Zoom 1,0 liegt die Bildmitte (`fy`) immer zwischen 333 und 747. Für Nahaufnahmen von Brust oder Taschen deshalb Zoom 1,3–1,5 nehmen, statt `fy` weiter nach unten zu setzen.
+- **Hauptfigur in dunklen Szenen:** erst Dunkelheit, dann die Figur scharf darüber zeichnen, dann Taschenlampen-Licht. Sonst wird z. B. eine Gasmaske zu einem grauen Fleck.
+- **Bausteine aus Folge 27** (`videos/27_bunker_tag101/work/_scenes.js`):
+  - Figuren und Gegenstände: `masker()` (Gasmaske), `bottle()`, `glove()`, `boot()` (Fußspur), `chair()`
+  - Effekte: `glare()` (Lampe in die Kamera), `ashFall()`, `fog()`, `ashBlur()`
+  - Figur: Gesicht `squint` (geblendet) und Arm `torch` in `_base.js`
+
 ## Cover
 
 - Erstes Bild im Video = gestaltetes Cover. Beim persönlichen TikTok-Konto ist das erste Bild das Profil-Cover.

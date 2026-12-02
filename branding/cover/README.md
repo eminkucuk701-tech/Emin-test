@@ -26,6 +26,8 @@ Alles Wichtige liegt im Bereich, den TikTok im Profil-Raster zeigt (mittlerer 3:
 | `12_insekten.png` | Alle Insekten verschwinden | ALLE INSEKTEN SIND WEG |
 | `13_stromausfall.png` | Weltweiter Stromausfall | STROM WEG. FÜR IMMER. |
 | `14_kaefer.png` | Marienkäfer wächst jede Sekunde | +1 CM JEDE SEKUNDE |
+| `15_bunker_tag97.png` | 100 Tage im Bunker – Teil 1 | ES KLOPFT. VON AUSSEN. |
+| `16_bunker_teil2.png` | 100 Tage im Bunker – Teil 2 (Tag 101) | JEMAND HAT GEWARTET. |
 
 ## So kommen die Cover ins Profil
 
