@@ -1,0 +1,9 @@
+{
+  "name": "fotonachweis",
+  "private": true,
+  "description": "Fotoprotokoll mit Unterschrift und PDF (Web-App ohne Server)",
+  "scripts": {
+    "test": "node --test tests/unit.test.js && node tests/smoke_test.js tests/ausgabe && node tests/ui_test.js tests/ausgabe",
+    "demo": "python3 build_demo.py && node tests/demo_test.js tests/ausgabe"
+  }
+}

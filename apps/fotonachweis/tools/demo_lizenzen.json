@@ -1,0 +1,12 @@
+{
+ "_hinweis": "Demo-Lizenzen, signiert mit einem Wegwerf-Schluessel, dessen geheimer Teil geloescht wurde. Die App akzeptiert sie nur mit dem Demo-Schluessel 'pub'. build_demo.py setzt diesen Schluessel in die Vorfuehr-Datei ein, die echte App nutzt nach 'python3 tools/lizenz.py init' deinen eigenen.",
+ "pub": {
+  "kty": "EC",
+  "crv": "P-256",
+  "x": "qyIaOLx0VFCN52aXmxSXaAAG8ff-0N1NCv8pKet7fpY",
+  "y": "b6vYcoYkNoDEPrYLjK9bnOYCzo7OdhiHH8C7o4-OR0A"
+ },
+ "firma": "Muster Entrümpelung Rhein-Main",
+ "gueltig": "FN1-eyJmIjoiTXVzdGVyIEVudHLDvG1wZWx1bmcgUmhlaW4tTWFpbiIsInAiOiJiZXRyaWViIiwiYiI6IjIwOTktMTItMzEiLCJhIjoiMjAyNi0xMi0wMyIsIm4iOiJERU1PLTEifQ.R67quj0ZpuBhyxLnGrJkv9Ii_vK6ao0tHC-svB2_omIRAH-bTckMyvhdfhgbRMq56dytis8_60y1H58-QXryPw",
+ "abgelaufen_2026_11_25": "FN1-eyJmIjoiTXVzdGVyIEVudHLDvG1wZWx1bmcgUmhlaW4tTWFpbiIsInAiOiJzdGFydCIsImIiOiIyMDI2LTExLTI1IiwiYSI6IjIwMjUtMTEtMjUiLCJuIjoiREVNTy0yIn0.jI8gnPH_hltSAYc1UIivMYu--a6UJGtMaJlJxylCD71uIDVSCrvnaFoZ0fpyQcwSvtVNGbhUp80FJM_LkSmUSA"
+}
