@@ -1,4 +1,7 @@
-/* FotoNachweis – Vorlagen für die Branchen und Symbole */
+/* FotoNachweis – Vorlagen für die Branchen und Symbole.
+   marken: Kennzeichnungen für Fotos (bleibt = bleibt beim Kunden, wert = Wertanrechnung, fund = Fundstück).
+   freigabe: Freigabe vor Arbeitsbeginn (an = in neuen Protokollen eingeschaltet), punkte = was der Auftraggeber bestätigt.
+   preis: false blendet den Festpreis aus. */
 FN.templates = [
   {
     id: "entruempelung", name: "Entrümpelung", titel: "Protokoll Entrümpelung / Haushaltsauflösung", icon: "box",
@@ -7,13 +10,23 @@ FN.templates = [
     felder: [{ key: "umfang", label: "Umfang (ca. m³)", ph: "z. B. 25" }, { key: "entsorgung", label: "Entsorgung über", ph: "z. B. Wertstoffhof, Container" }],
     pruefliste: [
       "Alle Räume vor Beginn gemeinsam besichtigt",
-      "Wertsachen, Dokumente und Fotos mit dem Kunden geklärt",
-      "Gegenstände, die der Kunde behält, markiert",
+      "Schränke, Schubladen und Taschen auf Wertsachen und Dokumente durchgesehen",
+      "Gegenstände mit »Bleibt« stehen unberührt an ihrem Platz",
       "Vorhandene Schäden an Wänden, Böden und Türen fotografiert",
       "Keller, Dachboden und Balkon geräumt",
       "Räume besenrein übergeben",
       "Fenster geschlossen, Licht aus",
     ],
+    marken: ["bleibt", "wert", "fund"],
+    freigabe: {
+      an: true,
+      punkte: [
+        "Ich bin berechtigt, über die Räume und die Gegenstände darin zu verfügen (zum Beispiel als Eigentümer, Erbe, Bevollmächtigter oder Betreuer).",
+        "Gegenstände, die bleiben sollen, sind mit »Bleibt« fotografiert. Alles andere darf geräumt, entsorgt oder verwertet werden.",
+        "Wertsachen, Bargeld, Dokumente und persönliche Fotos habe ich an mich genommen oder mit »Bleibt« kennzeichnen lassen. Was bei der Räumung trotzdem gefunden wird, bekomme ich ausgehändigt.",
+        "Die fotografierten Schäden waren schon vor Beginn der Arbeiten vorhanden.",
+      ],
+    },
     zaehler: ["Strom", "Wasser", "Gas"],
     schluessel: ["Haustür", "Wohnung", "Keller", "Briefkasten"],
     bestaetigung: "Der Auftraggeber bestätigt, dass die Arbeiten wie beauftragt ausgeführt wurden und die Räume im oben dokumentierten Zustand übergeben wurden. Schäden, die schon vor Beginn bestanden, sind in den Fotos vor Beginn festgehalten.",
@@ -32,6 +45,8 @@ FN.templates = [
       "Türen, Zargen und Lichtschalter",
       "Müll und Reinigungsmittel entfernt",
     ],
+    marken: [],
+    freigabe: { an: false, punkte: ["Die fotografierten Schäden und Verschmutzungen waren schon vor Beginn vorhanden.", "Die Arbeiten dürfen wie besprochen beginnen."] },
     zaehler: [],
     schluessel: ["Wohnung", "Haustür"],
     bestaetigung: "Der Auftraggeber hat die Reinigung abgenommen. Beanstandungen sind unten bei den Anmerkungen aufgeführt; alle übrigen Bereiche gelten als ordnungsgemäß gereinigt.",
@@ -48,6 +63,8 @@ FN.templates = [
       "Pflege- und Bedienhinweise übergeben",
       "Restarbeiten vereinbart (siehe Notizen)",
     ],
+    marken: [],
+    freigabe: { an: true, punkte: ["Die fotografierten Schäden im Arbeitsbereich waren schon vor Beginn vorhanden.", "Umfang der Arbeiten wie im Auftrag besprochen. Die Arbeiten dürfen beginnen."] },
     zaehler: [],
     schluessel: [],
     bestaetigung: "Der Auftraggeber nimmt die Leistung ab. Festgestellte Mängel und vereinbarte Restarbeiten sind bei den Notizen und Anmerkungen aufgeführt.",
@@ -65,6 +82,15 @@ FN.templates = [
       "Treppenhaus nachher geprüft",
       "Verpackungsmaterial mitgenommen",
     ],
+    marken: ["bleibt"],
+    freigabe: {
+      an: true,
+      punkte: [
+        "Die fotografierten Schäden an Möbeln, Wänden und im Treppenhaus waren schon vor Beginn vorhanden.",
+        "Gegenstände, die nicht mitkommen, sind mit »Bleibt« fotografiert.",
+        "Bargeld, Schmuck und wichtige Dokumente transportiere ich selbst.",
+      ],
+    },
     zaehler: [],
     schluessel: [],
     bestaetigung: "Der Auftraggeber bestätigt den Umzug wie dokumentiert. Vorschäden sind in den Fotos vor Beginn festgehalten; neue Schäden sind unten bei den Anmerkungen aufgeführt.",
@@ -83,6 +109,7 @@ FN.templates = [
       "Rauchmelder vorhanden und geprüft",
       "Zählerstände abgelesen",
     ],
+    marken: [], preis: false, freigabe: null,
     zaehler: ["Strom", "Gas", "Wasser kalt", "Wasser warm", "Heizung"],
     schluessel: ["Haustür", "Wohnung", "Keller", "Briefkasten"],
     bestaetigung: "Die Wohnung wurde im oben dokumentierten Zustand übergeben. Zählerstände und Schlüssel wurden gemeinsam festgestellt.",
@@ -91,7 +118,8 @@ FN.templates = [
     id: "allgemein", name: "Freies Protokoll", titel: "Fotoprotokoll", icon: "camera",
     info: "Eigene Prüfpunkte, für alle anderen Aufträge",
     raeume: [],
-    felder: [], pruefliste: [], zaehler: [], schluessel: [],
+    felder: [], pruefliste: [], zaehler: [], schluessel: [], marken: [],
+    freigabe: { an: false, punkte: ["Die fotografierten Schäden waren schon vor Beginn vorhanden.", "Die Arbeiten dürfen wie besprochen beginnen."] },
     bestaetigung: "Der Auftraggeber bestätigt die oben dokumentierten Arbeiten und den festgehaltenen Zustand.",
   },
 ];
@@ -136,5 +164,12 @@ FN.ICONS = {
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
   palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="16" cy="10" r="1.4"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+  bleibt: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  wert: '<path d="M17.5 6.2a7 7 0 1 0 0 11.6"/><path d="M3.5 10h10M3.5 14h10"/>',
+  fund: '<path d="M6.5 3h11L22 9l-10 12L2 9z"/><path d="M2 9h20M12 21 8.5 9 12 3l3.5 6z"/>',
+  freigabe: '<path d="M3 17.5c2.2-.2 3.3-4.5 5.2-4.5 1.9 0 .9 4.3 2.9 4.3s2.8-6.3 5-6.3c1.5 0 1.5 3.1 4.9 3"/><path d="M3 21h18"/>',
+  stern: '<path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/>',
+  ebenen: '<path d="m12 2.5 9.5 5-9.5 5-9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>',
+  bild: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 12h18"/><path d="m6 9 2.5-3 2 2 1.5-1.5L15 9"/><path d="m6 19 2.5-3 2 2 1.5-1.5L15 19"/>',
 };
 FN.icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${FN.ICONS[name] || ""}</svg>`;

@@ -104,6 +104,59 @@ FN.demo = (() => {
       ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 3; for (let x = 220; x < 700; x += 160) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 270); ctx.stroke(); }
       ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.beginPath(); ctx.ellipse(700, 740, 300, 70, -0.15, 0, 7); ctx.fill();
     },
+    kommode(ctx) {
+      room(ctx, { wand: ["#E6DECF", "#D3C8B3"], boden: "#9A6E47" });
+      ctx.fillStyle = "#6E4126"; ctx.fillRect(430, 300, 440, 270);
+      ctx.fillStyle = "#86532F"; ctx.fillRect(414, 284, 472, 22);
+      for (let i = 0; i < 3; i++) {
+        ctx.fillStyle = "#7B4A2B"; ctx.fillRect(452, 322 + i * 80, 396, 68);
+        ctx.strokeStyle = "rgba(30,15,5,.45)"; ctx.lineWidth = 3; ctx.strokeRect(452, 322 + i * 80, 396, 68);
+        ctx.fillStyle = "#D9B26A";
+        for (const x of [560, 740]) { ctx.beginPath(); ctx.arc(x, 356 + i * 80, 9, 0, 7); ctx.fill(); }
+      }
+      ctx.fillStyle = "#4A2A17"; ctx.fillRect(440, 570, 26, 40); ctx.fillRect(834, 570, 26, 40);
+      ctx.fillStyle = "#2F3A40"; ctx.fillRect(644, 204, 12, 82);
+      ctx.fillStyle = "#EEDDB4"; ctx.beginPath(); ctx.moveTo(592, 206); ctx.lineTo(708, 206); ctx.lineTo(682, 146); ctx.lineTo(618, 146); ctx.closePath(); ctx.fill();
+    },
+    fund(ctx) {
+      let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#8B5E3C"); g.addColorStop(1, "#6C472D");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(0,0,0,.13)"; ctx.lineWidth = 3;
+      for (let y = 30; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.bezierCurveTo(300, y + 18, 800, y - 18, W, y + 6); ctx.stroke(); }
+      ctx.save(); ctx.translate(390, 460); ctx.rotate(-0.12);
+      ctx.fillStyle = "#8FB28A"; ctx.fillRect(-210, -215, 300, 120);
+      ctx.fillStyle = "#C9A55C"; ctx.fillRect(-150, -240, 300, 120);
+      ctx.fillStyle = "#F1E9D6"; ctx.fillRect(-270, -150, 540, 310);
+      ctx.strokeStyle = "rgba(120,100,70,.55)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-270, -150); ctx.lineTo(0, 40); ctx.lineTo(270, -150); ctx.stroke();
+      ctx.restore();
+      ctx.save(); ctx.translate(880, 330); ctx.rotate(0.18);
+      ctx.fillStyle = "#9E2B25"; ctx.fillRect(-120, -165, 240, 330);
+      ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.fillRect(-80, -100, 160, 18); ctx.fillRect(-80, -66, 110, 12);
+      ctx.restore();
+      ctx.strokeStyle = "#E2B93B"; ctx.lineWidth = 16; ctx.beginPath(); ctx.ellipse(880, 712, 62, 54, 0.3, 0, 7); ctx.stroke();
+      ctx.fillStyle = "#DDF3FF"; ctx.beginPath(); ctx.moveTo(918, 640); ctx.lineTo(944, 614); ctx.lineTo(970, 640); ctx.lineTo(944, 666); ctx.closePath(); ctx.fill();
+    },
+    dachboden(ctx) {
+      let g = ctx.createLinearGradient(0, 0, 0, 560); g.addColorStop(0, "#D2C4AA"); g.addColorStop(1, "#B8A88B");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, 560);
+      g = ctx.createLinearGradient(0, 560, 0, H); g.addColorStop(0, "#8A6A48"); g.addColorStop(1, "#5E452F");
+      ctx.fillStyle = g; ctx.fillRect(0, 560, W, H - 560);
+      ctx.strokeStyle = "rgba(0,0,0,.2)"; ctx.lineWidth = 2;
+      for (let x = -200; x < W + 200; x += 90) { ctx.beginPath(); ctx.moveTo(x, 560); ctx.lineTo(x + (x - 600) * 0.6, H); ctx.stroke(); }
+      ctx.fillStyle = "#6B5038";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(430, 0); ctx.lineTo(0, 480); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(W, 0); ctx.lineTo(W - 430, 0); ctx.lineTo(W, 480); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#4E3926"; ctx.lineWidth = 18;
+      for (const x of [150, 300]) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(0, x * 1.12); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W - x, 0); ctx.lineTo(W, x * 1.12); ctx.stroke();
+      }
+      ctx.fillStyle = "#F1EDE4"; ctx.fillRect(520, 60, 160, 120); ctx.fillStyle = "#A8C8E2"; ctx.fillRect(532, 72, 136, 96);
+      karton(ctx, 230, 560, 170, 130); karton(ctx, 260, 462, 140, 100); karton(ctx, 770, 600, 190, 120);
+      ctx.fillStyle = "#5C4636"; ctx.fillRect(470, 610, 230, 140); ctx.fillStyle = "#3A2B20"; ctx.fillRect(560, 590, 50, 22);
+      ctx.strokeStyle = "rgba(0,0,0,.3)"; ctx.lineWidth = 3; ctx.strokeRect(470, 610, 230, 140);
+      sack(ctx, 1030, 790, 70);
+    },
     bad(ctx) {
       room(ctx, { wand: ["#E4EEF0", "#CFDDE0"], boden: "#9AA6A8" });
       ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 2;
@@ -143,21 +196,22 @@ FN.demo = (() => {
   }
 
   const fotoCache = new Map();
-  async function addFoto(store, p, name, phase, zeit, notiz = "", { raum = "", markiert = false, schaden = false } = {}) {
+  async function addFoto(store, p, name, phase, zeit, notiz = "", { raum = "", markiert = false, schaden = false, art = null, wert = "" } = {}) {
     if (!fotoCache.has(name)) fotoCache.set(name, await (await foto(name)).arrayBuffer());
     const id = FN.util.uid();
     await store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: fotoCache.get(name).slice(0), orig: null });
     const r = raum && p.raeume.find((x) => x.name === raum);
-    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, schaden, raum: r ? r.id : null, w: W, h: H });
+    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, schaden, art, wert, raum: r ? r.id : null, w: W, h: H });
   }
   const zeit = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
-  async function seed({ S, makeProtocol, finalize, store, saveEinst }) {
+  async function seed({ S, makeProtocol, finalize, gewaehren, store, saveEinst }) {
     const jetzt = new Date();
     const tag = (d, h, m) => { const x = new Date(jetzt); x.setDate(x.getDate() + d); x.setHours(h, m, 0, 0); return x; };
     Object.assign(S.einst, {
       firma: "Muster Entrümpelung Rhein-Main", inhaber: "Tom Berger (Beispiel)", strasse: "Musterweg 7", ort: "60311 Frankfurt am Main",
       telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), farbe: "#1F3B73", mitarbeiter: "Tom Berger", praefix: "FP",
+      bewertung: "https://g.page/r/muster-entruempelung-beispiel/review",
     });
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
@@ -179,22 +233,28 @@ FN.demo = (() => {
     a.geaendert = tag(-6, 10, 20).toISOString();
     await store.putProtocol(a);
 
-    /* 2. Abgeschlossen: Haushaltsauflösung (gestern) */
+    /* 2. Abgeschlossen: Haushaltsauflösung (gestern) mit Freigabe vor Beginn, »Bleibt«, Wertanrechnung und Fundstück */
     const b = makeProtocol(FN.template("entruempelung"), tag(-1, 8, 40));
     Object.assign(b, { ort: "Lindenstraße 12, 3. OG links, 60311 Frankfurt", auftrag: "Haushaltsauflösung, Angebot 2026-118", datum: FN.util.isoDay(tag(-1, 8, 40)), mitarbeiter: "Tom Berger" });
     b.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     b.felder = { umfang: "28", entsorgung: "Wertstoffhof Frankfurt-Ost" };
-    b.pruefliste.forEach((x, i) => { x.ok = i !== 4; });
+    b.pruefliste.forEach((x) => { x.ok = true; });
+    b.preis.festpreis = "1.890";
     b.notizen = "Fotoalben und Dokumente im Wohnzimmerschrank an Frau Becker übergeben. Keller: Regal bleibt auf Wunsch der Hausverwaltung.";
     b.zaehler.forEach((z, i) => { if (i === 0) { z.nummer = "1ESY4471209"; z.stand = "23.118,4"; } });
     b.schluessel.forEach((s, i) => { s.anzahl = ["1", "2", "1", ""][i]; });
     await addFoto(store, b, "zimmerVoll", "vorher", tag(-1, 9, 12), "Wohnzimmer vor Beginn", { raum: "Wohnzimmer" });
     await addFoto(store, b, "schaden", "vorher", tag(-1, 9, 15), "Kratzer im Parkett vor der Balkontür, ca. 25 cm, schon vorher vorhanden", { raum: "Wohnzimmer", markiert: true, schaden: true });
-    await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Küche mit Restinhalt, Geräte bleiben", { raum: "Küche" });
-    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14", { raum: "Keller" });
+    await addFoto(store, b, "kommode", "vorher", tag(-1, 9, 17), "Biedermeier-Kommode, Ankauf durch die Firma", { raum: "Wohnzimmer", art: "wert", wert: "250" });
+    await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Einbauküche mit Geräten bleibt in der Wohnung", { raum: "Küche", art: "bleibt" });
+    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14, Holzregal bleibt", { raum: "Keller", art: "bleibt" });
+    Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true });
+    b.freigabe.punkte.forEach((x) => { x.ok = true; });
+    await gewaehren(b, tag(-1, 9, 26));
+    await addFoto(store, b, "fund", "fund", tag(-1, 11, 47), "Umschlag mit Bargeld und Sparbuch, im Nachttisch gefunden", { raum: "Schlafzimmer" });
     await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein", { raum: "Wohnzimmer" });
     await addFoto(store, b, "kuecheSauber", "nachher", tag(-1, 15, 41), "Küche leer und besenrein", { raum: "Küche" });
-    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Regal bleibt", { raum: "Keller" });
+    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Holzregal steht noch", { raum: "Keller" });
     b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
@@ -217,6 +277,20 @@ FN.demo = (() => {
     c.zeiten = { beginn: "08:35", ende: "" };
     c.geaendert = tag(0, 8, 45).toISOString();
     await store.putProtocol(c);
+
+    /* 4. In Arbeit: Keller und Dachboden (heute), Fotos gemacht, Freigabe noch offen */
+    const d = makeProtocol(FN.template("entruempelung"), tag(0, 9, 0));
+    Object.assign(d, { ort: "Am Mühlberg 3, 61348 Bad Homburg", auftrag: "Keller und Dachboden räumen, Angebot 2026-131", mitarbeiter: "Tom Berger" });
+    d.kunde = { name: "Familie Yilmaz (Beispiel)", telefon: "0176 0000000", email: "" };
+    d.raeume = FN.protokoll.raeumeAus(["Dachboden", "Keller"]);
+    d.felder = { umfang: "9", entsorgung: "Wertstoffhof Bad Homburg" };
+    d.preis.festpreis = "690";
+    await addFoto(store, d, "dachboden", "vorher", tag(0, 9, 8), "Dachboden komplett räumen, auch die Koffer", { raum: "Dachboden" });
+    await addFoto(store, d, "keller", "vorher", tag(0, 9, 12), "Holzregal bleibt, gehört zum Haus", { raum: "Keller", art: "bleibt" });
+    d.freigabe.name = "Murat Yilmaz";
+    d.zeiten = { beginn: "09:05", ende: "" };
+    d.geaendert = tag(0, 9, 14).toISOString();
+    await store.putProtocol(d);
 
     await saveEinst();
   }

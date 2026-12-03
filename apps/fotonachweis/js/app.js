@@ -1,25 +1,32 @@
 /* FotoNachweis – Oberfläche */
 (() => {
   const U = FN.util, P = FN.protokoll;
-  const { $, $$, esc, uid, fmtDT, isoDay, fmtDay, fmtBytes } = U;
+  const { $, $$, esc, uid, fmtDT, fmtTime, isoDay, fmtDay, fmtBytes } = U;
   const ic = FN.icon;
-  const VERSION = "2.0";
+  const VERSION = "3.0";
   const CFG = window.FN_CONFIG || {};
   const ART = !!window.FN_ARTIFACT, DEMO = !!window.FN_DEMO;
-  const STEPS = ["Auftrag", "Vorher", "Prüfliste", "Nachher", "Abschluss"];
+  /* Schritte als Schlüssel; die Freigabe vor Arbeitsbeginn gibt es nur, wenn sie im Protokoll eingeschaltet ist */
+  const SCHRITT_NAME = { auftrag: "Auftrag", vorher: "Vorher", freigabe: "Freigabe", pruef: "Prüfliste", nachher: "Nachher", abschluss: "Abschluss" };
+  const schritte = (p) => ["auftrag", "vorher", ...(p && p.freigabe ? ["freigabe"] : []), "pruef", "nachher", "abschluss"];
   /* iPhone/iPad im Safari-Tab: iOS darf dort gespeicherte Daten nach 7 Tagen ohne Nutzung löschen, auf dem Home-Bildschirm nicht */
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const STANDALONE = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   const SICHERUNG_TAGE = 30;
   const QUELLE = { kamera: "Zeit laut Foto", app: "in der App aufgenommen", datei: "Dateidatum" };
+  const PHASE = { vorher: "vor Beginn", nachher: "nach Abschluss", fund: "Fundstück" };
   const STANDARD_FARBE = FN.pdf.STANDARD_FARBE;
   const FARBEN = [["#2346A8", "Blau"], ["#14305E", "Marineblau"], ["#0F6E78", "Petrol"], ["#1E7A46", "Grün"], ["#2F3A45", "Anthrazit"], ["#8E1F38", "Bordeaux"], ["#C2560C", "Orange"], ["#5B3FA6", "Violett"]];
-  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, lizenz: "", letzteSicherung: null };
+  const GESPERRT = "Dieses Foto gehört zur Freigabe des Auftraggebers und kann nicht mehr geändert werden.";
+  /* Nach der Freigabe nicht mehr änderbar, weil der Auftraggeber sie bestätigt hat */
+  const FREIGABE_FELDER = ["kunde.name", "ort", "datum", "preis.festpreis"];
+  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null };
   const S = {
     einst: { ...EINST0 }, liste: [], view: "liste", p: null, step: 0, suche: "", lic: { state: "test" },
-    urls: new Map(), pads: [], verify: {}, pdf: null, fehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
+    urls: new Map(), pads: [], verify: {}, fverify: {}, pdf: null, fehler: null, fgFehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
     dl: undefined, nachricht: null,
   };
+  const schritt = () => schritte(S.p)[S.step];
   const app = $("#app");
 
   /* ---------- Hilfen ---------- */
@@ -30,6 +37,7 @@
     t.textContent = msg; t.hidden = false;
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms);
   }
+  function toastWeg() { const t = $("#toast"); clearTimeout(toastT); if (t) t.hidden = true; }
   /* Nie eine englische Browsermeldung zeigen: Fehler in verständliche Sätze übersetzen */
   function fehlerText(e, satz = "Das hat nicht geklappt.") {
     const name = (e && e.name) || "", msg = String((e && e.message) || "");
@@ -52,19 +60,26 @@
   const vorher = (p) => p.fotos.filter((f) => f.phase === "vorher");
   const nachher = (p) => p.fotos.filter((f) => f.phase === "nachher");
   const anzahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+  const marken = (p) => FN.template(p.vorlage).marken || [];
+  const eigene = (tplId) => (S.einst.eigene && S.einst.eigene[tplId]) || {};
   let shareOK = null;
   function shareFiles() {
-    if (shareOK === null) {
-      try { shareOK = !ART && !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "t.pdf", { type: "application/pdf" })] })); }
-      catch (e) { shareOK = false; }
-    }
+    if (shareOK === null) shareOK = kannTeilen("t.pdf", "application/pdf");
     return shareOK;
+  }
+  function kannTeilen(name, type) {
+    try { return !ART && !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], name, { type })] })); } catch (e) { return false; }
   }
   function kontaktZeile(label) {
     const v = CFG.verkaeufer || {};
     if (!v.telefon && !v.email) return "";
     const teile = [v.name, v.telefon && `Tel. ${v.telefon}`, v.email].filter(Boolean).map(esc).join(" · ");
     return `<p class="small muted">${esc(label)}: <span style="user-select:all">${teile}</span></p>`;
+  }
+  function rechtLinks() {
+    const r = CFG.rechtliches || {};
+    const links = [["Impressum", r.impressum], ["Datenschutz", r.datenschutz]].filter(([, url]) => !ART && url);
+    return links.length ? `<p class="small">${links.map(([t, url]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}</p>` : "";
   }
   const heute = (p) => p.datum === isoDay();
 
@@ -120,7 +135,7 @@
         const { blob, w, h } = await FN.image.compress(file);
         const id = uid();
         await FN.store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: await blob.arrayBuffer(), orig: null });
-        p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle, notiz: "", markiert: false, schaden: false, raum: raum || null, w, h });
+        p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle, notiz: "", markiert: false, schaden: false, art: null, wert: "", raum: raum || null, w, h });
         ok++;
       } catch (e) { fehler++; }
     }
@@ -129,14 +144,20 @@
     await saveP();
     requestPersist();
     if (S.p === p) render();
-    toast(fehler ? `${ok} gespeichert, ${fehler} konnten nicht gelesen werden. Bitte als JPG aufnehmen.` : ok === 1 ? "Foto gespeichert" : `${ok} Fotos gespeichert`);
+    toast(fehler ? `${ok} gespeichert, ${fehler} konnten nicht gelesen werden. Bitte als JPG aufnehmen.` : ok === 1 ? (phase === "fund" ? "Fundstück gespeichert. Kurz beschreiben, was es ist." : "Foto gespeichert") : `${ok} Fotos gespeichert`);
   }
 
+  /* Markieren: Rot für Schäden, Grün für »Bleibt«, Orange für Wertgegenstände */
   async function markieren(id) {
     const p = S.p, f = p.fotos.find((x) => x.id === id);
     const rec = await FN.store.getPhoto(id);
     if (!f || !rec) return;
-    const out = await FN.image.annotate(new Blob([rec.buf], { type: "image/jpeg" }));
+    const I = FN.image;
+    const opt = f.schaden ? { titel: "Schaden markieren", farbe: I.RED }
+      : f.art === "bleibt" ? { titel: "Markieren, was bleibt", farbe: I.GRUEN }
+        : f.art === "wert" ? { titel: "Wertgegenstand markieren", farbe: I.ORANGE }
+          : { titel: f.phase === "fund" ? "Fundstück markieren" : "Im Foto markieren", farbe: I.RED };
+    const out = await I.annotate(new Blob([rec.buf], { type: "image/jpeg" }), opt);
     if (!out) return;
     rec.orig = rec.orig || rec.buf;
     rec.buf = await out.arrayBuffer();
@@ -163,15 +184,19 @@
     return `${(S.einst.praefix || "FP").trim() || "FP"}-${y}-${String(n).padStart(4, "0")}`;
   }
   function makeProtocol(t, now = new Date()) {
+    const e = eigene(t.id);
     return {
-      v: 2, id: uid(), nr: nextNr(true), vorlage: t.id, status: "entwurf", erstellt: now.toISOString(), geaendert: now.toISOString(),
+      v: P.VERSION, id: uid(), nr: nextNr(true), vorlage: t.id, status: "entwurf", erstellt: now.toISOString(), geaendert: now.toISOString(),
       kunde: { name: "", telefon: "", email: "" }, ort: "", auftrag: "", datum: isoDay(now), mitarbeiter: S.einst.mitarbeiter || "",
       felder: Object.fromEntries(t.felder.map((f) => [f.key, ""])),
-      raeume: P.raeumeAus(t.raeume),
-      pruefliste: t.pruefliste.map((text) => ({ id: uid(), text, ok: false })),
+      raeume: P.raeumeAus(e.raeume || t.raeume),
+      pruefliste: (e.pruefliste || t.pruefliste).map((text) => ({ id: uid(), text, ok: false })),
       zaehler: t.zaehler.map((art) => ({ id: uid(), art, nummer: "", stand: "" })),
       schluessel: t.schluessel.map((art) => ({ id: uid(), art, anzahl: "" })),
       zeiten: { beginn: "", ende: "" },
+      preis: { festpreis: "" },
+      freigabe: t.freigabe && t.freigabe.an ? P.neueFreigabe(e.freigabe || t.freigabe.punkte) : null,
+      fund: { uebergeben: true, verbleib: "" }, werbung: false,
       notizen: "", fotos: [], bestaetigung: t.bestaetigung, anmerkungen: "",
       unterschriften: {
         kunde: { name: "", striche: [], png: null, zeit: null },
@@ -183,15 +208,17 @@
   }
 
   /* Prüfsumme über alle Inhalte, Fotos (Bytes) und Unterschriften. Nachträge zählen nicht dazu.
-     Ab Version 2 gehören Räume, Schäden und Arbeitszeit dazu; ältere Protokolle behalten ihre Prüfsumme. */
+     Ab Version 2 gehören Räume, Schäden und Arbeitszeit dazu, ab Version 3 Preis, Kennzeichnungen, Freigabe und Fundstücke.
+     Ältere Protokolle behalten ihre Prüfsumme. */
   async function hashOf(p) {
     P.normalize(p);
-    const v2 = (p.v || 1) >= 2;
+    const ver = p.v || 1, v2 = ver >= 2, v3 = ver >= 3;
     const fotos = [];
     for (const f of p.fotos) {
       const rec = await FN.store.getPhoto(f.id);
       const x = { id: f.id, phase: f.phase, zeit: f.zeit, quelle: f.quelle, notiz: f.notiz, markiert: !!f.markiert, sha: rec ? await U.sha256(rec.buf) : "fehlt" };
       if (v2) { x.raum = P.raumName(p, f.raum); x.schaden = !!f.schaden; }
+      if (v3) { x.art = f.art || null; x.wert = f.art === "wert" ? String(f.wert || "") : ""; }
       fotos.push(x);
     }
     const u = p.unterschriften;
@@ -206,25 +233,73 @@
       abgeschlossen: p.abgeschlossen,
     };
     if (v2) { inhalt.v = 2; inhalt.raeume = p.raeume.map((r) => r.name); inhalt.zeiten = { beginn: p.zeiten.beginn || "", ende: p.zeiten.ende || "" }; }
+    if (v3) {
+      const fg = p.freigabe;
+      inhalt.v = 3;
+      inhalt.preis = { festpreis: String(p.preis.festpreis || "") };
+      inhalt.freigabe = fg ? {
+        status: fg.status, zeit: fg.zeit, art: fg.art, name: fg.name, rolle: fg.rolle, notiz: fg.notiz, werbung: !!fg.werbung,
+        punkte: fg.punkte.map((x) => ({ text: x.text, ok: !!x.ok })), png: fg.png ? await U.sha256(fg.png) : null,
+        fotos: fg.fotos.slice(), hash: fg.hash, code: fg.code,
+        aufgehoben: fg.aufgehoben.map((a) => ({ zeit: a.zeit, code: a.code, name: a.name, am: a.am })),
+      } : null;
+      inhalt.fund = P.funde(p).length ? { uebergeben: !!p.fund.uebergeben, verbleib: p.fund.verbleib || "" } : null;
+      inhalt.werbung = !!p.werbung;
+    }
     return U.sha256(U.canonical(inhalt));
   }
   const codeOf = (hash) => hash.slice(0, 12).toUpperCase().match(/.{4}/g).join("-");
+
+  /* Eigene Prüfsumme der Freigabe: Name, Ort, Preis, Bestätigung und die freigegebenen Fotos (Bytes, Kennzeichnung, Notiz).
+     Diese Daten sind nach der Freigabe gesperrt, deshalb lässt sie sich jederzeit nachprüfen. */
+  async function freigabeHash(p) {
+    const fg = p.freigabe, ids = new Set(fg.fotos), fotos = [];
+    for (const f of p.fotos) {
+      if (!ids.has(f.id)) continue;
+      const rec = await FN.store.getPhoto(f.id);
+      fotos.push({ id: f.id, zeit: f.zeit, quelle: f.quelle, raum: P.raumName(p, f.raum), art: f.art || null, wert: f.art === "wert" ? String(f.wert || "") : "",
+        notiz: f.notiz, schaden: !!f.schaden, markiert: !!f.markiert, sha: rec ? await U.sha256(rec.buf) : "fehlt" });
+    }
+    return U.sha256(U.canonical({
+      nr: p.nr, kunde: p.kunde.name, ort: p.ort, datum: p.datum, festpreis: String(p.preis.festpreis || ""),
+      zeit: fg.zeit, art: fg.art, name: fg.name, rolle: fg.rolle, notiz: fg.notiz, werbung: !!fg.werbung,
+      punkte: fg.punkte.map((x) => ({ text: x.text, ok: !!x.ok })), png: fg.png ? await U.sha256(fg.png) : null, fotos,
+    }));
+  }
+  async function gewaehren(p, now = new Date()) {
+    const fg = p.freigabe;
+    if (fg.art === "unterschrift") fg.png = FN.signature.toPNG(fg.striche);
+    else { fg.png = null; fg.striche = []; }
+    fg.zeit = now.toISOString(); fg.status = "erteilt";
+    fg.fotos = vorher(p).map((f) => f.id);
+    fg.hash = await freigabeHash(p); fg.code = codeOf(fg.hash);
+    return p;
+  }
 
   async function finalize(p, now = new Date()) {
     P.normalize(p);
     const u = p.unterschriften, t = now.toISOString();
     u.mitarbeiter.png = FN.signature.toPNG(u.mitarbeiter.striche); u.mitarbeiter.zeit = t;
-    if (u.kundeAbwesend) { u.kunde.png = null; u.kunde.zeit = null; } else { u.kunde.png = FN.signature.toPNG(u.kunde.striche); u.kunde.zeit = t; }
+    if (u.kundeAbwesend) { u.kunde.png = null; u.kunde.zeit = null; p.werbung = false; } else { u.kunde.png = FN.signature.toPNG(u.kunde.striche); u.kunde.zeit = t; }
     if (p.zeiten.beginn && !p.zeiten.ende && p.datum === isoDay(now)) p.zeiten.ende = P.jetztHHMM(now);
     p.abgeschlossen = t; p.status = "abgeschlossen";
     p.hash = await hashOf(p); p.pruefcode = codeOf(p.hash);
     return p;
   }
+  function preisFehler(p, out) {
+    const nr = P.labels(p);
+    if (String(p.preis.festpreis || "").trim() && P.betrag(p.preis.festpreis) === null) out.push("Der Festpreis ist keine Zahl, z. B. 1.890 oder 1890,50 (Schritt 1).");
+    P.werte(p).forEach((f) => { if (P.betrag(f.wert) === null) out.push(`Wertanrechnung ${nr.get(f.id)}: Betrag fehlt (Schritt 2).`); });
+  }
   function pruefen(p) {
-    const f = [], u = p.unterschriften;
+    const f = [], u = p.unterschriften, nr = P.labels(p), fu = P.funde(p);
     if (!p.kunde.name.trim()) f.push("Name des Kunden fehlt (Schritt 1).");
     if (!p.ort.trim()) f.push("Einsatzort fehlt (Schritt 1).");
     if (!p.fotos.length) f.push("Mindestens ein Foto ist nötig.");
+    preisFehler(p, f);
+    fu.forEach((x) => { if (!x.notiz.trim()) f.push(`Fundstück ${nr.get(x.id)}: bitte kurz beschreiben, was gefunden wurde.`); });
+    if (fu.length && p.fund.uebergeben && u.kundeAbwesend) f.push("Der Auftraggeber ist nicht da und kann die Fundstücke nicht entgegennehmen. Bitte bei »Fundstücke« angeben, wo sie bleiben.");
+    if (fu.length && !p.fund.uebergeben && !p.fund.verbleib.trim()) f.push("Bitte angeben, wo die Fundstücke bleiben.");
     if (p.zeiten.beginn && p.zeiten.ende && P.dauer(p) === null) f.push("Das Ende der Arbeitszeit liegt vor dem Beginn.");
     if (!u.mitarbeiter.name.trim()) f.push("Name des Mitarbeiters fehlt.");
     if (!u.mitarbeiter.striche.length) f.push("Unterschrift des Mitarbeiters fehlt.");
@@ -235,19 +310,36 @@
     }
     return f;
   }
+  function freigabeFehler(p) {
+    const fg = p.freigabe, out = [];
+    if (!p.kunde.name.trim() || !p.ort.trim()) out.push("Kunde und Einsatzort fehlen (Schritt 1).");
+    if (!vorher(p).length) out.push("Mindestens ein Foto vor Beginn ist nötig (Schritt 2).");
+    preisFehler(p, out);
+    if (!fg.punkte.length) out.push("Es gibt keinen Punkt, den der Auftraggeber bestätigt.");
+    else if (fg.punkte.some((x) => !x.ok)) out.push("Noch nicht alle Punkte bestätigt.");
+    if (!fg.name.trim()) out.push("Name des Auftraggebers fehlt.");
+    if (!fg.rolle) out.push("Bitte angeben, als was der Auftraggeber freigibt, zum Beispiel als Erbe.");
+    if (fg.art === "unterschrift" && !fg.striche.length) out.push("Unterschrift des Auftraggebers fehlt.");
+    if (fg.art === "schriftlich" && !fg.notiz.trim()) out.push("Bitte eintragen, wie und wann der Auftraggeber schriftlich zugestimmt hat.");
+    return out;
+  }
 
   /* ---------- PDF ---------- */
   const pdfName = (p) => `${U.fileName(`${p.nr} ${p.kunde.name || "Protokoll"}`)}.pdf`;
   async function jspdfReady() {
     for (let i = 0; i < 50 && !(window.jspdf && window.jspdf.jsPDF); i++) await new Promise((r) => setTimeout(r, 100));
   }
+  async function fotoDaten(p, filter = () => true) {
+    const out = [];
+    for (const f of p.fotos) { if (!filter(f)) continue; const rec = await FN.store.getPhoto(f.id); if (rec) out.push({ ...f, data: U.bufToDataURL(rec.buf) }); }
+    return out;
+  }
   async function preparePdf() {
     const p = S.p;
     if (!p) return;
     S.pdf = { id: p.id, blob: null };
     try {
-      const fotos = [];
-      for (const f of p.fotos) { const rec = await FN.store.getPhoto(f.id); if (rec) fotos.push({ ...f, data: U.bufToDataURL(rec.buf) }); }
+      const fotos = await fotoDaten(p);
       await jspdfReady();
       const blob = FN.pdf.build({ p, einst: S.einst, tpl: FN.template(p.vorlage), fotos, lizenziert: FN.license.gilt(S.lic) });
       if (S.p && S.p.id === p.id) { S.pdf = { id: p.id, blob, name: pdfName(p) }; updateLeiste(); }
@@ -258,6 +350,15 @@
       toast(fehlerText(e, "Das PDF konnte nicht erstellt werden."), 6000);
     }
   }
+  /* Freigabe als eigenes, kurzes PDF: vorher zur Bestätigung, nachher als Kopie für den Kunden */
+  async function freigabePdf() {
+    const p = S.p;
+    await saveSoon.flush();
+    const fotos = await fotoDaten(p, (f) => f.phase === "vorher");
+    await jspdfReady();
+    const blob = FN.pdf.build({ p, einst: S.einst, tpl: FN.template(p.vorlage), fotos, lizenziert: FN.license.gilt(S.lic), modus: "freigabe" });
+    return { blob, name: `${U.fileName(`${p.nr} Freigabe ${p.kunde.name || ""}`)}.pdf` };
+  }
   function updateLeiste() { const l = $(".leiste", app); if (l) l.outerHTML = leiste(); }
 
   /* Speichern in der eingebetteten Vorführung: über die Download-Funktion von Claude, erst nach der ersten Berührung angefragt */
@@ -267,7 +368,7 @@
       dlPromise = (async () => {
         try { return window.claude && typeof window.claude.use === "function" ? (await window.claude.use("downloads")) || null : null; }
         catch (e) { return null; }
-      })().then((d) => { const vorher = S.dl; S.dl = d; if (vorher === undefined && !d && S.view === "protokoll") updateLeiste(); return d; });
+      })().then((d) => { const zuvor = S.dl; S.dl = d; if (zuvor === undefined && !d && S.view === "protokoll") updateLeiste(); return d; });
     }
     return dlPromise;
   }
@@ -288,11 +389,10 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     return true;
   }
-  async function pdfTeilen() {
-    const d = S.pdf;
+  async function pdfTeilen(d = S.pdf, text = S.p ? nachrichtText(S.p) : "") {
     if (!d || !d.blob) return;
     const file = new File([d.blob], d.name, { type: "application/pdf" });
-    try { await navigator.share({ files: [file], title: d.name, text: nachrichtText(S.p) }); }
+    try { await navigator.share({ files: [file], title: d.name, text }); }
     catch (e) { if (e && e.name === "AbortError") return; await saveFile(d.name, d.blob); }
   }
 
@@ -325,9 +425,8 @@
     document.body.appendChild(el); document.body.classList.add("no-scroll");
     return { el, close };
   }
-  async function vorschau() {
-    const d = S.pdf, p = S.p;
-    if (!d || !d.blob || !p) return;
+  async function vorschau(d = S.pdf, text = S.p ? nachrichtText(S.p) : "") {
+    if (!d || !d.blob || !S.p) return;
     const { el, close } = overlay("ansicht vorschau", "PDF-Vorschau");
     const knoepfe = () => {
       const speichern = !(ART && S.dl === null);
@@ -341,7 +440,7 @@
       if (e.target.closest("[data-zu]")) close();
       const b = e.target.closest("[data-v]");
       if (b && b.dataset.v === "speichern") await saveFile(d.name, d.blob);
-      if (b && b.dataset.v === "teilen") await pdfTeilen();
+      if (b && b.dataset.v === "teilen") await pdfTeilen(d, text);
     });
     $("[data-zu]", el).focus();
     const box = $(".vorschau-seiten", el);
@@ -392,10 +491,12 @@
     if (S.view === "liste") return bar(`<button class="btn btn-primary" data-act="vorlage">${ic("plus")} Neues Protokoll</button>`);
     if (S.view !== "protokoll" || !S.p) return "";
     if (S.p.status !== "abgeschlossen") {
-      const zurueck = S.step > 0 ? `<button class="btn btn-zurueck" data-act="step" data-i="${S.step - 1}" aria-label="Zurück zu ${STEPS[S.step - 1]}">${ic("back")}</button>` : "";
-      const vor = S.step < 4
-        ? `<button class="btn btn-primary" data-act="step" data-i="${S.step + 1}">Weiter: ${STEPS[S.step + 1]} ${ic("next")}</button>`
-        : `<button class="btn btn-primary" data-act="abschliessen">${ic("lock")} Abschließen</button>`;
+      const ks = schritte(S.p), key = ks[S.step];
+      const zurueck = S.step > 0 ? `<button class="btn btn-zurueck" data-act="step" data-i="${S.step - 1}" aria-label="Zurück zu ${SCHRITT_NAME[ks[S.step - 1]]}">${ic("back")}</button>` : "";
+      let vor;
+      if (key === "abschluss") vor = `<button class="btn btn-primary" data-act="abschliessen">${ic("lock")} Abschließen</button>`;
+      else if (key === "freigabe" && !P.freigegeben(S.p)) vor = `<button class="btn btn-primary" data-act="freigabe-erteilen">${ic("freigabe")} Freigabe erteilen</button>`;
+      else vor = `<button class="btn btn-primary" data-act="step" data-i="${S.step + 1}">Weiter: ${SCHRITT_NAME[ks[S.step + 1]]} ${ic("next")}</button>`;
       return bar(zurueck + vor);
     }
     const d = S.pdf && S.pdf.id === S.p.id ? S.pdf : null;
@@ -427,7 +528,9 @@
   }
   function karte(p) {
     const t = FN.template(p.vorlage), f = p.fotos[0], sch = p.fotos.filter((x) => x.schaden).length;
-    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${anzahl(p.fotos.length, "Foto", "Fotos")}${sch ? ` · <span class="text-rot">${anzahl(sch, "Schaden", "Schäden")}</span>` : ""}</span><span class="karte-status">${pill(p)}</span></span></button>`;
+    const fg = p.freigabe && p.status !== "abgeschlossen"
+      ? (P.freigegeben(p) ? `<span class="pill pill-fertig">${ic("check")} Freigegeben</span>` : `<span class="pill pill-offen">${ic("freigabe")} Freigabe offen</span>`) : "";
+    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${anzahl(p.fotos.length, "Foto", "Fotos")}${sch ? ` · <span class="text-rot">${anzahl(sch, "Schaden", "Schäden")}</span>` : ""}</span><span class="karte-status">${pill(p)}${fg}</span></span></button>`;
   }
   function gruppen() {
     const [offen, fertig] = filtered();
@@ -436,14 +539,14 @@
   }
   function willkommen() {
     const schritt = (n, titel, text) => `<li><span class="ablauf-nr">${n}</span><div><strong>${titel}</strong><p class="muted small">${text}</p></div></li>`;
-    return `<section class="blatt willkommen"><div class="willkommen-kopf"><div class="marke-zeichen gross">${ic("camera")}</div><div><h1>Willkommen bei FotoNachweis</h1><p class="muted">Fotoprotokolle mit Unterschrift. Fertig als PDF, bevor du vom Hof fährst.</p></div></div>
-      <ol class="ablauf">${schritt(1, "Firma einrichten", "Name, Logo und Firmenfarbe stehen oben auf jedem PDF.")}${schritt(2, "Vor Ort fotografieren", "Raum für Raum vorher und nachher. Schäden rot markieren.")}${schritt(3, "Unterschreiben und senden", "Der Kunde unterschreibt mit dem Finger, das PDF geht per WhatsApp oder E-Mail raus.")}</ol>
+    return `<section class="blatt willkommen"><div class="willkommen-kopf"><div class="marke-zeichen gross">${ic("camera")}</div><div><h1>Willkommen bei FotoNachweis</h1><p class="muted">Erst unterschreiben, dann loslegen. Fotoprotokoll mit Freigabe, fertig als PDF, bevor du vom Hof fährst.</p></div></div>
+      <ol class="ablauf">${schritt(1, "Firma einrichten", "Name, Logo und Firmenfarbe stehen oben auf jedem PDF.")}${schritt(2, "Vorher fotografieren und freigeben lassen", "Raum für Raum fotografieren, Schäden, »Bleibt« und Wertsachen kennzeichnen. Der Kunde unterschreibt, bevor das erste Teil bewegt wird.")}${schritt(3, "Nachher fotografieren und senden", "Fundstücke festhalten, Kunde unterschreibt die Abnahme, das PDF geht per WhatsApp oder E-Mail raus.")}</ol>
       <div class="btn-row"><button class="btn btn-primary" data-act="einst">${ic("settings")} Firma einrichten</button></div></section>`;
   }
   function vListe() {
     let h = "";
     const neu = !DEMO && !S.einst.firma && !S.liste.length;
-    if (DEMO) h += hinweis("", "image", ART ? "Vorführung mit Beispieldaten. Probier alles aus: neues Protokoll, Fotos, Schäden, Unterschrift, PDF. Beim nächsten Öffnen beginnt sie wieder mit den Beispielen." : "Vorführung mit Beispieldaten. Probier alles aus: neue Protokolle, Fotos, Unterschrift, PDF. Echte Protokolle liegen getrennt davon.");
+    if (DEMO) h += hinweis("", "image", ART ? "Vorführung mit Beispieldaten. Probier alles aus: Freigabe unterschreiben, Fotos kennzeichnen, Fundstücke, PDF. Beim nächsten Öffnen beginnt sie wieder mit den Beispielen." : "Vorführung mit Beispieldaten. Probier alles aus: Freigabe, neue Protokolle, Fotos, Unterschrift, PDF. Echte Protokolle liegen getrennt davon.");
     if (S.storeWarn) h += hinweis("fehler", "alert", "Dieser Browser speichert nichts dauerhaft (privater Modus?). Protokolle gehen beim Schließen verloren.");
     if (!S.einst.firma && !neu) h += hinweis("warn", "alert", "Trage zuerst deine Firmendaten und dein Logo ein. Sie stehen oben auf jedem PDF.", `<button class="btn btn-klein" data-act="einst">Firma einrichten</button>`);
     if (IOS && !STANDALONE && !ART) h += hinweis("warn", "alert", "iPhone: Lege FotoNachweis auf den Home-Bildschirm. Im Safari-Tab darf iOS gespeicherte Protokolle löschen, wenn die Seite 7 Tage nicht benutzt wurde.", `<button class="btn btn-klein" data-act="einst" data-ziel="installieren">So geht's</button>`);
@@ -465,109 +568,261 @@
     return `<section class="blatt"><div><h1>Was wird dokumentiert?</h1><p class="muted">Die Vorlage bringt passende Räume, Prüfpunkte, Zähler und Schlüssel mit. Im Protokoll lässt sich alles ändern.</p></div><div class="vorlagen">${FN.templates.map((t) => `<button class="vorlage" data-act="neu" data-tpl="${t.id}"><span class="vorlage-icon">${ic(t.icon)}</span><span><strong>${esc(t.name)}</strong><span>${esc(t.info)}</span></span></button>`).join("")}</div></section>`;
   }
 
-  function stepDone(p, i) {
-    if (i === 0) return !!(p.kunde.name.trim() && p.ort.trim());
-    if (i === 1) return vorher(p).length > 0;
-    if (i === 2) return p.pruefliste.length > 0 && p.pruefliste.every((x) => x.ok);
-    if (i === 3) return nachher(p).length > 0;
+  function stepDone(p, key) {
+    if (key === "auftrag") return !!(p.kunde.name.trim() && p.ort.trim());
+    if (key === "vorher") return vorher(p).length > 0;
+    if (key === "freigabe") return P.freigegeben(p);
+    if (key === "pruef") return p.pruefliste.length > 0 && p.pruefliste.every((x) => x.ok);
+    if (key === "nachher") return nachher(p).length > 0;
     return false;
   }
   function vEditor() {
-    const p = S.p, t = FN.template(p.vorlage);
-    const nav = `<nav class="schritte" aria-label="Schritte">${STEPS.map((s, i) => {
-      const done = stepDone(p, i);
-      return `<button class="schritt ${done ? "erledigt" : ""}" data-act="step" data-i="${i}" ${i === S.step ? 'aria-current="step"' : ""}><span class="schritt-nr">${done && i !== S.step ? ic("check") : i + 1}</span><span class="schritt-label">${s}</span></button>`;
+    const p = S.p, t = FN.template(p.vorlage), ks = schritte(p);
+    const nav = `<nav class="schritte${ks.length > 5 ? " viele" : ""}" style="--n:${ks.length}" aria-label="Schritte">${ks.map((k, i) => {
+      const done = stepDone(p, k);
+      return `<button class="schritt ${done ? "erledigt" : ""}" data-act="step" data-i="${i}" data-schritt="${k}" ${i === S.step ? 'aria-current="step"' : ""}><span class="schritt-nr">${done && i !== S.step ? ic("check") : i + 1}</span><span class="schritt-label">${SCHRITT_NAME[k]}</span></button>`;
     }).join("")}</nav>`;
-    const body = [() => stepAuftrag(p, t), () => stepFotos(p, "vorher"), () => stepPruef(p), () => stepFotos(p, "nachher"), () => stepAbschluss(p)][S.step]();
+    const body = {
+      auftrag: () => stepAuftrag(p, t), vorher: () => stepFotos(p, "vorher"), freigabe: () => stepFreigabe(p, t),
+      pruef: () => stepPruef(p), nachher: () => stepFotos(p, "nachher"), abschluss: () => stepAbschluss(p),
+    }[ks[S.step]]();
     return nav + body;
   }
-  function feld(path, label, val, { type = "text", ph = "", req = false, auto = "off", mode = "" } = {}) {
+  function feld(path, label, val, { type = "text", ph = "", req = false, auto = "off", mode = "", ro = false } = {}) {
     const id = `f-${path.replace(/\./g, "-")}`;
-    return `<div class="feld"><label for="${id}">${esc(label)}${req ? ' <span class="pflicht" aria-hidden="true">*</span>' : ""}</label><input type="${type}" id="${id}" data-f="${path}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="${auto}" ${mode ? `inputmode="${mode}"` : ""} ${req ? "required" : ""}></div>`;
+    return `<div class="feld"><label for="${id}">${esc(label)}${req ? ' <span class="pflicht" aria-hidden="true">*</span>' : ""}</label><input type="${type}" id="${id}" data-f="${path}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="${auto}" ${mode ? `inputmode="${mode}"` : ""} ${req ? "required" : ""} ${ro ? "readonly" : ""}></div>`;
   }
   const raumNeu = () => `<div class="check-neu"><input type="text" id="neuer-raum" placeholder="Raum oder Bereich hinzufügen, z. B. Dachboden" aria-label="Neuer Raum oder Bereich" autocomplete="off"><button class="btn" data-act="raum-neu">${ic("plus")} <span>Hinzufügen</span></button></div>`;
+  const standardKnopf = (was, t) => `<button class="btn btn-klein btn-leise" data-act="standard" data-was="${was}">${ic("save")} Als Standard für »${esc(t.name)}« speichern</button>`;
+  /* Preis: Festpreis, Wertanrechnung, zu zahlen */
+  function preisInfo(p) {
+    const roh = String(p.preis.festpreis || "").trim(), pr = P.preis(p);
+    if (roh && pr.fest === null) return '<span class="text-rot">Bitte eine Zahl eintragen, z. B. 1.890 oder 1890,50.</span>';
+    if (pr.leer) return "";
+    const teile = [];
+    if (pr.fest !== null) teile.push(`Festpreis ${P.euro(pr.fest)}`);
+    if (pr.posten.length) teile.push(`Wertanrechnung −${P.euro(pr.anrechnung)}`);
+    if (pr.zahlen !== null && pr.posten.length) teile.push(`${pr.zahlen < 0 ? "Auszahlung an den Kunden" : "Zu zahlen"} <strong>${P.euro(Math.abs(pr.zahlen))}</strong>`);
+    return teile.join(" · ");
+  }
   function stepAuftrag(p, t) {
+    const lock = P.freigegeben(p);
     const chips = p.raeume.map((r) => {
       const n = p.fotos.filter((f) => f.raum === r.id).length;
       return `<span class="chip">${ic("home")}<span>${esc(r.name)}${n ? ` <span class="muted">· ${n}</span>` : ""}</span><button data-act="raum-weg" data-id="${esc(r.id)}" aria-label="Raum entfernen: ${esc(r.name)}">${ic("x")}</button></span>`;
     }).join("");
-    return `<section class="blatt"><div><h2>Auftrag</h2><p class="muted small">${esc(t.titel)}</p></div>
-      <div class="felder">${feld("kunde.name", "Kunde / Auftraggeber", p.kunde.name, { req: true, ph: "Vor- und Nachname oder Firma" })}${feld("kunde.telefon", "Telefon", p.kunde.telefon, { type: "tel", ph: "für Rückfragen" })}${feld("kunde.email", "E-Mail", p.kunde.email, { type: "email", ph: "für den PDF-Versand" })}</div>
-      <div class="felder">${feld("ort", "Einsatzort", p.ort, { req: true, ph: "Straße, Hausnummer, Etage, Ort" })}${feld("auftrag", "Auftrag / Bezeichnung", p.auftrag, { ph: "z. B. Auftrag 2026-118" })}</div>
-      <div class="felder">${feld("datum", "Datum des Einsatzes", p.datum, { type: "date" })}${feld("mitarbeiter", "Mitarbeiter vor Ort", p.mitarbeiter, { ph: "Name" })}${t.felder.map((x) => feld(`felder.${x.key}`, x.label, p.felder[x.key] || "", { ph: x.ph })).join("")}</div>
+    const fgMoeglich = t.freigabe !== null && t.freigabe !== undefined;
+    return `${lock ? hinweis("ok", "lock", `Freigabe erteilt am ${fmtDT(p.freigabe.zeit)}. Kunde, Einsatzort, Datum und Preis sind seitdem gesperrt.`) : ""}
+      <section class="blatt"><div><h2>Auftrag</h2><p class="muted small">${esc(t.titel)}</p></div>
+      <div class="felder">${feld("kunde.name", "Kunde / Auftraggeber", p.kunde.name, { req: true, ph: "Vor- und Nachname oder Firma", ro: lock })}${feld("kunde.telefon", "Telefon", p.kunde.telefon, { type: "tel", ph: "für Rückfragen" })}${feld("kunde.email", "E-Mail", p.kunde.email, { type: "email", ph: "für den PDF-Versand" })}</div>
+      <div class="felder">${feld("ort", "Einsatzort", p.ort, { req: true, ph: "Straße, Hausnummer, Etage, Ort", ro: lock })}${feld("auftrag", "Auftrag / Bezeichnung", p.auftrag, { ph: "z. B. Auftrag 2026-118" })}</div>
+      <div class="felder">${feld("datum", "Datum des Einsatzes", p.datum, { type: "date", ro: lock })}${feld("mitarbeiter", "Mitarbeiter vor Ort", p.mitarbeiter, { ph: "Name" })}${t.felder.map((x) => feld(`felder.${x.key}`, x.label, p.felder[x.key] || "", { ph: x.ph })).join("")}</div>
     </section>
+    ${t.preis !== false ? `<section class="blatt" id="preis"><div><h2>Preis</h2><p class="muted small">Freiwillig. Steht in der Freigabe und im PDF.${marken(p).includes("wert") ? " Wertanrechnungen aus den Fotos werden abgezogen." : ""}</p></div>
+      <div class="felder">${feld("preis.festpreis", "Festpreis laut Angebot (€)", p.preis.festpreis, { ph: "z. B. 1.890", mode: "decimal", ro: lock })}</div><p class="small" id="preis-info">${preisInfo(p)}</p></section>` : ""}
+    ${fgMoeglich ? `<section class="blatt" id="freigabe-wahl"><label class="schalter lang"><input type="checkbox" data-fg-schalter ${p.freigabe ? "checked" : ""} ${lock ? "disabled" : ""}><span><strong>Freigabe vor Arbeitsbeginn</strong><span class="small muted">Der Auftraggeber bestätigt vor dem ersten Handgriff, was bleibt, was weg darf und welche Schäden schon da waren.</span></span></label></section>` : ""}
     <section class="blatt" id="raeume"><div><h2>Räume und Bereiche</h2><p class="muted small">Fotos werden Raum für Raum aufgenommen. Im PDF stehen Vorher und Nachher je Raum nebeneinander.</p></div>
-      ${chips ? `<div class="chips">${chips}</div>` : '<p class="muted small">Noch keine Räume. Fotos landen dann unter »Fotos«.</p>'}${raumNeu()}</section>
+      ${chips ? `<div class="chips">${chips}</div>` : '<p class="muted small">Noch keine Räume. Fotos landen dann unter »Fotos«.</p>'}${raumNeu()}<div>${standardKnopf("raeume", t)}</div></section>
     <div><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Entwurf löschen</button></div>`;
   }
+  /* Foto-Kachel mit Kennzeichnungen. Fotos aus der Freigabe sind gesperrt. */
+  function fotoTags(f) {
+    return [
+      f.schaden && `<span class="foto-tag foto-schaden">${ic("flag")} Schaden</span>`,
+      f.art === "bleibt" && `<span class="foto-tag bleibt">${ic("bleibt")} Bleibt</span>`,
+      f.art === "wert" && `<span class="foto-tag wert" data-wert-tag="${esc(f.id)}">${ic("wert")} ${esc(P.euro(P.betrag(f.wert)) || "Wert")}</span>`,
+      f.phase === "fund" && `<span class="foto-tag fund">${ic("fund")} Fund</span>`,
+    ].filter(Boolean).join("");
+  }
   function fotoKachel(f, label, edit) {
-    const zeit = `${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.markiert ? " · markiert" : ""}`;
-    return `<figure class="foto ${f.schaden ? "ist-schaden" : ""}" style="margin:0"><button class="foto-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${label} groß ansehen"><img data-foto="${esc(f.id)}" alt="Foto ${label}"><span class="foto-marke ${f.markiert ? "rot" : ""}">${label}</span>${f.schaden ? `<span class="foto-schaden">${ic("flag")} Schaden</span>` : ""}</button>
-      <figcaption class="foto-info"><span class="foto-zeit">${zeit}</span>${edit
-        ? `<input type="text" data-notiz="${esc(f.id)}" value="${esc(f.notiz)}" placeholder="${f.schaden ? "Schaden beschreiben, z. B. Kratzer 10 cm an der Tür" : "Notiz, z. B. Kratzer an der Tür"}" aria-label="Notiz zu Foto ${label}"><div class="foto-aktionen"><button class="btn btn-klein schaden-knopf" data-act="schaden" data-id="${esc(f.id)}" aria-pressed="${!!f.schaden}">${ic("flag")} Schaden</button><button class="btn btn-klein" data-act="markieren" data-id="${esc(f.id)}">${ic("pen")} Markieren</button><button class="btn btn-klein btn-danger" data-act="foto-loeschen" data-id="${esc(f.id)}" aria-label="Foto ${label} löschen">${ic("trash")}</button></div>`
-        : (f.notiz ? `<p class="foto-notiz">${esc(f.notiz)}</p>` : "")}</figcaption></figure>`;
+    const p = S.p, lock = !!(p && P.gesperrt(p, f)), spaet = !!(p && P.nachFreigabe(p, f));
+    const darf = edit && !lock, mk = p ? marken(p) : [];
+    const zeit = `${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.markiert ? " · markiert" : ""}${spaet ? " · nach der Freigabe" : ""}`;
+    const tags = fotoTags(f);
+    const ph = f.phase === "fund" ? "Was wurde gefunden, wo? z. B. Goldring, Nachttisch Schlafzimmer"
+      : f.schaden ? "Schaden beschreiben, z. B. Kratzer 10 cm an der Tür"
+        : f.art === "bleibt" ? "Was bleibt? z. B. Vitrine links, Esstisch"
+          : f.art === "wert" ? "Gegenstand, z. B. Biedermeier-Kommode" : "Notiz, z. B. Kratzer an der Tür";
+    const knopf = (act, art, icon, text, an) => `<button class="btn btn-klein tag-knopf ${art}" data-act="${act}" ${act === "art" ? `data-art="${art}"` : ""} data-id="${esc(f.id)}" aria-pressed="${!!an}">${ic(icon)} ${text}</button>`;
+    const kennz = f.phase === "fund" ? "" : `<div class="foto-aktionen tags">${knopf("schaden", "schaden", "flag", "Schaden", f.schaden)}${f.phase === "vorher" && mk.includes("bleibt") ? knopf("art", "bleibt", "bleibt", "Bleibt", f.art === "bleibt") : ""}${f.phase === "vorher" && mk.includes("wert") ? knopf("art", "wert", "wert", "Wert", f.art === "wert") : ""}</div>`;
+    let info;
+    if (darf) {
+      info = `<input type="text" data-notiz="${esc(f.id)}" value="${esc(f.notiz)}" placeholder="${esc(ph)}" aria-label="Notiz zu Foto ${label}">
+        ${f.art === "wert" ? `<label class="betrag-feld"><span>Anrechnung</span><input type="text" data-wert="${esc(f.id)}" value="${esc(f.wert)}" inputmode="decimal" placeholder="Betrag in €" aria-label="Wertanrechnung für Foto ${label} in Euro"></label>` : ""}
+        ${kennz}<div class="foto-aktionen"><button class="btn btn-klein" data-act="markieren" data-id="${esc(f.id)}">${ic("pen")} Markieren</button><button class="btn btn-klein btn-danger" data-act="foto-loeschen" data-id="${esc(f.id)}" aria-label="Foto ${label} löschen">${ic("trash")}</button></div>`;
+    } else {
+      info = `${f.notiz ? `<p class="foto-notiz">${esc(f.notiz)}</p>` : ""}${edit && lock ? `<p class="foto-sperre">${ic("lock")} Teil der Freigabe</p>` : ""}`;
+    }
+    return `<figure class="foto ${f.schaden ? "ist-schaden" : ""} ${f.art ? "ist-" + f.art : ""} ${f.phase === "fund" ? "ist-fund" : ""}" style="margin:0"><button class="foto-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${label} groß ansehen"><img data-foto="${esc(f.id)}" alt="Foto ${label}"><span class="foto-marke ${f.markiert ? "rot" : ""}">${label}</span>${tags ? `<span class="foto-tags">${tags}</span>` : ""}</button>
+      <figcaption class="foto-info"><span class="foto-zeit">${zeit}</span>${info}</figcaption></figure>`;
   }
-  function uploadKnoepfe(phase, raum, name) {
+  function uploadKnoepfe(phase, raum, name, vergleich = false) {
     const r = esc(raum || "");
-    return `<div class="raum-knoepfe"><label class="btn btn-primary btn-klein datei">${ic("camera")} Foto<input type="file" accept="image/*" capture="environment" data-upload="${phase}" data-raum="${r}" data-kamera="1" aria-label="${esc(name)}: Foto mit der Kamera aufnehmen"></label><label class="btn btn-klein datei">${ic("image")} <span>Galerie</span><input type="file" accept="image/*" multiple data-upload="${phase}" data-raum="${r}" aria-label="${esc(name)}: Fotos aus der Galerie wählen"></label></div>`;
+    return `<div class="raum-knoepfe"><label class="btn btn-primary btn-klein datei">${ic("camera")} Foto<input type="file" accept="image/*" capture="environment" data-upload="${phase}" data-raum="${r}" data-kamera="1" aria-label="${esc(name)}: Foto mit der Kamera aufnehmen"></label><label class="btn btn-klein datei">${ic("image")} <span>Galerie</span><input type="file" accept="image/*" multiple data-upload="${phase}" data-raum="${r}" aria-label="${esc(name)}: Fotos aus der Galerie wählen"></label>${vergleich ? `<button class="btn btn-klein" data-act="vergleich" data-raum="${r}" aria-label="${esc(name)}: Vergleichsfoto mit dem Vorher-Bild als Vorlage">${ic("ebenen")} <span>Vergleich</span></button>` : ""}</div>`;
   }
+  const zurFreigabe = (p) => (p.freigabe && !P.freigegeben(p)
+    ? hinweis("warn", "alert", "Noch keine Freigabe vom Auftraggeber. Holt sie ein, bevor das erste Teil bewegt wird.", `<button class="btn btn-klein" data-act="zur-freigabe">${ic("freigabe")} Zur Freigabe</button>`) : "");
   function stepFotos(p, phase) {
     const nr = P.labels(p);
     const list = p.fotos.filter((f) => f.phase === phase);
+    const mk = marken(p);
     const titel = phase === "vorher" ? "Fotos vor Beginn" : "Fotos nach Abschluss";
+    const kennz = [mk.includes("bleibt") && "»Bleibt«", mk.includes("wert") && "»Wert« für die Wertanrechnung"].filter(Boolean);
     const tipp = phase === "vorher"
-      ? "Raum für Raum fotografieren, bevor ihr anfangt. Vorhandene Schäden mit »Schaden« kennzeichnen und rot markieren."
+      ? `Raum für Raum fotografieren, bevor ihr anfangt. Vorhandene Schäden mit »Schaden« kennzeichnen und rot markieren.${kennz.length ? ` Was der Kunde behält oder anrechnen lässt, mit ${kennz.join(" oder ")} kennzeichnen.` : ""}`
       : "Dieselben Stellen noch einmal fotografieren. Das Vorher-Foto steht zum Vergleich dabei.";
-    const kopf = `<section class="blatt"><div class="blatt-kopf"><div><h2>${titel}</h2><p class="muted small">${tipp}</p></div><span class="pill ${list.length ? "pill-fertig" : "pill-entwurf"}">${anzahl(list.length, "Foto", "Fotos")}</span></div></section>`;
+    const kamera = phase === "nachher" && FN.kamera && FN.kamera.moeglich();
+    let oben = "";
+    if (phase === "vorher" && P.freigegeben(p)) oben = hinweis("ok", "lock", `Freigabe erteilt am ${fmtDT(p.freigabe.zeit)}. Die freigegebenen Fotos sind gesperrt. Neue Fotos werden als »nach der Freigabe« vermerkt.`);
+    if (phase === "nachher") oben = zurFreigabe(p);
+    const kopf = `${oben}<section class="blatt"><div class="blatt-kopf"><div><h2>${titel}</h2><p class="muted small">${tipp}</p></div><span class="pill ${list.length ? "pill-fertig" : "pill-entwurf"}">${anzahl(list.length, "Foto", "Fotos")}</span></div></section>`;
+    let fund = "";
+    if (phase === "nachher" && mk.includes("fund")) {
+      const fu = P.funde(p);
+      fund = `<section class="raum fund-karte" id="fundstuecke"><div class="raum-kopf"><div><h3>${ic("fund")} Fundstücke</h3><span class="small muted">Geld, Schmuck, Dokumente oder Fotos gefunden? Sofort fotografieren und beschreiben. Sie gehören dem Auftraggeber.</span></div>${uploadKnoepfe("fund", null, "Fundstück")}</div>
+        ${fu.length ? `<div class="fotos">${fu.map((f) => fotoKachel(f, nr.get(f.id), true)).join("")}</div>` : ""}</section>`;
+    }
     const karten = P.gruppen(p).map((g) => {
-      const eigene = g[phase], ref = phase === "nachher" ? g.vorher : [];
-      if (g.id === null && !eigene.length && p.raeume.length && !ref.length) {
+      const eigeneFotos = g[phase], ref = phase === "nachher" ? g.vorher : [];
+      if (g.id === null && !eigeneFotos.length && p.raeume.length && !ref.length) {
         return `<section class="raum raum-rest"><div class="raum-kopf"><div><h3>Weitere Fotos</h3><span class="small muted">ohne Raum, z. B. Fassade oder Treppenhaus</span></div>${uploadKnoepfe(phase, null, "Weitere Fotos")}</div></section>`;
       }
-      return `<section class="raum" data-raum-karte="${esc(g.id || "")}"><div class="raum-kopf"><div><h3>${esc(g.name)}</h3><span class="small muted">${eigene.length ? anzahl(eigene.length, "Foto", "Fotos") : "noch kein Foto"}</span></div>${uploadKnoepfe(phase, g.id, g.name)}</div>
-        ${ref.length ? `<div class="referenz"><span class="etikett">So sah es vorher aus</span><div class="referenz-bilder">${ref.map((f) => `<button class="referenz-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Vorher-Foto ${nr.get(f.id)} ansehen"><img data-foto="${esc(f.id)}" alt=""><span>${nr.get(f.id)}</span></button>`).join("")}</div></div>` : ""}
-        ${eigene.length ? `<div class="fotos">${eigene.map((f) => fotoKachel(f, nr.get(f.id), true)).join("")}</div>` : ""}</section>`;
+      return `<section class="raum" data-raum-karte="${esc(g.id || "")}"><div class="raum-kopf"><div><h3>${esc(g.name)}</h3><span class="small muted">${eigeneFotos.length ? anzahl(eigeneFotos.length, "Foto", "Fotos") : "noch kein Foto"}</span></div>${uploadKnoepfe(phase, g.id, g.name, kamera && ref.length > 0)}</div>
+        ${ref.length ? `<div class="referenz"><span class="etikett">So sah es vorher aus</span><div class="referenz-bilder">${ref.map((f) => `<button class="referenz-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Vorher-Foto ${nr.get(f.id)} ansehen"><img data-foto="${esc(f.id)}" alt=""><span>${nr.get(f.id)}</span>${f.art === "bleibt" ? `<i class="ref-tag bleibt">${ic("bleibt")}</i>` : ""}</button>`).join("")}</div></div>` : ""}
+        ${eigeneFotos.length ? `<div class="fotos">${eigeneFotos.map((f) => fotoKachel(f, nr.get(f.id), true)).join("")}</div>` : ""}</section>`;
     }).join("");
-    return `${kopf}${karten}<section class="blatt">${raumNeu()}</section>`;
+    return `${kopf}${fund}${karten}<section class="blatt">${raumNeu()}</section>`;
+  }
+  /* Einträge mit Vorschaubild: Bleibt, Wertanrechnung, Fundstücke */
+  function eintragListe(p, list, typ) {
+    const nr = P.labels(p);
+    return `<div class="eintraege">${list.map((f) => {
+      const raum = P.raumName(p, f.raum);
+      const betrag = typ === "wert" ? P.euro(P.betrag(f.wert)) : "";
+      const leer = { bleibt: "Ohne Beschreibung", wert: "Gegenstand ohne Beschreibung", fund: "Fundstück ohne Beschreibung", schaden: "Schaden ohne Beschreibung" }[typ];
+      return `<button class="eintrag ${typ}" data-act="ansehen" data-id="${esc(f.id)}"><span class="eintrag-bild"><img data-foto="${esc(f.id)}" alt=""></span><span class="eintrag-text"><strong>${esc(f.notiz || leer)}</strong><span class="small muted">${nr.get(f.id)}${raum ? ` · ${esc(raum)}` : ""}${typ === "fund" ? ` · gefunden ${fmtDT(f.zeit)}` : ""}</span></span>${betrag ? `<span class="eintrag-betrag mono">${esc(betrag)}</span>` : ""}</button>`;
+    }).join("")}</div>`;
+  }
+  function preisBlatt(p) {
+    const pr = P.preis(p);
+    if (pr.leer) return "";
+    const zeilen = [
+      pr.fest !== null && ["Festpreis laut Angebot", P.euro(pr.fest), ""],
+      pr.posten.length && [`Wertanrechnung (${anzahl(pr.posten.length, "Gegenstand", "Gegenstände")})`, `−${P.euro(pr.anrechnung)}`, ""],
+      pr.zahlen !== null && pr.posten.length && [pr.zahlen < 0 ? "Auszahlung an den Auftraggeber" : "Zu zahlen", P.euro(Math.abs(pr.zahlen)), "summe"],
+    ].filter(Boolean);
+    return `<section class="blatt" id="preis-blatt"><h2>${pr.posten.length ? "Preis und Wertanrechnung" : "Preis"}</h2>${pr.posten.length ? eintragListe(p, pr.posten.map((x) => x.f), "wert") : ""}<div class="preis">${zeilen.map(([l, w, c]) => `<div class="preis-zeile ${c}"><span>${esc(l)}</span><span class="mono">${esc(w)}</span></div>`).join("")}</div></section>`;
+  }
+  const aufgehobenListe = (fg) => (fg.aufgehoben.length ? `<div class="small muted">${fg.aufgehoben.map((a) => `Frühere Freigabe vom ${fmtDT(a.zeit)} (${esc(a.name)}, Code ${esc(a.code)}) wurde am ${fmtDT(a.am)} aufgehoben.`).join("<br>")}</div>` : "");
+  function fgStand(p) {
+    const ver = S.fverify[p.id];
+    return ver === undefined ? "Wird geprüft …" : ver ? "Unverändert seit der Freigabe" : "Achtung: Die Daten der Freigabe passen nicht mehr zum Freigabe-Code.";
+  }
+  /* Freigabe als Siegel mit allem, was der Auftraggeber bestätigt hat */
+  function freigabeKarte(p) {
+    const fg = p.freigabe;
+    if (!fg) return "";
+    if (!P.freigegeben(p)) return `<section class="blatt"><h2>Freigabe vor Arbeitsbeginn</h2>${hinweis("warn", "alert", "Vor Beginn der Arbeiten wurde keine Freigabe eingeholt.")}${aufgehobenListe(fg)}</section>`;
+    const ver = S.fverify[p.id], nr = P.labels(p);
+    const wie = fg.art === "unterschrift" ? "mit Unterschrift auf dem Gerät" : "schriftlich bestätigt";
+    const spaet = p.fotos.filter((f) => P.nachFreigabe(p, f));
+    return `<section class="siegel fg-siegel ${ver === false ? "gebrochen" : ""}" aria-live="polite">${ic(ver === false ? "alert" : "freigabe")}<div><div class="etikett">Freigabe vor Arbeitsbeginn</div><strong>Erteilt am ${fmtDT(fg.zeit)}</strong><p class="small">${esc(fg.name)}${fg.rolle ? ` (${esc(fg.rolle)})` : ""}, ${wie}</p><p class="small">Freigabe-Code <span class="mono fg-code">${esc(fg.code)}</span> · <span class="fg-stand">${fgStand(p)}</span></p></div></section>
+      <section class="blatt" id="freigabe-inhalt"><h2>Das hat der Auftraggeber bestätigt</h2><div class="checks">${fg.punkte.map((x) => `<div class="check-lese">${ic("check")}<span>${esc(x.text)}</span></div>`).join("")}</div>
+        ${fg.art === "unterschrift" && fg.png ? `<div class="sig-bilder"><div class="sig-bild"><img src="${esc(fg.png)}" alt="Unterschrift zur Freigabe"><strong>${esc(fg.name)}</strong><span class="small muted">${fmtDT(fg.zeit)}</span></div></div>` : `<div><div class="etikett">Schriftliche Bestätigung</div><p>${esc(fg.notiz)}</p></div>`}
+        <p class="small">${fg.werbung ? "Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung gezeigt werden." : "Keine Einwilligung für Werbefotos in der Freigabe."}</p>
+        ${spaet.length ? `<p class="small muted">Nach der Freigabe aufgenommen: ${spaet.map((f) => nr.get(f.id)).join(", ")}</p>` : ""}${aufgehobenListe(fg)}</section>`;
+  }
+  function freigabeListen(p, nurFreigegeben) {
+    const im = (f) => !nurFreigegeben || p.freigabe.fotos.includes(f.id);
+    const bl = P.bleibt(p).filter(im), vs = P.schaeden(p).filter((f) => f.phase === "vorher" && im(f));
+    return `${bl.length ? `<section class="blatt" id="bleibt-liste"><div><h2>Das bleibt</h2><p class="muted small">${anzahl(bl.length, "Gegenstand wird", "Gegenstände werden")} nicht geräumt.</p></div>${eintragListe(p, bl, "bleibt")}</section>` : ""}
+      ${preisBlatt(p)}
+      ${vs.length ? `<section class="blatt"><div><h2>Schäden vor Beginn</h2><p class="muted small">Waren schon da, bevor die Arbeit begann.</p></div>${eintragListe(p, vs, "schaden")}</section>` : ""}`;
+  }
+  function stepFreigabe(p, t) {
+    const fg = p.freigabe;
+    if (P.freigegeben(p)) {
+      return `${freigabeKarte(p)}${freigabeListen(p, true)}
+        <section class="blatt"><div><h2>Kopie für den Auftraggeber</h2><p class="muted small">Schick ihm die Freigabe gleich als PDF. Dann hat er schwarz auf weiß, was bleibt und was vereinbart ist.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF ansehen und senden</button></div></section>
+        <div><button class="btn btn-klein btn-danger" data-act="freigabe-aufheben">${ic("undo")} Freigabe aufheben</button></div>`;
+    }
+    const vv = vorher(p), sch = vv.filter((f) => f.schaden).length, bl = P.bleibt(p).length, pr = P.preis(p), mk = marken(p);
+    const fehler = S.fgFehler && S.fgFehler.length
+      ? `<div class="hinweis fehler" id="fehler" tabindex="-1">${ic("alert")}<div><p><strong>Noch nicht bereit für die Freigabe:</strong></p><ul class="anleitung">${S.fgFehler.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
+    const kz = [
+      [String(vv.length), "Fotos", "vor Beginn", vv.length ? "" : "rot"],
+      [String(sch), sch === 1 ? "Vorschaden" : "Vorschäden", sch ? "fotografiert" : "keine", ""],
+      mk.includes("bleibt") || bl ? [String(bl), "Bleibt", bl ? "beim Kunden" : "nichts", ""] : null,
+      pr.posten.length ? [P.euro(pr.anrechnung), "Anrechnung", anzahl(pr.posten.length, "Gegenstand", "Gegenstände"), ""] : null,
+      pr.fest !== null ? [P.euro(pr.posten.length ? Math.abs(pr.zahlen) : pr.fest), pr.posten.length ? (pr.zahlen < 0 ? "Auszahlung" : "Zu zahlen") : "Festpreis", pr.posten.length ? `Festpreis ${P.euro(pr.fest)}` : "laut Angebot", ""] : null,
+    ].filter(Boolean);
+    const done = fg.punkte.filter((x) => x.ok).length;
+    const rollen = `<div class="feld"><label for="f-freigabe-rolle">Gibt frei als <span class="pflicht" aria-hidden="true">*</span></label><select id="f-freigabe-rolle" data-f="freigabe.rolle"><option value="">Bitte wählen</option>${P.ROLLEN.map((r) => `<option ${fg.rolle === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>`;
+    return `${fehler}<section class="blatt"><div class="blatt-kopf"><div><h2>Freigabe vor Arbeitsbeginn</h2><p class="muted small">Bevor das erste Teil bewegt wird: Der Auftraggeber bestätigt, was bleibt, was weg darf und welche Schäden schon da waren. Danach sind die Fotos gesperrt.</p></div><span class="pill pill-entwurf">Offen</span></div>
+        <div class="kennzahlen">${kz.map(([w, l, s, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("")}</div>
+        ${vv.length ? "" : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren (Schritt 2).", `<button class="btn btn-klein" data-act="step" data-i="1">Zu den Fotos</button>`)}</section>
+      ${freigabeListen(p, false)}
+      <section class="blatt"><div class="blatt-kopf"><div><h2>Das bestätigt der Auftraggeber</h2><p class="muted small">Gemeinsam durchgehen und antippen.</p></div><span class="pill ${fg.punkte.length && done === fg.punkte.length ? "pill-fertig" : "pill-entwurf"}">${done} von ${fg.punkte.length}</span></div>
+        <div class="checks" role="group" aria-label="Punkte der Freigabe">${fg.punkte.map((x) => `<div class="check" role="checkbox" tabindex="0" aria-checked="${!!x.ok}" data-act="fg-haken" data-id="${x.id}"><span class="check-box">${ic("check")}</span><span>${esc(x.text)}</span><button class="check-del" data-act="fg-punkt-weg" data-id="${x.id}" aria-label="Punkt entfernen">${ic("x")}</button></div>`).join("")}</div>
+        <div class="check-neu"><input type="text" id="neuer-fg-punkt" placeholder="Eigenen Punkt hinzufügen" aria-label="Eigener Punkt für die Freigabe" autocomplete="off"><button class="btn" data-act="fg-punkt-neu">${ic("plus")} <span>Hinzufügen</span></button></div>
+        <div>${standardKnopf("freigabe", t)}</div></section>
+      <section class="blatt"><h2>Wer gibt frei?</h2><div class="felder">${feld("freigabe.name", "Name in Druckbuchstaben", fg.name, { req: true })}${rollen}</div></section>
+      <section class="blatt"><h2>Wie gibt er frei?</h2>
+        <div class="wahl" role="radiogroup" aria-label="Wie gibt der Auftraggeber frei?">
+          <label class="wahl-option"><input type="radio" name="fg-art" value="unterschrift" data-fg-art ${fg.art === "unterschrift" ? "checked" : ""}><span><strong>Unterschrift hier auf dem Handy</strong><span class="small muted">Der Auftraggeber ist vor Ort.</span></span></label>
+          <label class="wahl-option"><input type="radio" name="fg-art" value="schriftlich" data-fg-art ${fg.art === "schriftlich" ? "checked" : ""}><span><strong>Schriftlich bestätigt</strong><span class="small muted">Per WhatsApp, E-Mail oder SMS, wenn er nicht vor Ort ist.</span></span></label>
+        </div>
+        ${fg.art === "unterschrift" ? sigBlock("freigabe", "Unterschrift Auftraggeber", fg, { name: false })
+          : `${feld("freigabe.notiz", "Wie und wann hat er zugestimmt?", fg.notiz, { req: true, ph: "z. B. per WhatsApp am 03.12. um 07:58 Uhr: »Einverstanden«" })}<p class="muted small">Schick ihm vorher das Freigabe-PDF (unten). Mach einen Screenshot von seiner Antwort.</p>`}
+        <label class="schalter lang"><input type="checkbox" data-fg-werbung ${fg.werbung ? "checked" : ""}><span>Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden. <span class="muted">Freiwillig.</span></span></label>
+        <p class="small muted">Mit der Freigabe bestätigt der Auftraggeber die Punkte oben sowie die aufgeführten Fotos, Kennzeichnungen und Preise.</p></section>
+      <section class="blatt"><div><h2>Auftraggeber nicht vor Ort?</h2><p class="muted small">Schick ihm die Freigabe als PDF. Er prüft die Fotos und antwortet mit »Einverstanden«. Dann wählst du oben »Schriftlich bestätigt«.</p></div><div class="btn-row"><button class="btn" data-act="fg-pdf">${ic("doc")} Freigabe-PDF ansehen und senden</button></div></section>`;
   }
   function stepPruef(p) {
-    const done = p.pruefliste.filter((x) => x.ok).length;
+    const done = p.pruefliste.filter((x) => x.ok).length, t = FN.template(p.vorlage);
     const reihe = (list, key, arten) => list.map((z) => `<div class="reihe ${key === "s" ? "zwei" : ""}">${arten.map(([k, ph, mode]) => `<input type="text" data-${key}="${z.id}" data-k="${k}" value="${esc(z[k])}" placeholder="${ph}" aria-label="${ph}${k !== "art" ? " " + esc(z.art) : ""}" ${mode ? `inputmode="${mode}"` : ""}>`).join("")}<button class="check-del" data-act="${key === "z" ? "zaehler" : "schluessel"}-weg" data-id="${z.id}" aria-label="Zeile entfernen">${ic("x")}</button></div>`).join("");
-    return `<section class="blatt"><div class="blatt-kopf"><div><h2>Prüfliste</h2><p class="muted small">Antippen zum Abhaken.</p></div><span class="pill ${p.pruefliste.length && done === p.pruefliste.length ? "pill-fertig" : "pill-entwurf"}">${done} von ${p.pruefliste.length}</span></div>
+    return `${zurFreigabe(p)}<section class="blatt"><div class="blatt-kopf"><div><h2>Prüfliste</h2><p class="muted small">Antippen zum Abhaken.</p></div><span class="pill ${p.pruefliste.length && done === p.pruefliste.length ? "pill-fertig" : "pill-entwurf"}">${done} von ${p.pruefliste.length}</span></div>
       <div class="checks" role="group" aria-label="Prüfliste">${p.pruefliste.map((x) => `<div class="check" role="checkbox" tabindex="0" aria-checked="${!!x.ok}" data-act="haken" data-id="${x.id}"><span class="check-box">${ic("check")}</span><span>${esc(x.text)}</span><button class="check-del" data-act="punkt-weg" data-id="${x.id}" aria-label="Punkt entfernen: ${esc(x.text)}">${ic("x")}</button></div>`).join("")}</div>
       <div class="check-neu"><input type="text" id="neuer-punkt" placeholder="Eigenen Prüfpunkt hinzufügen" aria-label="Eigener Prüfpunkt" autocomplete="off"><button class="btn" data-act="punkt-neu">${ic("plus")} <span>Hinzufügen</span></button></div>
+      <div>${standardKnopf("pruefliste", t)}</div>
     </section>
     <section class="blatt"><h2>Zählerstände</h2>${p.zaehler.length ? `<div class="reihen">${reihe(p.zaehler, "z", [["art", "Zähler"], ["nummer", "Zählernummer"], ["stand", "Stand", "decimal"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="zaehler-neu">${ic("plus")} Zähler hinzufügen</button></div></section>
     <section class="blatt"><h2>Schlüssel</h2>${p.schluessel.length ? `<div class="reihen">${reihe(p.schluessel, "s", [["art", "Schlüssel"], ["anzahl", "Anzahl", "numeric"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="schluessel-neu">${ic("plus")} Schlüssel hinzufügen</button></div></section>
     <section class="blatt"><div class="feld"><label for="f-notizen">Notizen</label><textarea id="f-notizen" data-f="notizen" placeholder="Besonderheiten, Absprachen, Restarbeiten">${esc(p.notizen)}</textarea></div></section>`;
   }
-  function sigBlock(who, title, s) {
+  function sigBlock(who, title, s, { name = true } = {}) {
     return `<div class="unterschrift"><div class="sig-kopf"><h2>${title}</h2><button class="btn btn-klein" data-act="sig-leeren" data-wer="${who}">Neu</button></div>
-      ${feld(`unterschriften.${who}.name`, "Name in Druckbuchstaben", s.name, {})}
+      ${name ? feld(`unterschriften.${who}.name`, "Name in Druckbuchstaben", s.name, {}) : ""}
       <div class="sig-feld"><canvas data-pad="${who}" role="img" aria-label="${title}: mit dem Finger hier unterschreiben"></canvas><span class="sig-x" aria-hidden="true">✕</span><span class="sig-linie"></span><span class="sig-hilfe">${s.striche.length ? "" : "Mit dem Finger unterschreiben"}</span></div></div>`;
   }
   function kennzahlen(p) {
-    const v = vorher(p).length, n = nachher(p).length, done = p.pruefliste.filter((x) => x.ok).length;
-    const raeume = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).length, sch = p.fotos.filter((f) => f.schaden).length, d = P.dauer(p);
+    const v = vorher(p).length, n = nachher(p).length, fu = P.funde(p).length, done = p.pruefliste.filter((x) => x.ok).length;
+    const raeume = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).length, sch = p.fotos.filter((f) => f.schaden).length, d = P.dauer(p), fg = p.freigabe;
     const k = [
-      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher`, ""],
-      [String(raeume), raeume === 1 ? "Raum" : "Räume", "mit Fotos", ""],
+      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher${fu ? ` · ${fu} Fund` : ""}`, ""],
+      fg ? (P.freigegeben(p) ? [fmtTime(fg.zeit), "Freigabe", fg.name || "erteilt", "gut"] : ["fehlt", "Freigabe", "nicht eingeholt", "rot"])
+        : [String(raeume), raeume === 1 ? "Raum" : "Räume", "mit Fotos", ""],
       p.pruefliste.length ? [`${done}/${p.pruefliste.length}`, "Prüfliste", done === p.pruefliste.length ? "vollständig" : `${p.pruefliste.length - done} offen`, done === p.pruefliste.length ? "gut" : ""] : null,
       [String(sch), sch === 1 ? "Schaden" : "Schäden", sch ? "dokumentiert" : "keine festgestellt", sch ? "rot" : "gut"],
       d !== null ? [P.fmtDauer(d), "Arbeitszeit", `${p.zeiten.beginn} bis ${p.zeiten.ende} Uhr`, ""] : null,
     ].filter(Boolean);
     return `<div class="kennzahlen">${k.map(([w, l, s, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("")}</div>`;
   }
+  const fundSatz = (p) => (p.fund.uebergeben && !p.unterschriften.kundeAbwesend
+    ? "Die Fundstücke wurden dem Auftraggeber übergeben. Er bestätigt den Empfang mit seiner Unterschrift."
+    : `Verbleib der Fundstücke: ${p.fund.verbleib || "nicht angegeben"}`);
   function stepAbschluss(p) {
-    const done = p.pruefliste.filter((x) => x.ok).length, u = p.unterschriften;
+    const done = p.pruefliste.filter((x) => x.ok).length, u = p.unterschriften, fg = p.freigabe, fu = P.funde(p);
     const auftragOk = p.kunde.name.trim() && p.ort.trim();
     const v = vorher(p).length, n = nachher(p).length;
     const ohneNachher = P.gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
     const items = [
       [auftragOk ? "ok" : "fehlt", auftragOk ? `${p.kunde.name}, ${p.ort}` : "Kunde und Einsatzort fehlen (Schritt 1)"],
       [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
+      fg ? (P.freigegeben(p) ? ["ok", `Freigabe vor Arbeitsbeginn: ${fmtTime(fg.zeit)} Uhr, ${fg.name}`] : ["warn", "Keine Freigabe vor Arbeitsbeginn"]) : null,
       [!p.pruefliste.length || done === p.pruefliste.length ? "ok" : "warn", p.pruefliste.length ? `${done} von ${p.pruefliste.length} Prüfpunkten erledigt` : "Keine Prüfpunkte"],
       [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach Abschluss` : "Keine Fotos nach Abschluss"],
+      fu.length ? [fu.every((f) => f.notiz.trim()) ? "ok" : "warn", `${anzahl(fu.length, "Fundstück", "Fundstücke")} dokumentiert`] : null,
       ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
     ].filter(Boolean);
     const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
@@ -575,13 +830,22 @@
       ? `<div class="hinweis fehler" id="fehler" tabindex="-1">${ic("alert")}<div><p><strong>Noch nicht fertig:</strong></p><ul class="anleitung">${S.fehler.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div></div>` : "";
     const d = P.dauer(p);
     const zeit = (k, label) => `<div class="feld"><label for="z-${k}">${label}</label><div class="zeit-zeile"><input type="time" id="z-${k}" data-zeit="${k}" value="${esc(p.zeiten[k] || "")}"><button class="btn btn-klein" data-act="zeit-jetzt" data-k="${k}">Jetzt</button></div></div>`;
+    const fundBlatt = fu.length ? `<section class="blatt" id="funde"><div><h2>Fundstücke</h2><p class="muted small">${anzahl(fu.length, "Fundstück", "Fundstücke")} gefunden. Sie gehören dem Auftraggeber.</p></div>${eintragListe(p, fu, "fund")}
+        <div class="wahl" role="radiogroup" aria-label="Verbleib der Fundstücke">
+          <label class="wahl-option"><input type="radio" name="fund" value="ja" data-fund ${p.fund.uebergeben ? "checked" : ""}><span><strong>An den Auftraggeber übergeben</strong><span class="small muted">Er bestätigt den Empfang mit seiner Unterschrift.</span></span></label>
+          <label class="wahl-option"><input type="radio" name="fund" value="nein" data-fund ${p.fund.uebergeben ? "" : "checked"}><span><strong>Anders geregelt</strong><span class="small muted">Zum Beispiel in Verwahrung bis zur Übergabe.</span></span></label>
+        </div>${p.fund.uebergeben ? "" : feld("fund.verbleib", "Wo bleiben die Fundstücke?", p.fund.verbleib, { req: true, ph: "z. B. im Büro verwahrt, Übergabe am Freitag" })}</section>` : "";
+    const werbung = u.kundeAbwesend ? "" : fg && P.freigegeben(p) && fg.werbung
+      ? `<p class="small muted">${ic("check")} Einwilligung für Werbefotos liegt aus der Freigabe vor.</p>`
+      : `<label class="schalter lang"><input type="checkbox" data-werbung ${p.werbung ? "checked" : ""}><span>Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden. <span class="muted">Freiwillig.</span></span></label>`;
     return `${fehler}<section class="blatt"><h2>Zusammenfassung</h2>${kennzahlen(p)}<ul class="liste-status">${items.map(li).join("")}</ul></section>
+      ${fundBlatt}
       <section class="blatt"><div><h2>Arbeitszeit</h2><p class="muted small">Der Beginn wird beim ersten Foto eingetragen, das Ende beim Abschließen. Beides lässt sich ändern.</p></div><div class="felder">${zeit("beginn", "Beginn")}${zeit("ende", "Ende")}</div><p class="small" id="dauer">${d !== null ? `Dauer: <strong>${P.fmtDauer(d)}</strong>` : ""}</p></section>
       <section class="blatt"><div class="feld"><label for="f-bestaetigung">Bestätigungstext</label><textarea id="f-bestaetigung" data-f="bestaetigung">${esc(p.bestaetigung)}</textarea></div>
         <div class="feld"><label for="f-anmerkungen">Anmerkungen des Kunden</label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Kratzer im Flur war schon vorher da. Oder: Beanstandung am Fenster im Bad.">${esc(p.anmerkungen)}</textarea></div></section>
       <section class="blatt">${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}</section>
       <section class="blatt"><label class="schalter"><input type="checkbox" id="abwesend" data-abwesend ${u.kundeAbwesend ? "checked" : ""}> Kunde ist nicht anwesend</label>
-        ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" }) : sigBlock("kunde", "Unterschrift Kunde", u.kunde)}</section>
+        ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" }) : `${werbung}${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}`}</section>
       ${hinweis("", "lock", "Mit »Abschließen« wird das Protokoll gesperrt und bekommt einen Prüfcode. Danach sind nur noch Nachträge möglich.")}`;
   }
 
@@ -591,6 +855,11 @@
     return `<section class="siegel ${ver === false ? "gebrochen" : ""}" aria-live="polite">${ic(ver === false ? "alert" : "shield")}<div><div class="etikett">Prüfcode</div><div class="mono">${esc(p.pruefcode)}</div><p class="small">${text}</p></div></section>`;
   }
   const nachrichtText = (p) => (S.nachricht && S.nachricht.id === p.id ? S.nachricht.text : P.nachricht(p, S.einst, FN.template(p.vorlage)));
+  function werbeBlatt(p) {
+    if (!P.gruppen(p).some((g) => g.vorher.length && g.nachher.length)) return "";
+    if (!P.werbungOk(p)) return `<section class="blatt"><div><h2>Vorher-Nachher-Bild</h2><p class="muted small">Ein fertiges Werbebild mit Logo für Instagram, Facebook oder Google entsteht mit einem Tipp. Dafür muss der Auftraggeber in der Freigabe oder beim Abschluss zugestimmt haben. Bei diesem Auftrag hat er das nicht.</p></div></section>`;
+    return `<section class="blatt" id="werbebild"><div><h2>Vorher-Nachher-Bild</h2><p class="muted small">Der Auftraggeber hat zugestimmt, dass ihr Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung zeigt. Achte darauf, dass keine Personen, Namen oder Hausnummern zu sehen sind.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="werbebild">${ic("bild")} Werbebild erstellen</button></div></section>`;
+  }
   function vDetail() {
     const p = S.p, t = FN.template(p.vorlage), u = p.unterschriften, nr = P.labels(p), d = P.dauer(p);
     const daten = [
@@ -607,17 +876,22 @@
         ? `<div class="vergleich"><div><span class="etikett">Vorher</span>${kacheln(g.vorher)}</div><div><span class="etikett">Nachher</span>${kacheln(g.nachher)}</div></div>`
         : `${g.nachher.length ? '<span class="etikett">Nachher</span>' : '<span class="etikett">Vorher</span>'}${kacheln([...g.vorher, ...g.nachher])}`}</div>`;
     }).join("");
-    const schaeden = P.schaeden(p);
+    const schaeden = P.schaeden(p), bl = P.bleibt(p), fu = P.funde(p);
     const sigImg = (rolle, x) => `<div class="sig-bild">${x && x.png ? `<img src="${esc(x.png)}" alt="Unterschrift ${rolle}">` : ""}<strong>${esc(rolle)}${x && x.name ? `: ${esc(x.name)}` : ""}</strong>${x && x.zeit ? `<span class="small muted">${fmtDT(x.zeit)}</span>` : ""}</div>`;
     return `${siegel(p)}
       ${FN.license.gilt(S.lic) ? "" : hinweis("warn", "lock", "Testversion: Das PDF trägt den Hinweis »Testversion«.", `<button class="btn btn-klein" data-act="einst" data-ziel="lizenz">Lizenz eingeben</button>`)}
       <section class="blatt"><div><h2>${esc(t.titel)}</h2><p class="muted small">Abgeschlossen am ${fmtDT(p.abgeschlossen)}</p></div>${kennzahlen(p)}<dl class="daten">${daten.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      ${freigabeKarte(p)}
+      ${preisBlatt(p)}
+      ${bl.length ? `<section class="blatt"><h2>Gegenstände, die bleiben</h2>${eintragListe(p, bl, "bleibt")}</section>` : ""}
       ${schaeden.length ? `<section class="blatt"><h2>Festgestellte Schäden</h2><div class="schaeden">${schaeden.map((f, i) => `<button class="schaden-zeile" data-act="ansehen" data-id="${esc(f.id)}"><span class="schaden-bild"><img data-foto="${esc(f.id)}" alt=""></span><span><strong>Schaden ${i + 1}: ${esc(P.raumName(p, f.raum) || "ohne Raum")}</strong><span class="small muted">${nr.get(f.id)} · ${f.phase === "vorher" ? "bei Ankunft bereits vorhanden" : "nach der Arbeit festgestellt"}</span><span class="small">${esc(f.notiz || "Keine Beschreibung")}</span></span></button>`).join("")}</div></section>` : ""}
+      ${fu.length ? `<section class="blatt" id="funde"><h2>Fundstücke</h2>${eintragListe(p, fu, "fund")}<p class="small">${esc(fundSatz(p))}</p></section>` : ""}
       ${p.pruefliste.length ? `<section class="blatt"><h2>Prüfliste</h2><div class="checks">${p.pruefliste.map((x) => `<div class="check-lese ${x.ok ? "" : "offen"}">${ic(x.ok ? "check" : "x")}<span>${esc(x.text)}${x.ok ? "" : " (offen)"}</span></div>`).join("")}</div></section>` : ""}
       ${z.length ? `<section class="blatt"><h2>Zählerstände</h2><div class="tabelle-wrap"><table class="tabelle"><thead><tr><th>Zähler</th><th>Nummer</th><th>Stand</th></tr></thead><tbody>${z.map((x) => `<tr><td>${esc(x.art)}</td><td class="mono">${esc(x.nummer)}</td><td class="mono">${esc(x.stand)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
       ${s.length ? `<section class="blatt"><h2>Schlüssel</h2><div class="tabelle-wrap"><table class="tabelle"><thead><tr><th>Schlüssel</th><th>Anzahl</th></tr></thead><tbody>${s.map((x) => `<tr><td>${esc(x.art)}</td><td class="mono">${esc(x.anzahl)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
       ${(p.notizen || "").trim() ? `<section class="blatt"><h2>Notizen</h2><p style="white-space:pre-line">${esc(p.notizen)}</p></section>` : ""}
       <section class="blatt"><h2>Fotodokumentation</h2>${doku || '<p class="muted small">Keine Fotos.</p>'}</section>
+      ${werbeBlatt(p)}
       <section class="blatt"><h2>Bestätigung</h2><p>${esc(p.bestaetigung)}</p>${(p.anmerkungen || "").trim() ? `<div><div class="etikett">Anmerkungen des Kunden</div><p style="white-space:pre-line">${esc(p.anmerkungen)}</p></div>` : ""}
         <div class="sig-bilder">${u.kundeAbwesend ? `<div class="sig-bild"><p class="muted">Kunde nicht anwesend. Grund: ${esc(u.abwesendGrund)}</p><strong>Auftraggeber</strong></div>` : sigImg("Auftraggeber", u.kunde)}${sigImg("Mitarbeiter", u.mitarbeiter)}</div></section>
       <section class="blatt" id="nachricht"><div><h2>Nachricht an den Kunden</h2><p class="muted small">${shareFiles() ? "Wird beim Senden des PDFs mitgeschickt. Du kannst den Text anpassen." : "Zum Einfügen in WhatsApp oder E-Mail, zusammen mit dem PDF."}</p></div>
@@ -631,25 +905,38 @@
     const e = S.einst;
     const f = (k, label, { type = "text", ph = "", auto = "off" } = {}) => `<div class="feld"><label for="e-${k}">${label}</label><input type="${type}" id="e-${k}" data-e="${k}" value="${esc(e[k])}" placeholder="${esc(ph)}" autocomplete="${auto}"></div>`;
     const farbe = (e.farbe || STANDARD_FARBE).toUpperCase();
-    const eigene = !FARBEN.some(([hex]) => hex === farbe);
+    const eigeneFarbe = !FARBEN.some(([hex]) => hex === farbe);
     const speicherText = { geraet: "liegen nur auf diesem Gerät", arbeitsspeicher: "liegen nur vorübergehend in diesem Browserfenster", vorfuehrung: "bleiben in der Vorführung nur bis zum Schließen erhalten" }[FN.store.mode];
+    const linkOk = !e.bewertung || P.bewertungsLink(e.bewertung);
     return `<section class="blatt" id="firma"><div><h2>Deine Firma</h2><p class="muted small">Steht oben auf jedem PDF.</p></div>
         <div class="felder">${f("firma", "Firmenname", { ph: "z. B. Becker Entrümpelung", auto: "organization" })}${f("inhaber", "Inhaber", { ph: "Vor- und Nachname" })}</div>
         <div class="felder">${f("strasse", "Straße und Hausnummer", { auto: "address-line1" })}${f("ort", "PLZ und Ort", { auto: "address-level2" })}</div>
         <div class="felder">${f("telefon", "Telefon", { type: "tel", auto: "tel" })}${f("email", "E-Mail", { type: "email", auto: "email" })}${f("web", "Webseite", { type: "url", ph: "optional" })}</div>
         <div class="feld"><span class="label">Logo</span><div class="logo-zeile"><div class="logo-vorschau">${e.logo ? `<img src="${esc(e.logo)}" alt="Logo">` : "kein Logo"}</div><label class="btn btn-klein datei">${ic("upload")} Logo wählen<input type="file" id="logo-datei" accept="image/png,image/jpeg,image/webp" aria-label="Logo wählen"></label>${e.logo ? `<button class="btn btn-klein btn-danger" data-act="logo-weg">Entfernen</button>` : ""}</div></div>
         <div class="feld"><span class="label" id="farbe-label">Firmenfarbe im PDF</span>
-          <div class="farben" role="radiogroup" aria-labelledby="farbe-label">${FARBEN.map(([hex, name]) => `<button class="farbe" role="radio" aria-checked="${hex === farbe}" data-act="farbe" data-farbe="${hex}" style="--f:${hex}" aria-label="${name}" title="${name}"></button>`).join("")}<label class="farbe eigene ${eigene ? "an" : ""}" style="--f:${esc(farbe)}" title="Eigene Farbe"><input type="color" data-e="farbe" value="${esc(farbe.toLowerCase())}" aria-label="Eigene Farbe wählen">${ic("palette")}</label></div>
+          <div class="farben" role="radiogroup" aria-labelledby="farbe-label">${FARBEN.map(([hex, name]) => `<button class="farbe" role="radio" aria-checked="${hex === farbe}" data-act="farbe" data-farbe="${hex}" style="--f:${hex}" aria-label="${name}" title="${name}"></button>`).join("")}<label class="farbe eigene ${eigeneFarbe ? "an" : ""}" style="--f:${esc(farbe)}" title="Eigene Farbe"><input type="color" data-e="farbe" value="${esc(farbe.toLowerCase())}" aria-label="Eigene Farbe wählen">${ic("palette")}</label></div>
           <div class="pdf-mini" aria-hidden="true" style="--f:${esc(farbe)}"><div class="pdf-mini-kopf">${e.logo ? `<img src="${esc(e.logo)}" alt="">` : "<span></span>"}<b>${esc(e.firma || "Deine Firma")}</b></div><i></i><strong>Protokoll</strong><div class="pdf-mini-blick"><span></span><span></span><span></span></div></div>
           <p class="muted small">Für den Balken oben, Überschriften und Kennzahlen im PDF. Lädst du ein Logo hoch, schlägt die App die Farbe aus dem Logo vor.</p></div>
       </section>
+      <section class="blatt" id="bewertungen"><div><h2>Bewertungen sammeln</h2><p class="muted small">Zufriedene Kunden bekommen mit dem PDF einen Link zu deinen Google-Bewertungen, in der Nachricht und als Link im PDF. Den Link findest du in deinem Google-Unternehmensprofil unter »Nach Rezensionen fragen«.</p></div>
+        <div class="feld"><label for="e-bewertung">Link zu deinen Bewertungen</label><input type="url" id="e-bewertung" data-e="bewertung" value="${esc(e.bewertung || "")}" placeholder="https://g.page/r/…/review" autocomplete="off" inputmode="url"></div>
+        <p class="small ${linkOk ? "muted" : "text-rot"}" id="bewertung-info">${linkOk ? (e.bewertung ? "Wird in Nachricht und PDF eingefügt." : "Ohne Link entfällt die Bitte um eine Bewertung.") : "Das ist kein gültiger Link. Am besten direkt aus Google kopieren, er beginnt mit https://"}</p></section>
       <section class="blatt"><h2>Protokolle</h2><div class="felder">${f("mitarbeiter", "Standard-Mitarbeiter", { ph: "wird in neue Protokolle eingetragen" })}${f("praefix", "Kürzel für Nummern", { ph: "FP" })}</div><p class="muted small">Nächstes Protokoll: <span class="mono" id="naechste-nr">${esc(nextNr(false))}</span></p></section>
+      ${eigeneBlatt()}
       ${lizenzBlatt()}
       <section class="blatt" id="sicherung"><div><h2>Datensicherung</h2><p class="muted small">Alle Protokolle und Fotos ${speicherText}. Speichere einmal im Monat eine Sicherung, zum Beispiel in deiner E-Mail oder Cloud. Geht das Handy verloren, lädst du sie auf dem neuen Gerät.</p></div>
         <p class="small" id="speicher-info">${anzahl(S.liste.length, "Protokoll", "Protokolle")}</p>${e.letzteSicherung ? `<p class="small muted">Letzte Sicherung: ${fmtDT(e.letzteSicherung)}</p>` : ""}
         <div class="btn-row"><button class="btn" data-act="export">${ic("save")} Sicherung speichern</button><label class="btn datei">${ic("upload")} Sicherung laden<input type="file" id="import-datei" accept="application/json,.json" aria-label="Sicherung laden"></label></div></section>
       <section class="blatt" id="installieren"><h2>App aufs Handy holen</h2><ol class="anleitung"><li><strong>iPhone:</strong> in Safari unten auf Teilen tippen, dann »Zum Home-Bildschirm«.</li><li><strong>Android:</strong> in Chrome oben rechts das Menü öffnen, dann »App installieren« oder »Zum Startbildschirm hinzufügen«.</li></ol><p class="muted small">Danach startet FotoNachweis wie eine normale App und funktioniert auch ohne Internet.</p></section>
-      <section class="blatt"><h2>Hilfe</h2>${kontaktZeile("Fragen, Lizenz, Einrichtung")}<p class="muted small">FotoNachweis ${VERSION}. Die Unterschrift mit dem Finger ist eine einfache elektronische Signatur. Zusammen mit Fotos, Uhrzeiten und Prüfcode dient sie als Beweis, ersetzt aber keine gesetzlich vorgeschriebene Schriftform.</p></section>`;
+      <section class="blatt"><h2>Hilfe</h2>${kontaktZeile("Fragen, Lizenz, Einrichtung")}<p class="muted small">FotoNachweis ${VERSION}. Die Unterschrift mit dem Finger ist eine einfache elektronische Signatur. Zusammen mit Fotos, Uhrzeiten und Prüfcode dient sie als Beweis, ersetzt aber keine gesetzlich vorgeschriebene Schriftform.</p>${rechtLinks()}</section>`;
+  }
+  function eigeneBlatt() {
+    const e = S.einst.eigene || {}, was = { raeume: "Räume", pruefliste: "Prüfliste", freigabe: "Punkte der Freigabe" };
+    const zeilen = [];
+    for (const t of FN.templates) for (const k of Object.keys(was)) {
+      if (e[t.id] && Array.isArray(e[t.id][k])) zeilen.push(`<div class="eigene-zeile"><span><strong>${esc(t.name)}:</strong> ${was[k]} (${e[t.id][k].length})</span><button class="btn btn-klein" data-act="standard-weg" data-tpl="${t.id}" data-was="${k}">Zurücksetzen</button></div>`);
+    }
+    return `<section class="blatt" id="vorlagen"><div><h2>Eigene Vorlagen</h2><p class="muted small">Räume, Prüfliste und die Punkte der Freigabe lassen sich in jedem Protokoll anpassen. Mit »Als Standard speichern« starten neue Protokolle derselben Art damit.</p></div>${zeilen.length ? `<div class="eigene">${zeilen.join("")}</div>` : '<p class="small muted">Noch nichts angepasst.</p>'}</section>`;
   }
   function lizenzBlatt() {
     const st = S.lic;
@@ -692,21 +979,24 @@
   async function ansehen(id) {
     const p = S.p;
     if (!p || !p.fotos.some((x) => x.id === id)) return;
-    const nr = P.labels(p);
-    const reihe = P.gruppen(p).flatMap((g) => [...g.vorher]).concat(P.gruppen(p).flatMap((g) => [...g.nachher]));
-    let i = reihe.findIndex((x) => x.id === id);
+    const nr = P.labels(p), gs = P.gruppen(p);
+    const reihe = [...gs.flatMap((g) => g.vorher), ...gs.flatMap((g) => g.nachher), ...P.funde(p)];
+    let i = Math.max(0, reihe.findIndex((x) => x.id === id));
     const offen = p.status !== "abgeschlossen";
     const { el, close } = overlay("ansicht", "Foto");
     let geaendert = false;
     el.onClose = () => { if (geaendert && S.p === p) render(); };
     const zeichnen = async () => {
-      const f = reihe[i], label = nr.get(f.id), raum = P.raumName(p, f.raum);
+      const f = reihe[i], label = nr.get(f.id), raum = P.raumName(p, f.raum), darf = offen && !P.gesperrt(p, f);
       const optionen = [...p.raeume.map((r) => [r.id, r.name]), ["", p.raeume.length ? "Weitere Fotos (ohne Raum)" : "Fotos"]];
       el.setAttribute("aria-label", `Foto ${label}`);
-      el.innerHTML = `<div class="ansicht-top"><div class="ansicht-titel"><strong class="mono">${label}</strong>${raum ? `<span>${esc(raum)}</span>` : ""}${f.schaden ? `<span class="foto-schaden statisch">${ic("flag")} Schaden</span>` : ""}</div><button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div>
+      const tags = [f.schaden && `<span class="foto-schaden statisch">${ic("flag")} Schaden</span>`, f.art === "bleibt" && `<span class="foto-tag bleibt statisch">${ic("bleibt")} Bleibt</span>`,
+        f.art === "wert" && `<span class="foto-tag wert statisch">${ic("wert")} ${esc(P.euro(P.betrag(f.wert)) || "Wert")}</span>`, f.phase === "fund" && `<span class="foto-tag fund statisch">${ic("fund")} Fund</span>`].filter(Boolean).join("");
+      el.innerHTML = `<div class="ansicht-top"><div class="ansicht-titel"><strong class="mono">${label}</strong>${raum ? `<span>${esc(raum)}</span>` : ""}${tags}</div><button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div>
         <div class="ansicht-bild"><img alt="Foto ${label}" src="${await photoURL(f.id)}">${reihe.length > 1 ? `<button class="ansicht-pfeil links" data-nav="-1" aria-label="Vorheriges Foto">${ic("back")}</button><button class="ansicht-pfeil rechts" data-nav="1" aria-label="Nächstes Foto">${ic("next")}</button>` : ""}</div>
-        <div class="ansicht-unten"><p>${i + 1} von ${reihe.length} · ${f.phase === "vorher" ? "vor Beginn" : "nach Abschluss"} · ${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.notiz ? ` · ${esc(f.notiz)}` : ""}</p>
-          ${offen ? `<div class="ansicht-werkzeug"><label class="ansicht-feld"><span>Raum</span><select data-raum-wahl aria-label="Raum für dieses Foto">${optionen.map(([rid, n]) => `<option value="${esc(rid)}" ${(f.raum || "") === rid ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><button class="btn btn-ghost-inv btn-klein" data-schaden aria-pressed="${!!f.schaden}">${ic("flag")} ${f.schaden ? "Kein Schaden" : "Als Schaden kennzeichnen"}</button>${f.markiert ? '<button class="btn btn-ghost-inv btn-klein" data-weg>Markierung entfernen</button>' : ""}</div>` : ""}</div>`;
+        <div class="ansicht-unten"><p>${i + 1} von ${reihe.length} · ${PHASE[f.phase] || ""} · ${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.notiz ? ` · ${esc(f.notiz)}` : ""}</p>
+          ${darf ? `<div class="ansicht-werkzeug"><label class="ansicht-feld"><span>Raum</span><select data-raum-wahl aria-label="Raum für dieses Foto">${optionen.map(([rid, n]) => `<option value="${esc(rid)}" ${(f.raum || "") === rid ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>${f.phase === "fund" ? "" : `<button class="btn btn-ghost-inv btn-klein" data-schaden aria-pressed="${!!f.schaden}">${ic("flag")} ${f.schaden ? "Kein Schaden" : "Als Schaden kennzeichnen"}</button>`}${f.markiert ? '<button class="btn btn-ghost-inv btn-klein" data-weg>Markierung entfernen</button>' : ""}</div>`
+            : offen ? `<p class="small">${ic("lock")} Teil der Freigabe, nicht mehr änderbar.</p>` : ""}</div>`;
     };
     const gehe = async (d) => { i = (i + d + reihe.length) % reihe.length; await zeichnen(); const b = $(`[data-nav="${d}"]`, el); if (b) b.focus(); };
     el.addEventListener("click", async (e) => {
@@ -715,12 +1005,13 @@
         const nav = e.target.closest("[data-nav]");
         if (nav) { await gehe(+nav.dataset.nav); return; }
         const f = reihe[i];
+        if (P.gesperrt(p, f)) return;
         if (e.target.closest("[data-schaden]")) { f.schaden = !f.schaden; geaendert = true; await saveP(); await zeichnen(); $("[data-schaden]", el).focus(); toast(f.schaden ? "Als Schaden gekennzeichnet" : "Kennzeichnung entfernt"); }
         if (e.target.closest("[data-weg]")) { await markierungWeg(f.id); await zeichnen(); }
       } catch (err) { toast(fehlerText(err), 5000); }
     });
     el.addEventListener("change", async (e) => {
-      if (!e.target.matches("[data-raum-wahl]")) return;
+      if (!e.target.matches("[data-raum-wahl]") || P.gesperrt(p, reihe[i])) return;
       reihe[i].raum = e.target.value || null; geaendert = true;
       await saveP(); await zeichnen(); toast("Raum geändert");
     });
@@ -742,6 +1033,59 @@
       },
     });
   }
+  /* Vorher-Nachher-Bild für Werbung (nur mit Einwilligung des Auftraggebers) */
+  async function werbebildFenster(p) {
+    const paare = P.gruppen(p).filter((g) => g.vorher.length && g.nachher.length);
+    if (!paare.length || !P.werbungOk(p)) return;
+    let g = paare[0], blob = null, url = null;
+    const { el, close } = overlay("ansicht werbe", "Vorher-Nachher-Bild");
+    el.onClose = () => { if (url) URL.revokeObjectURL(url); };
+    const teilen = kannTeilen("t.jpg", "image/jpeg"), speichern = !(ART && S.dl === null);
+    const name = () => `${U.fileName(`Vorher-Nachher ${g.name} ${S.einst.firma || ""}`)}.jpg`;
+    el.innerHTML = `<div class="ansicht-top"><div class="vorschau-titel"><strong>Vorher-Nachher-Bild</strong><span>1080 × 1350 Pixel, passend für Instagram, Facebook und Google</span></div><button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div>
+      <div class="werbe-buehne"><p class="vorschau-status">Bild wird erstellt …</p><img alt="Vorher-Nachher-Bild" hidden></div>
+      <div class="vorschau-unten werbe-unten">${paare.length > 1 ? `<label class="ansicht-feld"><span>Raum</span><select data-werbe-raum aria-label="Raum für das Bild">${paare.map((x) => `<option value="${esc(x.id || "")}">${esc(x.name)}</option>`).join("")}</select></label>` : ""}${speichern ? `<button class="btn ${teilen ? "btn-ghost-inv" : "btn-primary"}" data-w="speichern" disabled>${ic("download")} Speichern</button>` : ""}${teilen ? `<button class="btn btn-primary" data-w="teilen" disabled>${ic("share")} Teilen</button>` : ""}</div>`;
+    const zeichnen = async () => {
+      const img = $(".werbe-buehne img", el), st = $(".werbe-buehne .vorschau-status", el);
+      $$("[data-w]", el).forEach((b) => { b.disabled = true; });
+      try {
+        /* Lieber ein Übersichtsfoto als eine Schadensaufnahme, und immer ohne Markierungen */
+        const wahl = (list) => list.find((f) => !f.schaden) || list[0];
+        const [rv, rn] = await Promise.all([FN.store.getPhoto(wahl(g.vorher).id), FN.store.getPhoto(wahl(g.nachher).id)]);
+        const jpeg = (r) => new Blob([r.orig || r.buf], { type: "image/jpeg" });
+        blob = await FN.werbebild.erstellen({ vorher: jpeg(rv), nachher: jpeg(rn), einst: S.einst });
+        if (!el.isConnected) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob); img.src = url; img.hidden = false; st.hidden = true;
+        el.dataset.fertig = "1";
+        $$("[data-w]", el).forEach((b) => { b.disabled = false; });
+      } catch (e) {
+        console.warn("Werbebild", e);
+        st.hidden = false; img.hidden = true; st.textContent = "Das Bild konnte nicht erstellt werden. Bitte noch einmal versuchen.";
+      }
+    };
+    el.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-zu]")) { close(); return; }
+      const b = e.target.closest("[data-w]");
+      if (!b || !blob) return;
+      if (b.dataset.w === "speichern") await saveFile(name(), blob);
+      if (b.dataset.w === "teilen") {
+        try { await navigator.share({ files: [new File([blob], name(), { type: "image/jpeg" })] }); }
+        catch (err) { if (!err || err.name !== "AbortError") await saveFile(name(), blob); }
+      }
+    });
+    el.addEventListener("change", (e) => { if (e.target.matches("[data-werbe-raum]")) { g = paare.find((x) => (x.id || "") === e.target.value) || paare[0]; zeichnen(); } });
+    $("[data-zu]", el).focus();
+    await zeichnen();
+  }
+  /* Vergleichskamera: Das Vorher-Foto liegt halb durchsichtig über dem Kamerabild, damit Nachher genau gleich aussieht */
+  async function vergleichsKamera(raum) {
+    const p = S.p, g = P.gruppen(p).find((x) => (x.id || null) === raum);
+    if (!g || !g.vorher.length) return;
+    const nr = P.labels(p), referenzen = [];
+    for (const f of g.vorher) referenzen.push({ url: await photoURL(f.id), w: f.w || 4, h: f.h || 3, label: nr.get(f.id) });
+    await FN.kamera.oeffnen({ titel: `Vergleichsfoto · ${g.name}`, referenzen, onFoto: (blob) => addPhotos([blob], "nachher", true, raum) });
+  }
 
   /* ---------- Navigation ---------- */
   function render() {
@@ -753,12 +1097,13 @@
     else if (S.p) main = S.p.status === "abgeschlossen" ? vDetail() : vEditor();
     app.innerHTML = topbar() + `<main class="wrap" id="main">${main}</main>` + leiste();
     fillImages();
-    if (S.view === "protokoll" && S.p && S.p.status !== "abgeschlossen" && S.step === 4) attachPads();
+    if (S.view === "protokoll" && S.p && S.p.status !== "abgeschlossen") attachPads();
     if (S.view === "einst") speicherInfo();
   }
   function attachPads() {
     $$("canvas[data-pad]", app).forEach((cv) => {
-      const s = S.p.unterschriften[cv.dataset.pad];
+      const s = cv.dataset.pad === "freigabe" ? S.p.freigabe : S.p.unterschriften[cv.dataset.pad];
+      if (!s) return;
       S.pads.push(FN.signature.pad(cv, {
         strokes: s.striche,
         onChange: (st) => { s.striche = st; const h = cv.parentElement.querySelector(".sig-hilfe"); if (h) h.textContent = st.length ? "" : "Mit dem Finger unterschreiben"; saveSoon(); },
@@ -775,7 +1120,7 @@
   }
   async function go(view, ziel) {
     await saveSoon.flush();
-    if (view !== "protokoll") { S.p = null; S.fehler = null; }
+    if (view !== "protokoll") { S.p = null; S.fehler = null; S.fgFehler = null; }
     if (view === "liste") await loadList();
     S.view = view;
     render();
@@ -783,25 +1128,45 @@
     if (ziel) { const el = document.getElementById(ziel); if (el) el.scrollIntoView({ block: "start" }); }
   }
   function prepStep() {
-    const p = S.p;
-    if (S.step === 4) {
+    const p = S.p, key = schritt();
+    if (key === "abschluss") {
       const u = p.unterschriften;
-      if (!u.kunde.name.trim()) u.kunde.name = p.kunde.name;
+      if (!u.kunde.name.trim()) u.kunde.name = (P.freigegeben(p) && p.freigabe.name) || p.kunde.name;
       if (!u.mitarbeiter.name.trim()) u.mitarbeiter.name = p.mitarbeiter;
     }
+    if (key === "freigabe" && !P.freigegeben(p) && !p.freigabe.name.trim()) p.freigabe.name = p.kunde.name;
+  }
+  function geheZuSchritt(i) {
+    const ks = schritte(S.p);
+    S.step = Math.max(0, Math.min(ks.length - 1, i));
+    S.fehler = null; S.fgFehler = null;
+    prepStep(); render(); scrollTop();
+  }
+  function freigabePruefen(p) {
+    if (!P.freigegeben(p)) return;
+    freigabeHash(p).then((h) => {
+      S.fverify[p.id] = h === p.freigabe.hash;
+      const el = $(".fg-siegel", app);
+      if (el && S.p && S.p.id === p.id) { el.classList.toggle("gebrochen", !S.fverify[p.id]); const st = $(".fg-stand", el); if (st) st.textContent = fgStand(p); if (!S.fverify[p.id]) el.querySelector(".i").outerHTML = ic("alert"); }
+    }).catch(() => { delete S.fverify[p.id]; });
   }
   async function oeffnen(id) {
     const p = P.normalize(await FN.store.getProtocol(id));
     if (!p) { toast("Protokoll nicht gefunden."); return; }
-    S.p = p; S.view = "protokoll"; S.fehler = null; S.nachricht = null;
+    S.p = p; S.view = "protokoll"; S.fehler = null; S.fgFehler = null; S.nachricht = null;
     // Bei jedem Öffnen neu prüfen, nie ein altes Ergebnis anzeigen
     if (p.status === "abgeschlossen") delete S.verify[p.id];
-    S.step = [0, 1, 2, 3].find((i) => !stepDone(p, i)) ?? 4;
-    if (S.step === 2 && p.pruefliste.length === 0) S.step = 3;
+    delete S.fverify[p.id];
+    const ks = schritte(p);
+    let i = ks.findIndex((k) => k !== "abschluss" && !stepDone(p, k));
+    if (i < 0) i = ks.length - 1;
+    if (ks[i] === "pruef" && p.pruefliste.length === 0) i++;
+    S.step = i;
     prepStep();
     render(); scrollTop();
+    freigabePruefen(p);
     if (p.status === "abgeschlossen") {
-      hashOf(p).then((h) => { S.verify[p.id] = h === p.hash; const el = $(".siegel", app); if (el && S.p && S.p.id === p.id) el.outerHTML = siegel(p); })
+      hashOf(p).then((h) => { S.verify[p.id] = h === p.hash; const el = $(".siegel:not(.fg-siegel)", app); if (el && S.p && S.p.id === p.id) el.outerHTML = siegel(p); })
         .catch(() => { S.verify[p.id] = undefined; });
       preparePdf();
     }
@@ -811,7 +1176,7 @@
     await FN.store.putProtocol(p);
     await saveEinstNow();
     requestPersist();
-    S.p = p; S.step = 0; S.view = "protokoll"; S.fehler = null;
+    S.p = p; S.step = 0; S.view = "protokoll"; S.fehler = null; S.fgFehler = null;
     render(); scrollTop();
     const first = $("#f-kunde-name", app); if (first) first.focus();
   }
@@ -830,6 +1195,31 @@
     render(); scrollTop();
     toast("Abgeschlossen. Das PDF wird erstellt.");
     preparePdf();
+  }
+  async function freigabeErteilen() {
+    await saveSoon.flush();
+    const p = S.p, fehler = freigabeFehler(p);
+    if (fehler.length) {
+      S.fgFehler = fehler; render(); scrollTop();
+      const box = $("#fehler", app); if (box) box.focus();
+      return;
+    }
+    S.fgFehler = null;
+    await gewaehren(p);
+    await saveP();
+    S.fverify[p.id] = true;
+    render(); scrollTop();
+    toast("Freigabe erteilt. Ihr könnt anfangen.", 3500);
+  }
+  function freigabeAufheben() {
+    const p = S.p, fg = p.freigabe;
+    bestaetigen("Freigabe aufheben?", "Die Unterschrift wird gelöscht und die Fotos sind wieder änderbar. Im Protokoll bleibt vermerkt, dass es eine frühere Freigabe gab. Danach muss der Auftraggeber neu freigeben.", "Freigabe aufheben", async () => {
+      fg.aufgehoben.push({ zeit: fg.zeit, code: fg.code, name: fg.name, am: new Date().toISOString() });
+      Object.assign(fg, { status: "offen", zeit: null, png: null, striche: [], fotos: [], hash: null, code: null, notiz: "", werbung: false });
+      fg.punkte.forEach((x) => { x.ok = false; });
+      delete S.fverify[p.id];
+      await saveP(); render(); scrollTop(); toast("Freigabe aufgehoben");
+    });
   }
   async function loeschen() {
     const p = S.p;
@@ -852,10 +1242,18 @@
   function raumWeg(id) {
     const p = S.p, r = p.raeume.find((x) => x.id === id);
     if (!r) return;
+    if (p.fotos.some((f) => f.raum === id && P.gesperrt(p, f))) { toast(`In »${r.name}« liegen freigegebene Fotos. Der Raum bleibt deshalb.`, 4000); return; }
     const weg = () => { p.fotos.forEach((f) => { if (f.raum === id) f.raum = null; }); p.raeume = p.raeume.filter((x) => x.id !== id); saveSoon(); render(); };
     const n = p.fotos.filter((f) => f.raum === id).length;
     if (!n) { weg(); return; }
     bestaetigen(`»${r.name}« entfernen?`, `${anzahl(n, "Foto bleibt", "Fotos bleiben")} erhalten und ${n === 1 ? "steht" : "stehen"} danach unter »Weitere Fotos«.`, "Raum entfernen", weg);
+  }
+  function freigabeSchalter(an) {
+    const p = S.p, t = FN.template(p.vorlage);
+    if (P.freigegeben(p)) return;
+    p.freigabe = an ? P.neueFreigabe(eigene(t.id).freigabe || (t.freigabe && t.freigabe.punkte) || []) : null;
+    saveSoon(); render();
+    toast(an ? "Freigabe vor Arbeitsbeginn eingeschaltet" : "Freigabe ausgeschaltet");
   }
 
   /* ---------- Einstellungen ---------- */
@@ -933,7 +1331,7 @@
     }
     for (const p of neu) await FN.store.putProtocol(P.normalize(p));
     const ein = data.einstellungen || {};
-    if (!S.einst.firma && ein.firma) S.einst = { ...EINST0, ...ein, nummern: { ...(ein.nummern || {}) } };
+    if (!S.einst.firma && ein.firma) S.einst = { ...EINST0, ...ein, nummern: { ...(ein.nummern || {}) }, eigene: { ...(ein.eigene || {}) } };
     for (const [y, n] of Object.entries(ein.nummern || {})) S.einst.nummern[y] = Math.max(S.einst.nummern[y] || 0, n);
     await saveEinstNow(); await refreshLic(); await loadList();
     render();
@@ -953,6 +1351,7 @@
   async function act(a, b) {
     const p = S.p;
     const item = (list) => list.find((x) => x.id === b.dataset.id);
+    const foto = () => { const f = item(p.fotos); if (f && P.gesperrt(p, f)) { toast(GESPERRT, 4000); return null; } return f; };
     switch (a) {
       case "nachricht-kopieren": kopieren(($("#nachricht-text", app) || {}).value || nachrichtText(p)); break; // ohne await: muss im Klick passieren
       case "einst": await go("einst", b.dataset.ziel); break;
@@ -960,8 +1359,9 @@
       case "vorlage": await go("vorlage"); break;
       case "neu": await neuesProtokoll(b.dataset.tpl); break;
       case "oeffnen": await oeffnen(b.dataset.id); break;
-      case "step": await saveSoon.flush(); S.step = +b.dataset.i; S.fehler = null; prepStep(); render(); scrollTop(); break;
-      case "haken": { const x = item(p.pruefliste); if (!x) break; x.ok = !x.ok; saveSoon(); render(); const el = $(`.check[data-id="${x.id}"]`, app); if (el) el.focus({ preventScroll: true }); break; }
+      case "step": await saveSoon.flush(); geheZuSchritt(+b.dataset.i); break;
+      case "zur-freigabe": await saveSoon.flush(); geheZuSchritt(schritte(p).indexOf("freigabe")); break;
+      case "haken": { const x = item(p.pruefliste); if (!x) break; x.ok = !x.ok; saveSoon(); render(); const el = $(`.check[data-act="haken"][data-id="${x.id}"]`, app); if (el) el.focus({ preventScroll: true }); break; }
       case "punkt-weg": p.pruefliste = p.pruefliste.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
       case "punkt-neu": {
         const inp = $("#neuer-punkt", app);
@@ -969,30 +1369,78 @@
         p.pruefliste.push({ id: uid(), text: inp.value.trim(), ok: false }); saveSoon(); render();
         $("#neuer-punkt", app).focus(); break;
       }
+      case "fg-haken": { const x = item(p.freigabe.punkte); if (!x) break; x.ok = !x.ok; saveSoon(); render(); const el = $(`.check[data-act="fg-haken"][data-id="${x.id}"]`, app); if (el) el.focus({ preventScroll: true }); break; }
+      case "fg-punkt-weg": p.freigabe.punkte = p.freigabe.punkte.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
+      case "fg-punkt-neu": {
+        const inp = $("#neuer-fg-punkt", app);
+        if (!inp.value.trim()) { inp.focus(); break; }
+        p.freigabe.punkte.push({ id: uid(), text: inp.value.trim(), ok: false }); saveSoon(); render();
+        $("#neuer-fg-punkt", app).focus(); break;
+      }
+      case "freigabe-erteilen": await freigabeErteilen(); break;
+      case "freigabe-aufheben": freigabeAufheben(); break;
+      case "fg-pdf": {
+        toast("Freigabe-PDF wird erstellt …", 30000);
+        try { const d = await freigabePdf(); toastWeg(); await vorschau(d, P.nachrichtFreigabe(p, S.einst)); }
+        catch (e) { console.warn("Freigabe-PDF", e); toast(fehlerText(e, "Das PDF konnte nicht erstellt werden."), 6000); }
+        break;
+      }
+      case "standard": {
+        const t = FN.template(p.vorlage), was = b.dataset.was;
+        const liste = was === "raeume" ? p.raeume.map((r) => r.name) : was === "pruefliste" ? p.pruefliste.map((x) => x.text) : p.freigabe ? p.freigabe.punkte.map((x) => x.text) : null;
+        if (!liste) break;
+        S.einst.eigene = { ...(S.einst.eigene || {}) };
+        S.einst.eigene[t.id] = { ...(S.einst.eigene[t.id] || {}), [was]: liste };
+        await saveEinstNow();
+        toast(`Gespeichert. Neue Protokolle »${t.name}« starten so.`, 3500);
+        break;
+      }
+      case "standard-weg": {
+        const e = S.einst.eigene && S.einst.eigene[b.dataset.tpl];
+        if (e) { delete e[b.dataset.was]; if (!Object.keys(e).length) delete S.einst.eigene[b.dataset.tpl]; }
+        await saveEinstNow(); render();
+        { const el = $("#vorlagen", app); if (el) el.scrollIntoView({ block: "start" }); }
+        toast("Zurückgesetzt auf die Vorlage");
+        break;
+      }
       case "raum-neu": raumHinzu(); break;
       case "raum-weg": raumWeg(b.dataset.id); break;
       case "zaehler-neu": p.zaehler.push({ id: uid(), art: "", nummer: "", stand: "" }); saveSoon(); render(); { const l = $$("[data-z][data-k='art']", app).pop(); if (l) l.focus(); } break;
       case "zaehler-weg": p.zaehler = p.zaehler.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
       case "schluessel-neu": p.schluessel.push({ id: uid(), art: "", anzahl: "" }); saveSoon(); render(); { const l = $$("[data-s][data-k='art']", app).pop(); if (l) l.focus(); } break;
       case "schluessel-weg": p.schluessel = p.schluessel.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
-      case "markieren": await markieren(b.dataset.id); break;
+      case "markieren": { const f = foto(); if (f) await markieren(f.id); break; }
       case "schaden": {
-        const f = item(p.fotos); if (!f) break;
+        const f = foto(); if (!f) break;
         f.schaden = !f.schaden; saveSoon(); render();
         const k = $(`[data-act="schaden"][data-id="${f.id}"]`, app); if (k) k.focus({ preventScroll: true });
         if (f.schaden) { const n = $(`[data-notiz="${f.id}"]`, app); toast(n && !n.value.trim() ? "Als Schaden gekennzeichnet. Kurz beschreiben, was zu sehen ist." : "Als Schaden gekennzeichnet"); }
         break;
       }
+      case "art": {
+        const f = foto(); if (!f) break;
+        const art = b.dataset.art;
+        f.art = f.art === art ? null : art;
+        saveSoon(); render();
+        const k = $(`[data-act="art"][data-art="${art}"][data-id="${f.id}"]`, app); if (k) k.focus({ preventScroll: true });
+        if (f.art === "wert") toast("Wertanrechnung: Gegenstand beschreiben und Betrag eintragen.", 3500);
+        else if (f.art === "bleibt") toast("Gekennzeichnet: bleibt beim Kunden");
+        break;
+      }
       case "ansehen": await ansehen(b.dataset.id); break;
-      case "foto-loeschen":
+      case "foto-loeschen": {
+        const f = foto(); if (!f) break;
         bestaetigen("Foto löschen?", "Das Foto wird aus dem Protokoll entfernt.", "Löschen", async () => {
-          const id = b.dataset.id;
-          p.fotos = p.fotos.filter((f) => f.id !== id);
+          const id = f.id;
+          p.fotos = p.fotos.filter((x) => x.id !== id);
           await FN.store.deletePhoto(id); dropURL(id); await saveP(); render(); toast("Foto gelöscht");
         });
         break;
+      }
+      case "vergleich": await vergleichsKamera(b.dataset.raum || null); break;
+      case "werbebild": await werbebildFenster(p); break;
       case "zeit-jetzt": { p.zeiten[b.dataset.k] = P.jetztHHMM(); saveSoon(); render(); const z = $(`#z-${b.dataset.k}`, app); if (z) z.focus({ preventScroll: true }); break; }
-      case "sig-leeren": p.unterschriften[b.dataset.wer].striche = []; saveSoon(); render(); break;
+      case "sig-leeren": if (b.dataset.wer === "freigabe") p.freigabe.striche = []; else p.unterschriften[b.dataset.wer].striche = []; saveSoon(); render(); break;
       case "abschliessen": await abschliessen(); break;
       case "pdf-teilen": await pdfTeilen(); break;
       case "pdf-speichern": if (S.pdf && S.pdf.blob) await saveFile(S.pdf.name, S.pdf.blob); break;
@@ -1021,8 +1469,9 @@
     act(b.dataset.act, b).catch((err) => { console.warn(err); toast(fehlerText(err), 5000); });
   });
   app.addEventListener("keydown", (e) => {
-    if ((e.key === " " || e.key === "Enter") && e.target.matches('.check[role="checkbox"]')) { e.preventDefault(); act("haken", e.target); }
+    if ((e.key === " " || e.key === "Enter") && e.target.matches('.check[role="checkbox"]')) { e.preventDefault(); act(e.target.dataset.act, e.target); }
     if (e.key === "Enter" && e.target.id === "neuer-punkt") { e.preventDefault(); act("punkt-neu", e.target); }
+    if (e.key === "Enter" && e.target.id === "neuer-fg-punkt") { e.preventDefault(); act("fg-punkt-neu", e.target); }
     if (e.key === "Enter" && e.target.id === "neuer-raum") { e.preventDefault(); raumHinzu(); }
   });
   app.addEventListener("input", (e) => {
@@ -1035,13 +1484,19 @@
       if (d.e === "firma") refreshLicSoon();
       if (d.e === "praefix") { const n = $("#naechste-nr", app); if (n) n.textContent = nextNr(false); }
       if (d.e === "farbe") { $$(".pdf-mini, .farbe.eigene", app).forEach((x) => x.style.setProperty("--f", el.value)); $$(".farbe[role=radio]", app).forEach((x) => x.setAttribute("aria-checked", "false")); const eg = $(".farbe.eigene", app); if (eg) eg.classList.add("an"); }
+      if (d.e === "bewertung") {
+        const ok = !el.value.trim() || P.bewertungsLink(el.value), info = $("#bewertung-info", app);
+        if (info) { info.className = `small ${ok ? "muted" : "text-rot"}`; info.textContent = ok ? (el.value.trim() ? "Wird in Nachricht und PDF eingefügt." : "Ohne Link entfällt die Bitte um eine Bewertung.") : "Das ist kein gültiger Link. Am besten direkt aus Google kopieren, er beginnt mit https://"; }
+      }
       return;
     }
     if (!S.p) return;
     if (d.nachricht !== undefined) { S.nachricht = { id: S.p.id, text: el.value }; return; }
     if (d.f) {
+      if (P.freigegeben(S.p) && FREIGABE_FELDER.includes(d.f)) return;
       setPath(S.p, d.f, el.value); saveSoon();
       if (d.f === "kunde.name") { const t = $("#kopf-titel", app); if (t) t.textContent = el.value || FN.template(S.p.vorlage).name; }
+      if (d.f === "preis.festpreis") { const i = $("#preis-info", app); if (i) i.innerHTML = preisInfo(S.p); }
       return;
     }
     if (d.zeit) {
@@ -1050,16 +1505,26 @@
       if (out) out.innerHTML = dd !== null ? `Dauer: <strong>${P.fmtDauer(dd)}</strong>` : S.p.zeiten.beginn && S.p.zeiten.ende ? '<span class="text-rot">Das Ende liegt vor dem Beginn.</span>' : "";
       return;
     }
-    if (d.notiz) { const f = S.p.fotos.find((x) => x.id === d.notiz); if (f) { f.notiz = el.value; saveSoon(); } return; }
+    if (d.notiz) { const f = S.p.fotos.find((x) => x.id === d.notiz); if (f && !P.gesperrt(S.p, f)) { f.notiz = el.value; saveSoon(); } return; }
+    if (d.wert) {
+      const f = S.p.fotos.find((x) => x.id === d.wert);
+      if (f && !P.gesperrt(S.p, f)) { f.wert = el.value; saveSoon(); const t = $(`[data-wert-tag="${f.id}"]`, app); if (t) t.lastChild.textContent = ` ${P.euro(P.betrag(el.value)) || "Wert"}`; }
+      return;
+    }
     if (d.z) { const z = S.p.zaehler.find((x) => x.id === d.z); if (z) { z[d.k] = el.value; saveSoon(); } return; }
     if (d.s) { const s = S.p.schluessel.find((x) => x.id === d.s); if (s) { s[d.k] = el.value; saveSoon(); } }
   });
   app.addEventListener("change", async (e) => {
-    const el = e.target;
+    const el = e.target, d = el.dataset;
     try {
-      if (el.dataset.upload) { const files = Array.from(el.files || []); el.value = ""; if (files.length) await addPhotos(files, el.dataset.upload, !!el.dataset.kamera, el.dataset.raum || null); return; }
-      if (el.dataset.abwesend !== undefined) { S.p.unterschriften.kundeAbwesend = el.checked; await saveP(); render(); return; }
-      if (el.dataset.e === "farbe") { await saveEinstNow(); render(); return; }
+      if (d.upload) { const files = Array.from(el.files || []); el.value = ""; if (files.length) await addPhotos(files, d.upload, !!d.kamera, d.raum || null); return; }
+      if (d.abwesend !== undefined) { S.p.unterschriften.kundeAbwesend = el.checked; await saveP(); render(); return; }
+      if (d.fgSchalter !== undefined) { freigabeSchalter(el.checked); return; }
+      if (d.fgArt !== undefined) { S.p.freigabe.art = el.value; await saveP(); render(); return; }
+      if (d.fgWerbung !== undefined) { S.p.freigabe.werbung = el.checked; saveSoon(); return; }
+      if (d.werbung !== undefined) { S.p.werbung = el.checked; saveSoon(); return; }
+      if (d.fund !== undefined) { S.p.fund.uebergeben = el.value === "ja"; await saveP(); render(); return; }
+      if (d.e === "farbe") { await saveEinstNow(); render(); return; }
       if (el.id === "logo-datei" && el.files[0]) { await logoWaehlen(el.files[0]); return; }
       if (el.id === "import-datei" && el.files[0]) { const f = el.files[0]; el.value = ""; await importieren(f); }
     } catch (err) { console.warn(err); toast(fehlerText(err), 5000); }
@@ -1075,9 +1540,10 @@
     S.storeWarn = mode === "arbeitsspeicher";
     try { S.einst = { ...EINST0, ...((await FN.store.getKV("einstellungen")) || {}) }; } catch (e) { S.einst = { ...EINST0 }; }
     S.einst.nummern = { ...(S.einst.nummern || {}) };
+    S.einst.eigene = { ...(S.einst.eigene || {}) };
     if (DEMO && !(await FN.store.listProtocols()).length && FN.demo) {
       try {
-        await FN.demo.seed({ S, makeProtocol, finalize, store: FN.store, saveEinst: saveEinstNow });
+        await FN.demo.seed({ S, makeProtocol, finalize, gewaehren, store: FN.store, saveEinst: saveEinstNow });
         S.einst = { ...EINST0, ...((await FN.store.getKV("einstellungen")) || {}) };
       } catch (e) { console.warn("Beispieldaten", e); }
     }
@@ -1094,7 +1560,7 @@
     if (ART) document.addEventListener("pointerdown", () => { downloads(); }, { once: true, capture: true });
     if (!ART && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
-  FN.app = { S, hashOf, codeOf };
+  FN.app = { S, hashOf, codeOf, freigabeHash };
   boot().catch((e) => {
     console.warn("Start", e);
     app.innerHTML = `<main class="wrap"><div class="hinweis fehler">${ic("alert")}<div><p>FotoNachweis konnte nicht starten. Bitte die Seite neu laden.</p><p class="small">Hilft das nicht: Browser aktualisieren oder ein anderes Gerät versuchen.</p></div></div></main>`;

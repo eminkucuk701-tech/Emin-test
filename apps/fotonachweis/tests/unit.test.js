@@ -1,5 +1,6 @@
 /* Einzeltests ohne Browser:  node --test tests/unit.test.js
-   Prüft EXIF-Datum, Prüfsumme, Textaufbereitung fürs PDF und die Lizenzprüfung. */
+   Prüft EXIF-Datum, Prüfsumme, Textaufbereitung fürs PDF, die Lizenzprüfung und die Protokoll-Logik
+   (Beträge, Preis mit Wertanrechnung, Foto-Nummern, Freigabe, Bewertungslink, Nachrichten, ältere Protokolle). */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
@@ -10,9 +11,10 @@ const crypto = require("crypto");
 const ROOT = path.resolve(__dirname, "..");
 globalThis.window = globalThis;
 const { mitDemoSchluessel } = require("./helpers");
-for (const f of ["js/util.js", "js/exif.js", "js/license.js"]) vm.runInThisContext(mitDemoSchluessel(fs.readFileSync(path.join(ROOT, f), "utf8")), { filename: f });
+for (const f of ["js/util.js", "js/exif.js", "js/license.js", "js/protokoll.js"]) vm.runInThisContext(mitDemoSchluessel(fs.readFileSync(path.join(ROOT, f), "utf8")), { filename: f });
 const { FN } = globalThis;
 const U = FN.util;
+const P = FN.protokoll;
 const fixture = (n) => { const b = fs.readFileSync(path.join(__dirname, "fixtures", n)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
 const DEMO = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/demo_lizenzen.json"), "utf8"));
 
@@ -101,4 +103,120 @@ test("Lizenz: veränderte oder kaputte Schlüssel werden abgelehnt", async () =>
   /* Zeilenumbrüche aus WhatsApp stören nicht */
   const umbrochen = DEMO.gueltig.replace(/(.{40})/g, "$1\n ");
   assert.equal((await FN.license.status(umbrochen, DEMO.firma, new Date(2026, 11, 3))).state, "ok");
+});
+
+/* ---------- Protokoll-Logik ---------- */
+const foto = (id, phase, extra = {}) => ({ id, phase, zeit: "2026-12-01T08:00:00.000Z", quelle: "app", notiz: "", raum: null, schaden: false, art: null, wert: "", ...extra });
+function beispiel() {
+  const p = P.normalize({ id: "p1", nr: "FP-2026-0007", status: "entwurf", v: 3, kunde: { name: "Sabine Krüger" }, ort: "Lindenstraße 12", datum: "2026-12-03",
+    raeume: [{ id: "r1", name: "Wohnzimmer" }, { id: "r2", name: "Küche" }],
+    fotos: [
+      foto("a", "vorher", { raum: "r2", art: "wert", wert: "120" }),
+      foto("b", "vorher", { raum: "r1", schaden: true }),
+      foto("c", "nachher", { raum: "r1" }),
+      foto("d", "fund", { notiz: "Ring" }),
+      foto("e", "vorher", { raum: "r1", art: "bleibt" }),
+      foto("f", "vorher", { raum: "r1", art: "wert", wert: "80,50" }),
+    ],
+    preis: { festpreis: "1.890" } });
+  return p;
+}
+
+test("betrag: deutsche Schreibweisen werden erkannt", () => {
+  for (const [ein, aus] of [["1.890", 1890], ["1890,50", 1890.5], ["1 890 €", 1890], ["1890.5", 1890.5], ["12,5", 12.5], ["EUR 250", 250], ["-50", -50], ["1.500,25", 1500.25], [120, 120]]) {
+    assert.equal(P.betrag(ein), aus, `»${ein}«`);
+  }
+  for (const ein of ["", "  ", null, undefined, "18x0", "abc", "1,2,3"]) assert.equal(P.betrag(ein), null, `»${ein}«`);
+});
+test("euro: Tausenderpunkt, zwei Nachkommastellen, Minus", () => {
+  assert.equal(P.euro(1890), "1.890,00 €");
+  assert.equal(P.euro(1234567.891), "1.234.567,89 €");
+  assert.equal(P.euro(0), "0,00 €");
+  assert.equal(P.euro(-120), "−120,00 €");
+  assert.equal(P.euro(null), "");
+  assert.equal(P.euro(NaN), "");
+});
+test("preis: Festpreis minus Wertanrechnung, Auszahlung bei mehr Wert", () => {
+  const p = beispiel();
+  const pr = P.preis(p);
+  assert.equal(pr.fest, 1890);
+  assert.equal(pr.anrechnung, 200.5);
+  assert.equal(pr.zahlen, 1689.5);
+  assert.deepEqual(pr.posten.map((x) => x.f.id), ["f", "a"], "Reihenfolge wie die Foto-Nummern");
+  p.preis.festpreis = "150";
+  assert.equal(P.preis(p).zahlen, -50.5);
+  p.preis.festpreis = "";
+  assert.equal(P.preis(p).zahlen, null);
+  assert.equal(P.preis({ ...p, fotos: [] }).leer, true);
+});
+test("labels: V und N in der Reihenfolge der Räume, Fundstücke als F", () => {
+  const l = P.labels(beispiel());
+  assert.deepEqual(Object.fromEntries(l), { b: "V1", e: "V2", f: "V3", c: "N1", a: "V4", d: "F1" });
+  assert.deepEqual(P.bleibt(beispiel()).map((f) => f.id), ["e"]);
+  assert.deepEqual(P.schaeden(beispiel()).map((f) => f.id), ["b"]);
+  assert.deepEqual(P.funde(beispiel()).map((f) => f.id), ["d"]);
+  assert.ok(P.gruppen(beispiel()).every((g) => ![...g.vorher, ...g.nachher].some((f) => f.phase === "fund")), "Fundstücke gehören in keinen Raum");
+});
+test("Freigabe: gesperrte Fotos, spätere Fotos, Einwilligung für Werbung", () => {
+  const p = beispiel();
+  p.freigabe = P.neueFreigabe(["Punkt A", "Punkt B"]);
+  assert.equal(p.freigabe.punkte.length, 2);
+  assert.equal(P.freigegeben(p), false);
+  assert.equal(P.gesperrt(p, p.fotos[0]), false);
+  Object.assign(p.freigabe, { status: "erteilt", fotos: ["a", "b", "e", "f"], werbung: false });
+  assert.equal(P.freigegeben(p), true);
+  assert.equal(P.gesperrt(p, p.fotos[0]), true);
+  assert.equal(P.gesperrt(p, p.fotos[2]), false, "Nachher-Foto ist nicht Teil der Freigabe");
+  const spaet = foto("g", "vorher", { raum: "r2" });
+  assert.equal(P.nachFreigabe(p, spaet), true);
+  assert.equal(P.nachFreigabe(p, p.fotos[0]), false);
+  assert.equal(P.werbungOk(p), false);
+  p.werbung = true;
+  assert.equal(P.werbungOk(p), true, "Einwilligung beim Abschluss");
+  p.werbung = false; p.freigabe.werbung = true;
+  assert.equal(P.werbungOk(p), true, "Einwilligung in der Freigabe");
+  p.freigabe.status = "offen";
+  assert.equal(P.werbungOk(p), false, "Offene Freigabe zählt nicht");
+});
+test("bewertungsLink: nur sichere Links, https wird ergänzt", () => {
+  assert.equal(P.bewertungsLink("https://g.page/r/abc/review"), "https://g.page/r/abc/review");
+  assert.equal(P.bewertungsLink("  g.page/r/abc/review "), "https://g.page/r/abc/review");
+  for (const x of ["", "Bewertungen bei Google", "http://g.page/r/abc", "javascript:alert(1)", "https://", "ftp://x.de/a"]) assert.equal(P.bewertungsLink(x), "", `»${x}«`);
+});
+test("nachricht: Prüfcode, Fundstück und Bewertungslink", () => {
+  const p = beispiel();
+  p.pruefcode = "1A2B-3C4D-5E6F";
+  const einst = { firma: "Becker Entrümpelung", inhaber: "Tobias Becker", telefon: "069 1234567", bewertung: "g.page/r/abc/review" };
+  const t = P.nachricht(p, einst, { titel: "Protokoll" });
+  assert.match(t, /^Guten Tag Sabine Krüger,/);
+  assert.match(t, /6 Fotos, 1 dokumentierten Schaden, 1 Fundstück und die Unterschriften/);
+  assert.match(t, /Prüfcode: 1A2B-3C4D-5E6F/);
+  assert.match(t, /Über eine kurze Bewertung freuen wir uns sehr:\nhttps:\/\/g\.page\/r\/abc\/review/);
+  assert.ok(!/\n{3,}/.test(t));
+  assert.ok(!P.nachricht(p, { ...einst, bewertung: "" }, { titel: "Protokoll" }).includes("Bewertung"));
+});
+test("nachrichtFreigabe: erst Bitte um »Einverstanden«, danach Kopie mit Code", () => {
+  const p = beispiel();
+  p.freigabe = P.neueFreigabe(["Punkt"]);
+  assert.match(P.nachrichtFreigabe(p, { firma: "Becker" }), /antworten Sie bitte mit »Einverstanden«/);
+  Object.assign(p.freigabe, { status: "erteilt", zeit: "2026-12-03T07:58:00.000Z", code: "AAAA-BBBB-CCCC" });
+  const t = P.nachrichtFreigabe(p, { firma: "Becker" });
+  assert.match(t, /Freigabe-Code: AAAA-BBBB-CCCC/);
+  assert.ok(!t.includes("Einverstanden"));
+});
+test("normalize: ältere Entwürfe werden ergänzt, abgeschlossene behalten ihre Version", () => {
+  const alt = P.normalize({ status: "entwurf", fotos: [{ id: "x", phase: "vorher" }] });
+  assert.equal(alt.v, P.VERSION);
+  assert.deepEqual(alt.preis, { festpreis: "" });
+  assert.equal(alt.freigabe, null);
+  assert.deepEqual(alt.fund, { uebergeben: true, verbleib: "" });
+  assert.equal(alt.werbung, false);
+  assert.deepEqual([alt.fotos[0].raum, alt.fotos[0].schaden, alt.fotos[0].art, alt.fotos[0].wert], [null, false, null, ""]);
+  const zu = P.normalize({ status: "abgeschlossen", v: 2, fotos: [] });
+  assert.equal(zu.v, 2, "Abgeschlossenes Protokoll darf nicht hochgestuft werden");
+  assert.equal(P.normalize({ status: "abgeschlossen", fotos: [] }).v, undefined);
+  const fg = P.normalize({ status: "entwurf", fotos: [], freigabe: { status: "offen", punkte: null } }).freigabe;
+  assert.deepEqual(fg.punkte, []);
+  assert.deepEqual(fg.aufgehoben, []);
+  assert.equal(fg.art, "unterschrift");
 });

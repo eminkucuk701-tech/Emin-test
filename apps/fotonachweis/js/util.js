@@ -87,9 +87,9 @@ FN.util = (() => {
   const bufToDataURL = (buf, type = "image/jpeg") => `data:${type};base64,${bufToB64(buf)}`;
 
   /* Text für die PDF-Standardschrift (nur westeuropäische Zeichen) */
-  const PDF_MAP = { "„": '"', "“": '"', "”": '"', "»": '"', "«": '"', "‚": "'", "‘": "'", "’": "'", "–": "-", "—": "-", "…": "...", " ": " ", "•": "-", "→": "->", " ": " ", " ": " " };
+  const PDF_MAP = { "„": '"', "“": '"', "”": '"', "»": '"', "«": '"', "‚": "'", "‘": "'", "’": "'", "–": "-", "—": "-", "−": "-", "…": "...", " ": " ", "•": "-", "→": "->", " ": " ", " ": " " };
   const pdfText = (s) => String(s ?? "")
-    .replace(/[„“”»«‚‘’–—… •→  ]/g, (c) => PDF_MAP[c])
+    .replace(/[„“”»«‚‘’–—−… •→  ]/g, (c) => PDF_MAP[c])
     .replace(/\r\n?/g, "\n")
     .replace(/[^\n\x20-\x7e¡-ÿ€]/g, "");
 

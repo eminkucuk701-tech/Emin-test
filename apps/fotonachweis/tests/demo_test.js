@@ -1,5 +1,6 @@
 /* Prüft die eingebettete Vorführ-Datei (demo/fotonachweis-demo.html), so wie sie als Claude-Artifact läuft.
-   1. Normal: Beispieldaten, PDF-Vorschau (pdf.js von cdnjs, hier lokal ausgeliefert), Speichern über claude.use("downloads"),
+   1. Normal: vier Beispielprotokolle, Freigabe vor Arbeitsbeginn, Preis, Bleibt, Fundstück, PDF-Vorschau
+      (pdf.js von cdnjs, hier lokal ausgeliefert), Speichern über claude.use("downloads"), Werbebild, offene Freigabe als PDF,
       Beispiel-Lizenz, neues Protokoll mit Foto in einem Raum.
    2. Ungünstige Umgebung: kein IndexedDB, kein localStorage, keine Download-Funktion. Die App muss trotzdem laufen
       und darf nie englische Fehlertexte wie »failed« zeigen.
@@ -65,7 +66,8 @@ async function keinEnglisch(page, wo) {
     ({ page, log } = await kontext(browser));
     await page.goto(SEITE);
     await page.waitForSelector(".karte", { timeout: 20000 });
-    assert.equal(await page.locator(".karte").count(), 3);
+    assert.equal(await page.locator(".karte").count(), 4);
+    assert.equal(await page.locator('.karte .pill:has-text("Freigabe offen")').count(), 1, "Familie Yilmaz wartet auf die Freigabe");
     assert.equal(await page.evaluate(() => window.__useAufrufe), 0, "Download-Funktion darf erst nach der ersten Berührung angefragt werden");
     assert.ok(await page.isVisible("text=Beim nächsten Öffnen beginnt sie wieder"));
     await page.waitForTimeout(400);
@@ -73,11 +75,17 @@ async function keinEnglisch(page, wo) {
     await page.screenshot({ path: path.join(OUT, "demo-liste.png") });
 
     await page.click('.karte:has-text("Sabine Becker"):has-text("Abgeschlossen")');
-    await page.waitForFunction(() => /Unverändert/.test((document.querySelector(".siegel") || {}).textContent || ""), null, { timeout: 15000 });
+    await page.waitForFunction(() => /Unverändert/.test((document.querySelector(".siegel:not(.fg-siegel)") || {}).textContent || ""), null, { timeout: 15000 });
+    await page.waitForFunction(() => /Unverändert seit der Freigabe/.test((document.querySelector(".fg-siegel") || {}).textContent || ""), null, { timeout: 15000 });
     assert.ok(await page.isVisible(".kennzahl:has-text('Schaden')"));
+    assert.ok(await page.isVisible(".kennzahl:has-text('Freigabe')"));
     assert.equal(await page.locator(".schaden-zeile").count(), 1);
     assert.equal(await page.locator(".vergleich").count(), 3, "Wohnzimmer, Küche und Keller mit Vorher und Nachher");
-    assert.match(await page.inputValue("#nachricht-text"), /Prüfcode: [0-9A-F]{4}-/);
+    const detail = await page.evaluate(() => document.body.innerText);
+    for (const t of ["Gegenstände, die bleiben", "Fundstücke", "1.640,00 €", "Freigabe-Code"]) assert.ok(detail.includes(t), `Detail zeigt nicht: ${t}`);
+    const nachricht = await page.inputValue("#nachricht-text");
+    assert.match(nachricht, /Prüfcode: [0-9A-F]{4}-/);
+    assert.match(nachricht, /https:\/\/g\.page\/r\/muster-entruempelung-beispiel\/review/);
     await keinEnglisch(page, "Detail");
     await page.screenshot({ path: path.join(OUT, "demo-detail.png"), fullPage: true });
 
@@ -106,12 +114,39 @@ async function keinEnglisch(page, wo) {
     assert.equal(pdf.type, "application/pdf");
     assert.ok(pdf.size > 40000, `PDF zu klein: ${pdf.size}`);
 
+    /* Werbebild (Einwilligung aus der Freigabe) */
+    await page.click('#werbebild [data-act="werbebild"]');
+    await page.waitForSelector('.ansicht.werbe[data-fertig="1"]', { timeout: 20000 });
+    await keinEnglisch(page, "Werbebild");
+    await page.screenshot({ path: path.join(OUT, "demo-werbebild.png") });
+    await page.click('.ansicht.werbe [data-w="speichern"]');
+    await page.waitForFunction(() => window.__gespeichert.length === 3);
+    const bild = (await page.evaluate(() => window.__gespeichert))[2];
+    assert.match(bild.filename, /^Vorher-Nachher .+\.jpg$/);
+    assert.equal(bild.type, "image/jpeg");
+    await page.click(".ansicht.werbe [data-zu]");
+
     /* Foto groß: blättern */
     await page.click(".schaden-zeile");
     await page.waitForSelector(".ansicht .foto-schaden");
     await page.click(".ansicht [data-nav='1']");
     await page.waitForFunction(() => /^V3$/.test((document.querySelector(".ansicht-titel .mono") || {}).textContent || ""));
     await page.click(".ansicht [data-zu]");
+
+    /* Offene Freigabe bei Familie Yilmaz: öffnet beim Schritt Freigabe, Entwurf als PDF */
+    await page.click('[data-act="zurueck"]');
+    await page.click('.karte:has-text("Yilmaz")');
+    await page.waitForSelector('.leiste [data-act="freigabe-erteilen"]');
+    assert.ok(await page.isVisible('.schritte [aria-current="step"]:has-text("Freigabe")'));
+    await keinEnglisch(page, "Freigabe");
+    await page.screenshot({ path: path.join(OUT, "demo-freigabe.png"), fullPage: true });
+    await page.click('[data-act="fg-pdf"]');
+    await page.waitForSelector(".vorschau [data-v='speichern']:not([disabled])", { timeout: 30000 });
+    await page.click(".vorschau [data-v='speichern']");
+    await page.waitForFunction(() => window.__gespeichert.length === 4);
+    const fg = (await page.evaluate(() => window.__gespeichert))[3];
+    assert.match(fg.filename, /^FP-\d{4}-\d{4} Freigabe Familie Yilmaz \(Beispiel\)\.pdf$/);
+    await page.click(".vorschau [data-zu]");
 
     /* Beispiel-Lizenz */
     await page.click('[data-act="zurueck"]');
@@ -134,7 +169,7 @@ async function keinEnglisch(page, wo) {
     assert.deepEqual(log.fremd, [], "Die Demo lädt etwas aus dem Netz nach");
     assert.deepEqual(log.fehler, [], "Fehler in der Konsole");
     await page.context().close();
-    console.log(`✓ Vorführung: Beispieldaten, Vorschau (${seiten} Seiten), Speichern über downloads, Blättern, Beispiel-Lizenz, Foto im Raum`);
+    console.log(`✓ Vorführung: vier Beispiele, Freigabe, Vorschau (${seiten} Seiten), Speichern über downloads, Werbebild, Freigabe-Entwurf, Blättern, Beispiel-Lizenz, Foto im Raum`);
 
     /* ---------- 2. Ungünstige Umgebung ---------- */
     ({ page, log } = await kontext(browser, { feindlich: true }));

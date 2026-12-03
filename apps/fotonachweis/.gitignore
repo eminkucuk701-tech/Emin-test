@@ -1,3 +1,4 @@
 tools/geheimer_schluessel.pem
 *.pem
 tests/ausgabe/
+dist/

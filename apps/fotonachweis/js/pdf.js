@@ -1,11 +1,13 @@
-/* FotoNachweis – erzeugt das PDF-Protokoll (A4) mit jsPDF.
-   Aufbau: Kopf mit Logo und Firmenfarbe, »Auf einen Blick«, Angaben, Prüfliste, Zähler, Schlüssel,
-   Schäden, Fotodokumentation nach Räumen (Vorher | Nachher nebeneinander, Zeitstempel im Bild),
-   Bestätigung mit Unterschriften, Nachträge. */
+/* FotoNachweis – erzeugt die PDFs (A4) mit jsPDF.
+   Protokoll: Kopf mit Logo und Firmenfarbe, »Auf einen Blick«, Angaben, Freigabe vor Arbeitsbeginn, Preis und Wertanrechnung,
+   Gegenstände die bleiben, Prüfliste, Zähler, Schlüssel, Schäden, Fundstücke, Fotodokumentation nach Räumen
+   (Vorher | Nachher nebeneinander, Zeitstempel im Bild), Bestätigung mit Unterschriften, Bewertung, Nachträge.
+   Freigabe (modus "freigabe"): das kurze PDF, das der Auftraggeber vor Arbeitsbeginn bestätigt oder als Kopie bekommt. */
 FN.pdf = (() => {
   const { pdfText: T, fmtDT, fmtDay, fmtDate, fmtTime } = FN.util;
   const P = FN.protokoll;
-  const INK = [22, 33, 43], MUTED = [86, 99, 111], LINE = [214, 220, 226], SOFT = [243, 245, 247], RED = [192, 38, 27], GREEN = [21, 127, 75], WHITE = [255, 255, 255];
+  const INK = [22, 33, 43], MUTED = [86, 99, 111], LINE = [214, 220, 226], SOFT = [243, 245, 247], WHITE = [255, 255, 255];
+  const RED = [192, 38, 27], GREEN = [21, 127, 75], ORANGE = [176, 80, 6], VIOLETT = [109, 52, 186];
   const QUELLE = { kamera: "Aufnahmezeit laut Foto", app: "in der App aufgenommen", datei: "Zeit laut Dateidatum" };
   const STANDARD_FARBE = "#2346A8";
 
@@ -14,19 +16,24 @@ FN.pdf = (() => {
   const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
   /* Firmenfarbe für Schrift und Linien: so weit abdunkeln, bis sie auf Weiß gut lesbar ist (Kontrast 4,5) */
   function lesbar(c) { let x = c; for (let i = 0; i < 24 && 1.05 / (lum(x) + 0.05) < 4.5; i++) x = mix(x, [0, 0, 0], 0.12); return x; }
+  const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
 
-  /* p: Protokoll, einst: Firmendaten, tpl: Vorlage, fotos: [{...meta, data: dataURL}], lizenziert: bool */
-  function build({ p, einst, tpl, fotos, lizenziert }) {
+  /* p: Protokoll, einst: Firmendaten, tpl: Vorlage, fotos: [{...meta, data: dataURL}], lizenziert: bool, modus: "protokoll" | "freigabe" */
+  function build({ p, einst, tpl, fotos, lizenziert, modus = "protokoll" }) {
     if (!window.jspdf || !window.jspdf.jsPDF) { const e = new Error("jsPDF fehlt"); e.name = "PdfNichtGeladen"; throw e; }
     P.normalize(p);
+    const fg = p.freigabe, FG = modus === "freigabe" && !!fg, frei = P.freigegeben(p);
+    const titelText = FG ? "Freigabe vor Arbeitsbeginn" : tpl.titel;
     const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
     doc.setLineHeightFactor(1.3);
-    doc.setProperties({ title: T(`${tpl.titel} ${p.nr}`), subject: T(p.kunde.name), creator: "FotoNachweis", author: T(einst.firma || "") });
+    doc.setProperties({ title: T(`${titelText} ${p.nr}`), subject: T(p.kunde.name), creator: "FotoNachweis", author: T(einst.firma || "") });
     const W = 210, H = 297, M = 16, CW = W - 2 * M, TOP = 21, BOTTOM = H - 20;
     const BASIS = hexRgb(einst.farbe) || hexRgb(STANDARD_FARBE);
     const ACC = lesbar(BASIS), TINT = mix(BASIS, WHITE, 0.92), TINT_LINE = mix(BASIS, WHITE, 0.7);
     const daten = new Map(fotos.map((f) => [f.id, f]));
     const nr = P.labels(p);
+    /* Im Freigabe-PDF nur die Fotos vor Beginn; nach der Freigabe nur die freigegebenen */
+    const imFoto = (f) => !FG || (f.phase === "vorher" && (!frei || fg.fotos.includes(f.id)));
     let y = 14;
     const color = (c) => doc.setTextColor(c[0], c[1], c[2]);
     const draw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
@@ -57,7 +64,7 @@ FN.pdf = (() => {
     y += 10;
 
     /* ---------- Titel ---------- */
-    const titel = wrap(tpl.titel, CW - 58, "bold", 17);
+    const titel = wrap(titelText, CW - 58, "bold", 17);
     font("bold", 17); color(INK); doc.text(titel, M, y);
     font("bold", 6.8); color(MUTED); doc.text("PROTOKOLL-NR.", W - M, y - 5, { align: "right" });
     font("bold", 11.5); color(ACC); doc.text(T(p.nr), W - M, y + 0.4, { align: "right" });
@@ -65,24 +72,50 @@ FN.pdf = (() => {
     const unter = wrap([p.kunde.name, p.ort].filter((x) => x && x.trim()).join("  ·  "), CW, "normal", 10);
     if (unter.length && unter[0]) { font("normal", 10); color(MUTED); doc.text(unter, M, y); y += unter.length * lh(10); }
     font("normal", 8.5); color(MUTED);
-    const stand = p.abgeschlossen ? `Abgeschlossen am ${fmtDT(p.abgeschlossen)}` : "Entwurf, noch nicht abgeschlossen";
+    const stand = FG ? (frei ? `Freigegeben am ${fmtDT(fg.zeit)}` : `Entwurf zur Freigabe, Stand ${fmtDT(new Date())}`)
+      : p.abgeschlossen ? `Abgeschlossen am ${fmtDT(p.abgeschlossen)}` : "Entwurf, noch nicht abgeschlossen";
+    const code = FG ? (frei ? `Freigabe-Code ${fg.code}` : "") : p.pruefcode ? `Prüfcode ${p.pruefcode}` : "";
     doc.text(T(stand), M, y + 1);
-    if (p.pruefcode) {
+    if (code) {
       const sw = doc.getTextWidth(T(stand + "   ·   "));
-      font("bold", 8.5); color(INK); doc.text(T(`Prüfcode ${p.pruefcode}`), M + sw, y + 1);
+      font("bold", 8.5); color(INK); doc.text(T(code), M + sw, y + 1);
       font("normal", 8.5); color(MUTED); doc.text(T("   ·   "), M + doc.getTextWidth(T(stand)), y + 1);
     }
     y += 7;
 
+    /* Freigabe-Entwurf: was der Auftraggeber tun soll */
+    if (FG && !frei) {
+      const ls = wrap("Bitte prüfen Sie die Fotos und Angaben in Ruhe. Wenn alles stimmt, antworten Sie auf unsere Nachricht mit »Einverstanden«. Erst dann beginnen wir mit der Arbeit. Sie können dieses Blatt auch ausdrucken und unterschreiben.", CW - 10, "normal", 9.5);
+      const hh = ls.length * lh(9.5) + 9.5;
+      fill(TINT); doc.roundedRect(M, y, CW, hh, 2, 2, "F");
+      fill(BASIS); doc.rect(M, y, 1.3, hh, "F");
+      font("bold", 9.5); color(INK); doc.text(T("So geht es weiter"), M + 5, y + 5.6);
+      font("normal", 9.5); doc.text(ls, M + 5, y + 5.6 + lh(9.5));
+      y += hh + 6;
+    }
+
     /* ---------- Auf einen Blick ---------- */
-    const v = p.fotos.filter((f) => f.phase === "vorher").length, n = p.fotos.length - v;
+    const vorherFotos = p.fotos.filter((f) => f.phase === "vorher" && imFoto(f));
+    const v = p.fotos.filter((f) => f.phase === "vorher").length, n = p.fotos.filter((f) => f.phase === "nachher").length, fu = FG ? [] : P.funde(p);
     const raeume = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).length;
-    const done = p.pruefliste.filter((x) => x.ok).length, sch = p.fotos.filter((f) => f.schaden).length, dauer = P.dauer(p);
-    const kacheln = [
-      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher`, ACC],
-      [String(raeume), raeume === 1 ? "Raum / Bereich" : "Räume / Bereiche", "mit Fotos", ACC],
+    const done = p.pruefliste.filter((x) => x.ok).length, dauer = P.dauer(p);
+    const schaeden = P.schaeden(p).filter(imFoto), bleibt = P.bleibt(p).filter(imFoto);
+    const pr0 = P.preis(p), posten = pr0.posten.filter((x) => imFoto(x.f));
+    const anrechnung = Math.round(posten.reduce((s, x) => s + (x.wert || 0), 0) * 100) / 100;
+    const pr = { fest: pr0.fest, posten, anrechnung, zahlen: pr0.fest === null ? null : Math.round((pr0.fest - anrechnung) * 100) / 100, leer: pr0.fest === null && !posten.length };
+    const marken = (tpl.marken || []);
+    const kacheln = FG ? [
+      [String(vorherFotos.length), "Fotos", "vor Beginn", ACC],
+      [String(schaeden.length), schaeden.length === 1 ? "Vorschaden" : "Vorschäden", schaeden.length ? "fotografiert" : "keine festgestellt", schaeden.length ? RED : GREEN],
+      marken.includes("bleibt") || bleibt.length ? [String(bleibt.length), "Bleibt", bleibt.length ? "beim Auftraggeber" : "nichts", GREEN] : null,
+      posten.length ? [P.euro(anrechnung), "Wertanrechnung", anz(posten.length, "Gegenstand", "Gegenstände"), ORANGE] : null,
+      pr.fest !== null ? [P.euro(posten.length ? Math.abs(pr.zahlen) : pr.fest), posten.length ? (pr.zahlen < 0 ? "Auszahlung" : "Zu zahlen") : "Festpreis", posten.length ? `Festpreis ${P.euro(pr.fest)}` : "laut Angebot", ACC] : null,
+    ].filter(Boolean) : [
+      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher${fu.length ? ` · ${fu.length} Fund` : ""}`, ACC],
+      fg ? (frei ? [fmtTime(fg.zeit), "Freigabe", `erteilt am ${fmtDate(fg.zeit)}`, GREEN] : ["fehlt", "Freigabe", "nicht eingeholt", RED])
+        : [String(raeume), raeume === 1 ? "Raum / Bereich" : "Räume / Bereiche", "mit Fotos", ACC],
       p.pruefliste.length ? [`${done}/${p.pruefliste.length}`, "Prüfliste", done === p.pruefliste.length ? "vollständig" : `${p.pruefliste.length - done} offen`, done === p.pruefliste.length ? GREEN : ACC] : null,
-      [String(sch), sch === 1 ? "Schaden" : "Schäden", sch ? "dokumentiert" : "keine festgestellt", sch ? RED : GREEN],
+      [String(schaeden.length), schaeden.length === 1 ? "Schaden" : "Schäden", schaeden.length ? "dokumentiert" : "keine festgestellt", schaeden.length ? RED : GREEN],
       dauer !== null ? [P.fmtDauer(dauer), "Arbeitszeit", `${p.zeiten.beginn} bis ${p.zeiten.ende} Uhr`, ACC] : null,
     ].filter(Boolean);
     const bh = 21, kw = CW / kacheln.length;
@@ -90,7 +123,10 @@ FN.pdf = (() => {
     kacheln.forEach(([wert, label, sub, c], i) => {
       const x = M + i * kw + 5;
       if (i) { draw(TINT_LINE); doc.setLineWidth(0.25); doc.line(M + i * kw, y + 4, M + i * kw, y + bh - 4); }
-      font("bold", 15); color(c); doc.text(T(wert), x, y + 9);
+      let gr = 15;
+      font("bold", gr);
+      while (gr > 9 && doc.getTextWidth(T(wert)) > kw - 7) font("bold", (gr -= 1));
+      color(c); doc.text(T(wert), x, y + 9);
       font("bold", 6.6); color(INK); doc.text(T(label.toUpperCase()), x, y + 13.6);
       font("normal", 7); color(MUTED); doc.text(T(sub), x, y + 17.2, { maxWidth: kw - 7 });
     });
@@ -103,9 +139,9 @@ FN.pdf = (() => {
       ["Auftrag", p.auftrag],
       ["Datum des Einsatzes", fmtDay(p.datum)],
       ["Mitarbeiter", p.mitarbeiter],
-      ["Arbeitszeit", p.zeiten.beginn ? `${p.zeiten.beginn}${p.zeiten.ende ? ` bis ${p.zeiten.ende}` : ""} Uhr${dauer !== null ? ` (${P.fmtDauer(dauer)})` : ""}` : ""],
+      FG ? null : ["Arbeitszeit", p.zeiten.beginn ? `${p.zeiten.beginn}${p.zeiten.ende ? ` bis ${p.zeiten.ende}` : ""} Uhr${dauer !== null ? ` (${P.fmtDauer(dauer)})` : ""}` : ""],
       ...tpl.felder.map((f) => [f.label, p.felder && p.felder[f.key]]),
-    ].filter(([, val]) => val && String(val).trim());
+    ].filter((x) => x && x[1] && String(x[1]).trim());
     const colW = (CW - 10) / 2;
     for (let i = 0; i < infos.length; i += 2) {
       const row = infos.slice(i, i + 2).map(([k, val]) => ({ k, v: wrap(val, colW, "normal", 10) }));
@@ -148,27 +184,25 @@ FN.pdf = (() => {
       });
       y += 1;
     };
+    /* Abhaken: gefülltes Kästchen mit Haken, leer, oder leer zum Ausfüllen auf Papier */
+    const kaestchen = (x, yy, an) => {
+      if (an) { fill(ACC); doc.roundedRect(x, yy - 3.4, 3.9, 3.9, 0.6, 0.6, "F"); draw(WHITE); doc.setLineWidth(0.6); doc.line(x + 0.85, yy - 1.5, x + 1.7, yy - 0.55); doc.line(x + 1.7, yy - 0.55, x + 3.1, yy - 2.6); }
+      else { draw(MUTED); doc.setLineWidth(0.35); doc.roundedRect(x, yy - 3.4, 3.9, 3.9, 0.6, 0.6, "S"); }
+    };
+    const haken = (items, { papier = false } = {}) => items.forEach((it) => {
+      const an = !papier && !!it.ok;
+      const ls = wrap(it.text + (an || papier ? "" : "  (offen)"), CW - 8, "normal", 10);
+      need(ls.length * lh(10) + 1.5);
+      kaestchen(M, y, an);
+      font("normal", 10); color(an || papier ? INK : MUTED); doc.text(ls, M + 6.5, y);
+      y += ls.length * lh(10) + 1.7;
+    });
 
-    /* ---------- Prüfliste ---------- */
-    if (p.pruefliste.length) {
-      section("Prüfliste", 14, `${done} von ${p.pruefliste.length} erledigt`);
-      p.pruefliste.forEach((it) => {
-        const ls = wrap(it.text + (it.ok ? "" : "  (offen)"), CW - 8, "normal", 10);
-        need(ls.length * lh(10) + 1.5);
-        if (it.ok) { fill(ACC); doc.roundedRect(M, y - 3.4, 3.9, 3.9, 0.6, 0.6, "F"); draw(WHITE); doc.setLineWidth(0.6); doc.line(M + 0.85, y - 1.5, M + 1.7, y - 0.55); doc.line(M + 1.7, y - 0.55, M + 3.1, y - 2.6); }
-        else { draw(MUTED); doc.setLineWidth(0.35); doc.roundedRect(M, y - 3.4, 3.9, 3.9, 0.6, 0.6, "S"); }
-        font("normal", 10); color(it.ok ? INK : MUTED); doc.text(ls, M + 6.5, y);
-        y += ls.length * lh(10) + 1.7;
-      });
-    }
-
-    const zaehler = p.zaehler.filter((z) => (z.nummer || z.stand || "").trim());
-    if (zaehler.length) { section("Zählerstände"); table(["Zähler", "Zählernummer", "Stand"], zaehler.map((z) => [z.art, z.nummer, z.stand]), [50, 70, 58]); }
-    const schl = p.schluessel.filter((s) => String(s.anzahl || "").trim());
-    if (schl.length) { section("Schlüssel"); table(["Schlüssel", "Anzahl"], schl.map((s) => [s.art, String(s.anzahl)]), [120, 58]); }
-    if ((p.notizen || "").trim()) { section("Notizen"); paragraph(p.notizen); }
-
-    /* Foto mit Zeitstempel-Leiste im Bild: Nummer, Datum und Uhrzeit, rot »SCHADEN« */
+    /* Foto mit Zeitstempel-Leiste im Bild: Nummer, Datum und Uhrzeit, Kennzeichnungen als farbige Marken */
+    const markenVon = (f) => [
+      f.schaden && ["SCHADEN", RED], f.art === "bleibt" && ["BLEIBT", GREEN],
+      f.art === "wert" && [P.euro(P.betrag(f.wert)) || "WERT", ORANGE], f.phase === "fund" && ["FUND", VIOLETT],
+    ].filter(Boolean);
     const bild = (f, x, yy, w, h) => {
       const d = daten.get(f.id);
       fill(SOFT); doc.rect(x, yy, w, h, "F");
@@ -178,25 +212,147 @@ FN.pdf = (() => {
       doc.setGState(new doc.GState({ opacity: 0.66 }));
       fill([10, 14, 18]); doc.rect(x, yy + h - bar, w, bar, "F");
       doc.restoreGraphicsState();
+      const text = T(w < 60 ? nr.get(f.id) || "" : `${nr.get(f.id) || ""}   ${fmtDate(f.zeit)}  ${fmtTime(f.zeit)} Uhr`);
       font("bold", 7.2); color(WHITE);
-      doc.text(T(`${nr.get(f.id) || ""}   ${fmtDate(f.zeit)}  ${fmtTime(f.zeit)} Uhr`), x + 2, yy + h - 1.75);
-      if (f.schaden) {
-        font("bold", 6.6); const tw = doc.getTextWidth("SCHADEN") + 3.6;
-        fill(RED); doc.rect(x + w - tw - 1.2, yy + h - bar + 0.9, tw, bar - 1.8, "F");
-        color(WHITE); doc.text("SCHADEN", x + w - tw / 2 - 1.2, yy + h - 1.75, { align: "center" });
+      doc.text(text, x + 2, yy + h - 1.75);
+      const links = x + 2 + doc.getTextWidth(text) + 1.5;
+      let rx = x + w - 1.2;
+      for (const [label, c] of markenVon(f)) {
+        font("bold", 6.6);
+        const tw = doc.getTextWidth(T(label)) + 3.6;
+        if (rx - tw < links) break;
+        fill(c); doc.rect(rx - tw, yy + h - bar + 0.9, tw, bar - 1.8, "F");
+        color(WHITE); doc.text(T(label), rx - tw / 2, yy + h - 1.75, { align: "center" });
+        rx -= tw + 1;
       }
       draw(LINE); doc.setLineWidth(0.2); doc.rect(x, yy, w, h);
     };
     const passend = (f, w, hMax) => { const s = Math.min(w / (f.w || 4), hMax / (f.h || 3)); return { iw: (f.w || 4) * s, ih: (f.h || 3) * s }; };
+    const raumVon = (f) => P.raumName(p, f.raum);
+    const spaet = (f) => (P.nachFreigabe(p, f) ? "  ·  nach der Freigabe aufgenommen" : "");
+    /* Eintrag mit kleinem Foto: Bleibt, Wertanrechnung, Fundstück */
+    const fotoZeile = (f, { titel: tt, sub, betrag, farbe = INK }) => {
+      const thumb = 34;
+      const { iw, ih } = passend(f, thumb, 25.5);
+      const tx = M + thumb + 5, textW = CW - thumb - 5 - (betrag ? 36 : 0);
+      const tl = wrap(tt, textW, "bold", 10);
+      const sl = sub ? wrap(sub, textW, "normal", 8.3) : [];
+      const th = tl.length * lh(10) + (sl.length ? sl.length * lh(8.3) + 1 : 0) + 2;
+      const hh = Math.max(ih, th) + 4;
+      need(hh);
+      bild(f, M, y, iw, ih);
+      font("bold", 10); color(INK); doc.text(tl, tx, y + 3.8);
+      if (sl.length) { font("normal", 8.3); color(MUTED); doc.text(sl, tx, y + 3.8 + tl.length * lh(10) + 0.4); }
+      if (betrag) { font("bold", 10.5); color(farbe); doc.text(T(betrag), W - M, y + 3.8, { align: "right" }); }
+      y += hh;
+      draw(LINE); doc.setLineWidth(0.2); doc.line(M, y - 2, W - M, y - 2);
+    };
+
+    /* ---------- Freigabe vor Arbeitsbeginn (im Protokoll) ---------- */
+    /* Unterschrift oder schriftliche Bestätigung links, Freigabe-Code rechts */
+    const fgBestaetigt = () => {
+      const lw = 78, bx = M + lw + 10, bw = CW - lw - 10, sh = 20;
+      const notiz = fg.art === "schriftlich" ? wrap(fg.notiz || "-", lw, "normal", 10) : [];
+      const hl = fg.art === "unterschrift" ? sh + 11 : 5 + notiz.length * lh(10) + 11;
+      const info = wrap("Prüfsumme über Fotos, Kennzeichnungen, Preise und Bestätigung zum Zeitpunkt der Freigabe.", bw - 8, "normal", 7.6);
+      const hr = 16 + info.length * lh(7.6);
+      const hh = Math.max(hl, hr);
+      need(hh + 4);
+      y += 2;
+      const wer = T(`Auftraggeber: ${fg.name}${fg.rolle ? ` (${fg.rolle})` : ""}`);
+      if (fg.art === "unterschrift") {
+        if (fg.png) {
+          try {
+            const ip = doc.getImageProperties(fg.png);
+            const k = Math.min(lw / ip.width, (sh - 2) / ip.height);
+            doc.addImage(fg.png, "PNG", M, y + sh - ip.height * k, ip.width * k, ip.height * k, "sig-freigabe");
+          } catch (e) { /* ohne Bild */ }
+        }
+        draw(INK); doc.setLineWidth(0.3); doc.line(M, y + sh + 1, M + lw, y + sh + 1);
+        font("bold", 9); color(INK); doc.text(wer, M, y + sh + 5.5);
+        font("normal", 7.8); color(MUTED); doc.text(T(`unterschrieben am ${fmtDT(fg.zeit)}`), M, y + sh + 9.5);
+      } else {
+        font("bold", 6.9); color(MUTED); doc.text(T("SCHRIFTLICH BESTÄTIGT"), M, y + 3);
+        font("normal", 10); color(INK); doc.text(notiz, M, y + 3 + lh(10) + 0.5);
+        const ny = y + 3 + notiz.length * lh(10) + 5;
+        font("bold", 9); color(INK); doc.text(wer, M, ny);
+        font("normal", 7.8); color(MUTED); doc.text(T(`eingetragen am ${fmtDT(fg.zeit)}`), M, ny + 4);
+      }
+      fill(TINT); doc.roundedRect(bx, y, bw, hr, 2, 2, "F");
+      font("bold", 6.9); color(MUTED); doc.text("FREIGABE-CODE", bx + 4, y + 5.6);
+      font("bold", 13); color(ACC); doc.text(T(fg.code || "-"), bx + 4, y + 11.6);
+      font("normal", 7.6); color(MUTED); doc.text(info, bx + 4, y + 15.8);
+      y += hh + 4;
+    };
+    const aufgehoben = () => fg && fg.aufgehoben.forEach((a) => paragraph(`Eine frühere Freigabe vom ${fmtDT(a.zeit)} (${a.name}, Freigabe-Code ${a.code}) wurde am ${fmtDT(a.am)} aufgehoben.`, 8.3, MUTED));
+    const werbeSatz = "Der Auftraggeber ist einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden.";
+    if (!FG && fg) {
+      if (frei) {
+        section("Freigabe vor Arbeitsbeginn", 40, `erteilt am ${fmtDT(fg.zeit)}`);
+        paragraph(`Vor Beginn der Arbeiten hat ${fg.name}${fg.rolle ? ` (${fg.rolle})` : ""} die ${anz(fg.fotos.length, "Aufnahme", "Aufnahmen")} vor Beginn mit ihren Kennzeichnungen und Preisen freigegeben und bestätigt:`);
+        haken(fg.punkte);
+        if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
+        fgBestaetigt();
+        const spaeter = p.fotos.filter((f) => P.nachFreigabe(p, f)).map((f) => nr.get(f.id));
+        if (spaeter.length) paragraph(`Nach der Freigabe aufgenommen und nicht Teil der Freigabe: ${spaeter.join(", ")}.`, 8.3, MUTED);
+      } else {
+        section("Freigabe vor Arbeitsbeginn", 14);
+        paragraph("Vor Beginn der Arbeiten wurde keine Freigabe des Auftraggebers eingeholt.", 10, RED, "bold");
+      }
+      aufgehoben();
+    }
+
+    /* ---------- Preis und Wertanrechnung ---------- */
+    if (!pr.leer) {
+      section(posten.length ? "Preis und Wertanrechnung" : "Preis", 26, posten.length ? anz(posten.length, "Gegenstand", "Gegenstände") : "");
+      if (posten.length) paragraph("Diese Gegenstände übernimmt die Firma. Ihr Wert wird auf den Preis angerechnet.", 8.8, MUTED);
+      posten.forEach(({ f, wert }) => fotoZeile(f, {
+        titel: f.notiz || "Gegenstand ohne Beschreibung", sub: `${nr.get(f.id)}${raumVon(f) ? `  ·  ${raumVon(f)}` : ""}${spaet(f)}`,
+        betrag: wert === null ? "Betrag fehlt" : `−${P.euro(wert)}`, farbe: ORANGE,
+      }));
+      const zeilen = [
+        pr.fest !== null && ["Festpreis laut Angebot", P.euro(pr.fest), false],
+        posten.length && [`Wertanrechnung (${anz(posten.length, "Gegenstand", "Gegenstände")})`, `−${P.euro(anrechnung)}`, false],
+        pr.zahlen !== null && posten.length && [pr.zahlen < 0 ? "Auszahlung an den Auftraggeber" : "Zu zahlen", P.euro(Math.abs(pr.zahlen)), true],
+      ].filter(Boolean);
+      const hh = zeilen.length * 6.6 + 4;
+      need(hh + 2);
+      fill(TINT); doc.roundedRect(M, y, CW, hh, 2, 2, "F");
+      let zy = y + 6.2;
+      zeilen.forEach(([label, wert, fett]) => {
+        if (fett) { draw(TINT_LINE); doc.setLineWidth(0.3); doc.line(M + 4, zy - 4.6, W - M - 4, zy - 4.6); }
+        font(fett ? "bold" : "normal", fett ? 11 : 10); color(INK);
+        doc.text(T(label), M + 4, zy); doc.text(T(wert), W - M - 4, zy, { align: "right" });
+        zy += 6.6;
+      });
+      y += hh + 4;
+    }
+
+    /* ---------- Gegenstände, die bleiben ---------- */
+    if (bleibt.length) {
+      section("Gegenstände, die bleiben", 30, anz(bleibt.length, "Gegenstand", "Gegenstände"));
+      paragraph("Diese Gegenstände werden nicht geräumt und bleiben beim Auftraggeber.", 8.8, MUTED);
+      bleibt.forEach((f) => fotoZeile(f, { titel: f.notiz || "Ohne Beschreibung", sub: `${nr.get(f.id)}${raumVon(f) ? `  ·  ${raumVon(f)}` : ""}${spaet(f)}` }));
+    }
+
+    /* ---------- Prüfliste, Zähler, Schlüssel, Notizen ---------- */
+    if (!FG) {
+      if (p.pruefliste.length) { section("Prüfliste", 14, `${done} von ${p.pruefliste.length} erledigt`); haken(p.pruefliste); }
+      const zaehler = p.zaehler.filter((z) => (z.nummer || z.stand || "").trim());
+      if (zaehler.length) { section("Zählerstände"); table(["Zähler", "Zählernummer", "Stand"], zaehler.map((z) => [z.art, z.nummer, z.stand]), [50, 70, 58]); }
+      const schl = p.schluessel.filter((s) => String(s.anzahl || "").trim());
+      if (schl.length) { section("Schlüssel"); table(["Schlüssel", "Anzahl"], schl.map((s) => [s.art, String(s.anzahl)]), [120, 58]); }
+      if ((p.notizen || "").trim()) { section("Notizen"); paragraph(p.notizen); }
+    }
 
     /* ---------- Schäden ---------- */
-    const schaeden = P.schaeden(p);
     if (schaeden.length) {
-      section("Festgestellte Schäden", 46, `${schaeden.length} ${schaeden.length === 1 ? "Eintrag" : "Einträge"}`);
+      section(FG ? "Schäden vor Beginn" : "Festgestellte Schäden", 46, anz(schaeden.length, "Eintrag", "Einträge"));
+      if (FG) paragraph("Diese Schäden waren schon da, bevor die Arbeit begann.", 8.8, MUTED);
       schaeden.forEach((f, i) => {
         const { iw, ih } = passend(f, 64, 48);
         const tx = M + 70, tw = CW - 70;
-        const raum = P.raumName(p, f.raum) || "ohne Raum";
+        const raum = raumVon(f) || "ohne Raum";
         const notiz = wrap((f.notiz || "").trim() || "Keine Beschreibung eingetragen.", tw, "normal", 10);
         const th = 6 + lh(8.3) * 2 + notiz.length * lh(10);
         const hh = Math.max(ih, th) + 6;
@@ -211,17 +367,28 @@ FN.pdf = (() => {
       });
     }
 
+    /* ---------- Fundstücke ---------- */
+    const u = p.unterschriften;
+    const uebergeben = p.fund.uebergeben && !u.kundeAbwesend;
+    if (fu.length) {
+      section("Fundstücke", 30, anz(fu.length, "Fundstück", "Fundstücke"));
+      paragraph("Bei der Arbeit gefunden und sofort fotografiert. Fundstücke gehören dem Auftraggeber.", 8.8, MUTED);
+      fu.forEach((f) => fotoZeile(f, { titel: f.notiz || "Fundstück ohne Beschreibung", sub: `${nr.get(f.id)}  ·  gefunden am ${fmtDT(f.zeit)}${raumVon(f) ? `  ·  ${raumVon(f)}` : ""}`, farbe: VIOLETT }));
+      paragraph(uebergeben ? "Die Fundstücke wurden dem Auftraggeber übergeben. Er bestätigt den Empfang mit seiner Unterschrift." : `Verbleib der Fundstücke: ${p.fund.verbleib || "nicht angegeben"}`, 10, INK, "bold");
+    }
+
     /* ---------- Fotodokumentation nach Räumen ---------- */
-    const gs = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length);
+    const gs = P.gruppen(p).map((g) => ({ ...g, vorher: g.vorher.filter(imFoto), nachher: FG ? [] : g.nachher })).filter((g) => g.vorher.length + g.nachher.length);
     if (gs.length) {
-      section("Fotodokumentation", 80, "V = vor Beginn  ·  N = nach Abschluss");
+      section(FG ? "Fotos vor Beginn" : "Fotodokumentation", 80, FG ? "V = vor Beginn" : "V = vor Beginn  ·  N = nach Abschluss");
       const gap = 6, cw = (CW - gap) / 2, hMax = 64;
       const zelle = (f) => {
         if (!f) return null;
         const { iw, ih } = passend(f, cw, hMax);
         const note = (f.notiz || "").trim() ? wrap(f.notiz, cw, "normal", 8.8) : [];
-        const quelle = `${QUELLE[f.quelle] || ""}${f.markiert ? "  ·  rot markiert" : ""}`;
-        return { f, iw, ih, note, quelle, h: ih + 3.6 + lh(7.2) + (note.length ? note.length * lh(8.8) + 0.6 : 0) };
+        const quelle = `${QUELLE[f.quelle] || ""}${f.markiert ? "  ·  markiert" : ""}${spaet(f)}`;
+        const ql = wrap(quelle, cw, "normal", 7.2);
+        return { f, iw, ih, note, ql, h: ih + 3.6 + ql.length * lh(7.2) + (note.length ? note.length * lh(8.8) + 0.6 : 0) };
       };
       gs.forEach((g) => {
         const vergleich = g.vorher.length && g.nachher.length;
@@ -250,7 +417,7 @@ FN.pdf = (() => {
             const x = M + j * (cw + gap);
             bild(c.f, x, y, c.iw, c.ih);
             let cy = y + c.ih + 3.6;
-            font("normal", 7.2); color(MUTED); doc.text(T(c.quelle), x, cy); cy += lh(7.2);
+            font("normal", 7.2); color(MUTED); doc.text(c.ql, x, cy); cy += c.ql.length * lh(7.2);
             if (c.note.length) { font("normal", 8.8); color(INK); doc.text(c.note, x, cy + 0.6); }
           });
           y += rh(r);
@@ -259,55 +426,103 @@ FN.pdf = (() => {
       });
     }
 
-    /* ---------- Bestätigung und Unterschriften: möglichst zusammen auf einer Seite ---------- */
-    const u = p.unterschriften;
-    const sw = (CW - 12) / 2, sh = 24;
-    const anm = (p.anmerkungen || "").trim();
-    const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
-      + (anm ? lh(9) + 0.5 + wrap(anm, CW, "normal", 10).length * lh(10) + 1.5 : 0) + 3 + sh + 14;
-    if (block <= BOTTOM - TOP - 2) need(block);
-    section("Bestätigung", 50);
-    paragraph(p.bestaetigung);
-    if (anm) {
-      need(12); font("bold", 9); color(INK); doc.text(T("Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
-      paragraph(p.anmerkungen, 10);
-    }
-    need(sh + 20);
-    y += 3;
-    const sigBox = (x, rolle, s, ersatz) => {
-      if (s && s.png) {
-        try {
-          const pr = doc.getImageProperties(s.png);
-          const k = Math.min(sw / pr.width, (sh - 2) / pr.height);
-          doc.addImage(s.png, "PNG", x, y + sh - pr.height * k, pr.width * k, pr.height * k, `sig-${rolle}`);
-        } catch (e) { /* ohne Bild */ }
-      } else if (ersatz) {
-        font("normal", 9); color(MUTED); doc.text(wrap(ersatz, sw, "normal", 9), x, y + 8);
+    if (FG) {
+      /* ---------- Freigabe-PDF: Bestätigung des Auftraggebers, möglichst auf einer Seite ---------- */
+      const punkteH = fg.punkte.reduce((s, x) => s + wrap(x.text, CW - 8, "normal", 10).length * lh(10) + 1.7, 0);
+      const block = 12 + 8.6 + lh(10) * 2 + punkteH + 14 + (frei ? 36 : 42);
+      if (block <= BOTTOM - TOP - 2) need(block);
+      section("Bestätigung des Auftraggebers", 40);
+      paragraph(frei ? "Der Auftraggeber hat vor Beginn der Arbeiten die Fotos, Kennzeichnungen und Preise in diesem Blatt freigegeben und bestätigt:" : "Mit seiner Zustimmung gibt der Auftraggeber die Fotos, Kennzeichnungen und Preise in diesem Blatt frei und bestätigt:");
+      haken(fg.punkte, { papier: !frei });
+      if (frei) {
+        if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
+        fgBestaetigt();
+      } else {
+        const ls = wrap("Freiwillig: Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden.", CW - 8, "normal", 9);
+        need(ls.length * lh(9) + 2);
+        kaestchen(M, y, false); font("normal", 9); color(MUTED); doc.text(ls, M + 6.5, y); y += ls.length * lh(9) + 4;
+        need(34);
+        const lw = (CW - 12) / 2;
+        y += 14;
+        draw(INK); doc.setLineWidth(0.3); doc.line(M, y, M + lw, y); doc.line(M + lw + 12, y, W - M, y);
+        font("normal", 7.8); color(MUTED);
+        doc.text("Ort, Datum", M, y + 4);
+        doc.text(T(`Unterschrift Auftraggeber${fg.name || p.kunde.name ? `: ${fg.name || p.kunde.name}` : ""}`), M + lw + 12, y + 4);
+        y += 10;
+        paragraph("Oder einfach auf unsere Nachricht mit »Einverstanden« antworten.", 9, INK, "bold");
       }
-      draw(INK); doc.setLineWidth(0.3); doc.line(x, y + sh + 1, x + sw, y + sh + 1);
-      font("bold", 9); color(INK); doc.text(T(`${rolle}${s && s.name ? ": " + s.name : ""}`), x, y + sh + 5.5);
-      font("normal", 7.8); color(MUTED);
-      if (s && s.zeit) doc.text(T(`unterschrieben am ${fmtDT(s.zeit)}`), x, y + sh + 9.5);
-    };
-    sigBox(M, "Auftraggeber", u.kundeAbwesend ? null : u.kunde, u.kundeAbwesend ? `Auftraggeber war nicht anwesend. Grund: ${u.abwesendGrund || "-"}` : "");
-    sigBox(M + sw + 12, "Mitarbeiter", u.mitarbeiter, "");
-    y += sh + 14;
+      aufgehoben();
+    } else {
+      /* ---------- Bestätigung und Unterschriften: möglichst zusammen auf einer Seite ---------- */
+      const sw = (CW - 12) / 2, sh = 24;
+      const anm = (p.anmerkungen || "").trim();
+      const funde = fu.length && uebergeben ? `Die Fundstücke ${fu.map((f) => nr.get(f.id)).join(", ")} wurden dem Auftraggeber übergeben.` : "";
+      const werbung = p.werbung && !u.kundeAbwesend ? werbeSatz : "";
+      const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
+        + (funde ? wrap(funde, CW, "normal", 10).length * lh(10) + 1.5 : 0) + (werbung ? wrap(werbung, CW, "normal", 8.8).length * lh(8.8) + 1.5 : 0)
+        + (anm ? lh(9) + 0.5 + wrap(anm, CW, "normal", 10).length * lh(10) + 1.5 : 0) + 3 + sh + 14;
+      if (block <= BOTTOM - TOP - 2) need(block);
+      section("Bestätigung", 50);
+      paragraph(p.bestaetigung);
+      if (funde) paragraph(funde);
+      if (werbung) paragraph(werbung, 8.8, MUTED);
+      if (anm) {
+        need(12); font("bold", 9); color(INK); doc.text(T("Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
+        paragraph(p.anmerkungen, 10);
+      }
+      need(sh + 20);
+      y += 3;
+      const sigBox = (x, rolle, s, ersatz) => {
+        if (s && s.png) {
+          try {
+            const ip = doc.getImageProperties(s.png);
+            const k = Math.min(sw / ip.width, (sh - 2) / ip.height);
+            doc.addImage(s.png, "PNG", x, y + sh - ip.height * k, ip.width * k, ip.height * k, `sig-${rolle}`);
+          } catch (e) { /* ohne Bild */ }
+        } else if (ersatz) {
+          font("normal", 9); color(MUTED); doc.text(wrap(ersatz, sw, "normal", 9), x, y + 8);
+        }
+        draw(INK); doc.setLineWidth(0.3); doc.line(x, y + sh + 1, x + sw, y + sh + 1);
+        font("bold", 9); color(INK); doc.text(T(`${rolle}${s && s.name ? ": " + s.name : ""}`), x, y + sh + 5.5);
+        font("normal", 7.8); color(MUTED);
+        if (s && s.zeit) doc.text(T(`unterschrieben am ${fmtDT(s.zeit)}`), x, y + sh + 9.5);
+      };
+      sigBox(M, "Auftraggeber", u.kundeAbwesend ? null : u.kunde, u.kundeAbwesend ? `Auftraggeber war nicht anwesend. Grund: ${u.abwesendGrund || "-"}` : "");
+      sigBox(M + sw + 12, "Mitarbeiter", u.mitarbeiter, "");
+      y += sh + 14;
 
-    if (p.nachtraege && p.nachtraege.length) {
-      section("Nachträge nach dem Abschluss");
-      p.nachtraege.forEach((nt) => {
-        need(10); font("bold", 8.5); color(MUTED); doc.text(T(`${fmtDT(nt.zeit)}${nt.von ? "  ·  " + nt.von : ""}`), M, y); y += lh(8.5) + 0.3;
-        paragraph(nt.text);
-      });
+      /* Bitte um eine Bewertung mit anklickbarem Link */
+      const link = P.bewertungsLink(einst.bewertung);
+      if (link && p.status === "abgeschlossen") {
+        const hh = 14;
+        need(hh + 4);
+        fill(TINT); doc.roundedRect(M, y, CW, hh, 2, 2, "F");
+        fill(BASIS); doc.rect(M, y, 1.3, hh, "F");
+        font("bold", 9.5); color(INK); doc.text(T("Waren Sie zufrieden? Über eine kurze Bewertung freuen wir uns sehr."), M + 5, y + 5.6);
+        font("normal", 8.6);
+        let zeige = T(link);
+        while (zeige.length > 12 && doc.getTextWidth(zeige) > CW - 10) zeige = zeige.slice(0, -4) + "...";
+        color(ACC); doc.textWithLink(zeige, M + 5, y + 10.4, { url: link });
+        y += hh + 6;
+      }
+
+      if (p.nachtraege && p.nachtraege.length) {
+        section("Nachträge nach dem Abschluss");
+        p.nachtraege.forEach((nt) => {
+          need(10); font("bold", 8.5); color(MUTED); doc.text(T(`${fmtDT(nt.zeit)}${nt.von ? "  ·  " + nt.von : ""}`), M, y); y += lh(8.5) + 0.3;
+          paragraph(nt.text);
+        });
+      }
     }
 
     /* ---------- Kopf ab Seite 2, Fußzeile, Wasserzeichen der Testversion ---------- */
     const seiten = doc.getNumberOfPages();
+    const fuss = FG ? `Nr. ${p.nr}  ·  ${frei ? `Freigabe-Code ${fg.code}` : "Entwurf zur Freigabe"}` : `Nr. ${p.nr}${p.pruefcode ? `  ·  Prüfcode ${p.pruefcode}` : "  ·  Entwurf"}`;
     for (let i = 1; i <= seiten; i++) {
       doc.setPage(i);
       if (i > 1) {
         font("bold", 7.8); color(INK); doc.text(T(einst.firma || ""), M, 11.5);
-        font("normal", 7.8); color(MUTED); doc.text(T(`${tpl.titel}  ·  ${p.nr}`), W - M, 11.5, { align: "right" });
+        font("normal", 7.8); color(MUTED); doc.text(T(`${titelText}  ·  ${p.nr}`), W - M, 11.5, { align: "right" });
         fill(BASIS); doc.rect(M, 13.6, CW, 0.6, "F");
       }
       if (!lizenziert) {
@@ -320,7 +535,7 @@ FN.pdf = (() => {
       }
       draw(LINE); doc.setLineWidth(0.25); doc.line(M, H - 14, W - M, H - 14);
       font("normal", 7.5); color(MUTED);
-      doc.text(T(`Nr. ${p.nr}${p.pruefcode ? `  ·  Prüfcode ${p.pruefcode}` : "  ·  Entwurf"}`), M, H - 10);
+      doc.text(T(fuss), M, H - 10);
       doc.text(`Seite ${i} von ${seiten}`, W - M, H - 10, { align: "right" });
       if (lizenziert) { color(MUTED); doc.text(T("Erstellt mit FotoNachweis"), 105, H - 6.5, { align: "center" }); }
       else { font("bold", 7.5); color(RED); doc.text(T("Testversion von FotoNachweis, nicht lizenziert"), 105, H - 6.5, { align: "center" }); }

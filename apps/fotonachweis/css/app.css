@@ -18,6 +18,10 @@
   --fertig-hell: #E1F3E9;
   --entwurf: #8A4F06;
   --entwurf-hell: #FCEFD9;
+  --wert: #B3500B;
+  --wert-hell: #FCEBDD;
+  --fund: #6A37B8;
+  --fund-hell: #F0E9FB;
   --schatten: 0 1px 2px rgba(23, 34, 44, .06), 0 6px 18px rgba(23, 34, 44, .06);
   --unterschrift: #1D3A9E;
   --editor: #0E1418;
@@ -34,6 +38,7 @@
     --grund: #0E1317; --blatt: #172027; --blatt-2: #1D2830; --tinte: #E5ECF1; --tinte-2: #9AA8B4; --linie: #2B3843;
     --akzent: #8DA6FF; --akzent-hell: #1E2A4D; --auf-akzent: #0E1317; --markierung: #FF7468; --markierung-hell: #3B1B18;
     --fertig: #52C98E; --fertig-hell: #15302A; --entwurf: #F2B35C; --entwurf-hell: #36290F;
+    --wert: #FF9F5A; --wert-hell: #3A2414; --fund: #C3A6FF; --fund-hell: #281F3D;
     --schatten: 0 1px 2px rgba(0, 0, 0, .3); --unterschrift: #A9BCFF; color-scheme: dark;
   }
 }
@@ -41,6 +46,7 @@
   --grund: #0E1317; --blatt: #172027; --blatt-2: #1D2830; --tinte: #E5ECF1; --tinte-2: #9AA8B4; --linie: #2B3843;
   --akzent: #8DA6FF; --akzent-hell: #1E2A4D; --auf-akzent: #0E1317; --markierung: #FF7468; --markierung-hell: #3B1B18;
   --fertig: #52C98E; --fertig-hell: #15302A; --entwurf: #F2B35C; --entwurf-hell: #36290F;
+  --wert: #FF9F5A; --wert-hell: #3A2414; --fund: #C3A6FF; --fund-hell: #281F3D;
   --schatten: 0 1px 2px rgba(0, 0, 0, .3); --unterschrift: #A9BCFF; color-scheme: dark;
 }
 
@@ -151,6 +157,8 @@ img { max-width: 100%; display: block; }
 .pill-entwurf { background: var(--entwurf-hell); color: var(--entwurf); }
 .pill-fertig { background: var(--fertig-hell); color: var(--fertig); }
 .pill-test { background: var(--markierung-hell); color: var(--markierung); }
+.pill-offen { background: var(--wert-hell); color: var(--wert); }
+.karte-text > .karte-status { display: flex; flex-wrap: wrap; gap: 6px; }
 
 /* Protokoll-Liste */
 .suche { position: relative; }
@@ -186,7 +194,9 @@ img { max-width: 100%; display: block; }
 .vorlage span { display: block; font-size: .85rem; color: var(--tinte-2); line-height: 1.35; }
 
 /* Schritte */
-.schritte { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; counter-reset: s; }
+.schritte { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 4px; counter-reset: s; }
+.schritte.viele { gap: 2px; }
+.schritte.viele .schritt { font-size: .68rem; letter-spacing: -.01em; padding-inline: 0; }
 .schritt {
   display: grid; justify-items: center; gap: 4px; padding: 6px 2px; border: 0; background: none; cursor: pointer;
   color: var(--tinte-2); font-size: .72rem; font-weight: 600; min-width: 0;
@@ -338,7 +348,7 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
 .ed-hint { text-align: center; font-size: .85rem; color: #AAB6C0; padding: 0 16px; }
 .ed-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px max(14px, env(safe-area-inset-left, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)); }
 .ed-tools button { display: grid; justify-items: center; gap: 3px; padding: 9px 4px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .18); background: transparent; color: #fff; font-size: .78rem; cursor: pointer; }
-.ed-tools button[aria-pressed="true"] { background: #E0261B; border-color: #E0261B; }
+.ed-tools button[aria-pressed="true"] { background: var(--ed-farbe, #E0261B); border-color: var(--ed-farbe, #E0261B); }
 .ed-tools .i { width: 22px; height: 22px; }
 
 /* Meldung */
@@ -464,6 +474,118 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
 .vorschau-unten:empty { display: none; }
 .vorschau-unten .btn { flex: 1; min-height: 52px; }
 .vorschau-unten .btn-ghost-inv { flex: 0 0 auto; }
+
+/* ---------- Version 3: Freigabe vor Arbeitsbeginn, Kennzeichnungen, Preis, Fundstücke ---------- */
+.text-gruen { color: var(--fertig); }
+.text-orange { color: var(--entwurf); }
+.btn-leise { border-color: transparent; background: transparent; color: var(--akzent); padding-inline: 6px; }
+.btn-leise:hover { background: var(--akzent-hell); }
+
+/* Schalter mit erklärendem Text */
+.schalter.lang { align-items: flex-start; }
+.schalter.lang input { margin-top: 2px; flex: none; }
+.schalter.lang > span { display: grid; gap: 2px; }
+.schalter input:disabled + span { opacity: .7; }
+
+/* Auswahl als Karten (Unterschrift oder schriftlich, Verbleib der Fundstücke) */
+.wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.wahl-option { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--linie); border-radius: 12px; cursor: pointer; background: var(--blatt); }
+.wahl-option > span { display: grid; gap: 2px; min-width: 0; }
+.wahl-option input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--akzent); }
+.wahl-option:has(input:checked) { border-color: var(--akzent); background: var(--akzent-hell); }
+.wahl-option:focus-within { outline: 3px solid var(--akzent); outline-offset: 2px; }
+
+/* Kennzeichnungen auf den Fotos */
+.foto-tags { position: absolute; right: 8px; top: 8px; left: 56px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; pointer-events: none; }
+.foto-tag { display: inline-flex; align-items: center; gap: 4px; color: #fff; border-radius: 7px; padding: 2px 8px; font: 600 .75rem/1.5 var(--f-text); white-space: nowrap; }
+.foto-tag .i { width: 13px; height: 13px; }
+.foto-tags .foto-schaden { position: static; }
+.foto-tag.bleibt { background: #157F4B; }
+.foto-tag.wert { background: #B3500B; }
+.foto-tag.fund { background: #6A37B8; }
+.foto-tag.statisch { position: static; }
+.foto.ist-bleibt { border-color: var(--fertig); }
+.foto.ist-wert { border-color: var(--wert); }
+.foto.ist-fund { border-color: var(--fund); }
+.foto.ist-schaden { border-color: var(--markierung); }
+.foto-aktionen.tags { flex-wrap: wrap; }
+.foto-aktionen.tags .btn { flex: 1 1 auto; gap: 5px; padding: 0 9px; }
+.tag-knopf .i { width: 1.05em; height: 1.05em; }
+.tag-knopf.schaden[aria-pressed="true"] { background: var(--markierung); border-color: var(--markierung); color: var(--blatt); }
+.tag-knopf.bleibt[aria-pressed="true"] { background: var(--fertig); border-color: var(--fertig); color: var(--blatt); }
+.tag-knopf.wert[aria-pressed="true"] { background: var(--wert); border-color: var(--wert); color: var(--blatt); }
+.betrag-feld { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; font-size: .85rem; font-weight: 600; color: var(--wert); }
+.betrag-feld input { font-family: var(--f-mono); font-variant-numeric: tabular-nums; border-color: var(--wert); }
+.foto-sperre { display: flex; gap: 6px; align-items: center; font-size: .8rem; color: var(--tinte-2); }
+.foto-sperre .i { width: 14px; height: 14px; }
+.referenz-bild .ref-tag { position: absolute; right: 5px; top: 5px; width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; color: #fff; }
+.referenz-bild .ref-tag.bleibt { background: #157F4B; }
+.referenz-bild .ref-tag .i { width: 13px; height: 13px; }
+
+/* Fundstücke */
+.fund-karte { border-color: var(--fund); background: linear-gradient(var(--fund-hell), var(--fund-hell)) top / 100% 4px no-repeat, var(--blatt); }
+.fund-karte h3 { display: flex; gap: 8px; align-items: center; color: var(--fund); }
+.fund-karte h3 .i { width: 18px; height: 18px; }
+
+/* Einträge mit Vorschaubild: Bleibt, Wertanrechnung, Fundstück, Vorschaden */
+.eintraege { display: grid; gap: 8px; }
+.eintrag { display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: center; text-align: left; width: 100%; padding: 8px 12px 8px 8px; border: 1px solid transparent; border-radius: 12px; background: var(--blatt-2); color: inherit; cursor: pointer; }
+.eintrag.bleibt { background: var(--fertig-hell); }
+.eintrag.wert { background: var(--wert-hell); }
+.eintrag.fund { background: var(--fund-hell); }
+.eintrag.schaden { background: var(--markierung-hell); }
+.eintrag:hover { border-color: var(--tinte-2); }
+.eintrag-bild { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--linie); }
+.eintrag-bild img { width: 100%; height: 100%; object-fit: cover; }
+.eintrag-text { display: grid; gap: 2px; min-width: 0; }
+.eintrag-text strong { overflow-wrap: anywhere; }
+.eintrag-betrag { font-weight: 600; color: var(--wert); white-space: nowrap; }
+
+/* Preis */
+.preis { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--blatt-2); }
+.preis-zeile { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.preis-zeile .mono { white-space: nowrap; }
+.preis-zeile.summe { border-top: 1px solid var(--linie); margin-top: 4px; padding-top: 9px; font-weight: 700; font-size: 1.08rem; }
+#preis-info { min-height: 1.3em; }
+
+/* Freigabe als Siegel */
+.fg-siegel { background: var(--akzent-hell); }
+.fg-siegel .i { color: var(--akzent); }
+.fg-siegel strong { font-family: var(--f-titel); font-size: 1.1rem; }
+.fg-siegel .fg-code { font-size: .95rem; font-weight: 600; letter-spacing: .04em; }
+.fg-siegel > div { display: grid; gap: 2px; min-width: 0; }
+
+/* Eigene Vorlagen */
+.eigene { display: grid; gap: 8px; }
+.eigene-zeile { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px 8px 12px; border: 1px solid var(--linie); border-radius: 10px; flex-wrap: wrap; }
+
+/* Vergleichskamera: Vorher-Foto halb durchsichtig über dem Kamerabild */
+.kamera-mitte { min-height: 0; display: grid; place-items: center; padding: 6px 10px; }
+.kamera-buehne { --ar: 1.3333; position: relative; aspect-ratio: var(--ar); width: min(100%, calc((100dvh - 250px) * var(--ar))); max-height: 100%; background: #000; border-radius: 8px; overflow: hidden; }
+.kamera-buehne video, .kamera-buehne .kamera-vorlage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kamera-buehne .kamera-vorlage { pointer-events: none; mix-blend-mode: normal; }
+.kamera-buehne.blitz::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: .7; }
+.kamera-status { position: absolute; inset: auto 12px 12px; text-align: center; color: #fff; background: rgba(0, 0, 0, .65); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+.kamera-unten { display: grid; gap: 10px; padding: 8px max(14px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
+.kamera-regler { display: flex; align-items: center; gap: 12px; font-size: .85rem; color: #C9D3DB; }
+.kamera-regler input { flex: 1; accent-color: #8DA6FF; min-width: 0; }
+.kamera-reihe { display: flex; align-items: center; gap: 12px; }
+.kamera-refs { display: flex; gap: 8px; overflow-x: auto; flex: 1; min-width: 0; padding: 3px; }
+.kamera-ref { position: relative; flex: none; width: 64px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: #222; cursor: pointer; }
+.kamera-ref img { width: 100%; height: 100%; object-fit: cover; }
+.kamera-ref span { position: absolute; left: 3px; top: 3px; background: rgba(14, 20, 24, .8); color: #fff; border-radius: 4px; padding: 0 4px; font: 600 .66rem/1.5 var(--f-mono); }
+.kamera-ref[aria-current="true"] { border-color: #8DA6FF; }
+.kamera-ref.erledigt::after { content: "✓"; position: absolute; right: 3px; bottom: 2px; color: #52C98E; font-weight: 800; text-shadow: 0 1px 2px #000; }
+.kamera-ausloeser { flex: none; width: 74px; height: 74px; border-radius: 50%; border: 4px solid #fff; background: transparent; padding: 5px; cursor: pointer; }
+.kamera-ausloeser span { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff; }
+.kamera-ausloeser:disabled { opacity: .45; cursor: default; }
+.kamera-ausloeser:active span { transform: scale(.92); }
+
+/* Werbebild */
+.werbe-buehne { min-height: 0; display: grid; place-items: center; padding: 12px; background: #20272C; overflow: auto; }
+.werbe-buehne img { width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); border-radius: 4px; }
+.werbe-unten { flex-wrap: wrap; align-items: center; }
+.werbe-unten .ansicht-feld { flex: 1 1 100%; color: #C9D3DB; }
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: hoch .18s ease-out; }

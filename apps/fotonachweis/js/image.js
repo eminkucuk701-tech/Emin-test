@@ -32,11 +32,11 @@ FN.image = (() => {
   }
 
   /* Zeichnet Markierungen; Koordinaten in Bildpixeln, k = Maßstab Bild -> Canvas */
-  function drawShapes(ctx, shapes, k, lw) {
+  function drawShapes(ctx, shapes, k, lw, farbe = RED) {
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     for (const sh of shapes) {
       for (const pass of [0, 1]) {
-        ctx.strokeStyle = pass ? RED : "rgba(255,255,255,.85)";
+        ctx.strokeStyle = pass ? farbe : "rgba(255,255,255,.85)";
         ctx.lineWidth = (pass ? lw : lw * 1.9) * k;
         ctx.beginPath();
         const [a, b] = sh.pts;
@@ -60,8 +60,9 @@ FN.image = (() => {
     }
   }
 
-  /* Vollbild-Editor. Ergebnis: neues JPEG oder null (abgebrochen / nichts markiert) */
-  function annotate(blob) {
+  /* Vollbild-Editor. Ergebnis: neues JPEG oder null (abgebrochen / nichts markiert).
+     Farbe je nach Zweck: Rot für Schäden, Grün für »Bleibt«, Orange für Wertanrechnung. */
+  function annotate(blob, { titel = "Schaden markieren", farbe = RED } = {}) {
     return new Promise(async (resolve) => {
       let bmp;
       try { bmp = await loadBitmap(blob); } catch (e) { resolve(null); return; }
@@ -73,11 +74,11 @@ FN.image = (() => {
       el.className = "editor";
       el.setAttribute("role", "dialog");
       el.setAttribute("aria-modal", "true");
-      el.setAttribute("aria-label", "Schaden im Foto markieren");
+      el.setAttribute("aria-label", titel);
       el.innerHTML = `
         <div class="ed-top">
           <button class="btn btn-ghost-inv" data-ed="cancel">Abbrechen</button>
-          <strong>Schaden markieren</strong>
+          <strong>${titel}</strong>
           <button class="btn btn-primary" data-ed="save">${FN.icon("check")} Fertig</button>
         </div>
         <div class="ed-stage"><canvas aria-label="Foto zum Markieren"></canvas></div>
@@ -90,6 +91,7 @@ FN.image = (() => {
         </div>`;
       document.body.appendChild(el);
       document.body.classList.add("no-scroll");
+      el.style.setProperty("--ed-farbe", farbe);
       const stage = el.querySelector(".ed-stage"), cv = el.querySelector("canvas"), ctx = cv.getContext("2d");
 
       function layout() {
@@ -103,7 +105,7 @@ FN.image = (() => {
       function draw() {
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.drawImage(bmp, 0, 0, cv.width, cv.height);
-        drawShapes(ctx, cur ? shapes.concat([cur]) : shapes, k * dpr, lw);
+        drawShapes(ctx, cur ? shapes.concat([cur]) : shapes, k * dpr, lw, farbe);
       }
       const pt = (e) => { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(w, (e.clientX - r.left) / k)), Math.max(0, Math.min(h, (e.clientY - r.top) / k))]; };
       cv.addEventListener("pointerdown", (e) => { e.preventDefault(); cv.setPointerCapture(e.pointerId); const p = pt(e); cur = { tool, pts: [p, p] }; if (tool === "stift") cur.pts = [p]; draw(); });
@@ -137,7 +139,7 @@ FN.image = (() => {
         if (a.dataset.ed === "save") {
           if (!shapes.length) { close(null); return; }
           const c = document.createElement("canvas"); c.width = w; c.height = h;
-          const x = c.getContext("2d"); x.drawImage(bmp, 0, 0, w, h); drawShapes(x, shapes, 1, lw);
+          const x = c.getContext("2d"); x.drawImage(bmp, 0, 0, w, h); drawShapes(x, shapes, 1, lw, farbe);
           const out = await toJpeg(c, 0.82);
           close(out);
         }
@@ -149,5 +151,6 @@ FN.image = (() => {
     });
   }
 
-  return { compress, annotate, drawShapes, loadBitmap, RED };
+  const GRUEN = "#16934F", ORANGE = "#D9730D";
+  return { compress, annotate, drawShapes, loadBitmap, RED, GRUEN, ORANGE };
 })();
