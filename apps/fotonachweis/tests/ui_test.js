@@ -304,8 +304,10 @@ async function siegelText(page) {
     await oeffnen(page, "Reinigung\"):has-text(\"Entwurf");
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "desktop-dunkel-entwurf.png") });
+    await page.goto(`${ORIGIN}/index.html`);
+    await page.waitForSelector("text=Noch keine Protokolle");
     assert.deepEqual(page.fehler, [], "Fehler in der Konsole");
-    schritt("Demo am Computer im dunklen Modus");
+    schritt("Demo am Computer im dunklen Modus, Beispieldaten getrennt von echten Daten");
     console.log(`\nAlles bestanden. Bilder und PDFs: ${OUT}`);
   } catch (e) {
     try { await page.screenshot({ path: path.join(OUT, "fehler.png"), fullPage: true }); } catch (x) { /* egal */ }

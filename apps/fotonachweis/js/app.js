@@ -317,6 +317,7 @@
   }
   function vListe() {
     let h = "";
+    if (DEMO) h += hinweis("", "image", "Vorführung mit Beispieldaten. Probier alles aus: neue Protokolle, Fotos, Unterschrift, PDF. Echte Protokolle liegen getrennt davon.");
     if (S.storeWarn) h += hinweis("fehler", "alert", "Dieser Browser speichert nichts dauerhaft (privater Modus?). Protokolle gehen beim Schließen verloren.");
     if (!S.einst.firma) h += hinweis("warn", "alert", "Trage zuerst deine Firmendaten und dein Logo ein. Sie stehen oben auf jedem PDF.", `<button class="btn btn-klein" data-act="einst">Firma einrichten</button>`);
     if (IOS && !STANDALONE && !ART) h += hinweis("warn", "alert", "iPhone: Lege FotoNachweis auf den Home-Bildschirm. Im Safari-Tab darf iOS gespeicherte Protokolle löschen, wenn die Seite 7 Tage nicht benutzt wurde.", `<button class="btn btn-klein" data-act="einst" data-ziel="installieren">So geht's</button>`);

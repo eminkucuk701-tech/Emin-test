@@ -36,8 +36,9 @@ Die App besteht nur aus Dateien. Es gibt keinen Server und keine Datenbank. Jede
 Nicht mit hochladen: `tools/`, `tests/`, `demo/`, `build_demo.py`, `package.json`. Schaden würden sie nicht, sie werden aber nicht gebraucht.
 
 Prüfen: Adresse auf dem Handy öffnen, Firma eintragen, ein Testprotokoll abschließen, PDF senden.
-Für eine Vorführung beim Kunden hängst du `?demo=1` an die Adresse an. Dann zeigt die App Beispielprotokolle.
-Nutze dafür ein eigenes Vorführgerät oder einen privaten Tab, denn die Beispieldaten bleiben im Browser gespeichert.
+Für eine Vorführung hängst du `?demo=1` an die Adresse an. Dann zeigt die App drei Beispielprotokolle.
+Die Vorführung hat einen eigenen Speicher, ihre Beispieldaten landen also nie zwischen echten Protokollen.
+Das klappt auch auf dem Handy eines Interessenten.
 
 ## 4. Lizenz für einen Kunden erzeugen
 

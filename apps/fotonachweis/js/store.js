@@ -9,7 +9,8 @@ FN.store = (() => {
     const fin = (v) => { if (!done) { done = true; resolve(v); } };
     setTimeout(() => fin(null), 4000);
     try {
-      const r = indexedDB.open("fotonachweis", 1);
+      // Vorführung (?demo=1) in eigener Datenbank, damit Beispieldaten nie zwischen echten Protokollen landen
+      const r = indexedDB.open(window.FN_DEMO ? "fotonachweis-demo" : "fotonachweis", 1);
       r.onupgradeneeded = () => {
         const d = r.result;
         if (!d.objectStoreNames.contains("protokolle")) d.createObjectStore("protokolle", { keyPath: "id" });
