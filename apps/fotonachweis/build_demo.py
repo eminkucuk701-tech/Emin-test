@@ -17,8 +17,11 @@ fonts = re.sub(r"url\('?\.\./fonts/([^')]+)'?\)",
                read("css/fonts.css"))
 
 demo = json.load(open(os.path.join(here, "tools", "demo_lizenzen.json"), encoding="utf-8"))
+# PDF-Vorschau: pdf.js wird erst beim Öffnen der Vorschau von cdnjs geladen (dort im Artifact erlaubt), ohne eigenen Worker
+PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/"
 flags = ("window.FN_CONFIG = { verkaeufer: { name: \"\", telefon: \"\", email: \"\" } };\n"
          "window.FN_DEMO = true; window.FN_ARTIFACT = true;\n"
+         f"window.FN_PDFJS = {{ lib: \"{PDFJS}pdf.min.js\", worker: \"{PDFJS}pdf.worker.min.js\", fake: true }};\n"
          f"window.FN_DEMO_LIZENZ = {json.dumps(demo['gueltig'])};")
 # Die Vorführung nutzt immer den Demo-Schlüssel, damit »Beispiel-Lizenz einsetzen« auch nach »lizenz.py init« funktioniert
 pub = "const PUB = %s;" % json.dumps(demo["pub"])

@@ -85,6 +85,25 @@ FN.demo = (() => {
     },
     zimmerLeer(ctx) { room(ctx, { boden: "#B08458" }); ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.beginPath(); ctx.ellipse(880, 700, 260, 60, -0.2, 0, 7); ctx.fill(); },
     kellerLeer(ctx) { room(ctx, { wand: ["#BDBAB2", "#A19D94"], boden: "#83817B", dunkel: true }); ctx.fillStyle = "#6B5A45"; ctx.fillRect(620, 240, 14, 330); ctx.fillRect(1066, 240, 14, 330); for (const y of [260, 400, 540]) ctx.fillRect(620, y, 460, 16); },
+    kueche(ctx) {
+      room(ctx, { wand: ["#EDE6D8", "#DDD3C1"], boden: "#8F8A82" });
+      ctx.fillStyle = "#C9CED2"; ctx.fillRect(60, 360, 640, 200);
+      ctx.fillStyle = "#AEB5BA"; for (let x = 70; x < 690; x += 160) ctx.fillRect(x, 380, 150, 170);
+      ctx.fillStyle = "#3F474D"; ctx.fillRect(50, 340, 660, 26);
+      ctx.fillStyle = "#D8DCDF"; ctx.fillRect(60, 120, 640, 150);
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 3; for (let x = 220; x < 700; x += 160) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 270); ctx.stroke(); }
+      karton(ctx, 120, 250, 120, 92); karton(ctx, 270, 270, 100, 72); sack(ctx, 520, 760, 74); karton(ctx, 820, 560, 160, 120);
+      ctx.fillStyle = "#8C3B2E"; ctx.fillRect(420, 296, 70, 46); ctx.fillStyle = "#E7E1D2"; ctx.fillRect(560, 300, 56, 42);
+    },
+    kuecheSauber(ctx) {
+      room(ctx, { wand: ["#EFE9DC", "#E0D7C6"], boden: "#97928A" });
+      ctx.fillStyle = "#CDD2D6"; ctx.fillRect(60, 360, 640, 200);
+      ctx.fillStyle = "#B4BBC0"; for (let x = 70; x < 690; x += 160) ctx.fillRect(x, 380, 150, 170);
+      ctx.fillStyle = "#3F474D"; ctx.fillRect(50, 340, 660, 26);
+      ctx.fillStyle = "#DDE1E4"; ctx.fillRect(60, 120, 640, 150);
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 3; for (let x = 220; x < 700; x += 160) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 270); ctx.stroke(); }
+      ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.beginPath(); ctx.ellipse(700, 740, 300, 70, -0.15, 0, 7); ctx.fill();
+    },
     bad(ctx) {
       room(ctx, { wand: ["#E4EEF0", "#CFDDE0"], boden: "#9AA6A8" });
       ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 2;
@@ -123,19 +142,22 @@ FN.demo = (() => {
     return striche;
   }
 
-  async function addFoto(store, p, name, phase, zeit, notiz = "", markiert = false) {
-    const blob = await foto(name);
+  const fotoCache = new Map();
+  async function addFoto(store, p, name, phase, zeit, notiz = "", { raum = "", markiert = false, schaden = false } = {}) {
+    if (!fotoCache.has(name)) fotoCache.set(name, await (await foto(name)).arrayBuffer());
     const id = FN.util.uid();
-    await store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: await blob.arrayBuffer(), orig: null });
-    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, w: W, h: H });
+    await store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: fotoCache.get(name).slice(0), orig: null });
+    const r = raum && p.raeume.find((x) => x.name === raum);
+    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, schaden, raum: r ? r.id : null, w: W, h: H });
   }
+  const zeit = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
   async function seed({ S, makeProtocol, finalize, store, saveEinst }) {
     const jetzt = new Date();
     const tag = (d, h, m) => { const x = new Date(jetzt); x.setDate(x.getDate() + d); x.setHours(h, m, 0, 0); return x; };
     Object.assign(S.einst, {
       firma: "Muster Entrümpelung Rhein-Main", inhaber: "Tom Berger (Beispiel)", strasse: "Musterweg 7", ort: "60311 Frankfurt am Main",
-      telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), mitarbeiter: "Tom Berger", praefix: "FP",
+      telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), farbe: "#1F3B73", mitarbeiter: "Tom Berger", praefix: "FP",
     });
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
@@ -146,8 +168,10 @@ FN.demo = (() => {
     a.pruefliste.forEach((x) => { x.ok = true; });
     a.zaehler.forEach((z, i) => { z.nummer = `1ESY${71203 + i * 7}`; z.stand = ["18.432,7", "2.981,4", "412,05", "188,31", "6.115"][i] || ""; });
     a.schluessel.forEach((s, i) => { s.anzahl = ["2", "2", "1", "1"][i] || ""; });
-    await addFoto(store, a, "zimmerLeer", "vorher", tag(-6, 10, 4), "Wohnzimmer, leer übergeben");
-    await addFoto(store, a, "bad", "vorher", tag(-6, 10, 7), "Bad ohne Schäden");
+    await addFoto(store, a, "zimmerLeer", "vorher", tag(-6, 10, 4), "Wohnzimmer, leer übergeben", { raum: "Wohnzimmer" });
+    await addFoto(store, a, "kuecheSauber", "vorher", tag(-6, 10, 6), "Küche gereinigt, Geräte bleiben", { raum: "Küche" });
+    await addFoto(store, a, "bad", "vorher", tag(-6, 10, 7), "Bad ohne Schäden", { raum: "Bad" });
+    a.zeiten = { beginn: zeit(tag(-6, 10, 0)), ende: zeit(tag(-6, 10, 20)) };
     a.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
     a.unterschriften.kundeAbwesend = true;
     a.unterschriften.abwesendGrund = "Schlüssel an den Hausmeister übergeben, Hausverwaltung per Telefon informiert";
@@ -164,11 +188,14 @@ FN.demo = (() => {
     b.notizen = "Fotoalben und Dokumente im Wohnzimmerschrank an Frau Becker übergeben. Keller: Regal bleibt auf Wunsch der Hausverwaltung.";
     b.zaehler.forEach((z, i) => { if (i === 0) { z.nummer = "1ESY4471209"; z.stand = "23.118,4"; } });
     b.schluessel.forEach((s, i) => { s.anzahl = ["1", "2", "1", ""][i]; });
-    await addFoto(store, b, "zimmerVoll", "vorher", tag(-1, 9, 12), "Wohnzimmer vor Beginn");
-    await addFoto(store, b, "schaden", "vorher", tag(-1, 9, 15), "Kratzer im Parkett vor der Balkontür, schon vorher vorhanden", true);
-    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14");
-    await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein");
-    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Regal bleibt");
+    await addFoto(store, b, "zimmerVoll", "vorher", tag(-1, 9, 12), "Wohnzimmer vor Beginn", { raum: "Wohnzimmer" });
+    await addFoto(store, b, "schaden", "vorher", tag(-1, 9, 15), "Kratzer im Parkett vor der Balkontür, ca. 25 cm, schon vorher vorhanden", { raum: "Wohnzimmer", markiert: true, schaden: true });
+    await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Küche mit Restinhalt, Geräte bleiben", { raum: "Küche" });
+    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14", { raum: "Keller" });
+    await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein", { raum: "Wohnzimmer" });
+    await addFoto(store, b, "kuecheSauber", "nachher", tag(-1, 15, 41), "Küche leer und besenrein", { raum: "Küche" });
+    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Regal bleibt", { raum: "Keller" });
+    b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
     b.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
@@ -183,8 +210,11 @@ FN.demo = (() => {
     c.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     c.felder = { art: "Endreinigung", flaeche: "74" };
     c.pruefliste.forEach((x, i) => { x.ok = i < 3; });
-    await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung");
-    await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "");
+    await addFoto(store, c, "kuecheSauber", "vorher", tag(0, 8, 39), "Küche vor der Reinigung", { raum: "Küche" });
+    await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "", { raum: "Bad" });
+    await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung", { raum: "Wohnräume" });
+    await addFoto(store, c, "kuecheSauber", "nachher", tag(0, 11, 5), "Küche fertig, Schränke innen gereinigt", { raum: "Küche" });
+    c.zeiten = { beginn: "08:35", ende: "" };
     c.geaendert = tag(0, 8, 45).toISOString();
     await store.putProtocol(c);
 

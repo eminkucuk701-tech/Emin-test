@@ -226,8 +226,8 @@ img { max-width: 100%; display: block; }
 .schritt-nr { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--linie); background: var(--blatt); font-family: var(--f-mono); font-size: .85rem; }
 .schritt-nr .i { width: 15px; height: 15px; stroke-width: 3; }
 .schritt[aria-current="step"] { color: var(--akzent); }
-.schritt[aria-current="step"] .schritt-nr { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); }
 .schritt.erledigt .schritt-nr { border-color: var(--fertig); color: var(--fertig); }
+.schritt[aria-current="step"] .schritt-nr, .schritt.erledigt[aria-current="step"] .schritt-nr { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); }
 .schritt-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
 /* Formulare */
@@ -235,7 +235,7 @@ img { max-width: 100%; display: block; }
 .feld { display: grid; gap: 5px; min-width: 0; }
 .feld > label, .feld > .label { font-size: .85rem; font-weight: 600; color: var(--tinte-2); }
 .feld .pflicht { color: var(--markierung); }
-input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="search"], input[type="url"], textarea, select {
+input[type="text"], input[type="tel"], input[type="email"], input[type="date"], input[type="time"], input[type="search"], input[type="url"], textarea, select {
   width: 100%; min-height: 48px; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--linie);
   background: var(--blatt); font-size: 16px; color: var(--tinte);
 }
@@ -275,7 +275,7 @@ input[readonly] { background: var(--blatt-2); }
 .datei { position: relative; overflow: hidden; }
 .datei input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
 .datei:focus-within { outline: 3px solid var(--akzent); outline-offset: 2px; }
-.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+.fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; }
 .foto { border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; background: var(--blatt); display: grid; min-width: 0; }
 .foto-bild { position: relative; aspect-ratio: 4 / 3; background: var(--blatt-2); border: 0; padding: 0; cursor: zoom-in; display: block; width: 100%; }
 .foto-bild img { width: 100%; height: 100%; object-fit: cover; }
@@ -288,7 +288,8 @@ input[readonly] { background: var(--blatt-2); }
 .foto-zeit { font-size: .8rem; color: var(--tinte-2); }
 .foto-info input { min-height: 40px; padding: 8px 10px; font-size: 15px; }
 .foto-aktionen { display: flex; gap: 6px; }
-.foto-aktionen .btn { flex: 1; }
+.foto-aktionen .btn { flex: 1; padding: 0 8px; }
+.foto-aktionen .btn-danger { flex: 0 0 42px; padding: 0; }
 .foto-notiz { font-size: .88rem; }
 
 /* Unterschrift */
@@ -355,7 +356,7 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
 @media (min-width: 640px) { .schleier { align-items: center; } .sheet { border-radius: 18px; } }
 
 /* Foto groß ansehen */
-.ansicht { position: fixed; inset: 0; z-index: 45; background: #0B1013; display: grid; grid-template-rows: auto 1fr auto; color: #fff; }
+.ansicht { position: fixed; inset: 0; z-index: 45; background: #0B1013; display: grid; grid-template-rows: auto 1fr auto; color: #fff; color-scheme: dark; }
 .ansicht-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); }
 .ansicht img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .ansicht-unten { padding: 10px max(14px, env(safe-area-inset-left, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)); font-size: .9rem; color: #C9D3DB; }
@@ -379,6 +380,123 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
   background: var(--tinte); color: var(--blatt); padding: 12px 16px; border-radius: 12px; font-weight: 500; box-shadow: var(--schatten);
 }
 
+/* ---------- Version 2: Räume, Schäden, Kennzahlen, Vorschau ---------- */
+.text-rot { color: var(--markierung); }
+
+/* Willkommen beim ersten Start */
+.willkommen { gap: 18px; padding-block: 22px; }
+.willkommen-kopf { display: flex; gap: 14px; align-items: flex-start; }
+.marke-zeichen.gross { width: 52px; height: 52px; border-radius: 14px; }
+.marke-zeichen.gross .i { width: 28px; height: 28px; }
+.willkommen-kopf p { margin-top: 6px; }
+.ablauf { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.ablauf li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.ablauf-nr { width: 34px; height: 34px; border-radius: 50%; background: var(--akzent-hell); color: var(--akzent); display: grid; place-items: center; font: 600 .95rem var(--f-mono); }
+
+/* Räume als Chips (Schritt 1) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 3px 3px 11px; border: 1px solid var(--linie); border-radius: 99px; background: var(--blatt-2); font-size: .92rem; min-height: 38px; }
+.chip > .i { width: 15px; height: 15px; color: var(--tinte-2); }
+.chip button { width: 32px; height: 32px; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; color: var(--tinte-2); cursor: pointer; }
+.chip button:hover { background: var(--linie); }
+.chip button .i { width: 16px; height: 16px; }
+
+/* Räume in den Foto-Schritten */
+.raum { background: var(--blatt); border: 1px solid var(--linie); border-radius: var(--r); padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.raum-rest { border-style: dashed; background: transparent; }
+.raum-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.raum-kopf h3 { font-size: 1.08rem; }
+.raum-kopf > div:first-child { min-width: 0; }
+.raum-knoepfe { display: flex; gap: 8px; }
+.raum-knoepfe .btn { min-height: 44px; }
+.referenz { display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--blatt-2); }
+.referenz-bilder { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+.referenz-bild { position: relative; flex: none; width: 104px; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; border: 0; padding: 0; cursor: zoom-in; background: var(--linie); }
+.referenz-bild img { width: 100%; height: 100%; object-fit: cover; }
+.referenz-bild span { position: absolute; left: 5px; top: 5px; background: rgba(14, 20, 24, .78); color: #fff; border-radius: 5px; padding: 0 6px; font: 600 .72rem/1.6 var(--f-mono); }
+
+/* Schaden */
+.foto.ist-schaden { border-color: var(--markierung); }
+.foto-schaden { position: absolute; right: 8px; top: 8px; display: inline-flex; align-items: center; gap: 4px; background: #C9261B; color: #fff; border-radius: 7px; padding: 2px 8px; font: 600 .75rem/1.5 var(--f-text); }
+.foto-schaden .i { width: 13px; height: 13px; }
+.foto-schaden.statisch { position: static; }
+.schaden-knopf[aria-pressed="true"] { background: var(--markierung); border-color: var(--markierung); color: #fff; }
+.schaeden { display: grid; gap: 8px; }
+.schaden-zeile { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: start; text-align: left; width: 100%; padding: 10px; border: 1px solid transparent; border-radius: 12px; background: var(--markierung-hell); color: inherit; cursor: pointer; }
+.schaden-zeile:hover { border-color: var(--markierung); }
+.schaden-zeile > span:last-child { display: grid; gap: 2px; min-width: 0; }
+.schaden-zeile strong { color: var(--markierung); }
+.schaden-bild { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--linie); }
+.schaden-bild img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Kennzahlen (»Auf einen Blick«) */
+.kennzahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kennzahl:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 560px) { .kennzahlen { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); } .kennzahl:last-child:nth-child(odd) { grid-column: auto; } }
+.kennzahl { background: var(--blatt-2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 1px; min-width: 0; }
+.kennzahl strong { font: 800 1.45rem/1.15 var(--f-titel); color: var(--akzent); font-variant-numeric: tabular-nums; }
+.kennzahl span { font-size: .7rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; }
+.kennzahl small { font-size: .78rem; color: var(--tinte-2); }
+.kennzahl.rot strong { color: var(--markierung); }
+.kennzahl.gut strong { color: var(--fertig); }
+
+.zeit-zeile { display: flex; gap: 8px; }
+.zeit-zeile input { flex: 1; min-width: 0; }
+.zeit-zeile .btn { min-height: 48px; }
+
+/* Fotodokumentation: Vorher und Nachher nebeneinander */
+.raum-doku { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--linie); }
+.raum-doku:first-of-type { border-top: 0; padding-top: 0; }
+.raum-doku h3 { display: flex; gap: 8px; align-items: center; }
+.raum-doku h3 .i { color: var(--tinte-2); width: 18px; height: 18px; }
+.vergleich { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vergleich > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.vergleich .fotos { grid-template-columns: 1fr; }
+
+/* Firmenfarbe */
+.farben { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.farbe { position: relative; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--blatt); background: var(--f); box-shadow: 0 0 0 1px var(--linie); cursor: pointer; padding: 0; display: grid; place-items: center; color: #fff; }
+.farbe[aria-checked="true"], .farbe.eigene.an { box-shadow: 0 0 0 2.5px var(--tinte); }
+.farbe.eigene { background: conic-gradient(#E0261B, #F2B35C, #1E7A46, #0F6E78, #2346A8, #5B3FA6, #E0261B); }
+.farbe.eigene.an { background: var(--f); }
+.farbe.eigene .i { width: 18px; height: 18px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+.farbe.eigene input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.farbe.eigene:focus-within { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.pdf-mini { width: 230px; max-width: 100%; background: #fff; color: #17222C; border-radius: 6px; box-shadow: 0 0 0 1px var(--linie), var(--schatten); padding: 12px; display: grid; gap: 6px; }
+.pdf-mini-kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 18px; }
+.pdf-mini-kopf img { height: 18px; width: auto; max-width: 96px; object-fit: contain; }
+.pdf-mini-kopf span { width: 44px; height: 12px; background: #E5E8EB; border-radius: 3px; }
+.pdf-mini-kopf b { font-size: 9px; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pdf-mini i { display: block; height: 3px; background: var(--f); border-radius: 2px; }
+.pdf-mini strong { font: 800 13px/1.2 var(--f-titel); }
+.pdf-mini-blick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 6px; border-radius: 4px; background: #EEF1F6; background: color-mix(in srgb, var(--f) 9%, white); }
+.pdf-mini-blick span { height: 14px; border-radius: 2px; background: color-mix(in srgb, var(--f) 28%, white); }
+
+/* Foto groß: blättern, Raum, Schaden */
+.ansicht-titel { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.ansicht-titel > span:not(.foto-schaden) { color: #C9D3DB; font-size: .92rem; }
+.ansicht-bild { position: relative; min-height: 0; display: grid; }
+.ansicht-pfeil { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.ansicht-pfeil.links { left: max(10px, env(safe-area-inset-left, 0px)); }
+.ansicht-pfeil.rechts { right: max(10px, env(safe-area-inset-right, 0px)); }
+.ansicht-unten { display: grid; gap: 10px; }
+.ansicht-werkzeug { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ansicht-feld { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+.ansicht select { min-height: 38px; padding: 6px 10px; width: auto; max-width: 62vw; background: #1A2228; color: #fff; border-color: rgba(255, 255, 255, .3); font-size: 15px; }
+.btn-ghost-inv[aria-pressed="true"] { background: #C9261B; border-color: #C9261B; }
+
+/* PDF-Vorschau */
+.vorschau-titel { display: grid; min-width: 0; }
+.vorschau-titel span { font-size: .78rem; color: #AAB6C0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vorschau-seiten { min-height: 0; overflow: auto; display: grid; justify-items: center; align-content: start; gap: 14px; padding: 14px 12px; background: #20272C; overscroll-behavior: contain; }
+.vorschau-seiten canvas { background: #fff; box-shadow: 0 4px 18px rgba(0, 0, 0, .35); max-width: 100%; height: auto; }
+.vorschau-status { color: #C9D3DB; text-align: center; padding: 48px 16px; display: grid; gap: 8px; justify-items: center; max-width: 440px; }
+.vorschau-status .i { width: 36px; height: 36px; stroke-width: 1.5; }
+.vorschau-unten { display: flex; gap: 10px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
+.vorschau-unten:empty { display: none; }
+.vorschau-unten .btn { flex: 1; min-height: 52px; }
+.vorschau-unten .btn-ghost-inv { flex: 0 0 auto; }
+
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: hoch .18s ease-out; }
   @keyframes hoch { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
@@ -394,6 +512,7 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
 <script>
 window.FN_CONFIG = { verkaeufer: { name: "", telefon: "", email: "" } };
 window.FN_DEMO = true; window.FN_ARTIFACT = true;
+window.FN_PDFJS = { lib: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", worker: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", fake: true };
 window.FN_DEMO_LIZENZ = "FN1-eyJmIjoiTXVzdGVyIEVudHLDvG1wZWx1bmcgUmhlaW4tTWFpbiIsInAiOiJiZXRyaWViIiwiYiI6IjIwOTktMTItMzEiLCJhIjoiMjAyNi0xMi0wMyIsIm4iOiJERU1PLTEifQ.R67quj0ZpuBhyxLnGrJkv9Ii_vK6ao0tHC-svB2_omIRAH-bTckMyvhdfhgbRMq56dytis8_60y1H58-QXryPw";
 </script>
 <script>
@@ -900,15 +1019,19 @@ FN.util = (() => {
     bufToB64, b64ToBuf, b64uToBytes, blobToDataURL, bufToDataURL, pdfText, fileName };
 })();
 
-/* FotoNachweis – Speicher auf dem Gerät (IndexedDB). Ohne IndexedDB: nur im Arbeitsspeicher. */
+/* FotoNachweis – Speicher auf dem Gerät (IndexedDB).
+   Ohne nutzbare IndexedDB (privater Modus, eingebettete Vorführung) läuft alles im Arbeitsspeicher. */
 FN.store = (() => {
-  let db = null;
+  let db = null, art = "arbeitsspeicher";
   const mem = { protokolle: new Map(), fotos: new Map(), kv: new Map() };
-  const clone = (v) => (v === undefined ? v : structuredClone(v));
+  const clone = (v) => {
+    if (v === undefined) return v;
+    try { return structuredClone(v); } catch (e) { return v; }
+  };
 
   const openDB = () => new Promise((resolve) => {
     let done = false;
-    const fin = (v) => { if (!done) { done = true; resolve(v); } };
+    const fin = (v) => { if (!done) { done = true; resolve(v); } else if (v) { try { v.close(); } catch (e) { /* egal */ } } };
     setTimeout(() => fin(null), 4000);
     try {
       // Vorführung (?demo=1) in eigener Datenbank, damit Beispieldaten nie zwischen echten Protokollen landen
@@ -925,24 +1048,46 @@ FN.store = (() => {
     } catch (e) { fin(null); }
   });
 
+  /* Speicherfehler bekommen einen deutschen Text; die Oberfläche zeigt nie die englische Browsermeldung */
+  const speicherFehler = (err) => {
+    const e = new Error(err && err.name === "QuotaExceededError" ? "Der Speicher des Geräts ist voll." : "Speichern auf dem Gerät hat nicht geklappt.");
+    e.name = err && err.name === "QuotaExceededError" ? "QuotaExceededError" : "SpeicherFehler";
+    return e;
+  };
   const run = (store, mode, fn) => new Promise((res, rej) => {
-    const tx = db.transaction(store, mode);
+    let tx;
+    try { tx = db.transaction(store, mode); } catch (e) { rej(speicherFehler(e)); return; }
     let out;
-    const r = fn(tx.objectStore(store));
-    if (r) r.onsuccess = () => { out = r.result; };
+    try {
+      const r = fn(tx.objectStore(store));
+      if (r) r.onsuccess = () => { out = r.result; };
+    } catch (e) { rej(speicherFehler(e)); return; }
     tx.oncomplete = () => res(out);
-    tx.onerror = () => rej(tx.error);
-    tx.onabort = () => rej(tx.error || new Error("Speichern abgebrochen"));
+    tx.onerror = () => rej(speicherFehler(tx.error));
+    tx.onabort = () => rej(speicherFehler(tx.error));
   });
 
+  /* Selbsttest: Manche eingebetteten Ansichten öffnen die Datenbank, scheitern aber beim ersten Schreiben */
+  async function selbsttest() {
+    try {
+      await run("kv", "readwrite", (s) => s.put(1, "__test"));
+      const v = await run("kv", "readonly", (s) => s.get("__test"));
+      return v === 1;
+    } catch (e) { return false; }
+  }
+
   async function init() {
+    // Eingebettete Vorführung: bewusst nur im Arbeitsspeicher. Sie startet bei jedem Öffnen frisch mit Beispieldaten.
+    if (window.FN_ARTIFACT) { db = null; art = "vorfuehrung"; return art; }
     db = await openDB();
-    return db ? "geraet" : "arbeitsspeicher";
+    if (db && !(await selbsttest())) { try { db.close(); } catch (e) { /* egal */ } db = null; }
+    art = db ? "geraet" : "arbeitsspeicher";
+    return art;
   }
 
   const api = {
     init,
-    get mode() { return db ? "geraet" : "arbeitsspeicher"; },
+    get mode() { return art; },
     async listProtocols() { return db ? run("protokolle", "readonly", (s) => s.getAll()) : [...mem.protokolle.values()].map(clone); },
     async getProtocol(id) { return db ? run("protokolle", "readonly", (s) => s.get(id)) : clone(mem.protokolle.get(id)); },
     async putProtocol(p) { if (db) await run("protokolle", "readwrite", (s) => s.put(p)); else mem.protokolle.set(p.id, clone(p)); },
@@ -973,6 +1118,7 @@ FN.templates = [
   {
     id: "entruempelung", name: "Entrümpelung", titel: "Protokoll Entrümpelung / Haushaltsauflösung", icon: "box",
     info: "Räume vorher und nachher, Wertsachen, besenrein",
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller"],
     felder: [{ key: "umfang", label: "Umfang (ca. m³)", ph: "z. B. 25" }, { key: "entsorgung", label: "Entsorgung über", ph: "z. B. Wertstoffhof, Container" }],
     pruefliste: [
       "Alle Räume vor Beginn gemeinsam besichtigt",
@@ -990,6 +1136,7 @@ FN.templates = [
   {
     id: "reinigung", name: "Reinigung", titel: "Abnahmeprotokoll Reinigung", icon: "spray",
     info: "Abnahme nach Grund-, End- oder Bauendreinigung",
+    raeume: ["Küche", "Bad", "Wohnräume", "Fenster", "Treppenhaus"],
     felder: [{ key: "art", label: "Art der Reinigung", ph: "z. B. Endreinigung nach Auszug" }, { key: "flaeche", label: "Fläche (ca. m²)", ph: "z. B. 85" }],
     pruefliste: [
       "Böden gereinigt",
@@ -1007,6 +1154,7 @@ FN.templates = [
   {
     id: "handwerk", name: "Handwerk-Abnahme", titel: "Abnahmeprotokoll", icon: "tool",
     info: "Abnahme, Mängel und Restarbeiten",
+    raeume: ["Arbeitsbereich", "Zugang und Flur"],
     felder: [{ key: "gewerk", label: "Gewerk", ph: "z. B. Malerarbeiten" }, { key: "leistung", label: "Leistung laut Auftrag", ph: "z. B. Wohnzimmer und Flur gestrichen" }],
     pruefliste: [
       "Leistung vollständig ausgeführt",
@@ -1022,6 +1170,7 @@ FN.templates = [
   {
     id: "umzug", name: "Umzug", titel: "Umzugsprotokoll", icon: "truck",
     info: "Vorschäden an Möbeln und im Treppenhaus",
+    raeume: ["Treppenhaus", "Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Fahrzeug"],
     felder: [{ key: "von", label: "Auszugsadresse", ph: "Straße, Ort" }, { key: "nach", label: "Einzugsadresse", ph: "Straße, Ort" }, { key: "kartons", label: "Anzahl Kartons", ph: "z. B. 40" }],
     pruefliste: [
       "Treppenhaus und Aufzug vorher fotografiert",
@@ -1038,6 +1187,7 @@ FN.templates = [
   {
     id: "uebergabe", name: "Wohnungsübergabe", titel: "Wohnungsübergabeprotokoll", icon: "key",
     info: "Zählerstände, Schlüssel, Zustand der Räume",
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Bad", "Schlafzimmer", "Balkon", "Keller"],
     felder: [{ key: "art", label: "Art der Übergabe", ph: "z. B. Auszug, Einzug" }, { key: "partei", label: "Übergabe an", ph: "z. B. Vermieter, Hausverwaltung" }],
     pruefliste: [
       "Alle Räume besichtigt",
@@ -1055,6 +1205,7 @@ FN.templates = [
   {
     id: "allgemein", name: "Freies Protokoll", titel: "Fotoprotokoll", icon: "camera",
     info: "Eigene Prüfpunkte, für alle anderen Aufträge",
+    raeume: [],
     felder: [], pruefliste: [], zaehler: [], schluessel: [],
     bestaetigung: "Der Auftraggeber bestätigt die oben dokumentierten Arbeiten und den festgehaltenen Zustand.",
   },
@@ -1091,9 +1242,90 @@ FN.ICONS = {
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  eye: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  flag: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="16" cy="10" r="1.4"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
 };
 FN.icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${FN.ICONS[name] || ""}</svg>`;
+
+/* FotoNachweis – Protokoll-Hilfen, die Oberfläche und PDF gemeinsam nutzen:
+   Räume, Foto-Nummern (V1, N1 …), Schäden, Arbeitszeit, Nachricht an den Kunden. */
+FN.protokoll = (() => {
+  const { uid, fmtDay } = FN.util;
+
+  /* Ältere Protokolle (Version 1) kennen keine Räume, Schäden und Arbeitszeiten: Felder ergänzen */
+  function normalize(p) {
+    if (!p) return p;
+    if (!Array.isArray(p.raeume)) p.raeume = [];
+    if (!p.zeiten || typeof p.zeiten !== "object") p.zeiten = { beginn: "", ende: "" };
+    if (!Array.isArray(p.nachtraege)) p.nachtraege = [];
+    (p.fotos || []).forEach((f) => {
+      if (f.raum === undefined) f.raum = null;
+      if (f.schaden === undefined) f.schaden = false;
+    });
+    return p;
+  }
+  const raeumeAus = (namen) => (namen || []).map((name) => ({ id: uid(), name }));
+  const raumName = (p, id) => { const r = id && p.raeume.find((x) => x.id === id); return r ? r.name : ""; };
+
+  /* Räume in ihrer Reihenfolge, am Ende die Fotos ohne Raum */
+  function gruppen(p) {
+    const gs = p.raeume.map((r) => ({ id: r.id, name: r.name, vorher: [], nachher: [] }));
+    const rest = { id: null, name: p.raeume.length ? "Weitere Fotos" : "Fotos", vorher: [], nachher: [] };
+    const byId = new Map(gs.map((g) => [g.id, g]));
+    for (const f of p.fotos) (byId.get(f.raum) || rest)[f.phase === "nachher" ? "nachher" : "vorher"].push(f);
+    return [...gs, rest];
+  }
+  /* Nummern: vorher V1, V2 …, nachher N1, N2 …, in der Reihenfolge der Räume */
+  function labels(p) {
+    const m = new Map();
+    let v = 0, n = 0;
+    for (const g of gruppen(p)) {
+      g.vorher.forEach((f) => m.set(f.id, `V${++v}`));
+      g.nachher.forEach((f) => m.set(f.id, `N${++n}`));
+    }
+    return m;
+  }
+  const schaeden = (p) => { const l = labels(p); return p.fotos.filter((f) => f.schaden).sort((a, b) => ordnung(l, a) - ordnung(l, b)); };
+  const ordnung = (l, f) => { const s = l.get(f.id) || "V0"; return (s[0] === "V" ? 0 : 10000) + parseInt(s.slice(1), 10); };
+
+  /* Arbeitszeit aus "08:30" und "12:45"; null, wenn unvollständig oder Ende vor Beginn */
+  const minuten = (s) => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ""); return m ? +m[1] * 60 + +m[2] : null; };
+  function dauer(p) {
+    const a = minuten(p.zeiten && p.zeiten.beginn), b = minuten(p.zeiten && p.zeiten.ende);
+    if (a === null || b === null || b < a) return null;
+    return b - a;
+  }
+  const fmtDauer = (min) => (min === null || min === undefined ? "" : `${Math.floor(min / 60)}:${String(min % 60).padStart(2, "0")} h`);
+  const jetztHHMM = (d = new Date()) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+  /* Begleittext für WhatsApp oder E-Mail */
+  function nachricht(p, einst, tpl) {
+    const fotos = p.fotos.length, sch = p.fotos.filter((f) => f.schaden).length;
+    const teile = [
+      `Guten Tag${p.kunde.name ? " " + p.kunde.name : ""},`,
+      "",
+      `anbei erhalten Sie das ${tpl.titel} ${p.nr}${p.ort ? ` für ${p.ort}` : ""}${p.datum ? ` vom ${fmtDay(p.datum)}` : ""}.`,
+      `Es enthält ${fotos} ${fotos === 1 ? "Foto" : "Fotos"}${sch ? `, ${sch} ${sch === 1 ? "dokumentierten Schaden" : "dokumentierte Schäden"}` : ""} und die Unterschriften.`,
+      p.pruefcode ? `Prüfcode: ${p.pruefcode}` : "",
+      "",
+      einst.telefon ? `Bei Fragen erreichen Sie uns unter ${einst.telefon}.` : "",
+      einst.telefon ? "" : null,
+      "Viele Grüße",
+      p.mitarbeiter || einst.inhaber || "",
+      einst.firma || "",
+    ];
+    return teile.filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  return { normalize, raeumeAus, raumName, gruppen, labels, schaeden, dauer, fmtDauer, minuten, jetztHHMM, nachricht };
+})();
 
 /* FotoNachweis – liest das Aufnahmedatum (EXIF DateTimeOriginal) aus einem JPEG */
 FN.exif = (() => {
@@ -1473,33 +1705,50 @@ FN.license = (() => {
   return { lesen, status, gilt, norm };
 })();
 
-/* FotoNachweis – erzeugt das PDF-Protokoll (A4) mit jsPDF */
+/* FotoNachweis – erzeugt das PDF-Protokoll (A4) mit jsPDF.
+   Aufbau: Kopf mit Logo und Firmenfarbe, »Auf einen Blick«, Angaben, Prüfliste, Zähler, Schlüssel,
+   Schäden, Fotodokumentation nach Räumen (Vorher | Nachher nebeneinander, Zeitstempel im Bild),
+   Bestätigung mit Unterschriften, Nachträge. */
 FN.pdf = (() => {
-  const { pdfText: T, fmtDT, fmtDay } = FN.util;
-  const INK = [22, 33, 43], MUTED = [86, 99, 111], LINE = [206, 213, 219], ACCENT = [35, 70, 168], RED = [192, 38, 27], GREEN = [21, 127, 75];
-  const QUELLE = { kamera: "Aufnahmezeit laut Foto", app: "in der App aufgenommen", datei: "Dateidatum" };
+  const { pdfText: T, fmtDT, fmtDay, fmtDate, fmtTime } = FN.util;
+  const P = FN.protokoll;
+  const INK = [22, 33, 43], MUTED = [86, 99, 111], LINE = [214, 220, 226], SOFT = [243, 245, 247], RED = [192, 38, 27], GREEN = [21, 127, 75], WHITE = [255, 255, 255];
+  const QUELLE = { kamera: "Aufnahmezeit laut Foto", app: "in der App aufgenommen", datei: "Zeit laut Dateidatum" };
+  const STANDARD_FARBE = "#2346A8";
+
+  const hexRgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(String(h || "").trim()); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  /* Firmenfarbe für Schrift und Linien: so weit abdunkeln, bis sie auf Weiß gut lesbar ist (Kontrast 4,5) */
+  function lesbar(c) { let x = c; for (let i = 0; i < 24 && 1.05 / (lum(x) + 0.05) < 4.5; i++) x = mix(x, [0, 0, 0], 0.12); return x; }
 
   /* p: Protokoll, einst: Firmendaten, tpl: Vorlage, fotos: [{...meta, data: dataURL}], lizenziert: bool */
   function build({ p, einst, tpl, fotos, lizenziert }) {
-    if (!window.jspdf || !window.jspdf.jsPDF) throw new Error("Die PDF-Funktion ist noch nicht geladen. Bitte einen Moment warten und erneut versuchen.");
+    if (!window.jspdf || !window.jspdf.jsPDF) { const e = new Error("jsPDF fehlt"); e.name = "PdfNichtGeladen"; throw e; }
+    P.normalize(p);
     const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
     doc.setLineHeightFactor(1.3);
     doc.setProperties({ title: T(`${tpl.titel} ${p.nr}`), subject: T(p.kunde.name), creator: "FotoNachweis", author: T(einst.firma || "") });
-    const W = 210, H = 297, M = 16, CW = W - 2 * M, BOTTOM = H - 20;
-    let y = M;
+    const W = 210, H = 297, M = 16, CW = W - 2 * M, TOP = 21, BOTTOM = H - 20;
+    const BASIS = hexRgb(einst.farbe) || hexRgb(STANDARD_FARBE);
+    const ACC = lesbar(BASIS), TINT = mix(BASIS, WHITE, 0.92), TINT_LINE = mix(BASIS, WHITE, 0.7);
+    const daten = new Map(fotos.map((f) => [f.id, f]));
+    const nr = P.labels(p);
+    let y = 14;
     const color = (c) => doc.setTextColor(c[0], c[1], c[2]);
     const draw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
+    const fill = (c) => doc.setFillColor(c[0], c[1], c[2]);
     const font = (style, size) => { doc.setFont("helvetica", style); doc.setFontSize(size); };
     const lh = (size) => size * 0.3528 * 1.3;
     const wrap = (txt, width, style, size) => { font(style, size); return doc.splitTextToSize(T(txt), width); };
-    const need = (h) => { if (y + h > BOTTOM) { doc.addPage(); y = M + 2; } };
+    const need = (h) => { if (y + h > BOTTOM) { doc.addPage(); y = TOP + 2; return true; } return false; };
 
-    /* Kopf: Logo links, Firma rechts */
+    /* ---------- Kopf: Logo links, Firma rechts, Band in Firmenfarbe ---------- */
     let logoBottom = y;
     if (einst.logo) {
       try {
         const pr = doc.getImageProperties(einst.logo);
-        const s = Math.min(46 / pr.width, 20 / pr.height);
+        const s = Math.min(50 / pr.width, 19 / pr.height);
         doc.addImage(einst.logo, pr.fileType, M, y, pr.width * s, pr.height * s, "logo");
         logoBottom = y + pr.height * s;
       } catch (e) { /* Logo unlesbar: weglassen */ }
@@ -1507,51 +1756,84 @@ FN.pdf = (() => {
     font("bold", 11); color(INK);
     let fy = y + 4;
     doc.text(T(einst.firma || "Firmenname fehlt (Einstellungen)"), W - M, fy, { align: "right" });
+    font("normal", 8.3); color(MUTED);
+    const kontakt = [[einst.strasse, einst.ort].filter(Boolean).join(", "), [einst.telefon && `Tel. ${einst.telefon}`, einst.email].filter(Boolean).join("  ·  "), einst.web].filter(Boolean);
+    kontakt.forEach((l) => { fy += 3.9; doc.text(T(l), W - M, fy, { align: "right" }); });
+    y = Math.max(logoBottom, fy) + 4.5;
+    fill(BASIS); doc.rect(M, y, CW, 1.2, "F");
+    y += 10;
+
+    /* ---------- Titel ---------- */
+    const titel = wrap(tpl.titel, CW - 58, "bold", 17);
+    font("bold", 17); color(INK); doc.text(titel, M, y);
+    font("bold", 6.8); color(MUTED); doc.text("PROTOKOLL-NR.", W - M, y - 5, { align: "right" });
+    font("bold", 11.5); color(ACC); doc.text(T(p.nr), W - M, y + 0.4, { align: "right" });
+    y += (titel.length - 1) * lh(17) + 6;
+    const unter = wrap([p.kunde.name, p.ort].filter((x) => x && x.trim()).join("  ·  "), CW, "normal", 10);
+    if (unter.length && unter[0]) { font("normal", 10); color(MUTED); doc.text(unter, M, y); y += unter.length * lh(10); }
     font("normal", 8.5); color(MUTED);
-    const kontakt = [einst.strasse, einst.ort, [einst.telefon && `Tel. ${einst.telefon}`, einst.email].filter(Boolean).join("  ·  "), einst.web].filter(Boolean);
-    kontakt.forEach((l) => { fy += 4; doc.text(T(l), W - M, fy, { align: "right" }); });
-    y = Math.max(logoBottom, fy) + 5;
-    draw(ACCENT); doc.setLineWidth(0.7); doc.line(M, y, W - M, y);
-    y += 9;
+    const stand = p.abgeschlossen ? `Abgeschlossen am ${fmtDT(p.abgeschlossen)}` : "Entwurf, noch nicht abgeschlossen";
+    doc.text(T(stand), M, y + 1);
+    if (p.pruefcode) {
+      const sw = doc.getTextWidth(T(stand + "   ·   "));
+      font("bold", 8.5); color(INK); doc.text(T(`Prüfcode ${p.pruefcode}`), M + sw, y + 1);
+      font("normal", 8.5); color(MUTED); doc.text(T("   ·   "), M + doc.getTextWidth(T(stand)), y + 1);
+    }
+    y += 7;
 
-    /* Titel */
-    font("bold", 16); color(INK);
-    const titel = wrap(tpl.titel, CW - 50, "bold", 16);
-    doc.text(titel, M, y);
-    font("bold", 10.5); color(ACCENT); doc.text(T(`Nr. ${p.nr}`), W - M, y, { align: "right" });
-    y += (titel.length - 1) * lh(16) + 5.5;
-    font("normal", 9); color(MUTED);
-    doc.text(T(p.abgeschlossen ? `Abgeschlossen am ${fmtDT(p.abgeschlossen)}` : "Entwurf, noch nicht unterschrieben"), M, y);
-    y += 9;
+    /* ---------- Auf einen Blick ---------- */
+    const v = p.fotos.filter((f) => f.phase === "vorher").length, n = p.fotos.length - v;
+    const raeume = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).length;
+    const done = p.pruefliste.filter((x) => x.ok).length, sch = p.fotos.filter((f) => f.schaden).length, dauer = P.dauer(p);
+    const kacheln = [
+      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher`, ACC],
+      [String(raeume), raeume === 1 ? "Raum / Bereich" : "Räume / Bereiche", "mit Fotos", ACC],
+      p.pruefliste.length ? [`${done}/${p.pruefliste.length}`, "Prüfliste", done === p.pruefliste.length ? "vollständig" : `${p.pruefliste.length - done} offen`, done === p.pruefliste.length ? GREEN : ACC] : null,
+      [String(sch), sch === 1 ? "Schaden" : "Schäden", sch ? "dokumentiert" : "keine festgestellt", sch ? RED : GREEN],
+      dauer !== null ? [P.fmtDauer(dauer), "Arbeitszeit", `${p.zeiten.beginn} bis ${p.zeiten.ende} Uhr`, ACC] : null,
+    ].filter(Boolean);
+    const bh = 21, kw = CW / kacheln.length;
+    fill(TINT); doc.roundedRect(M, y, CW, bh, 2.2, 2.2, "F");
+    kacheln.forEach(([wert, label, sub, c], i) => {
+      const x = M + i * kw + 5;
+      if (i) { draw(TINT_LINE); doc.setLineWidth(0.25); doc.line(M + i * kw, y + 4, M + i * kw, y + bh - 4); }
+      font("bold", 15); color(c); doc.text(T(wert), x, y + 9);
+      font("bold", 6.6); color(INK); doc.text(T(label.toUpperCase()), x, y + 13.6);
+      font("normal", 7); color(MUTED); doc.text(T(sub), x, y + 17.2, { maxWidth: kw - 7 });
+    });
+    y += bh + 7;
 
-    /* Angaben in zwei Spalten */
+    /* ---------- Angaben in zwei Spalten ---------- */
     const infos = [
       ["Auftraggeber", [p.kunde.name, p.kunde.telefon, p.kunde.email].filter(Boolean).join("\n")],
       ["Einsatzort", p.ort],
       ["Auftrag", p.auftrag],
       ["Datum des Einsatzes", fmtDay(p.datum)],
       ["Mitarbeiter", p.mitarbeiter],
+      ["Arbeitszeit", p.zeiten.beginn ? `${p.zeiten.beginn}${p.zeiten.ende ? ` bis ${p.zeiten.ende}` : ""} Uhr${dauer !== null ? ` (${P.fmtDauer(dauer)})` : ""}` : ""],
       ...tpl.felder.map((f) => [f.label, p.felder && p.felder[f.key]]),
-    ].filter(([, v]) => v && String(v).trim());
+    ].filter(([, val]) => val && String(val).trim());
     const colW = (CW - 10) / 2;
     for (let i = 0; i < infos.length; i += 2) {
-      const row = infos.slice(i, i + 2).map(([k, v]) => ({ k, v: wrap(v, colW, "normal", 10) }));
-      const hh = 4.6 + Math.max(...row.map((r) => r.v.length)) * lh(10) + 2.5;
+      const row = infos.slice(i, i + 2).map(([k, val]) => ({ k, v: wrap(val, colW, "normal", 10) }));
+      const hh = 4.6 + Math.max(...row.map((r) => r.v.length)) * lh(10) + 2.6;
       need(hh);
       row.forEach((r, j) => {
         const x = M + j * (colW + 10);
-        font("bold", 7.2); color(MUTED); doc.text(T(r.k.toUpperCase()), x, y);
-        font("normal", 10); color(INK); doc.text(r.v, x, y + 4.8);
+        font("bold", 6.9); color(MUTED); doc.text(T(r.k.toUpperCase()), x, y);
+        font("normal", 10); color(INK); doc.text(r.v, x, y + 4.7);
       });
       y += hh;
     }
 
-    const section = (title, minNext = 14) => {
-      need(11 + minNext);
+    const section = (title, minNext = 14, rechts = "") => {
+      need(12 + minNext);
       y += 4;
-      font("bold", 11.5); color(ACCENT); doc.text(T(title), M, y);
-      draw(LINE); doc.setLineWidth(0.25); doc.line(M, y + 2.2, W - M, y + 2.2);
-      y += 8.5;
+      fill(BASIS); doc.rect(M, y - 3.6, 1.3, 4.6, "F");
+      font("bold", 11.5); color(INK); doc.text(T(title), M + 3.6, y);
+      if (rechts) { font("normal", 8); color(MUTED); doc.text(T(rechts), W - M, y, { align: "right" }); }
+      draw(LINE); doc.setLineWidth(0.25); doc.line(M, y + 2.4, W - M, y + 2.4);
+      y += 8.6;
     };
     const paragraph = (txt, size = 10, c = INK, style = "normal") => {
       const ls = wrap(txt, CW, style, size);
@@ -1560,32 +1842,30 @@ FN.pdf = (() => {
     };
     const table = (head, rows, widths) => {
       need(9 + Math.min(rows.length, 3) * 7);
-      font("bold", 7.2); color(MUTED);
-      let x = M; head.forEach((h, i) => { doc.text(T(h.toUpperCase()), x, y); x += widths[i]; });
       const tw = widths.reduce((a, b) => a + b, 0);
-      y += 2; draw(LINE); doc.setLineWidth(0.25); doc.line(M, y, M + tw, y); y += 5;
+      fill(SOFT); doc.rect(M, y - 3.8, tw, 5.8, "F");
+      font("bold", 6.9); color(MUTED);
+      let x = M + 1.5; head.forEach((h, i) => { doc.text(T(h.toUpperCase()), x, y); x += widths[i]; });
+      y += 7;
       rows.forEach((r) => {
         need(7);
         font("normal", 10); color(INK);
-        x = M; r.forEach((c, i) => { doc.text(T(c || "-"), x, y); x += widths[i]; });
-        y += 2.2; doc.line(M, y, M + tw, y); y += 5;
+        x = M + 1.5; r.forEach((c, i) => { doc.text(T(c || "-"), x, y); x += widths[i]; });
+        y += 2.3; draw(LINE); doc.setLineWidth(0.2); doc.line(M, y, M + tw, y); y += 4.9;
       });
       y += 1;
     };
 
-    /* Prüfliste */
+    /* ---------- Prüfliste ---------- */
     if (p.pruefliste.length) {
-      section("Prüfliste");
+      section("Prüfliste", 14, `${done} von ${p.pruefliste.length} erledigt`);
       p.pruefliste.forEach((it) => {
         const ls = wrap(it.text + (it.ok ? "" : "  (offen)"), CW - 8, "normal", 10);
         need(ls.length * lh(10) + 1.5);
-        draw(it.ok ? ACCENT : MUTED); doc.setLineWidth(0.35); doc.rect(M, y - 3.3, 3.8, 3.8);
-        if (it.ok) {
-          draw(ACCENT); doc.setLineWidth(0.7);
-          doc.line(M + 0.8, y - 1.5, M + 1.7, y - 0.4); doc.line(M + 1.7, y - 0.4, M + 3.2, y - 2.8);
-        }
+        if (it.ok) { fill(ACC); doc.roundedRect(M, y - 3.4, 3.9, 3.9, 0.6, 0.6, "F"); draw(WHITE); doc.setLineWidth(0.6); doc.line(M + 0.85, y - 1.5, M + 1.7, y - 0.55); doc.line(M + 1.7, y - 0.55, M + 3.1, y - 2.6); }
+        else { draw(MUTED); doc.setLineWidth(0.35); doc.roundedRect(M, y - 3.4, 3.9, 3.9, 0.6, 0.6, "S"); }
         font("normal", 10); color(it.ok ? INK : MUTED); doc.text(ls, M + 6.5, y);
-        y += ls.length * lh(10) + 1.6;
+        y += ls.length * lh(10) + 1.7;
       });
     }
 
@@ -1595,42 +1875,104 @@ FN.pdf = (() => {
     if (schl.length) { section("Schlüssel"); table(["Schlüssel", "Anzahl"], schl.map((s) => [s.art, String(s.anzahl)]), [120, 58]); }
     if ((p.notizen || "").trim()) { section("Notizen"); paragraph(p.notizen); }
 
-    /* Fotos: zwei pro Reihe */
-    const fotoBlock = (title, list, kurz) => {
-      if (!list.length) return;
-      section(title, 60);
-      const gap = 7, cw = (CW - gap) / 2, maxH = 66;
-      for (let i = 0; i < list.length; i += 2) {
-        const pair = list.slice(i, i + 2).map((f, j) => {
-          const s = Math.min(cw / f.w, maxH / f.h);
-          const cap = wrap(`${kurz}${i + j + 1}  ·  ${fmtDT(f.zeit)}  ·  ${QUELLE[f.quelle] || ""}${f.markiert ? "  ·  markiert" : ""}`, cw, "normal", 7.8);
-          const note = (f.notiz || "").trim() ? wrap(f.notiz, cw, "normal", 9) : [];
-          return { f, iw: f.w * s, ih: f.h * s, cap, note };
-        });
-        const hh = Math.max(...pair.map((q) => q.ih + 4 + q.cap.length * lh(7.8) + (q.note.length ? q.note.length * lh(9) + 0.5 : 0))) + 5;
-        need(hh);
-        pair.forEach((q, j) => {
-          const x = M + j * (cw + gap);
-          try { doc.addImage(q.f.data, "JPEG", x, y, q.iw, q.ih, `foto-${q.f.id}`, "NONE"); }
-          catch (e) { draw(LINE); doc.rect(x, y, q.iw, q.ih); }
-          draw(LINE); doc.setLineWidth(0.2); doc.rect(x, y, q.iw, q.ih);
-          let cy = y + q.ih + 4;
-          font("bold", 7.8); color(q.f.markiert ? RED : MUTED); doc.text(q.cap, x, cy); cy += q.cap.length * lh(7.8);
-          if (q.note.length) { font("normal", 9); color(INK); doc.text(q.note, x, cy + 0.5); }
-        });
-        y += hh;
+    /* Foto mit Zeitstempel-Leiste im Bild: Nummer, Datum und Uhrzeit, rot »SCHADEN« */
+    const bild = (f, x, yy, w, h) => {
+      const d = daten.get(f.id);
+      fill(SOFT); doc.rect(x, yy, w, h, "F");
+      try { if (d) doc.addImage(d.data, "JPEG", x, yy, w, h, `foto-${f.id}`, "NONE"); } catch (e) { /* Bild unlesbar: leere Fläche */ }
+      const bar = 5.4;
+      doc.saveGraphicsState();
+      doc.setGState(new doc.GState({ opacity: 0.66 }));
+      fill([10, 14, 18]); doc.rect(x, yy + h - bar, w, bar, "F");
+      doc.restoreGraphicsState();
+      font("bold", 7.2); color(WHITE);
+      doc.text(T(`${nr.get(f.id) || ""}   ${fmtDate(f.zeit)}  ${fmtTime(f.zeit)} Uhr`), x + 2, yy + h - 1.75);
+      if (f.schaden) {
+        font("bold", 6.6); const tw = doc.getTextWidth("SCHADEN") + 3.6;
+        fill(RED); doc.rect(x + w - tw - 1.2, yy + h - bar + 0.9, tw, bar - 1.8, "F");
+        color(WHITE); doc.text("SCHADEN", x + w - tw / 2 - 1.2, yy + h - 1.75, { align: "center" });
       }
+      draw(LINE); doc.setLineWidth(0.2); doc.rect(x, yy, w, h);
     };
-    fotoBlock("Fotos vor Beginn", fotos.filter((f) => f.phase === "vorher"), "V");
-    fotoBlock("Fotos nach Abschluss", fotos.filter((f) => f.phase === "nachher"), "N");
+    const passend = (f, w, hMax) => { const s = Math.min(w / (f.w || 4), hMax / (f.h || 3)); return { iw: (f.w || 4) * s, ih: (f.h || 3) * s }; };
 
-    /* Bestätigung und Unterschriften: möglichst zusammen auf einer Seite, damit klar ist, was unterschrieben wurde */
+    /* ---------- Schäden ---------- */
+    const schaeden = P.schaeden(p);
+    if (schaeden.length) {
+      section("Festgestellte Schäden", 46, `${schaeden.length} ${schaeden.length === 1 ? "Eintrag" : "Einträge"}`);
+      schaeden.forEach((f, i) => {
+        const { iw, ih } = passend(f, 64, 48);
+        const tx = M + 70, tw = CW - 70;
+        const raum = P.raumName(p, f.raum) || "ohne Raum";
+        const notiz = wrap((f.notiz || "").trim() || "Keine Beschreibung eingetragen.", tw, "normal", 10);
+        const th = 6 + lh(8.3) * 2 + notiz.length * lh(10);
+        const hh = Math.max(ih, th) + 6;
+        need(hh);
+        bild(f, M, y, iw, ih);
+        font("bold", 10.5); color(RED); doc.text(T(`Schaden ${i + 1}: ${raum}`), tx, y + 4);
+        font("normal", 8.3); color(MUTED);
+        doc.text(T(`${nr.get(f.id)}  ·  ${f.phase === "vorher" ? "bei Ankunft bereits vorhanden" : "nach der Arbeit festgestellt"}`), tx, y + 4 + lh(8.3) + 0.6);
+        doc.text(T(`${fmtDT(f.zeit)}  ·  ${QUELLE[f.quelle] || ""}${f.markiert ? "  ·  im Foto rot markiert" : ""}`), tx, y + 4 + 2 * lh(8.3) + 0.6);
+        font("normal", 10); color(INK); doc.text(notiz, tx, y + 6 + 2 * lh(8.3) + 2.4);
+        y += hh;
+      });
+    }
+
+    /* ---------- Fotodokumentation nach Räumen ---------- */
+    const gs = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length);
+    if (gs.length) {
+      section("Fotodokumentation", 80, "V = vor Beginn  ·  N = nach Abschluss");
+      const gap = 6, cw = (CW - gap) / 2, hMax = 64;
+      const zelle = (f) => {
+        if (!f) return null;
+        const { iw, ih } = passend(f, cw, hMax);
+        const note = (f.notiz || "").trim() ? wrap(f.notiz, cw, "normal", 8.8) : [];
+        const quelle = `${QUELLE[f.quelle] || ""}${f.markiert ? "  ·  rot markiert" : ""}`;
+        return { f, iw, ih, note, quelle, h: ih + 3.6 + lh(7.2) + (note.length ? note.length * lh(8.8) + 0.6 : 0) };
+      };
+      gs.forEach((g) => {
+        const vergleich = g.vorher.length && g.nachher.length;
+        const reihen = [];
+        if (vergleich) for (let i = 0; i < Math.max(g.vorher.length, g.nachher.length); i++) reihen.push([zelle(g.vorher[i]), zelle(g.nachher[i])]);
+        else { const l = [...g.vorher, ...g.nachher]; for (let i = 0; i < l.length; i += 2) reihen.push([zelle(l[i]), zelle(l[i + 1])]); }
+        const rh = (r) => Math.max(...r.filter(Boolean).map((c) => c.h)) + 5;
+        const kopf = () => {
+          fill(TINT); doc.rect(M, y, CW, 7.4, "F");
+          font("bold", 10); color(INK); doc.text(T(g.name), M + 2.5, y + 5);
+          font("normal", 8); color(MUTED);
+          doc.text(T([g.vorher.length && `${g.vorher.length} vorher`, g.nachher.length && `${g.nachher.length} nachher`].filter(Boolean).join("  ·  ")), W - M - 2.5, y + 5, { align: "right" });
+          y += 10.4;
+          if (vergleich) {
+            font("bold", 6.9); color(MUTED);
+            doc.text("VORHER", M, y); doc.text("NACHHER", M + cw + gap, y);
+            y += 2.6;
+          }
+        };
+        need(10.4 + (vergleich ? 2.6 : 0) + rh(reihen[0]));
+        kopf();
+        reihen.forEach((r, ri) => {
+          if (ri && need(rh(r))) kopf();
+          r.forEach((c, j) => {
+            if (!c) return;
+            const x = M + j * (cw + gap);
+            bild(c.f, x, y, c.iw, c.ih);
+            let cy = y + c.ih + 3.6;
+            font("normal", 7.2); color(MUTED); doc.text(T(c.quelle), x, cy); cy += lh(7.2);
+            if (c.note.length) { font("normal", 8.8); color(INK); doc.text(c.note, x, cy + 0.6); }
+          });
+          y += rh(r);
+        });
+        y += 1;
+      });
+    }
+
+    /* ---------- Bestätigung und Unterschriften: möglichst zusammen auf einer Seite ---------- */
     const u = p.unterschriften;
     const sw = (CW - 12) / 2, sh = 24;
     const anm = (p.anmerkungen || "").trim();
-    const block = 4 + 8.5 + 11 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
+    const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
       + (anm ? lh(9) + 0.5 + wrap(anm, CW, "normal", 10).length * lh(10) + 1.5 : 0) + 3 + sh + 14;
-    if (block <= BOTTOM - M - 2) need(block);
+    if (block <= BOTTOM - TOP - 2) need(block);
     section("Bestätigung", 50);
     paragraph(p.bestaetigung);
     if (anm) {
@@ -1660,16 +2002,21 @@ FN.pdf = (() => {
 
     if (p.nachtraege && p.nachtraege.length) {
       section("Nachträge nach dem Abschluss");
-      p.nachtraege.forEach((n) => {
-        need(10); font("bold", 8.5); color(MUTED); doc.text(T(`${fmtDT(n.zeit)}${n.von ? "  ·  " + n.von : ""}`), M, y); y += lh(8.5) + 0.3;
-        paragraph(n.text);
+      p.nachtraege.forEach((nt) => {
+        need(10); font("bold", 8.5); color(MUTED); doc.text(T(`${fmtDT(nt.zeit)}${nt.von ? "  ·  " + nt.von : ""}`), M, y); y += lh(8.5) + 0.3;
+        paragraph(nt.text);
       });
     }
 
-    /* Fußzeile, Wasserzeichen der Testversion */
-    const n = doc.getNumberOfPages();
-    for (let i = 1; i <= n; i++) {
+    /* ---------- Kopf ab Seite 2, Fußzeile, Wasserzeichen der Testversion ---------- */
+    const seiten = doc.getNumberOfPages();
+    for (let i = 1; i <= seiten; i++) {
       doc.setPage(i);
+      if (i > 1) {
+        font("bold", 7.8); color(INK); doc.text(T(einst.firma || ""), M, 11.5);
+        font("normal", 7.8); color(MUTED); doc.text(T(`${tpl.titel}  ·  ${p.nr}`), W - M, 11.5, { align: "right" });
+        fill(BASIS); doc.rect(M, 13.6, CW, 0.6, "F");
+      }
       if (!lizenziert) {
         doc.saveGraphicsState();
         doc.setGState(new doc.GState({ opacity: 0.11 }));
@@ -1681,14 +2028,14 @@ FN.pdf = (() => {
       draw(LINE); doc.setLineWidth(0.25); doc.line(M, H - 14, W - M, H - 14);
       font("normal", 7.5); color(MUTED);
       doc.text(T(`Nr. ${p.nr}${p.pruefcode ? `  ·  Prüfcode ${p.pruefcode}` : "  ·  Entwurf"}`), M, H - 10);
-      doc.text(`Seite ${i} von ${n}`, W - M, H - 10, { align: "right" });
+      doc.text(`Seite ${i} von ${seiten}`, W - M, H - 10, { align: "right" });
       if (lizenziert) { color(MUTED); doc.text(T("Erstellt mit FotoNachweis"), 105, H - 6.5, { align: "center" }); }
       else { font("bold", 7.5); color(RED); doc.text(T("Testversion von FotoNachweis, nicht lizenziert"), 105, H - 6.5, { align: "center" }); }
     }
     return doc.output("blob");
   }
 
-  return { build, GREEN };
+  return { build, GREEN, STANDARD_FARBE, hexRgb, lesbar };
 })();
 
 /* FotoNachweis – Beispieldaten für die Vorführung (nur wenn window.FN_DEMO gesetzt ist).
@@ -1778,6 +2125,25 @@ FN.demo = (() => {
     },
     zimmerLeer(ctx) { room(ctx, { boden: "#B08458" }); ctx.fillStyle = "rgba(255,255,255,.10)"; ctx.beginPath(); ctx.ellipse(880, 700, 260, 60, -0.2, 0, 7); ctx.fill(); },
     kellerLeer(ctx) { room(ctx, { wand: ["#BDBAB2", "#A19D94"], boden: "#83817B", dunkel: true }); ctx.fillStyle = "#6B5A45"; ctx.fillRect(620, 240, 14, 330); ctx.fillRect(1066, 240, 14, 330); for (const y of [260, 400, 540]) ctx.fillRect(620, y, 460, 16); },
+    kueche(ctx) {
+      room(ctx, { wand: ["#EDE6D8", "#DDD3C1"], boden: "#8F8A82" });
+      ctx.fillStyle = "#C9CED2"; ctx.fillRect(60, 360, 640, 200);
+      ctx.fillStyle = "#AEB5BA"; for (let x = 70; x < 690; x += 160) ctx.fillRect(x, 380, 150, 170);
+      ctx.fillStyle = "#3F474D"; ctx.fillRect(50, 340, 660, 26);
+      ctx.fillStyle = "#D8DCDF"; ctx.fillRect(60, 120, 640, 150);
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 3; for (let x = 220; x < 700; x += 160) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 270); ctx.stroke(); }
+      karton(ctx, 120, 250, 120, 92); karton(ctx, 270, 270, 100, 72); sack(ctx, 520, 760, 74); karton(ctx, 820, 560, 160, 120);
+      ctx.fillStyle = "#8C3B2E"; ctx.fillRect(420, 296, 70, 46); ctx.fillStyle = "#E7E1D2"; ctx.fillRect(560, 300, 56, 42);
+    },
+    kuecheSauber(ctx) {
+      room(ctx, { wand: ["#EFE9DC", "#E0D7C6"], boden: "#97928A" });
+      ctx.fillStyle = "#CDD2D6"; ctx.fillRect(60, 360, 640, 200);
+      ctx.fillStyle = "#B4BBC0"; for (let x = 70; x < 690; x += 160) ctx.fillRect(x, 380, 150, 170);
+      ctx.fillStyle = "#3F474D"; ctx.fillRect(50, 340, 660, 26);
+      ctx.fillStyle = "#DDE1E4"; ctx.fillRect(60, 120, 640, 150);
+      ctx.strokeStyle = "rgba(0,0,0,.18)"; ctx.lineWidth = 3; for (let x = 220; x < 700; x += 160) { ctx.beginPath(); ctx.moveTo(x, 120); ctx.lineTo(x, 270); ctx.stroke(); }
+      ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.beginPath(); ctx.ellipse(700, 740, 300, 70, -0.15, 0, 7); ctx.fill();
+    },
     bad(ctx) {
       room(ctx, { wand: ["#E4EEF0", "#CFDDE0"], boden: "#9AA6A8" });
       ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.lineWidth = 2;
@@ -1816,19 +2182,22 @@ FN.demo = (() => {
     return striche;
   }
 
-  async function addFoto(store, p, name, phase, zeit, notiz = "", markiert = false) {
-    const blob = await foto(name);
+  const fotoCache = new Map();
+  async function addFoto(store, p, name, phase, zeit, notiz = "", { raum = "", markiert = false, schaden = false } = {}) {
+    if (!fotoCache.has(name)) fotoCache.set(name, await (await foto(name)).arrayBuffer());
     const id = FN.util.uid();
-    await store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: await blob.arrayBuffer(), orig: null });
-    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, w: W, h: H });
+    await store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: fotoCache.get(name).slice(0), orig: null });
+    const r = raum && p.raeume.find((x) => x.name === raum);
+    p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle: "kamera", notiz, markiert, schaden, raum: r ? r.id : null, w: W, h: H });
   }
+  const zeit = (d) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 
   async function seed({ S, makeProtocol, finalize, store, saveEinst }) {
     const jetzt = new Date();
     const tag = (d, h, m) => { const x = new Date(jetzt); x.setDate(x.getDate() + d); x.setHours(h, m, 0, 0); return x; };
     Object.assign(S.einst, {
       firma: "Muster Entrümpelung Rhein-Main", inhaber: "Tom Berger (Beispiel)", strasse: "Musterweg 7", ort: "60311 Frankfurt am Main",
-      telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), mitarbeiter: "Tom Berger", praefix: "FP",
+      telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), farbe: "#1F3B73", mitarbeiter: "Tom Berger", praefix: "FP",
     });
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
@@ -1839,8 +2208,10 @@ FN.demo = (() => {
     a.pruefliste.forEach((x) => { x.ok = true; });
     a.zaehler.forEach((z, i) => { z.nummer = `1ESY${71203 + i * 7}`; z.stand = ["18.432,7", "2.981,4", "412,05", "188,31", "6.115"][i] || ""; });
     a.schluessel.forEach((s, i) => { s.anzahl = ["2", "2", "1", "1"][i] || ""; });
-    await addFoto(store, a, "zimmerLeer", "vorher", tag(-6, 10, 4), "Wohnzimmer, leer übergeben");
-    await addFoto(store, a, "bad", "vorher", tag(-6, 10, 7), "Bad ohne Schäden");
+    await addFoto(store, a, "zimmerLeer", "vorher", tag(-6, 10, 4), "Wohnzimmer, leer übergeben", { raum: "Wohnzimmer" });
+    await addFoto(store, a, "kuecheSauber", "vorher", tag(-6, 10, 6), "Küche gereinigt, Geräte bleiben", { raum: "Küche" });
+    await addFoto(store, a, "bad", "vorher", tag(-6, 10, 7), "Bad ohne Schäden", { raum: "Bad" });
+    a.zeiten = { beginn: zeit(tag(-6, 10, 0)), ende: zeit(tag(-6, 10, 20)) };
     a.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
     a.unterschriften.kundeAbwesend = true;
     a.unterschriften.abwesendGrund = "Schlüssel an den Hausmeister übergeben, Hausverwaltung per Telefon informiert";
@@ -1857,11 +2228,14 @@ FN.demo = (() => {
     b.notizen = "Fotoalben und Dokumente im Wohnzimmerschrank an Frau Becker übergeben. Keller: Regal bleibt auf Wunsch der Hausverwaltung.";
     b.zaehler.forEach((z, i) => { if (i === 0) { z.nummer = "1ESY4471209"; z.stand = "23.118,4"; } });
     b.schluessel.forEach((s, i) => { s.anzahl = ["1", "2", "1", ""][i]; });
-    await addFoto(store, b, "zimmerVoll", "vorher", tag(-1, 9, 12), "Wohnzimmer vor Beginn");
-    await addFoto(store, b, "schaden", "vorher", tag(-1, 9, 15), "Kratzer im Parkett vor der Balkontür, schon vorher vorhanden", true);
-    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14");
-    await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein");
-    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Regal bleibt");
+    await addFoto(store, b, "zimmerVoll", "vorher", tag(-1, 9, 12), "Wohnzimmer vor Beginn", { raum: "Wohnzimmer" });
+    await addFoto(store, b, "schaden", "vorher", tag(-1, 9, 15), "Kratzer im Parkett vor der Balkontür, ca. 25 cm, schon vorher vorhanden", { raum: "Wohnzimmer", markiert: true, schaden: true });
+    await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Küche mit Restinhalt, Geräte bleiben", { raum: "Küche" });
+    await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14", { raum: "Keller" });
+    await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein", { raum: "Wohnzimmer" });
+    await addFoto(store, b, "kuecheSauber", "nachher", tag(-1, 15, 41), "Küche leer und besenrein", { raum: "Küche" });
+    await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Regal bleibt", { raum: "Keller" });
+    b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
     b.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
@@ -1876,8 +2250,11 @@ FN.demo = (() => {
     c.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     c.felder = { art: "Endreinigung", flaeche: "74" };
     c.pruefliste.forEach((x, i) => { x.ok = i < 3; });
-    await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung");
-    await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "");
+    await addFoto(store, c, "kuecheSauber", "vorher", tag(0, 8, 39), "Küche vor der Reinigung", { raum: "Küche" });
+    await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "", { raum: "Bad" });
+    await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung", { raum: "Wohnräume" });
+    await addFoto(store, c, "kuecheSauber", "nachher", tag(0, 11, 5), "Küche fertig, Schränke innen gereinigt", { raum: "Küche" });
+    c.zeiten = { beginn: "08:35", ende: "" };
     c.geaendert = tag(0, 8, 45).toISOString();
     await store.putProtocol(c);
 
@@ -1889,10 +2266,10 @@ FN.demo = (() => {
 
 /* FotoNachweis – Oberfläche */
 (() => {
-  const U = FN.util;
+  const U = FN.util, P = FN.protokoll;
   const { $, $$, esc, uid, fmtDT, isoDay, fmtDay, fmtBytes } = U;
   const ic = FN.icon;
-  const VERSION = "1.0";
+  const VERSION = "2.0";
   const CFG = window.FN_CONFIG || {};
   const ART = !!window.FN_ARTIFACT, DEMO = !!window.FN_DEMO;
   const STEPS = ["Auftrag", "Vorher", "Prüfliste", "Nachher", "Abschluss"];
@@ -1901,10 +2278,13 @@ FN.demo = (() => {
   const STANDALONE = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   const SICHERUNG_TAGE = 30;
   const QUELLE = { kamera: "Zeit laut Foto", app: "in der App aufgenommen", datei: "Dateidatum" };
-  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", logo: null, mitarbeiter: "", praefix: "FP", nummern: {}, lizenz: "", letzteSicherung: null };
+  const STANDARD_FARBE = FN.pdf.STANDARD_FARBE;
+  const FARBEN = [["#2346A8", "Blau"], ["#14305E", "Marineblau"], ["#0F6E78", "Petrol"], ["#1E7A46", "Grün"], ["#2F3A45", "Anthrazit"], ["#8E1F38", "Bordeaux"], ["#C2560C", "Orange"], ["#5B3FA6", "Violett"]];
+  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, lizenz: "", letzteSicherung: null };
   const S = {
     einst: { ...EINST0 }, liste: [], view: "liste", p: null, step: 0, suche: "", lic: { state: "test" },
     urls: new Map(), pads: [], verify: {}, pdf: null, fehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
+    dl: undefined, nachricht: null,
   };
   const app = $("#app");
 
@@ -1912,8 +2292,17 @@ FN.demo = (() => {
   let toastT;
   function toast(msg, ms = 2800) {
     const t = $("#toast");
+    if (!t) return;
     t.textContent = msg; t.hidden = false;
     clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms);
+  }
+  /* Nie eine englische Browsermeldung zeigen: Fehler in verständliche Sätze übersetzen */
+  function fehlerText(e, satz = "Das hat nicht geklappt.") {
+    const name = (e && e.name) || "", msg = String((e && e.message) || "");
+    if (name === "QuotaExceededError" || /quota/i.test(msg)) return "Der Speicher des Geräts ist voll. Sichere und lösche alte Protokolle, dann noch einmal versuchen.";
+    if (name === "SpeicherFehler") return "Speichern auf dem Gerät hat nicht geklappt. Bitte die App neu öffnen und noch einmal versuchen.";
+    if (name === "PdfNichtGeladen") return "Die PDF-Funktion ist noch nicht bereit. Bitte einen Moment warten und noch einmal versuchen.";
+    return `${satz} Bitte noch einmal versuchen.`;
   }
   const hinweis = (cls, icon, text, extra = "") => `<div class="hinweis ${cls}">${ic(icon)}<div><p>${esc(text)}</p>${extra}</div></div>`;
   const scrollTop = () => window.scrollTo(0, 0);
@@ -1928,6 +2317,7 @@ FN.demo = (() => {
     : `<span class="pill pill-entwurf">Entwurf</span>`);
   const vorher = (p) => p.fotos.filter((f) => f.phase === "vorher");
   const nachher = (p) => p.fotos.filter((f) => f.phase === "nachher");
+  const anzahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
   let shareOK = null;
   function shareFiles() {
     if (shareOK === null) {
@@ -1942,14 +2332,15 @@ FN.demo = (() => {
     const teile = [v.name, v.telefon && `Tel. ${v.telefon}`, v.email].filter(Boolean).map(esc).join(" · ");
     return `<p class="small muted">${esc(label)}: <span style="user-select:all">${teile}</span></p>`;
   }
+  const heute = (p) => p.datum === isoDay();
 
   /* ---------- Speichern ---------- */
-  const saveEinstNow = () => FN.store.setKV("einstellungen", S.einst).catch(() => toast("Einstellungen konnten nicht gespeichert werden."));
+  const saveEinstNow = () => FN.store.setKV("einstellungen", S.einst).catch((e) => toast(fehlerText(e, "Die Einstellungen konnten nicht gespeichert werden."), 5000));
   const saveEinst = U.debounce(saveEinstNow, 300);
   async function saveP() {
     if (!S.p) return;
     S.p.geaendert = new Date().toISOString();
-    try { await FN.store.putProtocol(S.p); } catch (e) { toast("Speichern fehlgeschlagen. Ist der Speicher des Handys voll?", 5000); }
+    try { await FN.store.putProtocol(S.p); } catch (e) { toast(fehlerText(e, "Speichern hat nicht geklappt."), 5000); }
   }
   const saveSoon = U.debounce(saveP, 400);
   async function refreshLic() { S.lic = await FN.license.status(S.einst.lizenz, S.einst.firma); }
@@ -1959,7 +2350,7 @@ FN.demo = (() => {
     if (sec) sec.outerHTML = lizenzBlatt();
   }, 400);
   async function loadList() {
-    S.liste = (await FN.store.listProtocols()).sort((a, b) => (b.geaendert || "").localeCompare(a.geaendert || ""));
+    S.liste = (await FN.store.listProtocols()).map(P.normalize).sort((a, b) => (b.geaendert || "").localeCompare(a.geaendert || ""));
   }
   let persistAsked = false;
   function requestPersist() {
@@ -1979,10 +2370,10 @@ FN.demo = (() => {
   }
   function dropURL(id) { const u = S.urls.get(id); if (u) { URL.revokeObjectURL(u); S.urls.delete(id); } }
   function fillImages(root = app) {
-    $$("img[data-foto]", root).forEach(async (im) => { const u = await photoURL(im.dataset.foto); if (u && im.isConnected) im.src = u; });
+    $$("img[data-foto]", root).forEach(async (im) => { try { const u = await photoURL(im.dataset.foto); if (u && im.isConnected) im.src = u; } catch (e) { /* Bild fehlt */ } });
   }
 
-  async function addPhotos(files, phase, viaKamera) {
+  async function addPhotos(files, phase, viaKamera, raum) {
     const p = S.p;
     let ok = 0, fehler = 0;
     toast(files.length > 1 ? `${files.length} Fotos werden verarbeitet …` : "Foto wird verarbeitet …", 60000);
@@ -1995,14 +2386,16 @@ FN.demo = (() => {
         const { blob, w, h } = await FN.image.compress(file);
         const id = uid();
         await FN.store.putPhoto({ id, protokollId: p.id, type: "image/jpeg", buf: await blob.arrayBuffer(), orig: null });
-        p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle, notiz: "", markiert: false, w, h });
+        p.fotos.push({ id, phase, zeit: zeit.toISOString(), quelle, notiz: "", markiert: false, schaden: false, raum: raum || null, w, h });
         ok++;
       } catch (e) { fehler++; }
     }
+    // Arbeitsbeginn: beim ersten Foto am Einsatztag automatisch eintragen (änderbar im Abschluss)
+    if (ok && !p.zeiten.beginn && heute(p)) p.zeiten.beginn = P.jetztHHMM();
     await saveP();
     requestPersist();
     if (S.p === p) render();
-    toast(fehler ? `${ok} gespeichert, ${fehler} konnten nicht gelesen werden (Format?).` : ok === 1 ? "Foto gespeichert" : `${ok} Fotos gespeichert`);
+    toast(fehler ? `${ok} gespeichert, ${fehler} konnten nicht gelesen werden. Bitte als JPG aufnehmen.` : ok === 1 ? "Foto gespeichert" : `${ok} Fotos gespeichert`);
   }
 
   async function markieren(id) {
@@ -2037,12 +2430,14 @@ FN.demo = (() => {
   }
   function makeProtocol(t, now = new Date()) {
     return {
-      id: uid(), nr: nextNr(true), vorlage: t.id, status: "entwurf", erstellt: now.toISOString(), geaendert: now.toISOString(),
+      v: 2, id: uid(), nr: nextNr(true), vorlage: t.id, status: "entwurf", erstellt: now.toISOString(), geaendert: now.toISOString(),
       kunde: { name: "", telefon: "", email: "" }, ort: "", auftrag: "", datum: isoDay(now), mitarbeiter: S.einst.mitarbeiter || "",
       felder: Object.fromEntries(t.felder.map((f) => [f.key, ""])),
+      raeume: P.raeumeAus(t.raeume),
       pruefliste: t.pruefliste.map((text) => ({ id: uid(), text, ok: false })),
       zaehler: t.zaehler.map((art) => ({ id: uid(), art, nummer: "", stand: "" })),
       schluessel: t.schluessel.map((art) => ({ id: uid(), art, anzahl: "" })),
+      zeiten: { beginn: "", ende: "" },
       notizen: "", fotos: [], bestaetigung: t.bestaetigung, anmerkungen: "",
       unterschriften: {
         kunde: { name: "", striche: [], png: null, zeit: null },
@@ -2053,16 +2448,21 @@ FN.demo = (() => {
     };
   }
 
-  /* Prüfsumme über alle Inhalte, Fotos (Bytes) und Unterschriften. Nachträge zählen nicht dazu. */
+  /* Prüfsumme über alle Inhalte, Fotos (Bytes) und Unterschriften. Nachträge zählen nicht dazu.
+     Ab Version 2 gehören Räume, Schäden und Arbeitszeit dazu; ältere Protokolle behalten ihre Prüfsumme. */
   async function hashOf(p) {
+    P.normalize(p);
+    const v2 = (p.v || 1) >= 2;
     const fotos = [];
     for (const f of p.fotos) {
       const rec = await FN.store.getPhoto(f.id);
-      fotos.push({ id: f.id, phase: f.phase, zeit: f.zeit, quelle: f.quelle, notiz: f.notiz, markiert: !!f.markiert, sha: rec ? await U.sha256(rec.buf) : "fehlt" });
+      const x = { id: f.id, phase: f.phase, zeit: f.zeit, quelle: f.quelle, notiz: f.notiz, markiert: !!f.markiert, sha: rec ? await U.sha256(rec.buf) : "fehlt" };
+      if (v2) { x.raum = P.raumName(p, f.raum); x.schaden = !!f.schaden; }
+      fotos.push(x);
     }
     const u = p.unterschriften;
     const sig = async (s) => ({ name: s.name, zeit: s.zeit, png: s.png ? await U.sha256(s.png) : null });
-    return U.sha256(U.canonical({
+    const inhalt = {
       nr: p.nr, vorlage: p.vorlage, kunde: p.kunde, ort: p.ort, auftrag: p.auftrag, datum: p.datum, mitarbeiter: p.mitarbeiter, felder: p.felder,
       pruefliste: p.pruefliste.map((x) => ({ text: x.text, ok: !!x.ok })),
       zaehler: p.zaehler.map((z) => ({ art: z.art, nummer: z.nummer, stand: z.stand })),
@@ -2070,14 +2470,18 @@ FN.demo = (() => {
       notizen: p.notizen, fotos, bestaetigung: p.bestaetigung, anmerkungen: p.anmerkungen,
       unterschriften: { kunde: u.kundeAbwesend ? null : await sig(u.kunde), mitarbeiter: await sig(u.mitarbeiter), kundeAbwesend: !!u.kundeAbwesend, abwesendGrund: u.abwesendGrund },
       abgeschlossen: p.abgeschlossen,
-    }));
+    };
+    if (v2) { inhalt.v = 2; inhalt.raeume = p.raeume.map((r) => r.name); inhalt.zeiten = { beginn: p.zeiten.beginn || "", ende: p.zeiten.ende || "" }; }
+    return U.sha256(U.canonical(inhalt));
   }
   const codeOf = (hash) => hash.slice(0, 12).toUpperCase().match(/.{4}/g).join("-");
 
   async function finalize(p, now = new Date()) {
+    P.normalize(p);
     const u = p.unterschriften, t = now.toISOString();
     u.mitarbeiter.png = FN.signature.toPNG(u.mitarbeiter.striche); u.mitarbeiter.zeit = t;
     if (u.kundeAbwesend) { u.kunde.png = null; u.kunde.zeit = null; } else { u.kunde.png = FN.signature.toPNG(u.kunde.striche); u.kunde.zeit = t; }
+    if (p.zeiten.beginn && !p.zeiten.ende && p.datum === isoDay(now)) p.zeiten.ende = P.jetztHHMM(now);
     p.abgeschlossen = t; p.status = "abgeschlossen";
     p.hash = await hashOf(p); p.pruefcode = codeOf(p.hash);
     return p;
@@ -2087,6 +2491,7 @@ FN.demo = (() => {
     if (!p.kunde.name.trim()) f.push("Name des Kunden fehlt (Schritt 1).");
     if (!p.ort.trim()) f.push("Einsatzort fehlt (Schritt 1).");
     if (!p.fotos.length) f.push("Mindestens ein Foto ist nötig.");
+    if (p.zeiten.beginn && p.zeiten.ende && P.dauer(p) === null) f.push("Das Ende der Arbeitszeit liegt vor dem Beginn.");
     if (!u.mitarbeiter.name.trim()) f.push("Name des Mitarbeiters fehlt.");
     if (!u.mitarbeiter.striche.length) f.push("Unterschrift des Mitarbeiters fehlt.");
     if (u.kundeAbwesend) { if (!u.abwesendGrund.trim()) f.push("Bitte angeben, warum der Kunde nicht anwesend ist."); }
@@ -2113,20 +2518,35 @@ FN.demo = (() => {
       const blob = FN.pdf.build({ p, einst: S.einst, tpl: FN.template(p.vorlage), fotos, lizenziert: FN.license.gilt(S.lic) });
       if (S.p && S.p.id === p.id) { S.pdf = { id: p.id, blob, name: pdfName(p) }; updateLeiste(); }
     } catch (e) {
-      S.pdf = { id: p.id, blob: null, fehler: e.message };
+      console.warn("PDF", e);
+      S.pdf = { id: p.id, blob: null, fehler: true };
       updateLeiste();
-      toast(`PDF konnte nicht erstellt werden: ${e.message}`, 6000);
+      toast(fehlerText(e, "Das PDF konnte nicht erstellt werden."), 6000);
     }
   }
   function updateLeiste() { const l = $(".leiste", app); if (l) l.outerHTML = leiste(); }
+
+  /* Speichern in der eingebetteten Vorführung: über die Download-Funktion von Claude, erst nach der ersten Berührung angefragt */
   let dlPromise = null;
-  const downloads = () => (dlPromise = dlPromise || (window.claude && window.claude.use ? window.claude.use("downloads").catch(() => null) : Promise.resolve(null)));
+  function downloads() {
+    if (!dlPromise) {
+      dlPromise = (async () => {
+        try { return window.claude && typeof window.claude.use === "function" ? (await window.claude.use("downloads")) || null : null; }
+        catch (e) { return null; }
+      })().then((d) => { const vorher = S.dl; S.dl = d; if (vorher === undefined && !d && S.view === "protokoll") updateLeiste(); return d; });
+    }
+    return dlPromise;
+  }
   async function saveFile(name, blob) {
     if (ART) {
       const dl = await downloads();
-      if (!dl) { toast("Speichern ist in dieser Ansicht nicht möglich."); return false; }
+      if (!dl) { toast("Speichern ist in dieser Ansicht nicht möglich. Die Vorschau zeigt das komplette PDF.", 5000); updateLeiste(); return false; }
       try { await dl.save({ filename: name, data: blob }); toast("Gespeichert"); return true; }
-      catch (e) { if (e && e.code !== "declined") toast(e && e.code === "rate_limited" ? "Bitte kurz warten und erneut versuchen." : "Speichern ist hier nicht möglich."); return false; }
+      catch (e) {
+        const code = e && e.code;
+        if (code !== "declined" && code !== "dismissed") toast(code === "rate_limited" ? "Bitte kurz warten und noch einmal versuchen." : "Speichern ist hier nicht möglich. Die Vorschau zeigt das komplette PDF.", 5000);
+        return false;
+      }
     }
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -2138,8 +2558,83 @@ FN.demo = (() => {
     const d = S.pdf;
     if (!d || !d.blob) return;
     const file = new File([d.blob], d.name, { type: "application/pdf" });
-    try { await navigator.share({ files: [file], title: d.name, text: `Protokoll ${S.p.nr}` }); }
+    try { await navigator.share({ files: [file], title: d.name, text: nachrichtText(S.p) }); }
     catch (e) { if (e && e.name === "AbortError") return; await saveFile(d.name, d.blob); }
+  }
+
+  /* PDF-Vorschau: zeigt die echten PDF-Seiten in der App (pdf.js, erst beim ersten Öffnen geladen) */
+  const PDFJS = { lib: "js/vendor/pdf.min.js", worker: "js/vendor/pdf.worker.min.js", fake: false, ...(window.FN_PDFJS || {}) };
+  const ladeSkript = (src) => new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => { s.remove(); rej(new Error("Skript fehlt")); };
+    document.head.appendChild(s);
+  });
+  let pdfjsP = null;
+  function pdfjs() {
+    pdfjsP = pdfjsP || (async () => {
+      if (!window.pdfjsLib) await ladeSkript(PDFJS.lib);
+      const lib = window.pdfjsLib;
+      if (!lib || !lib.getDocument) throw new Error("pdf.js fehlt");
+      if (PDFJS.fake) { if (!window.pdfjsWorker) await ladeSkript(PDFJS.worker); lib.GlobalWorkerOptions.workerSrc = PDFJS.worker; }
+      else lib.GlobalWorkerOptions.workerSrc = PDFJS.worker;
+      return lib;
+    })().catch((e) => { pdfjsP = null; throw e; });
+    return pdfjsP;
+  }
+  function overlay(cls, label) {
+    const el = document.createElement("div");
+    el.className = cls; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", label);
+    const zuvor = document.activeElement;
+    const close = () => { el.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("no-scroll"); if (el.onClose) el.onClose(); if (zuvor && zuvor.isConnected) zuvor.focus({ preventScroll: true }); };
+    const key = (e) => { if (e.key === "Escape") close(); else if (el.onKey) el.onKey(e); };
+    document.addEventListener("keydown", key);
+    document.body.appendChild(el); document.body.classList.add("no-scroll");
+    return { el, close };
+  }
+  async function vorschau() {
+    const d = S.pdf, p = S.p;
+    if (!d || !d.blob || !p) return;
+    const { el, close } = overlay("ansicht vorschau", "PDF-Vorschau");
+    const knoepfe = () => {
+      const speichern = !(ART && S.dl === null);
+      const teilen = shareFiles();
+      return `${speichern && teilen ? `<button class="btn btn-ghost-inv" data-v="speichern" aria-label="PDF speichern">${ic("download")}</button>` : ""}${teilen ? `<button class="btn btn-primary" data-v="teilen">${ic("share")} PDF senden</button>` : speichern ? `<button class="btn btn-primary" data-v="speichern">${ic("download")} PDF speichern</button>` : ""}`;
+    };
+    el.innerHTML = `<div class="ansicht-top"><div class="vorschau-titel"><strong>PDF-Vorschau</strong><span class="mono" id="vorschau-info">${esc(d.name)}</span></div><button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div>
+      <div class="vorschau-seiten" tabindex="0" aria-label="Seiten des PDFs"><p class="vorschau-status">Vorschau wird geladen …</p></div>
+      <div class="vorschau-unten">${knoepfe()}</div>`;
+    el.addEventListener("click", async (e) => {
+      if (e.target.closest("[data-zu]")) close();
+      const b = e.target.closest("[data-v]");
+      if (b && b.dataset.v === "speichern") await saveFile(d.name, d.blob);
+      if (b && b.dataset.v === "teilen") await pdfTeilen();
+    });
+    $("[data-zu]", el).focus();
+    const box = $(".vorschau-seiten", el);
+    try {
+      const lib = await pdfjs();
+      const doc = await lib.getDocument({ data: new Uint8Array(await d.blob.arrayBuffer()), isEvalSupported: false }).promise;
+      if (!el.isConnected) return;
+      box.innerHTML = "";
+      $("#vorschau-info", el).textContent = `${d.name} · ${anzahl(doc.numPages, "Seite", "Seiten")}`;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let i = 1; i <= doc.numPages && el.isConnected; i++) {
+        const page = await doc.getPage(i);
+        const breite = Math.min(box.clientWidth - 24, 880);
+        const vp = page.getViewport({ scale: (breite / page.getViewport({ scale: 1 }).width) * dpr });
+        const c = document.createElement("canvas");
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        c.style.width = `${Math.floor(vp.width / dpr)}px`;
+        c.setAttribute("role", "img"); c.setAttribute("aria-label", `Seite ${i} von ${doc.numPages}`);
+        box.appendChild(c);
+        await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+      }
+      el.dataset.seiten = String(doc.numPages);
+    } catch (e) {
+      console.warn("Vorschau", e);
+      if (!el.isConnected) return;
+      box.innerHTML = `<div class="vorschau-status">${ic("doc")}<p>Die Vorschau braucht beim ersten Öffnen eine Internetverbindung.</p><p class="small">Das PDF ist trotzdem fertig und kann gesendet oder gespeichert werden.</p></div>`;
+    }
   }
 
   /* ---------- Ansichten ---------- */
@@ -2170,11 +2665,12 @@ FN.demo = (() => {
       return bar(zurueck + vor);
     }
     const d = S.pdf && S.pdf.id === S.p.id ? S.pdf : null;
-    const ready = !!(d && d.blob);
-    const wait = d && d.fehler ? "PDF erneut erstellen" : "PDF wird erstellt …";
-    if (d && d.fehler) return bar(`<button class="btn btn-primary" data-act="pdf-neu">${ic("undo")} ${wait}</button>`);
-    if (!shareFiles()) return bar(`<button class="btn btn-primary" data-act="pdf-speichern" ${ready ? "" : "disabled"}>${ic("download")} ${ready ? "PDF speichern" : wait}</button>`);
-    return bar(`<button class="btn btn-zurueck" data-act="pdf-speichern" ${ready ? "" : "disabled"} aria-label="PDF speichern">${ic("download")}</button><button class="btn btn-primary" data-act="pdf-teilen" ${ready ? "" : "disabled"}>${ic("share")} ${ready ? "PDF senden" : wait}</button>`);
+    const ready = !!(d && d.blob), dis = ready ? "" : "disabled";
+    if (d && d.fehler) return bar(`<button class="btn btn-primary" data-act="pdf-neu">${ic("undo")} PDF erneut erstellen</button>`);
+    const ansehen = `<button class="btn btn-zurueck" data-act="pdf-vorschau" ${dis} aria-label="PDF ansehen">${ic("eye")}</button>`;
+    if (ART && S.dl === null) return bar(`<button class="btn btn-primary" data-act="pdf-vorschau" ${dis}>${ic("eye")} ${ready ? "PDF ansehen" : "PDF wird erstellt …"}</button>`);
+    if (!shareFiles()) return bar(`${ansehen}<button class="btn btn-primary" data-act="pdf-speichern" ${dis}>${ic("download")} ${ready ? "PDF speichern" : "PDF wird erstellt …"}</button>`);
+    return bar(`${ansehen}<button class="btn btn-zurueck" data-act="pdf-speichern" ${dis} aria-label="PDF speichern">${ic("download")}</button><button class="btn btn-primary" data-act="pdf-teilen" ${dis}>${ic("share")} ${ready ? "PDF senden" : "PDF wird erstellt …"}</button>`);
   }
 
   function lizenzHinweis() {
@@ -2196,19 +2692,26 @@ FN.demo = (() => {
     return [S.liste.filter((p) => p.status !== "abgeschlossen" && match(p)), S.liste.filter((p) => p.status === "abgeschlossen" && match(p))];
   }
   function karte(p) {
-    const t = FN.template(p.vorlage), f = p.fotos[0];
-    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${p.fotos.length} ${p.fotos.length === 1 ? "Foto" : "Fotos"}</span><span class="karte-status">${pill(p)}</span></span></button>`;
+    const t = FN.template(p.vorlage), f = p.fotos[0], sch = p.fotos.filter((x) => x.schaden).length;
+    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${anzahl(p.fotos.length, "Foto", "Fotos")}${sch ? ` · <span class="text-rot">${anzahl(sch, "Schaden", "Schäden")}</span>` : ""}</span><span class="karte-status">${pill(p)}</span></span></button>`;
   }
   function gruppen() {
     const [offen, fertig] = filtered();
     const g = (titel, list) => (list.length ? `<section class="gruppe"><div class="gruppe-titel"><h2>${titel}</h2><span class="muted small">${list.length}</span></div>${list.map(karte).join("")}</section>` : "");
     return g("In Arbeit", offen) + g("Abgeschlossen", fertig) || `<p class="muted">Kein Protokoll passt zu »${esc(S.suche)}«.</p>`;
   }
+  function willkommen() {
+    const schritt = (n, titel, text) => `<li><span class="ablauf-nr">${n}</span><div><strong>${titel}</strong><p class="muted small">${text}</p></div></li>`;
+    return `<section class="blatt willkommen"><div class="willkommen-kopf"><div class="marke-zeichen gross">${ic("camera")}</div><div><h1>Willkommen bei FotoNachweis</h1><p class="muted">Fotoprotokolle mit Unterschrift. Fertig als PDF, bevor du vom Hof fährst.</p></div></div>
+      <ol class="ablauf">${schritt(1, "Firma einrichten", "Name, Logo und Firmenfarbe stehen oben auf jedem PDF.")}${schritt(2, "Vor Ort fotografieren", "Raum für Raum vorher und nachher. Schäden rot markieren.")}${schritt(3, "Unterschreiben und senden", "Der Kunde unterschreibt mit dem Finger, das PDF geht per WhatsApp oder E-Mail raus.")}</ol>
+      <div class="btn-row"><button class="btn btn-primary" data-act="einst">${ic("settings")} Firma einrichten</button></div></section>`;
+  }
   function vListe() {
     let h = "";
-    if (DEMO) h += hinweis("", "image", "Vorführung mit Beispieldaten. Probier alles aus: neue Protokolle, Fotos, Unterschrift, PDF. Echte Protokolle liegen getrennt davon.");
+    const neu = !DEMO && !S.einst.firma && !S.liste.length;
+    if (DEMO) h += hinweis("", "image", ART ? "Vorführung mit Beispieldaten. Probier alles aus: neues Protokoll, Fotos, Schäden, Unterschrift, PDF. Beim nächsten Öffnen beginnt sie wieder mit den Beispielen." : "Vorführung mit Beispieldaten. Probier alles aus: neue Protokolle, Fotos, Unterschrift, PDF. Echte Protokolle liegen getrennt davon.");
     if (S.storeWarn) h += hinweis("fehler", "alert", "Dieser Browser speichert nichts dauerhaft (privater Modus?). Protokolle gehen beim Schließen verloren.");
-    if (!S.einst.firma) h += hinweis("warn", "alert", "Trage zuerst deine Firmendaten und dein Logo ein. Sie stehen oben auf jedem PDF.", `<button class="btn btn-klein" data-act="einst">Firma einrichten</button>`);
+    if (!S.einst.firma && !neu) h += hinweis("warn", "alert", "Trage zuerst deine Firmendaten und dein Logo ein. Sie stehen oben auf jedem PDF.", `<button class="btn btn-klein" data-act="einst">Firma einrichten</button>`);
     if (IOS && !STANDALONE && !ART) h += hinweis("warn", "alert", "iPhone: Lege FotoNachweis auf den Home-Bildschirm. Im Safari-Tab darf iOS gespeicherte Protokolle löschen, wenn die Seite 7 Tage nicht benutzt wurde.", `<button class="btn btn-klein" data-act="einst" data-ziel="installieren">So geht's</button>`);
     const fertig = S.liste.filter((p) => p.status === "abgeschlossen").length, ls = S.einst.letzteSicherung;
     const tage = ls ? Math.floor((Date.now() - new Date(ls)) / 86400000) : null;
@@ -2216,15 +2719,16 @@ FN.demo = (() => {
       h += hinweis("warn", "save", tage === null ? `Du hast ${fertig} abgeschlossene Protokolle und noch keine Datensicherung. Die Protokolle liegen nur auf diesem Gerät.` : `Letzte Datensicherung vor ${tage} Tagen. Speichere eine neue, zum Beispiel in deiner E-Mail oder Cloud.`,
         `<button class="btn btn-klein" data-act="export">Sicherung speichern</button>`);
     }
+    if (neu) return h + willkommen();
     h += lizenzHinweis();
     if (!S.liste.length) {
-      return h + `<section class="blatt leer">${ic("camera")}<h2>Noch keine Protokolle</h2><p class="muted">Lege dein erstes Protokoll an: Kunde eintragen, Fotos machen, unterschreiben lassen. Das PDF geht direkt per WhatsApp oder E-Mail raus.</p></section>`;
+      return h + `<section class="blatt leer">${ic("camera")}<h2>Noch keine Protokolle</h2><p class="muted">Lege dein erstes Protokoll an: Kunde eintragen, Raum für Raum fotografieren, unterschreiben lassen. Das PDF geht direkt per WhatsApp oder E-Mail raus.</p></section>`;
     }
     return h + `<label class="suche"><span class="sr">Protokolle durchsuchen</span>${ic("search")}<input type="search" id="suche" placeholder="Kunde, Adresse oder Nummer" value="${esc(S.suche)}" data-suche autocomplete="off"></label><div id="gruppen" class="gruppe">${gruppen()}</div>`;
   }
 
   function vVorlage() {
-    return `<section class="blatt"><div><h1>Was wird dokumentiert?</h1><p class="muted">Die Vorlage bringt passende Prüfpunkte, Zähler und Schlüssel mit. Im Protokoll lässt sich alles ändern.</p></div><div class="vorlagen">${FN.templates.map((t) => `<button class="vorlage" data-act="neu" data-tpl="${t.id}"><span class="vorlage-icon">${ic(t.icon)}</span><span><strong>${esc(t.name)}</strong><span>${esc(t.info)}</span></span></button>`).join("")}</div></section>`;
+    return `<section class="blatt"><div><h1>Was wird dokumentiert?</h1><p class="muted">Die Vorlage bringt passende Räume, Prüfpunkte, Zähler und Schlüssel mit. Im Protokoll lässt sich alles ändern.</p></div><div class="vorlagen">${FN.templates.map((t) => `<button class="vorlage" data-act="neu" data-tpl="${t.id}"><span class="vorlage-icon">${ic(t.icon)}</span><span><strong>${esc(t.name)}</strong><span>${esc(t.info)}</span></span></button>`).join("")}</div></section>`;
   }
 
   function stepDone(p, i) {
@@ -2247,34 +2751,50 @@ FN.demo = (() => {
     const id = `f-${path.replace(/\./g, "-")}`;
     return `<div class="feld"><label for="${id}">${esc(label)}${req ? ' <span class="pflicht" aria-hidden="true">*</span>' : ""}</label><input type="${type}" id="${id}" data-f="${path}" value="${esc(val)}" placeholder="${esc(ph)}" autocomplete="${auto}" ${mode ? `inputmode="${mode}"` : ""} ${req ? "required" : ""}></div>`;
   }
+  const raumNeu = () => `<div class="check-neu"><input type="text" id="neuer-raum" placeholder="Raum oder Bereich hinzufügen, z. B. Dachboden" aria-label="Neuer Raum oder Bereich" autocomplete="off"><button class="btn" data-act="raum-neu">${ic("plus")} <span>Hinzufügen</span></button></div>`;
   function stepAuftrag(p, t) {
+    const chips = p.raeume.map((r) => {
+      const n = p.fotos.filter((f) => f.raum === r.id).length;
+      return `<span class="chip">${ic("home")}<span>${esc(r.name)}${n ? ` <span class="muted">· ${n}</span>` : ""}</span><button data-act="raum-weg" data-id="${esc(r.id)}" aria-label="Raum entfernen: ${esc(r.name)}">${ic("x")}</button></span>`;
+    }).join("");
     return `<section class="blatt"><div><h2>Auftrag</h2><p class="muted small">${esc(t.titel)}</p></div>
       <div class="felder">${feld("kunde.name", "Kunde / Auftraggeber", p.kunde.name, { req: true, ph: "Vor- und Nachname oder Firma" })}${feld("kunde.telefon", "Telefon", p.kunde.telefon, { type: "tel", ph: "für Rückfragen" })}${feld("kunde.email", "E-Mail", p.kunde.email, { type: "email", ph: "für den PDF-Versand" })}</div>
       <div class="felder">${feld("ort", "Einsatzort", p.ort, { req: true, ph: "Straße, Hausnummer, Etage, Ort" })}${feld("auftrag", "Auftrag / Bezeichnung", p.auftrag, { ph: "z. B. Auftrag 2026-118" })}</div>
       <div class="felder">${feld("datum", "Datum des Einsatzes", p.datum, { type: "date" })}${feld("mitarbeiter", "Mitarbeiter vor Ort", p.mitarbeiter, { ph: "Name" })}${t.felder.map((x) => feld(`felder.${x.key}`, x.label, p.felder[x.key] || "", { ph: x.ph })).join("")}</div>
     </section>
+    <section class="blatt" id="raeume"><div><h2>Räume und Bereiche</h2><p class="muted small">Fotos werden Raum für Raum aufgenommen. Im PDF stehen Vorher und Nachher je Raum nebeneinander.</p></div>
+      ${chips ? `<div class="chips">${chips}</div>` : '<p class="muted small">Noch keine Räume. Fotos landen dann unter »Fotos«.</p>'}${raumNeu()}</section>
     <div><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Entwurf löschen</button></div>`;
   }
   function fotoKachel(f, label, edit) {
-    return `<figure class="foto" style="margin:0"><button class="foto-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${label} groß ansehen"><img data-foto="${esc(f.id)}" alt="Foto ${label}"><span class="foto-marke ${f.markiert ? "rot" : ""}">${label}</span></button>
-      <figcaption class="foto-info"><span class="foto-zeit">${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.markiert ? " · markiert" : ""}</span>${edit
-        ? `<input type="text" data-notiz="${esc(f.id)}" value="${esc(f.notiz)}" placeholder="Notiz, z. B. Kratzer an der Tür" aria-label="Notiz zu Foto ${label}"><div class="foto-aktionen"><button class="btn btn-klein" data-act="markieren" data-id="${esc(f.id)}">${ic("pen")} Markieren</button><button class="btn btn-klein btn-danger" data-act="foto-loeschen" data-id="${esc(f.id)}" aria-label="Foto ${label} löschen">${ic("trash")}</button></div>`
+    const zeit = `${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.markiert ? " · markiert" : ""}`;
+    return `<figure class="foto ${f.schaden ? "ist-schaden" : ""}" style="margin:0"><button class="foto-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${label} groß ansehen"><img data-foto="${esc(f.id)}" alt="Foto ${label}"><span class="foto-marke ${f.markiert ? "rot" : ""}">${label}</span>${f.schaden ? `<span class="foto-schaden">${ic("flag")} Schaden</span>` : ""}</button>
+      <figcaption class="foto-info"><span class="foto-zeit">${zeit}</span>${edit
+        ? `<input type="text" data-notiz="${esc(f.id)}" value="${esc(f.notiz)}" placeholder="${f.schaden ? "Schaden beschreiben, z. B. Kratzer 10 cm an der Tür" : "Notiz, z. B. Kratzer an der Tür"}" aria-label="Notiz zu Foto ${label}"><div class="foto-aktionen"><button class="btn btn-klein schaden-knopf" data-act="schaden" data-id="${esc(f.id)}" aria-pressed="${!!f.schaden}">${ic("flag")} Schaden</button><button class="btn btn-klein" data-act="markieren" data-id="${esc(f.id)}">${ic("pen")} Markieren</button><button class="btn btn-klein btn-danger" data-act="foto-loeschen" data-id="${esc(f.id)}" aria-label="Foto ${label} löschen">${ic("trash")}</button></div>`
         : (f.notiz ? `<p class="foto-notiz">${esc(f.notiz)}</p>` : "")}</figcaption></figure>`;
   }
+  function uploadKnoepfe(phase, raum, name) {
+    const r = esc(raum || "");
+    return `<div class="raum-knoepfe"><label class="btn btn-primary btn-klein datei">${ic("camera")} Foto<input type="file" accept="image/*" capture="environment" data-upload="${phase}" data-raum="${r}" data-kamera="1" aria-label="${esc(name)}: Foto mit der Kamera aufnehmen"></label><label class="btn btn-klein datei">${ic("image")} <span>Galerie</span><input type="file" accept="image/*" multiple data-upload="${phase}" data-raum="${r}" aria-label="${esc(name)}: Fotos aus der Galerie wählen"></label></div>`;
+  }
   function stepFotos(p, phase) {
+    const nr = P.labels(p);
     const list = p.fotos.filter((f) => f.phase === phase);
-    const kurz = phase === "vorher" ? "V" : "N";
     const titel = phase === "vorher" ? "Fotos vor Beginn" : "Fotos nach Abschluss";
     const tipp = phase === "vorher"
-      ? "Fotografiere jeden Raum und jeden vorhandenen Schaden, bevor ihr anfangt. Schäden mit »Markieren« rot einkreisen."
-      : "Fotografiere dieselben Stellen noch einmal, wenn die Arbeit fertig ist.";
-    return `<section class="blatt"><div class="blatt-kopf"><div><h2>${titel}</h2><p class="muted small">${tipp}</p></div><span class="pill ${list.length ? "pill-fertig" : "pill-entwurf"}">${list.length} ${list.length === 1 ? "Foto" : "Fotos"}</span></div>
-      <div class="foto-knoepfe">
-        <label class="btn btn-primary datei">${ic("camera")} Foto aufnehmen<input type="file" accept="image/*" capture="environment" data-upload="${phase}" data-kamera="1" aria-label="Foto mit der Kamera aufnehmen"></label>
-        <label class="btn datei">${ic("image")} Aus Galerie<input type="file" accept="image/*" multiple data-upload="${phase}" aria-label="Fotos aus der Galerie wählen"></label>
-      </div>
-      ${list.length ? `<div class="fotos">${list.map((f, i) => fotoKachel(f, kurz + (i + 1), true)).join("")}</div>` : '<p class="muted small">Noch keine Fotos.</p>'}
-    </section>`;
+      ? "Raum für Raum fotografieren, bevor ihr anfangt. Vorhandene Schäden mit »Schaden« kennzeichnen und rot markieren."
+      : "Dieselben Stellen noch einmal fotografieren. Das Vorher-Foto steht zum Vergleich dabei.";
+    const kopf = `<section class="blatt"><div class="blatt-kopf"><div><h2>${titel}</h2><p class="muted small">${tipp}</p></div><span class="pill ${list.length ? "pill-fertig" : "pill-entwurf"}">${anzahl(list.length, "Foto", "Fotos")}</span></div></section>`;
+    const karten = P.gruppen(p).map((g) => {
+      const eigene = g[phase], ref = phase === "nachher" ? g.vorher : [];
+      if (g.id === null && !eigene.length && p.raeume.length && !ref.length) {
+        return `<section class="raum raum-rest"><div class="raum-kopf"><div><h3>Weitere Fotos</h3><span class="small muted">ohne Raum, z. B. Fassade oder Treppenhaus</span></div>${uploadKnoepfe(phase, null, "Weitere Fotos")}</div></section>`;
+      }
+      return `<section class="raum" data-raum-karte="${esc(g.id || "")}"><div class="raum-kopf"><div><h3>${esc(g.name)}</h3><span class="small muted">${eigene.length ? anzahl(eigene.length, "Foto", "Fotos") : "noch kein Foto"}</span></div>${uploadKnoepfe(phase, g.id, g.name)}</div>
+        ${ref.length ? `<div class="referenz"><span class="etikett">So sah es vorher aus</span><div class="referenz-bilder">${ref.map((f) => `<button class="referenz-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Vorher-Foto ${nr.get(f.id)} ansehen"><img data-foto="${esc(f.id)}" alt=""><span>${nr.get(f.id)}</span></button>`).join("")}</div></div>` : ""}
+        ${eigene.length ? `<div class="fotos">${eigene.map((f) => fotoKachel(f, nr.get(f.id), true)).join("")}</div>` : ""}</section>`;
+    }).join("");
+    return `${kopf}${karten}<section class="blatt">${raumNeu()}</section>`;
   }
   function stepPruef(p) {
     const done = p.pruefliste.filter((x) => x.ok).length;
@@ -2292,19 +2812,37 @@ FN.demo = (() => {
       ${feld(`unterschriften.${who}.name`, "Name in Druckbuchstaben", s.name, {})}
       <div class="sig-feld"><canvas data-pad="${who}" role="img" aria-label="${title}: mit dem Finger hier unterschreiben"></canvas><span class="sig-x" aria-hidden="true">✕</span><span class="sig-linie"></span><span class="sig-hilfe">${s.striche.length ? "" : "Mit dem Finger unterschreiben"}</span></div></div>`;
   }
+  function kennzahlen(p) {
+    const v = vorher(p).length, n = nachher(p).length, done = p.pruefliste.filter((x) => x.ok).length;
+    const raeume = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).length, sch = p.fotos.filter((f) => f.schaden).length, d = P.dauer(p);
+    const k = [
+      [String(p.fotos.length), "Fotos", `${v} vorher · ${n} nachher`, ""],
+      [String(raeume), raeume === 1 ? "Raum" : "Räume", "mit Fotos", ""],
+      p.pruefliste.length ? [`${done}/${p.pruefliste.length}`, "Prüfliste", done === p.pruefliste.length ? "vollständig" : `${p.pruefliste.length - done} offen`, done === p.pruefliste.length ? "gut" : ""] : null,
+      [String(sch), sch === 1 ? "Schaden" : "Schäden", sch ? "dokumentiert" : "keine festgestellt", sch ? "rot" : "gut"],
+      d !== null ? [P.fmtDauer(d), "Arbeitszeit", `${p.zeiten.beginn} bis ${p.zeiten.ende} Uhr`, ""] : null,
+    ].filter(Boolean);
+    return `<div class="kennzahlen">${k.map(([w, l, s, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("")}</div>`;
+  }
   function stepAbschluss(p) {
-    const v = vorher(p).length, n = nachher(p).length, done = p.pruefliste.filter((x) => x.ok).length, u = p.unterschriften;
+    const done = p.pruefliste.filter((x) => x.ok).length, u = p.unterschriften;
     const auftragOk = p.kunde.name.trim() && p.ort.trim();
+    const v = vorher(p).length, n = nachher(p).length;
+    const ohneNachher = P.gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
     const items = [
       [auftragOk ? "ok" : "fehlt", auftragOk ? `${p.kunde.name}, ${p.ort}` : "Kunde und Einsatzort fehlen (Schritt 1)"],
-      [v ? "ok" : "warn", v ? `${v} ${v === 1 ? "Foto" : "Fotos"} vor Beginn` : "Keine Fotos vor Beginn"],
+      [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
       [!p.pruefliste.length || done === p.pruefliste.length ? "ok" : "warn", p.pruefliste.length ? `${done} von ${p.pruefliste.length} Prüfpunkten erledigt` : "Keine Prüfpunkte"],
-      [n ? "ok" : "warn", n ? `${n} ${n === 1 ? "Foto" : "Fotos"} nach Abschluss` : "Keine Fotos nach Abschluss"],
-    ];
+      [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach Abschluss` : "Keine Fotos nach Abschluss"],
+      ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
+    ].filter(Boolean);
     const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
     const fehler = S.fehler && S.fehler.length
       ? `<div class="hinweis fehler" id="fehler" tabindex="-1">${ic("alert")}<div><p><strong>Noch nicht fertig:</strong></p><ul class="anleitung">${S.fehler.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div></div>` : "";
-    return `${fehler}<section class="blatt"><h2>Zusammenfassung</h2><ul class="liste-status">${items.map(li).join("")}</ul></section>
+    const d = P.dauer(p);
+    const zeit = (k, label) => `<div class="feld"><label for="z-${k}">${label}</label><div class="zeit-zeile"><input type="time" id="z-${k}" data-zeit="${k}" value="${esc(p.zeiten[k] || "")}"><button class="btn btn-klein" data-act="zeit-jetzt" data-k="${k}">Jetzt</button></div></div>`;
+    return `${fehler}<section class="blatt"><h2>Zusammenfassung</h2>${kennzahlen(p)}<ul class="liste-status">${items.map(li).join("")}</ul></section>
+      <section class="blatt"><div><h2>Arbeitszeit</h2><p class="muted small">Der Beginn wird beim ersten Foto eingetragen, das Ende beim Abschließen. Beides lässt sich ändern.</p></div><div class="felder">${zeit("beginn", "Beginn")}${zeit("ende", "Ende")}</div><p class="small" id="dauer">${d !== null ? `Dauer: <strong>${P.fmtDauer(d)}</strong>` : ""}</p></section>
       <section class="blatt"><div class="feld"><label for="f-bestaetigung">Bestätigungstext</label><textarea id="f-bestaetigung" data-f="bestaetigung">${esc(p.bestaetigung)}</textarea></div>
         <div class="feld"><label for="f-anmerkungen">Anmerkungen des Kunden</label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Kratzer im Flur war schon vorher da. Oder: Beanstandung am Fenster im Bad.">${esc(p.anmerkungen)}</textarea></div></section>
       <section class="blatt">${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}</section>
@@ -2318,26 +2856,39 @@ FN.demo = (() => {
     const text = ver === undefined ? "Wird geprüft …" : ver ? `Unverändert seit ${fmtDT(p.abgeschlossen)}` : "Achtung: Die gespeicherten Daten passen nicht mehr zum Prüfcode.";
     return `<section class="siegel ${ver === false ? "gebrochen" : ""}" aria-live="polite">${ic(ver === false ? "alert" : "shield")}<div><div class="etikett">Prüfcode</div><div class="mono">${esc(p.pruefcode)}</div><p class="small">${text}</p></div></section>`;
   }
+  const nachrichtText = (p) => (S.nachricht && S.nachricht.id === p.id ? S.nachricht.text : P.nachricht(p, S.einst, FN.template(p.vorlage)));
   function vDetail() {
-    const p = S.p, t = FN.template(p.vorlage), u = p.unterschriften;
+    const p = S.p, t = FN.template(p.vorlage), u = p.unterschriften, nr = P.labels(p), d = P.dauer(p);
     const daten = [
       ["Auftraggeber", [p.kunde.name, p.kunde.telefon, p.kunde.email].filter(Boolean).join("\n")], ["Einsatzort", p.ort], ["Auftrag", p.auftrag],
-      ["Datum", fmtDay(p.datum)], ["Mitarbeiter", p.mitarbeiter], ...t.felder.map((f) => [f.label, p.felder[f.key]]),
+      ["Datum", fmtDay(p.datum)], ["Mitarbeiter", p.mitarbeiter],
+      ["Arbeitszeit", p.zeiten.beginn ? `${p.zeiten.beginn}${p.zeiten.ende ? ` bis ${p.zeiten.ende}` : ""} Uhr${d !== null ? ` (${P.fmtDauer(d)})` : ""}` : ""],
+      ...t.felder.map((f) => [f.label, p.felder[f.key]]),
     ].filter(([, v]) => v && String(v).trim());
     const z = p.zaehler.filter((x) => (x.nummer || x.stand || "").trim()), s = p.schluessel.filter((x) => String(x.anzahl || "").trim());
-    const fotos = (list, kurz) => (list.length ? `<div class="fotos">${list.map((f, i) => fotoKachel(f, kurz + (i + 1), false)).join("")}</div>` : '<p class="muted small">Keine Fotos.</p>');
+    const kacheln = (list) => `<div class="fotos">${list.map((f) => fotoKachel(f, nr.get(f.id), false)).join("")}</div>`;
+    const doku = P.gruppen(p).filter((g) => g.vorher.length + g.nachher.length).map((g) => {
+      const beide = g.vorher.length && g.nachher.length;
+      return `<div class="raum-doku"><h3>${ic("home")} ${esc(g.name)}</h3>${beide
+        ? `<div class="vergleich"><div><span class="etikett">Vorher</span>${kacheln(g.vorher)}</div><div><span class="etikett">Nachher</span>${kacheln(g.nachher)}</div></div>`
+        : `${g.nachher.length ? '<span class="etikett">Nachher</span>' : '<span class="etikett">Vorher</span>'}${kacheln([...g.vorher, ...g.nachher])}`}</div>`;
+    }).join("");
+    const schaeden = P.schaeden(p);
     const sigImg = (rolle, x) => `<div class="sig-bild">${x && x.png ? `<img src="${esc(x.png)}" alt="Unterschrift ${rolle}">` : ""}<strong>${esc(rolle)}${x && x.name ? `: ${esc(x.name)}` : ""}</strong>${x && x.zeit ? `<span class="small muted">${fmtDT(x.zeit)}</span>` : ""}</div>`;
     return `${siegel(p)}
       ${FN.license.gilt(S.lic) ? "" : hinweis("warn", "lock", "Testversion: Das PDF trägt den Hinweis »Testversion«.", `<button class="btn btn-klein" data-act="einst" data-ziel="lizenz">Lizenz eingeben</button>`)}
-      <section class="blatt"><div><h2>${esc(t.titel)}</h2><p class="muted small">Abgeschlossen am ${fmtDT(p.abgeschlossen)}</p></div><dl class="daten">${daten.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      <section class="blatt"><div><h2>${esc(t.titel)}</h2><p class="muted small">Abgeschlossen am ${fmtDT(p.abgeschlossen)}</p></div>${kennzahlen(p)}<dl class="daten">${daten.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      ${schaeden.length ? `<section class="blatt"><h2>Festgestellte Schäden</h2><div class="schaeden">${schaeden.map((f, i) => `<button class="schaden-zeile" data-act="ansehen" data-id="${esc(f.id)}"><span class="schaden-bild"><img data-foto="${esc(f.id)}" alt=""></span><span><strong>Schaden ${i + 1}: ${esc(P.raumName(p, f.raum) || "ohne Raum")}</strong><span class="small muted">${nr.get(f.id)} · ${f.phase === "vorher" ? "bei Ankunft bereits vorhanden" : "nach der Arbeit festgestellt"}</span><span class="small">${esc(f.notiz || "Keine Beschreibung")}</span></span></button>`).join("")}</div></section>` : ""}
       ${p.pruefliste.length ? `<section class="blatt"><h2>Prüfliste</h2><div class="checks">${p.pruefliste.map((x) => `<div class="check-lese ${x.ok ? "" : "offen"}">${ic(x.ok ? "check" : "x")}<span>${esc(x.text)}${x.ok ? "" : " (offen)"}</span></div>`).join("")}</div></section>` : ""}
       ${z.length ? `<section class="blatt"><h2>Zählerstände</h2><div class="tabelle-wrap"><table class="tabelle"><thead><tr><th>Zähler</th><th>Nummer</th><th>Stand</th></tr></thead><tbody>${z.map((x) => `<tr><td>${esc(x.art)}</td><td class="mono">${esc(x.nummer)}</td><td class="mono">${esc(x.stand)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
       ${s.length ? `<section class="blatt"><h2>Schlüssel</h2><div class="tabelle-wrap"><table class="tabelle"><thead><tr><th>Schlüssel</th><th>Anzahl</th></tr></thead><tbody>${s.map((x) => `<tr><td>${esc(x.art)}</td><td class="mono">${esc(x.anzahl)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
       ${(p.notizen || "").trim() ? `<section class="blatt"><h2>Notizen</h2><p style="white-space:pre-line">${esc(p.notizen)}</p></section>` : ""}
-      <section class="blatt"><h2>Fotos vor Beginn</h2>${fotos(vorher(p), "V")}</section>
-      <section class="blatt"><h2>Fotos nach Abschluss</h2>${fotos(nachher(p), "N")}</section>
+      <section class="blatt"><h2>Fotodokumentation</h2>${doku || '<p class="muted small">Keine Fotos.</p>'}</section>
       <section class="blatt"><h2>Bestätigung</h2><p>${esc(p.bestaetigung)}</p>${(p.anmerkungen || "").trim() ? `<div><div class="etikett">Anmerkungen des Kunden</div><p style="white-space:pre-line">${esc(p.anmerkungen)}</p></div>` : ""}
         <div class="sig-bilder">${u.kundeAbwesend ? `<div class="sig-bild"><p class="muted">Kunde nicht anwesend. Grund: ${esc(u.abwesendGrund)}</p><strong>Auftraggeber</strong></div>` : sigImg("Auftraggeber", u.kunde)}${sigImg("Mitarbeiter", u.mitarbeiter)}</div></section>
+      <section class="blatt" id="nachricht"><div><h2>Nachricht an den Kunden</h2><p class="muted small">${shareFiles() ? "Wird beim Senden des PDFs mitgeschickt. Du kannst den Text anpassen." : "Zum Einfügen in WhatsApp oder E-Mail, zusammen mit dem PDF."}</p></div>
+        <textarea id="nachricht-text" data-nachricht rows="9" aria-label="Nachricht an den Kunden">${esc(nachrichtText(p))}</textarea>
+        <div class="btn-row"><button class="btn" data-act="nachricht-kopieren">${ic("copy")} Text kopieren</button></div></section>
       <section class="blatt"><div class="blatt-kopf"><h2>Nachträge</h2><button class="btn btn-klein" data-act="nachtrag">${ic("plus")} Nachtrag</button></div>${(p.nachtraege || []).length ? p.nachtraege.map((n) => `<div><div class="etikett">${fmtDT(n.zeit)}${n.von ? ` · ${esc(n.von)}` : ""}</div><p style="white-space:pre-line">${esc(n.text)}</p></div>`).join("") : '<p class="muted small">Ergänzungen nach dem Abschluss, z. B. »Kunde hat sich am nächsten Tag wegen der Tür gemeldet«. Sie erscheinen mit Uhrzeit im PDF, das Protokoll selbst bleibt unverändert.</p>'}</section>
       <div><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Protokoll löschen</button></div>`;
   }
@@ -2345,16 +2896,23 @@ FN.demo = (() => {
   function vEinst() {
     const e = S.einst;
     const f = (k, label, { type = "text", ph = "", auto = "off" } = {}) => `<div class="feld"><label for="e-${k}">${label}</label><input type="${type}" id="e-${k}" data-e="${k}" value="${esc(e[k])}" placeholder="${esc(ph)}" autocomplete="${auto}"></div>`;
+    const farbe = (e.farbe || STANDARD_FARBE).toUpperCase();
+    const eigene = !FARBEN.some(([hex]) => hex === farbe);
+    const speicherText = { geraet: "liegen nur auf diesem Gerät", arbeitsspeicher: "liegen nur vorübergehend in diesem Browserfenster", vorfuehrung: "bleiben in der Vorführung nur bis zum Schließen erhalten" }[FN.store.mode];
     return `<section class="blatt" id="firma"><div><h2>Deine Firma</h2><p class="muted small">Steht oben auf jedem PDF.</p></div>
         <div class="felder">${f("firma", "Firmenname", { ph: "z. B. Becker Entrümpelung", auto: "organization" })}${f("inhaber", "Inhaber", { ph: "Vor- und Nachname" })}</div>
         <div class="felder">${f("strasse", "Straße und Hausnummer", { auto: "address-line1" })}${f("ort", "PLZ und Ort", { auto: "address-level2" })}</div>
         <div class="felder">${f("telefon", "Telefon", { type: "tel", auto: "tel" })}${f("email", "E-Mail", { type: "email", auto: "email" })}${f("web", "Webseite", { type: "url", ph: "optional" })}</div>
         <div class="feld"><span class="label">Logo</span><div class="logo-zeile"><div class="logo-vorschau">${e.logo ? `<img src="${esc(e.logo)}" alt="Logo">` : "kein Logo"}</div><label class="btn btn-klein datei">${ic("upload")} Logo wählen<input type="file" id="logo-datei" accept="image/png,image/jpeg,image/webp" aria-label="Logo wählen"></label>${e.logo ? `<button class="btn btn-klein btn-danger" data-act="logo-weg">Entfernen</button>` : ""}</div></div>
+        <div class="feld"><span class="label" id="farbe-label">Firmenfarbe im PDF</span>
+          <div class="farben" role="radiogroup" aria-labelledby="farbe-label">${FARBEN.map(([hex, name]) => `<button class="farbe" role="radio" aria-checked="${hex === farbe}" data-act="farbe" data-farbe="${hex}" style="--f:${hex}" aria-label="${name}" title="${name}"></button>`).join("")}<label class="farbe eigene ${eigene ? "an" : ""}" style="--f:${esc(farbe)}" title="Eigene Farbe"><input type="color" data-e="farbe" value="${esc(farbe.toLowerCase())}" aria-label="Eigene Farbe wählen">${ic("palette")}</label></div>
+          <div class="pdf-mini" aria-hidden="true" style="--f:${esc(farbe)}"><div class="pdf-mini-kopf">${e.logo ? `<img src="${esc(e.logo)}" alt="">` : "<span></span>"}<b>${esc(e.firma || "Deine Firma")}</b></div><i></i><strong>Protokoll</strong><div class="pdf-mini-blick"><span></span><span></span><span></span></div></div>
+          <p class="muted small">Für den Balken oben, Überschriften und Kennzahlen im PDF. Lädst du ein Logo hoch, schlägt die App die Farbe aus dem Logo vor.</p></div>
       </section>
       <section class="blatt"><h2>Protokolle</h2><div class="felder">${f("mitarbeiter", "Standard-Mitarbeiter", { ph: "wird in neue Protokolle eingetragen" })}${f("praefix", "Kürzel für Nummern", { ph: "FP" })}</div><p class="muted small">Nächstes Protokoll: <span class="mono" id="naechste-nr">${esc(nextNr(false))}</span></p></section>
       ${lizenzBlatt()}
-      <section class="blatt" id="sicherung"><div><h2>Datensicherung</h2><p class="muted small">Alle Protokolle und Fotos liegen ${FN.store.mode === "geraet" ? "nur auf diesem Gerät" : "nur vorübergehend in diesem Browserfenster"}. Speichere einmal im Monat eine Sicherung, zum Beispiel in deiner E-Mail oder Cloud. Geht das Handy verloren, lädst du sie auf dem neuen Gerät.</p></div>
-        <p class="small" id="speicher-info">${S.liste.length} Protokolle</p>${e.letzteSicherung ? `<p class="small muted">Letzte Sicherung: ${fmtDT(e.letzteSicherung)}</p>` : ""}
+      <section class="blatt" id="sicherung"><div><h2>Datensicherung</h2><p class="muted small">Alle Protokolle und Fotos ${speicherText}. Speichere einmal im Monat eine Sicherung, zum Beispiel in deiner E-Mail oder Cloud. Geht das Handy verloren, lädst du sie auf dem neuen Gerät.</p></div>
+        <p class="small" id="speicher-info">${anzahl(S.liste.length, "Protokoll", "Protokolle")}</p>${e.letzteSicherung ? `<p class="small muted">Letzte Sicherung: ${fmtDT(e.letzteSicherung)}</p>` : ""}
         <div class="btn-row"><button class="btn" data-act="export">${ic("save")} Sicherung speichern</button><label class="btn datei">${ic("upload")} Sicherung laden<input type="file" id="import-datei" accept="application/json,.json" aria-label="Sicherung laden"></label></div></section>
       <section class="blatt" id="installieren"><h2>App aufs Handy holen</h2><ol class="anleitung"><li><strong>iPhone:</strong> in Safari unten auf Teilen tippen, dann »Zum Home-Bildschirm«.</li><li><strong>Android:</strong> in Chrome oben rechts das Menü öffnen, dann »App installieren« oder »Zum Startbildschirm hinzufügen«.</li></ol><p class="muted small">Danach startet FotoNachweis wie eine normale App und funktioniert auch ohne Internet.</p></section>
       <section class="blatt"><h2>Hilfe</h2>${kontaktZeile("Fragen, Lizenz, Einrichtung")}<p class="muted small">FotoNachweis ${VERSION}. Die Unterschrift mit dem Finger ist eine einfache elektronische Signatur. Zusammen mit Fotos, Uhrzeiten und Prüfcode dient sie als Beweis, ersetzt aber keine gesetzlich vorgeschriebene Schriftform.</p></section>`;
@@ -2390,26 +2948,50 @@ FN.demo = (() => {
   }
   function bestaetigen(titel, text, ok, fn) {
     sheet(`<h2>${esc(titel)}</h2><p class="muted">${esc(text)}</p><div class="btn-row"><button class="btn" data-sheet-close>Abbrechen</button><button class="btn btn-primary" data-ok style="background:var(--markierung);border-color:var(--markierung)">${esc(ok)}</button></div>`, {
-      onOpen: (el, close) => { const b = $("[data-ok]", el); b.focus(); b.addEventListener("click", async () => { close(); await fn(); }); },
+      onOpen: (el, close) => {
+        const b = $("[data-ok]", el); b.focus();
+        b.addEventListener("click", async () => { close(); try { await fn(); } catch (e) { toast(fehlerText(e), 5000); } });
+      },
     });
   }
+  /* Foto groß: blättern, Raum ändern, als Schaden kennzeichnen */
   async function ansehen(id) {
-    const p = S.p, f = p.fotos.find((x) => x.id === id);
-    if (!f) return;
-    const list = p.fotos.filter((x) => x.phase === f.phase);
-    const label = (f.phase === "vorher" ? "V" : "N") + (list.indexOf(f) + 1);
-    const el = document.createElement("div");
-    el.className = "ansicht"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", `Foto ${label}`);
+    const p = S.p;
+    if (!p || !p.fotos.some((x) => x.id === id)) return;
+    const nr = P.labels(p);
+    const reihe = P.gruppen(p).flatMap((g) => [...g.vorher]).concat(P.gruppen(p).flatMap((g) => [...g.nachher]));
+    let i = reihe.findIndex((x) => x.id === id);
     const offen = p.status !== "abgeschlossen";
-    el.innerHTML = `<div class="ansicht-top"><strong class="mono">${label}</strong><div class="btn-row" style="flex:0 1 auto">${offen && f.markiert ? '<button class="btn btn-ghost-inv btn-klein" data-weg>Markierung entfernen</button>' : ""}<button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div></div><img alt="Foto ${label}" src="${await photoURL(id)}"><div class="ansicht-unten">${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.notiz ? ` · ${esc(f.notiz)}` : ""}</div>`;
-    const close = () => { el.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("no-scroll"); };
-    const key = (e) => { if (e.key === "Escape") close(); };
+    const { el, close } = overlay("ansicht", "Foto");
+    let geaendert = false;
+    el.onClose = () => { if (geaendert && S.p === p) render(); };
+    const zeichnen = async () => {
+      const f = reihe[i], label = nr.get(f.id), raum = P.raumName(p, f.raum);
+      const optionen = [...p.raeume.map((r) => [r.id, r.name]), ["", p.raeume.length ? "Weitere Fotos (ohne Raum)" : "Fotos"]];
+      el.setAttribute("aria-label", `Foto ${label}`);
+      el.innerHTML = `<div class="ansicht-top"><div class="ansicht-titel"><strong class="mono">${label}</strong>${raum ? `<span>${esc(raum)}</span>` : ""}${f.schaden ? `<span class="foto-schaden statisch">${ic("flag")} Schaden</span>` : ""}</div><button class="btn btn-ghost-inv" data-zu>${ic("x")} Schließen</button></div>
+        <div class="ansicht-bild"><img alt="Foto ${label}" src="${await photoURL(f.id)}">${reihe.length > 1 ? `<button class="ansicht-pfeil links" data-nav="-1" aria-label="Vorheriges Foto">${ic("back")}</button><button class="ansicht-pfeil rechts" data-nav="1" aria-label="Nächstes Foto">${ic("next")}</button>` : ""}</div>
+        <div class="ansicht-unten"><p>${i + 1} von ${reihe.length} · ${f.phase === "vorher" ? "vor Beginn" : "nach Abschluss"} · ${fmtDT(f.zeit)} · ${QUELLE[f.quelle] || ""}${f.notiz ? ` · ${esc(f.notiz)}` : ""}</p>
+          ${offen ? `<div class="ansicht-werkzeug"><label class="ansicht-feld"><span>Raum</span><select data-raum-wahl aria-label="Raum für dieses Foto">${optionen.map(([rid, n]) => `<option value="${esc(rid)}" ${(f.raum || "") === rid ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label><button class="btn btn-ghost-inv btn-klein" data-schaden aria-pressed="${!!f.schaden}">${ic("flag")} ${f.schaden ? "Kein Schaden" : "Als Schaden kennzeichnen"}</button>${f.markiert ? '<button class="btn btn-ghost-inv btn-klein" data-weg>Markierung entfernen</button>' : ""}</div>` : ""}</div>`;
+    };
+    const gehe = async (d) => { i = (i + d + reihe.length) % reihe.length; await zeichnen(); const b = $(`[data-nav="${d}"]`, el); if (b) b.focus(); };
     el.addEventListener("click", async (e) => {
-      if (e.target.closest("[data-zu]")) close();
-      if (e.target.closest("[data-weg]")) { close(); await markierungWeg(id); }
+      try {
+        if (e.target.closest("[data-zu]")) { close(); return; }
+        const nav = e.target.closest("[data-nav]");
+        if (nav) { await gehe(+nav.dataset.nav); return; }
+        const f = reihe[i];
+        if (e.target.closest("[data-schaden]")) { f.schaden = !f.schaden; geaendert = true; await saveP(); await zeichnen(); $("[data-schaden]", el).focus(); toast(f.schaden ? "Als Schaden gekennzeichnet" : "Kennzeichnung entfernt"); }
+        if (e.target.closest("[data-weg]")) { await markierungWeg(f.id); await zeichnen(); }
+      } catch (err) { toast(fehlerText(err), 5000); }
     });
-    document.addEventListener("keydown", key);
-    document.body.appendChild(el); document.body.classList.add("no-scroll");
+    el.addEventListener("change", async (e) => {
+      if (!e.target.matches("[data-raum-wahl]")) return;
+      reihe[i].raum = e.target.value || null; geaendert = true;
+      await saveP(); await zeichnen(); toast("Raum geändert");
+    });
+    el.onKey = (e) => { if (e.key === "ArrowRight") gehe(1); if (e.key === "ArrowLeft") gehe(-1); };
+    await zeichnen();
     $("[data-zu]", el).focus();
   }
   function nachtragFenster() {
@@ -2454,7 +3036,7 @@ FN.demo = (() => {
     try {
       const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
       const el = $("#speicher-info", app);
-      if (el && est && est.usage) el.textContent = `${S.liste.length} Protokolle · ${fmtBytes(est.usage)} belegt`;
+      if (el && est && est.usage && FN.store.mode === "geraet") el.textContent = `${anzahl(S.liste.length, "Protokoll", "Protokolle")} · ${fmtBytes(est.usage)} belegt`;
     } catch (e) { /* egal */ }
   }
   async function go(view, ziel) {
@@ -2475,15 +3057,18 @@ FN.demo = (() => {
     }
   }
   async function oeffnen(id) {
-    const p = await FN.store.getProtocol(id);
+    const p = P.normalize(await FN.store.getProtocol(id));
     if (!p) { toast("Protokoll nicht gefunden."); return; }
-    S.p = p; S.view = "protokoll"; S.fehler = null;
+    S.p = p; S.view = "protokoll"; S.fehler = null; S.nachricht = null;
+    // Bei jedem Öffnen neu prüfen, nie ein altes Ergebnis anzeigen
+    if (p.status === "abgeschlossen") delete S.verify[p.id];
     S.step = [0, 1, 2, 3].find((i) => !stepDone(p, i)) ?? 4;
     if (S.step === 2 && p.pruefliste.length === 0) S.step = 3;
     prepStep();
     render(); scrollTop();
     if (p.status === "abgeschlossen") {
-      hashOf(p).then((h) => { S.verify[p.id] = h === p.hash; const el = $(".siegel", app); if (el && S.p && S.p.id === p.id) el.outerHTML = siegel(p); });
+      hashOf(p).then((h) => { S.verify[p.id] = h === p.hash; const el = $(".siegel", app); if (el && S.p && S.p.id === p.id) el.outerHTML = siegel(p); })
+        .catch(() => { S.verify[p.id] = undefined; });
       preparePdf();
     }
   }
@@ -2522,8 +3107,43 @@ FN.demo = (() => {
       toast("Gelöscht");
     });
   }
+  function raumHinzu() {
+    const inp = $("#neuer-raum", app), name = inp ? inp.value.trim() : "";
+    if (!name) { if (inp) inp.focus(); return; }
+    if (S.p.raeume.some((r) => r.name.toLowerCase() === name.toLowerCase())) { toast(`»${name}« gibt es schon.`); return; }
+    S.p.raeume.push({ id: uid(), name }); saveSoon(); render();
+    const neu = $("#neuer-raum", app); if (neu) neu.focus();
+    toast(`Raum »${name}« hinzugefügt`);
+  }
+  function raumWeg(id) {
+    const p = S.p, r = p.raeume.find((x) => x.id === id);
+    if (!r) return;
+    const weg = () => { p.fotos.forEach((f) => { if (f.raum === id) f.raum = null; }); p.raeume = p.raeume.filter((x) => x.id !== id); saveSoon(); render(); };
+    const n = p.fotos.filter((f) => f.raum === id).length;
+    if (!n) { weg(); return; }
+    bestaetigen(`»${r.name}« entfernen?`, `${anzahl(n, "Foto bleibt", "Fotos bleiben")} erhalten und ${n === 1 ? "steht" : "stehen"} danach unter »Weitere Fotos«.`, "Raum entfernen", weg);
+  }
 
   /* ---------- Einstellungen ---------- */
+  /* Firmenfarbe aus dem Logo vorschlagen: die häufigste kräftige Farbe */
+  function logoFarbe(c) {
+    try {
+      const k = document.createElement("canvas"); k.width = 48; k.height = 24;
+      const x = k.getContext("2d"); x.drawImage(c, 0, 0, 48, 24);
+      const d = x.getImageData(0, 0, 48, 24).data, eimer = new Map();
+      for (let i = 0; i < d.length; i += 4) {
+        const [r, g, b, a] = [d[i], d[i + 1], d[i + 2], d[i + 3]];
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+        if (a < 200 || mx < 40 || mx - mn < 50 || mn > 215) continue;
+        const key = `${r >> 5},${g >> 5},${b >> 5}`;
+        const e = eimer.get(key) || { n: 0, r: 0, g: 0, b: 0 };
+        e.n++; e.r += r; e.g += g; e.b += b; eimer.set(key, e);
+      }
+      const best = [...eimer.values()].sort((a, b) => b.n - a.n)[0];
+      if (!best || best.n < 6) return null;
+      return "#" + [best.r, best.g, best.b].map((v) => Math.round(v / best.n).toString(16).padStart(2, "0")).join("").toUpperCase();
+    } catch (e) { return null; }
+  }
   async function logoWaehlen(file) {
     try {
       const bmp = await FN.image.loadBitmap(file);
@@ -2533,8 +3153,10 @@ FN.demo = (() => {
       c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s));
       c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
       S.einst.logo = c.toDataURL("image/png");
-      await saveEinstNow(); render(); toast("Logo gespeichert");
-    } catch (e) { toast("Dieses Bild kann nicht als Logo verwendet werden."); }
+      const vorschlag = (S.einst.farbe || STANDARD_FARBE).toUpperCase() === STANDARD_FARBE ? logoFarbe(c) : null;
+      if (vorschlag) S.einst.farbe = vorschlag;
+      await saveEinstNow(); render(); toast(vorschlag ? "Logo gespeichert, Firmenfarbe aus dem Logo übernommen" : "Logo gespeichert");
+    } catch (e) { toast("Dieses Bild kann nicht als Logo verwendet werden. Bitte PNG oder JPG wählen."); }
   }
   async function lizenzAktivieren(text) {
     const t = String(text ?? ($("#lizenz-text", app) || {}).value ?? "").replace(/\s+/g, "");
@@ -2558,12 +3180,12 @@ FN.demo = (() => {
     toast("Sicherung wird erstellt …", 10000);
     const protokolle = await FN.store.listProtocols();
     const fotos = (await FN.store.allPhotos()).map((r) => ({ id: r.id, protokollId: r.protokollId, type: r.type || "image/jpeg", buf: U.bufToB64(r.buf), orig: r.orig ? U.bufToB64(r.orig) : null }));
-    const data = { app: "FotoNachweis", format: 1, erstellt: new Date().toISOString(), einstellungen: S.einst, protokolle, fotos };
+    const data = { app: "FotoNachweis", format: 1, version: VERSION, erstellt: new Date().toISOString(), einstellungen: S.einst, protokolle, fotos };
     const ok = await saveFile(`FotoNachweis-Sicherung-${isoDay()}.json`, new Blob([JSON.stringify(data)], { type: "application/json" }));
     if (!ok) return;
     S.einst.letzteSicherung = new Date().toISOString(); await saveEinstNow();
     if (S.view === "liste" || S.view === "einst") render();
-    toast(`${protokolle.length} Protokolle gesichert`);
+    toast(`${anzahl(protokolle.length, "Protokoll", "Protokolle")} gesichert`);
   }
   async function importieren(file) {
     let data;
@@ -2575,7 +3197,7 @@ FN.demo = (() => {
     for (const f of data.fotos || []) {
       if (ids.has(f.protokollId)) await FN.store.putPhoto({ id: f.id, protokollId: f.protokollId, type: f.type || "image/jpeg", buf: U.b64ToBuf(f.buf), orig: f.orig ? U.b64ToBuf(f.orig) : null });
     }
-    for (const p of neu) await FN.store.putProtocol(p);
+    for (const p of neu) await FN.store.putProtocol(P.normalize(p));
     const ein = data.einstellungen || {};
     if (!S.einst.firma && ein.firma) S.einst = { ...EINST0, ...ein, nummern: { ...(ein.nummern || {}) } };
     for (const [y, n] of Object.entries(ein.nummern || {})) S.einst.nummern[y] = Math.max(S.einst.nummern[y] || 0, n);
@@ -2584,12 +3206,21 @@ FN.demo = (() => {
     const doppelt = data.protokolle.length - neu.length;
     toast(`${neu.length} Protokolle geladen${doppelt ? `, ${doppelt} waren schon vorhanden` : ""}.`, 4000);
   }
+  function kopieren(text) {
+    const ok = () => toast("Text kopiert. Jetzt in WhatsApp oder E-Mail einfügen.");
+    const markieren = () => { const ta = $("#nachricht-text", app); if (ta) { ta.focus(); ta.select(); } toast("Text ist markiert. Jetzt kopieren und einfügen.", 4000); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, markieren);
+      else markieren();
+    } catch (e) { markieren(); }
+  }
 
   /* ---------- Ereignisse ---------- */
   async function act(a, b) {
     const p = S.p;
     const item = (list) => list.find((x) => x.id === b.dataset.id);
     switch (a) {
+      case "nachricht-kopieren": kopieren(($("#nachricht-text", app) || {}).value || nachrichtText(p)); break; // ohne await: muss im Klick passieren
       case "einst": await go("einst", b.dataset.ziel); break;
       case "zurueck": await go("liste"); break;
       case "vorlage": await go("vorlage"); break;
@@ -2604,11 +3235,20 @@ FN.demo = (() => {
         p.pruefliste.push({ id: uid(), text: inp.value.trim(), ok: false }); saveSoon(); render();
         $("#neuer-punkt", app).focus(); break;
       }
+      case "raum-neu": raumHinzu(); break;
+      case "raum-weg": raumWeg(b.dataset.id); break;
       case "zaehler-neu": p.zaehler.push({ id: uid(), art: "", nummer: "", stand: "" }); saveSoon(); render(); { const l = $$("[data-z][data-k='art']", app).pop(); if (l) l.focus(); } break;
       case "zaehler-weg": p.zaehler = p.zaehler.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
       case "schluessel-neu": p.schluessel.push({ id: uid(), art: "", anzahl: "" }); saveSoon(); render(); { const l = $$("[data-s][data-k='art']", app).pop(); if (l) l.focus(); } break;
       case "schluessel-weg": p.schluessel = p.schluessel.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
       case "markieren": await markieren(b.dataset.id); break;
+      case "schaden": {
+        const f = item(p.fotos); if (!f) break;
+        f.schaden = !f.schaden; saveSoon(); render();
+        const k = $(`[data-act="schaden"][data-id="${f.id}"]`, app); if (k) k.focus({ preventScroll: true });
+        if (f.schaden) { const n = $(`[data-notiz="${f.id}"]`, app); toast(n && !n.value.trim() ? "Als Schaden gekennzeichnet. Kurz beschreiben, was zu sehen ist." : "Als Schaden gekennzeichnet"); }
+        break;
+      }
       case "ansehen": await ansehen(b.dataset.id); break;
       case "foto-loeschen":
         bestaetigen("Foto löschen?", "Das Foto wird aus dem Protokoll entfernt.", "Löschen", async () => {
@@ -2617,14 +3257,17 @@ FN.demo = (() => {
           await FN.store.deletePhoto(id); dropURL(id); await saveP(); render(); toast("Foto gelöscht");
         });
         break;
+      case "zeit-jetzt": { p.zeiten[b.dataset.k] = P.jetztHHMM(); saveSoon(); render(); const z = $(`#z-${b.dataset.k}`, app); if (z) z.focus({ preventScroll: true }); break; }
       case "sig-leeren": p.unterschriften[b.dataset.wer].striche = []; saveSoon(); render(); break;
       case "abschliessen": await abschliessen(); break;
       case "pdf-teilen": await pdfTeilen(); break;
       case "pdf-speichern": if (S.pdf && S.pdf.blob) await saveFile(S.pdf.name, S.pdf.blob); break;
+      case "pdf-vorschau": await vorschau(); break;
       case "pdf-neu": preparePdf(); updateLeiste(); break;
       case "nachtrag": nachtragFenster(); break;
       case "loeschen": await loeschen(); break;
       case "logo-weg": S.einst.logo = null; await saveEinstNow(); render(); break;
+      case "farbe": S.einst.farbe = b.dataset.farbe; await saveEinstNow(); render(); { const k = $(`.farbe[data-farbe="${b.dataset.farbe}"]`, app); if (k) k.focus({ preventScroll: true }); } break;
       case "lizenz-aktivieren": await lizenzAktivieren(); break;
       case "lizenz-aendern": S.licEdit = true; S.licMsg = null; render(); go2lizenz(); break;
       case "demo-lizenz": await lizenzAktivieren(window.FN_DEMO_LIZENZ); break;
@@ -2641,27 +3284,36 @@ FN.demo = (() => {
     const b = e.target.closest("[data-act]");
     if (!b || b.disabled || !app.contains(b)) return;
     if (b.tagName === "BUTTON" || b.getAttribute("role")) e.preventDefault();
-    act(b.dataset.act, b).catch((err) => toast(`Fehler: ${err.message || err}`, 5000));
+    act(b.dataset.act, b).catch((err) => { console.warn(err); toast(fehlerText(err), 5000); });
   });
   app.addEventListener("keydown", (e) => {
     if ((e.key === " " || e.key === "Enter") && e.target.matches('.check[role="checkbox"]')) { e.preventDefault(); act("haken", e.target); }
     if (e.key === "Enter" && e.target.id === "neuer-punkt") { e.preventDefault(); act("punkt-neu", e.target); }
+    if (e.key === "Enter" && e.target.id === "neuer-raum") { e.preventDefault(); raumHinzu(); }
   });
   app.addEventListener("input", (e) => {
     const el = e.target, d = el.dataset;
     if (d.suche !== undefined) { S.suche = el.value; const g = $("#gruppen", app); if (g) { g.innerHTML = gruppen(); fillImages(g); } return; }
     if (d.lizenz !== undefined) { S.licEntwurf = el.value; return; }
     if (d.e) {
-      S.einst[d.e] = d.e === "praefix" ? el.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8) : el.value;
+      S.einst[d.e] = d.e === "praefix" ? el.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8) : d.e === "farbe" ? el.value.toUpperCase() : el.value;
       saveEinst();
       if (d.e === "firma") refreshLicSoon();
       if (d.e === "praefix") { const n = $("#naechste-nr", app); if (n) n.textContent = nextNr(false); }
+      if (d.e === "farbe") { $$(".pdf-mini, .farbe.eigene", app).forEach((x) => x.style.setProperty("--f", el.value)); $$(".farbe[role=radio]", app).forEach((x) => x.setAttribute("aria-checked", "false")); const eg = $(".farbe.eigene", app); if (eg) eg.classList.add("an"); }
       return;
     }
     if (!S.p) return;
+    if (d.nachricht !== undefined) { S.nachricht = { id: S.p.id, text: el.value }; return; }
     if (d.f) {
       setPath(S.p, d.f, el.value); saveSoon();
       if (d.f === "kunde.name") { const t = $("#kopf-titel", app); if (t) t.textContent = el.value || FN.template(S.p.vorlage).name; }
+      return;
+    }
+    if (d.zeit) {
+      S.p.zeiten[d.zeit] = el.value; saveSoon();
+      const dd = P.dauer(S.p), out = $("#dauer", app);
+      if (out) out.innerHTML = dd !== null ? `Dauer: <strong>${P.fmtDauer(dd)}</strong>` : S.p.zeiten.beginn && S.p.zeiten.ende ? '<span class="text-rot">Das Ende liegt vor dem Beginn.</span>' : "";
       return;
     }
     if (d.notiz) { const f = S.p.fotos.find((x) => x.id === d.notiz); if (f) { f.notiz = el.value; saveSoon(); } return; }
@@ -2671,26 +3323,29 @@ FN.demo = (() => {
   app.addEventListener("change", async (e) => {
     const el = e.target;
     try {
-      if (el.dataset.upload) { const files = Array.from(el.files || []); el.value = ""; if (files.length) await addPhotos(files, el.dataset.upload, !!el.dataset.kamera); return; }
+      if (el.dataset.upload) { const files = Array.from(el.files || []); el.value = ""; if (files.length) await addPhotos(files, el.dataset.upload, !!el.dataset.kamera, el.dataset.raum || null); return; }
       if (el.dataset.abwesend !== undefined) { S.p.unterschriften.kundeAbwesend = el.checked; await saveP(); render(); return; }
+      if (el.dataset.e === "farbe") { await saveEinstNow(); render(); return; }
       if (el.id === "logo-datei" && el.files[0]) { await logoWaehlen(el.files[0]); return; }
       if (el.id === "import-datei" && el.files[0]) { const f = el.files[0]; el.value = ""; await importieren(f); }
-    } catch (err) { toast(`Fehler: ${err.message || err}`, 5000); }
+    } catch (err) { console.warn(err); toast(fehlerText(err), 5000); }
   });
   window.addEventListener("pagehide", () => { saveSoon.flush(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveSoon.flush(); });
+  /* Letzte Absicherung: unerwartete Fehler nie als englischen Text zeigen */
+  window.addEventListener("unhandledrejection", (e) => { console.warn(e.reason); e.preventDefault(); toast(fehlerText(e.reason), 5000); });
 
   /* ---------- Start ---------- */
   async function boot() {
     const mode = await FN.store.init();
-    S.storeWarn = mode !== "geraet";
-    S.einst = { ...EINST0, ...((await FN.store.getKV("einstellungen")) || {}) };
+    S.storeWarn = mode === "arbeitsspeicher";
+    try { S.einst = { ...EINST0, ...((await FN.store.getKV("einstellungen")) || {}) }; } catch (e) { S.einst = { ...EINST0 }; }
     S.einst.nummern = { ...(S.einst.nummern || {}) };
     if (DEMO && !(await FN.store.listProtocols()).length && FN.demo) {
       try {
         await FN.demo.seed({ S, makeProtocol, finalize, store: FN.store, saveEinst: saveEinstNow });
         S.einst = { ...EINST0, ...((await FN.store.getKV("einstellungen")) || {}) };
-      } catch (e) { /* ohne Beispieldaten weiter */ }
+      } catch (e) { console.warn("Beispieldaten", e); }
     }
     await refreshLic();
     await loadList();
@@ -2701,11 +3356,15 @@ FN.demo = (() => {
     }
     render();
     if (lizenzLink) { await go("einst", "lizenz"); await lizenzAktivieren(lizenzLink); }
-    if (ART) downloads();
+    // Vorführung: Download-Funktion erst nach der ersten Berührung anfragen, damit beim Start nichts nachgeladen wird
+    if (ART) document.addEventListener("pointerdown", () => { downloads(); }, { once: true, capture: true });
     if (!ART && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   FN.app = { S, hashOf, codeOf };
-  boot().catch((e) => { app.innerHTML = `<main class="wrap"><div class="hinweis fehler">${ic("alert")}<div><p>Die App konnte nicht starten: ${esc(e.message || e)}</p></div></div></main>`; });
+  boot().catch((e) => {
+    console.warn("Start", e);
+    app.innerHTML = `<main class="wrap"><div class="hinweis fehler">${ic("alert")}<div><p>FotoNachweis konnte nicht starten. Bitte die Seite neu laden.</p><p class="small">Hilft das nicht: Browser aktualisieren oder ein anderes Gerät versuchen.</p></div></div></main>`;
+  });
 })();
 
 </script>

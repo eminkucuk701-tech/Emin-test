@@ -1,6 +1,7 @@
 /* Ablauftest im echten Browser (Chromium, Handy-Größe):
-   Firma einrichten, Protokoll anlegen, Fotos mit EXIF hochladen, Schaden markieren, Prüfliste,
-   Unterschriften, Abschließen, PDF prüfen, Neuladen, Lizenz, Nachtrag, Sicherung, Manipulation, Lizenz-Link.
+   Willkommen, Firma mit Logo und Firmenfarbe, Protokoll mit Räumen, Fotos mit EXIF in einen Raum, Schaden kennzeichnen
+   und markieren, Prüfliste, Nachher mit Vorher-Vergleich, Arbeitszeit, Unterschriften, Abschließen, PDF prüfen,
+   PDF-Vorschau, Kundennachricht, Neuladen, Lizenz, Nachtrag, Sicherung, Manipulation, alte Protokolle, Lizenz-Link.
    Aufruf:  node tests/ui_test.js [Ordner für Bildschirmfotos und PDFs]
    Braucht pdftotext (poppler-utils). */
 const { chromium, devices } = require("playwright");
@@ -57,9 +58,9 @@ async function siegelText(page) {
   let { ctx, page } = await neuerKontext(browser);
   try {
     await page.goto(`${ORIGIN}/index.html`);
-    await page.waitForSelector("text=Noch keine Protokolle");
-    assert.ok(await page.isVisible("text=Trage zuerst deine Firmendaten"));
-    schritt("Leerer Start mit Hinweis auf Firmendaten");
+    await page.waitForSelector("text=Willkommen bei FotoNachweis");
+    await page.screenshot({ path: path.join(OUT, "willkommen.png") });
+    schritt("Erster Start mit Willkommen und drei Schritten");
 
     /* Firma einrichten */
     await page.click('[data-act="einst"] >> nth=0');
@@ -72,11 +73,14 @@ async function siegelText(page) {
     await page.fill("#e-mitarbeiter", "Jonas Weber");
     await page.setInputFiles("#logo-datei", FIX("logo.png"));
     await page.waitForSelector(".logo-vorschau img");
+    await page.click('.farbe[data-farbe="#0F6E78"]');
+    await page.waitForSelector('.farbe[data-farbe="#0F6E78"][aria-checked="true"]');
+    assert.equal(await page.evaluate(() => FN.app.S.einst.farbe), "#0F6E78");
     assert.equal(await page.textContent("#naechste-nr"), `FP-${new Date().getFullYear()}-0001`);
     await page.screenshot({ path: path.join(OUT, "einstellungen.png"), fullPage: true });
     await page.click('[data-act="zurueck"]');
     await page.waitForSelector(".marke-firma:has-text('Becker Entrümpelung')");
-    schritt("Firma und Logo gespeichert");
+    schritt("Firma, Logo und Firmenfarbe gespeichert");
 
     /* Neues Protokoll */
     await page.click('[data-act="vorlage"]');
@@ -91,15 +95,27 @@ async function siegelText(page) {
     await page.fill("#f-felder-entsorgung", "Container 10 m³");
     assert.equal(await page.inputValue("#f-mitarbeiter"), "Jonas Weber");
     assert.equal((await page.textContent("#kopf-titel")).trim(), "Sabine Krüger");
+    assert.equal(await page.locator("#raeume .chip").count(), 6);
+    await page.fill("#neuer-raum", "Dachboden");
+    await page.press("#neuer-raum", "Enter");
+    await page.waitForSelector('#raeume .chip:has-text("Dachboden")');
+    await page.click('[data-act="raum-weg"][aria-label="Raum entfernen: Schlafzimmer"]');
+    assert.equal(await page.locator("#raeume .chip").count(), 6);
+    assert.equal(await page.locator('#raeume .chip:has-text("Schlafzimmer")').count(), 0);
     await page.click('.leiste [data-act="step"]:has-text("Vorher")');
-    schritt("Auftrag ausgefüllt");
+    schritt("Auftrag ausgefüllt, Raum ergänzt und entfernt");
 
     /* Fotos vorher */
-    await page.setInputFiles('input[data-upload="vorher"]:not([data-kamera])', [FIX("raum-exif.jpg"), FIX("flur-ohne-exif.jpg")]);
+    const wohnzimmer = '.raum:has(h3:text-is("Wohnzimmer"))';
+    await page.setInputFiles(`${wohnzimmer} input[data-upload="vorher"]:not([data-kamera])`, [FIX("raum-exif.jpg"), FIX("flur-ohne-exif.jpg")]);
     await page.waitForFunction(() => document.querySelectorAll(".foto").length === 2, null, { timeout: 15000 });
     const zeiten = await page.$$eval(".foto-zeit", (els) => els.map((e) => e.textContent));
     assert.equal(zeiten[0], "01.12.2026, 09:14 Uhr · Zeit laut Foto");
     assert.match(zeiten[1], /Dateidatum$/);
+    assert.equal(await page.locator(`${wohnzimmer} .foto`).count(), 2);
+    await page.click('[data-act="schaden"] >> nth=0');
+    await page.waitForSelector('.foto .foto-schaden');
+    assert.equal(await page.getAttribute('[data-act="schaden"] >> nth=0', "aria-pressed"), "true");
     await page.fill("input[data-notiz] >> nth=0", "Kratzer an der Wohnungstür, war schon da");
     await page.click('[data-act="markieren"] >> nth=0');
     await page.waitForSelector(".editor canvas");
@@ -112,7 +128,7 @@ async function siegelText(page) {
     await page.waitForSelector(".foto-marke.rot");
     assert.match((await page.textContent(".foto-zeit >> nth=0")), /markiert$/);
     await page.screenshot({ path: path.join(OUT, "vorher.png"), fullPage: true });
-    schritt("2 Fotos vorher, EXIF-Zeit erkannt, Schaden markiert");
+    schritt("2 Fotos vorher im Wohnzimmer, EXIF-Zeit erkannt, Schaden gekennzeichnet und markiert");
 
     /* Prüfliste */
     await page.click('.leiste [data-act="step"]:has-text("Prüfliste")');
@@ -138,22 +154,32 @@ async function siegelText(page) {
 
     /* Fotos nachher, über die Kamera */
     await page.click('.leiste [data-act="step"]:has-text("Nachher")');
-    await page.setInputFiles('input[data-upload="nachher"][data-kamera]', FIX("flur-ohne-exif.jpg"));
+    await page.waitForSelector(`${wohnzimmer} .referenz-bild`);
+    assert.equal(await page.locator(`${wohnzimmer} .referenz-bild`).count(), 2, "Vorher-Fotos als Vergleich fehlen");
+    await page.setInputFiles(`${wohnzimmer} input[data-upload="nachher"][data-kamera]`, FIX("flur-ohne-exif.jpg"));
     await page.waitForSelector(".foto");
     assert.match(await page.textContent(".foto-zeit"), /in der App aufgenommen$/);
-    schritt("Foto nachher über Kamera, Zeit der App");
+    await page.screenshot({ path: path.join(OUT, "nachher.png"), fullPage: true });
+    schritt("Foto nachher über Kamera, Zeit der App, Vorher-Fotos zum Vergleich");
 
     /* Abschluss: erst Fehler, dann unterschreiben */
     await page.click('.leiste [data-act="step"]:has-text("Abschluss")');
     assert.equal(await page.inputValue("#f-unterschriften-kunde-name"), "Sabine Krüger");
     assert.equal(await page.inputValue("#f-unterschriften-mitarbeiter-name"), "Jonas Weber");
+    assert.match(await page.inputValue("#z-beginn"), /^\d{2}:\d{2}$/, "Beginn wurde beim ersten Foto nicht eingetragen");
+    await page.fill("#z-beginn", "09:00");
+    await page.fill("#z-ende", "08:00");
+    await page.waitForSelector("#dauer:has-text('Das Ende liegt vor dem Beginn')");
     await page.click('[data-act="abschliessen"]');
     await page.waitForSelector("#fehler");
     const fehlerText = await page.textContent("#fehler");
     assert.match(fehlerText, /Unterschrift des Mitarbeiters fehlt/);
     assert.match(fehlerText, /Unterschrift des Kunden fehlt/);
+    assert.match(fehlerText, /Ende der Arbeitszeit liegt vor dem Beginn/);
     assert.equal(await page.evaluate(() => document.activeElement.id), "fehler");
-    schritt("Abschließen ohne Unterschrift wird verhindert");
+    await page.fill("#z-ende", "12:30");
+    await page.waitForSelector("#dauer:has-text('3:30 h')");
+    schritt("Abschließen ohne Unterschrift und mit falscher Arbeitszeit wird verhindert");
     await page.fill("#f-anmerkungen", "Kratzer an der Tür war schon vorher da.");
     await page.$eval('canvas[data-pad="mitarbeiter"]', (c) => c.scrollIntoView({ block: "center" }));
     await ziehen(page, 'canvas[data-pad="mitarbeiter"]', [[0.1, 0.6], [0.2, 0.3], [0.3, 0.7], [0.45, 0.35], [0.6, 0.65], [0.8, 0.4]]);
@@ -173,13 +199,27 @@ async function siegelText(page) {
     const pdf1 = await pdfLaden(page, "protokoll-testversion.pdf");
     assert.equal(pdf1.vorschlag, `FP-${jahr}-0001 Sabine Krueger.pdf`);
     for (const t of ["Becker Entrümpelung", "Protokoll Entrümpelung", `FP-${jahr}-0001`, "Sabine Krüger", "Lindenstraße 12", "Briefkasten geleert",
-      "1ESY1160123456", "48211,4", "Kratzer an der Wohnungstür", "TESTVERSION", "Testversion von FotoNachweis", `Prüfcode ${code}`, "Seite 1 von"]) {
+      "1ESY1160123456", "48211,4", "Kratzer an der Wohnungstür", "TESTVERSION", "Testversion von FotoNachweis", `Prüfcode ${code}`, "Seite 1 von",
+      "Festgestellte Schäden", "Schaden 1: Wohnzimmer", "bei Ankunft bereits vorhanden", "Fotodokumentation", "VORHER", "NACHHER", "SCHADEN",
+      "3:30 h", "09:00 bis 12:30 Uhr", "PROTOKOLL-NR."]) {
       assert.ok(pdf1.text.includes(t), `PDF enthält nicht: ${t}`);
     }
     assert.ok(!pdf1.text.includes("Gas"), "gelöschter Zähler im PDF");
     execFileSync("pdftoppm", ["-r", "60", "-png", pdf1.file, path.join(OUT, "pdf-test")]);
     schritt(`PDF mit Testversion-Hinweis (${(fs.statSync(pdf1.file).size / 1024).toFixed(0)} KB)`);
     await page.screenshot({ path: path.join(OUT, "detail.png"), fullPage: true });
+    assert.equal(await page.locator(".vergleich").count(), 1);
+    assert.equal(await page.locator(".schaden-zeile").count(), 1);
+    assert.match(await page.inputValue("#nachricht-text"), new RegExp(`Prüfcode: ${code}`));
+
+    /* PDF-Vorschau in der App (pdf.js aus js/vendor) */
+    await page.click('.leiste [data-act="pdf-vorschau"]');
+    await page.waitForFunction(() => { const v = document.querySelector(".vorschau"); return v && v.dataset.seiten && document.querySelectorAll(".vorschau-seiten canvas").length === +v.dataset.seiten; }, null, { timeout: 30000 });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT, "vorschau.png") });
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator(".vorschau").count(), 0);
+    schritt("PDF-Vorschau zeigt alle Seiten, Kundennachricht mit Prüfcode");
 
     /* Neu laden: alles noch da */
     await page.reload();
@@ -263,6 +303,22 @@ async function siegelText(page) {
     assert.match(await siegelText(page), /Achtung/);
     await page.screenshot({ path: path.join(OUT, "manipuliert.png") });
     schritt("Nachträglich geänderte Daten werden erkannt");
+
+    /* Protokoll aus Version 1 (ohne Räume, Schäden, Arbeitszeit) behält seinen Prüfcode */
+    await page.evaluate(async () => {
+      const p = (await FN.store.listProtocols())[0];
+      p.kunde.name = "Alte Version";
+      delete p.v; delete p.raeume; delete p.zeiten;
+      p.fotos.forEach((f) => { delete f.raum; delete f.schaden; });
+      p.hash = await FN.app.hashOf(JSON.parse(JSON.stringify(p))); p.pruefcode = FN.app.codeOf(p.hash);
+      delete p.raeume; delete p.zeiten; p.fotos.forEach((f) => { delete f.raum; delete f.schaden; });
+      await FN.store.putProtocol(p);
+    });
+    await page.click('[data-act="zurueck"]');
+    await oeffnen(page, "Alte Version");
+    assert.match(await siegelText(page), /Unverändert seit/);
+    await page.waitForSelector('.leiste [data-act="pdf-speichern"]:not([disabled])', { timeout: 20000 });
+    schritt("Protokoll aus Version 1 öffnet, Prüfcode bleibt gültig, PDF entsteht");
     assert.deepEqual(page.fehler, [], "Fehler in der Konsole");
     await ctx.close();
 
@@ -302,10 +358,12 @@ async function siegelText(page) {
     await page.screenshot({ path: path.join(OUT, "desktop-dunkel-detail.png") });
     await page.click('[data-act="zurueck"]');
     await oeffnen(page, "Reinigung\"):has-text(\"Entwurf");
+    await page.click('.schritte [data-act="step"][data-i="3"]');
+    await page.waitForSelector(".referenz-bild");
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "desktop-dunkel-entwurf.png") });
     await page.goto(`${ORIGIN}/index.html`);
-    await page.waitForSelector("text=Noch keine Protokolle");
+    await page.waitForSelector("text=Willkommen bei FotoNachweis");
     assert.deepEqual(page.fehler, [], "Fehler in der Konsole");
     schritt("Demo am Computer im dunklen Modus, Beispieldaten getrennt von echten Daten");
     console.log(`\nAlles bestanden. Bilder und PDFs: ${OUT}`);

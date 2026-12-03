@@ -3,6 +3,7 @@ FN.templates = [
   {
     id: "entruempelung", name: "Entrümpelung", titel: "Protokoll Entrümpelung / Haushaltsauflösung", icon: "box",
     info: "Räume vorher und nachher, Wertsachen, besenrein",
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller"],
     felder: [{ key: "umfang", label: "Umfang (ca. m³)", ph: "z. B. 25" }, { key: "entsorgung", label: "Entsorgung über", ph: "z. B. Wertstoffhof, Container" }],
     pruefliste: [
       "Alle Räume vor Beginn gemeinsam besichtigt",
@@ -20,6 +21,7 @@ FN.templates = [
   {
     id: "reinigung", name: "Reinigung", titel: "Abnahmeprotokoll Reinigung", icon: "spray",
     info: "Abnahme nach Grund-, End- oder Bauendreinigung",
+    raeume: ["Küche", "Bad", "Wohnräume", "Fenster", "Treppenhaus"],
     felder: [{ key: "art", label: "Art der Reinigung", ph: "z. B. Endreinigung nach Auszug" }, { key: "flaeche", label: "Fläche (ca. m²)", ph: "z. B. 85" }],
     pruefliste: [
       "Böden gereinigt",
@@ -37,6 +39,7 @@ FN.templates = [
   {
     id: "handwerk", name: "Handwerk-Abnahme", titel: "Abnahmeprotokoll", icon: "tool",
     info: "Abnahme, Mängel und Restarbeiten",
+    raeume: ["Arbeitsbereich", "Zugang und Flur"],
     felder: [{ key: "gewerk", label: "Gewerk", ph: "z. B. Malerarbeiten" }, { key: "leistung", label: "Leistung laut Auftrag", ph: "z. B. Wohnzimmer und Flur gestrichen" }],
     pruefliste: [
       "Leistung vollständig ausgeführt",
@@ -52,6 +55,7 @@ FN.templates = [
   {
     id: "umzug", name: "Umzug", titel: "Umzugsprotokoll", icon: "truck",
     info: "Vorschäden an Möbeln und im Treppenhaus",
+    raeume: ["Treppenhaus", "Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Fahrzeug"],
     felder: [{ key: "von", label: "Auszugsadresse", ph: "Straße, Ort" }, { key: "nach", label: "Einzugsadresse", ph: "Straße, Ort" }, { key: "kartons", label: "Anzahl Kartons", ph: "z. B. 40" }],
     pruefliste: [
       "Treppenhaus und Aufzug vorher fotografiert",
@@ -68,6 +72,7 @@ FN.templates = [
   {
     id: "uebergabe", name: "Wohnungsübergabe", titel: "Wohnungsübergabeprotokoll", icon: "key",
     info: "Zählerstände, Schlüssel, Zustand der Räume",
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Bad", "Schlafzimmer", "Balkon", "Keller"],
     felder: [{ key: "art", label: "Art der Übergabe", ph: "z. B. Auszug, Einzug" }, { key: "partei", label: "Übergabe an", ph: "z. B. Vermieter, Hausverwaltung" }],
     pruefliste: [
       "Alle Räume besichtigt",
@@ -85,6 +90,7 @@ FN.templates = [
   {
     id: "allgemein", name: "Freies Protokoll", titel: "Fotoprotokoll", icon: "camera",
     info: "Eigene Prüfpunkte, für alle anderen Aufträge",
+    raeume: [],
     felder: [], pruefliste: [], zaehler: [], schluessel: [],
     bestaetigung: "Der Auftraggeber bestätigt die oben dokumentierten Arbeiten und den festgehaltenen Zustand.",
   },
@@ -121,6 +127,14 @@ FN.ICONS = {
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
   phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
   save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/>',
+  eye: '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+  copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  flag: '<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+  doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.4"/><circle cx="12" cy="7.5" r="1.4"/><circle cx="16" cy="10" r="1.4"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
   upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
 };
 FN.icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${FN.ICONS[name] || ""}</svg>`;

@@ -34,6 +34,7 @@ Die App besteht nur aus Dateien. Es gibt keinen Server und keine Datenbank. Jede
 - **GitHub Pages** geht auch. Das ändert aber Einstellungen am Repository. Sag Bescheid, wenn du das möchtest.
 
 Nicht mit hochladen: `tools/`, `tests/`, `demo/`, `build_demo.py`, `package.json`. Schaden würden sie nicht, sie werden aber nicht gebraucht.
+Unbedingt mit hochladen: den ganzen Ordner `js/vendor/` (jsPDF für das PDF, PDF.js mit `pdf.worker.min.js` für die PDF-Vorschau, zusammen etwa 1,8 MB). Die App lädt nichts aus fremden Netzen nach.
 
 Prüfen: Adresse auf dem Handy öffnen, Firma eintragen, ein Testprotokoll abschließen, PDF senden.
 Für eine Vorführung hängst du `?demo=1` an die Adresse an. Dann zeigt die App drei Beispielprotokolle.
@@ -56,7 +57,7 @@ Prüfen, ob ein Schlüssel stimmt: `python3 tools/lizenz.py pruefen FN1-…`
 
 ## 5. Neue Version ausliefern
 
-Dateien neu hochladen. In `sw.js` die Cache-Version erhöhen (`fotonachweis-v1` → `fotonachweis-v2`). Die App holt sich beim nächsten Öffnen mit Internet die neue Fassung. Die Daten der Kunden bleiben erhalten.
+Dateien neu hochladen. In `sw.js` die Cache-Version erhöhen (zurzeit `fotonachweis-v2`, beim nächsten Update `fotonachweis-v3`). Die App holt sich beim nächsten Öffnen mit Internet die neue Fassung. Die Daten der Kunden bleiben erhalten.
 
 ## Wichtig zu wissen
 

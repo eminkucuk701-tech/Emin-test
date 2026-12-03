@@ -1,12 +1,16 @@
-/* FotoNachweis – Speicher auf dem Gerät (IndexedDB). Ohne IndexedDB: nur im Arbeitsspeicher. */
+/* FotoNachweis – Speicher auf dem Gerät (IndexedDB).
+   Ohne nutzbare IndexedDB (privater Modus, eingebettete Vorführung) läuft alles im Arbeitsspeicher. */
 FN.store = (() => {
-  let db = null;
+  let db = null, art = "arbeitsspeicher";
   const mem = { protokolle: new Map(), fotos: new Map(), kv: new Map() };
-  const clone = (v) => (v === undefined ? v : structuredClone(v));
+  const clone = (v) => {
+    if (v === undefined) return v;
+    try { return structuredClone(v); } catch (e) { return v; }
+  };
 
   const openDB = () => new Promise((resolve) => {
     let done = false;
-    const fin = (v) => { if (!done) { done = true; resolve(v); } };
+    const fin = (v) => { if (!done) { done = true; resolve(v); } else if (v) { try { v.close(); } catch (e) { /* egal */ } } };
     setTimeout(() => fin(null), 4000);
     try {
       // Vorführung (?demo=1) in eigener Datenbank, damit Beispieldaten nie zwischen echten Protokollen landen
@@ -23,24 +27,46 @@ FN.store = (() => {
     } catch (e) { fin(null); }
   });
 
+  /* Speicherfehler bekommen einen deutschen Text; die Oberfläche zeigt nie die englische Browsermeldung */
+  const speicherFehler = (err) => {
+    const e = new Error(err && err.name === "QuotaExceededError" ? "Der Speicher des Geräts ist voll." : "Speichern auf dem Gerät hat nicht geklappt.");
+    e.name = err && err.name === "QuotaExceededError" ? "QuotaExceededError" : "SpeicherFehler";
+    return e;
+  };
   const run = (store, mode, fn) => new Promise((res, rej) => {
-    const tx = db.transaction(store, mode);
+    let tx;
+    try { tx = db.transaction(store, mode); } catch (e) { rej(speicherFehler(e)); return; }
     let out;
-    const r = fn(tx.objectStore(store));
-    if (r) r.onsuccess = () => { out = r.result; };
+    try {
+      const r = fn(tx.objectStore(store));
+      if (r) r.onsuccess = () => { out = r.result; };
+    } catch (e) { rej(speicherFehler(e)); return; }
     tx.oncomplete = () => res(out);
-    tx.onerror = () => rej(tx.error);
-    tx.onabort = () => rej(tx.error || new Error("Speichern abgebrochen"));
+    tx.onerror = () => rej(speicherFehler(tx.error));
+    tx.onabort = () => rej(speicherFehler(tx.error));
   });
 
+  /* Selbsttest: Manche eingebetteten Ansichten öffnen die Datenbank, scheitern aber beim ersten Schreiben */
+  async function selbsttest() {
+    try {
+      await run("kv", "readwrite", (s) => s.put(1, "__test"));
+      const v = await run("kv", "readonly", (s) => s.get("__test"));
+      return v === 1;
+    } catch (e) { return false; }
+  }
+
   async function init() {
+    // Eingebettete Vorführung: bewusst nur im Arbeitsspeicher. Sie startet bei jedem Öffnen frisch mit Beispieldaten.
+    if (window.FN_ARTIFACT) { db = null; art = "vorfuehrung"; return art; }
     db = await openDB();
-    return db ? "geraet" : "arbeitsspeicher";
+    if (db && !(await selbsttest())) { try { db.close(); } catch (e) { /* egal */ } db = null; }
+    art = db ? "geraet" : "arbeitsspeicher";
+    return art;
   }
 
   const api = {
     init,
-    get mode() { return db ? "geraet" : "arbeitsspeicher"; },
+    get mode() { return art; },
     async listProtocols() { return db ? run("protokolle", "readonly", (s) => s.getAll()) : [...mem.protokolle.values()].map(clone); },
     async getProtocol(id) { return db ? run("protokolle", "readonly", (s) => s.get(id)) : clone(mem.protokolle.get(id)); },
     async putProtocol(p) { if (db) await run("protokolle", "readwrite", (s) => s.put(p)); else mem.protokolle.set(p.id, clone(p)); },
