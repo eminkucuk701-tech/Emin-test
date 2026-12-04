@@ -12,8 +12,8 @@ Einmalig vor dem ersten Verkauf:
     -> trägt den passenden öffentlichen Schlüssel in js/license.js ein
 
 Für jeden Kunden:
-    python3 tools/lizenz.py erstellen --firma "Becker Entrümpelung" --paket start --bis 2027-12-31
-    python3 tools/lizenz.py erstellen --firma "..." --paket betrieb --bis 2027-12-31 --url https://deine-app.de/
+    python3 tools/lizenz.py erstellen --firma "Becker Entrümpelung" --bis 2027-12-31
+    python3 tools/lizenz.py erstellen --firma "..." --bis 2027-12-31 --url https://deine-app.de/
 
 Prüfen:
     python3 tools/lizenz.py pruefen FN1-....
@@ -93,7 +93,7 @@ def cmd_init(a):
 
 def cmd_erstellen(a):
     if a.paket not in PAKETE:
-        sys.exit("Paket muss 'start' oder 'betrieb' sein.")
+        sys.exit("Paket muss 'betrieb' sein ('start' gibt es nur noch für alte Lizenzen).")
     try:
         datetime.date.fromisoformat(a.bis)
     except ValueError:
@@ -152,7 +152,7 @@ def main():
     p.set_defaults(fn=cmd_init)
     p = sub.add_parser("erstellen", help="Lizenz für einen Kunden erzeugen")
     p.add_argument("--firma", required=True)
-    p.add_argument("--paket", default="start", help="start oder betrieb")
+    p.add_argument("--paket", default="betrieb", help="betrieb (Standard); start nur für alte Lizenzen")
     p.add_argument("--bis", required=True, help="gültig bis JJJJ-MM-TT")
     p.add_argument("--nr", help="deine Lizenz- oder Rechnungsnummer (optional)")
     p.add_argument("--url", help="Adresse deiner App, dann gibt es einen Freischalt-Link")

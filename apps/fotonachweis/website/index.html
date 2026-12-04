@@ -272,7 +272,7 @@ p { margin: 0; }
 @media (max-width: 600px) { .neben .karte { grid-template-columns: minmax(0, 1fr); } }
 
 /* Preise */
-.preise { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.preise { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .preis-karte { position: relative; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 6px; background: var(--blatt); border: 1px solid var(--linie); border-radius: var(--r); padding: 26px 22px 22px; box-shadow: var(--schatten); min-width: 0; }
 .preis-karte.empfohlen { border: 2px solid var(--akzent); }
 .schild { position: absolute; top: -13px; left: 20px; background: var(--akzent); color: var(--auf-akzent); font: 600 .74rem/1 var(--f-text); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 8px; }
@@ -283,8 +283,7 @@ p { margin: 0; }
 .preis-karte li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 9px; }
 .preis-karte li .i { color: var(--gruen); width: 1.05em; height: 1.05em; margin-top: .25em; }
 .preis-karte .knopf { width: 100%; }
-@media (max-width: 1000px) { .preise { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .preise { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { .preise { grid-template-columns: minmax(0, 1fr); max-width: 460px; margin-inline: auto; } }
 .preise + .klein { margin-top: 18px; }
 
 /* Fragen */
@@ -596,24 +595,13 @@ p { margin: 0; }
           </ul>
           <a class="knopf" href="app/">App öffnen</a>
         </article>
-        <article class="preis-karte">
-          <h3>Start</h3>
-          <p class="betrag">9 €<small>im Monat</small></p>
-          <p class="unter">oder 90 € im Jahr</p>
-          <ul>
-            <li><svg class="i"><use href="#i-check"/></svg><span>Für Einzelunternehmer mit einem Handy</span></li>
-            <li><svg class="i"><use href="#i-check"/></svg><span>PDF ohne Testhinweis</span></li>
-            <li><svg class="i"><use href="#i-check"/></svg><span>Monatlich kündbar</span></li>
-          </ul>
-          <a class="knopf" href="#kontakt">Anfragen</a>
-        </article>
         <article class="preis-karte empfohlen">
-          <p class="schild">Für Teams</p>
+          <p class="schild">Ein Preis für alle</p>
           <h3>Betrieb</h3>
           <p class="betrag">29,99 €<small>im Monat</small></p>
           <p class="unter">oder 299,90 € im Jahr</p>
           <ul>
-            <li><svg class="i"><use href="#i-check"/></svg><span>Mehrere Handys und Mitarbeiter</span></li>
+            <li><svg class="i"><use href="#i-check"/></svg><span>So viele Handys und Mitarbeiter, wie Sie brauchen</span></li>
             <li><svg class="i"><use href="#i-check"/></svg><span>Ein Preis für den ganzen Betrieb</span></li>
             <li><svg class="i"><use href="#i-check"/></svg><span>PDF ohne Testhinweis</span></li>
             <li><svg class="i"><use href="#i-check"/></svg><span>Monatlich kündbar</span></li>

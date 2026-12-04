@@ -67,11 +67,11 @@ Nur die App ohne Verkaufsseite? Dann reicht der App-Ordner selbst (`index.html`,
 ## 4. Lizenz für einen Kunden erzeugen
 
 ```
-python3 tools/lizenz.py erstellen --firma "Becker Entrümpelung" --paket start --bis 2027-12-31 --nr K-0001 --url https://deine-domain.de/app/
+python3 tools/lizenz.py erstellen --firma "Becker Entrümpelung" --bis 2027-12-31 --nr K-0001 --url https://deine-domain.de/app/
 ```
 
 - `--firma` muss genau der Firmenname sein, den der Kunde in der App einträgt. Groß- und Kleinschreibung ist egal. Kommt der Kunde mit einem anderen Namen, bietet die App an, den Namen aus der Lizenz zu übernehmen.
-- `--paket start` (Einzelunternehmer, ein Handy) oder `betrieb` (mehrere Handys und Mitarbeiter). Die App zeigt das Paket nur an. Wie viele Handys einer nutzt, wird technisch nicht begrenzt; das regelst du über den Preis und deine Nutzungsbedingungen.
+- Es gibt nur noch ein Paket: **Betrieb** (29,99 € im Monat oder 299,90 € im Jahr, beliebig viele Handys). Das ist der Standard, `--paket` brauchst du nicht anzugeben. Ein kleineres Paket pro Handy gibt es bewusst nicht: Ohne Konto und Cloud lässt sich die Zahl der Handys technisch nicht begrenzen, eine Lizenz funktioniert auf jedem Handy des Betriebs. `--paket start` wird nur noch für alte Lizenzen angenommen.
 - `--bis`: Bei Monatszahlung Ende des bezahlten Monats plus ein paar Tage, bei Jahreszahlung ein Jahr. Nach dem Ablauf gibt es 14 Tage Kulanz, danach trägt jedes PDF wieder »TESTVERSION«.
 - `--url` erzeugt zusätzlich einen **Freischalt-Link**. Den schickst du per WhatsApp. Der Kunde tippt darauf, und die Lizenz ist eingetragen. Die Adresse ist die der App, also mit `/app/` am Ende.
 - Führe eine Liste: Kunde, Nummer, Paket, gültig bis, bezahlt am. So weißt du, wem du wann eine Verlängerung schickst.
