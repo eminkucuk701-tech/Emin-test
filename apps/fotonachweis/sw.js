@@ -1,6 +1,6 @@
 /* FotoNachweis – Offline-Hülle: Die App startet auch im Keller ohne Netz.
    Protokolle und Fotos liegen nicht im Cache, sondern in der Datenbank des Geräts. */
-const CACHE = "fotonachweis-v3";
+const CACHE = "fotonachweis-v4";
 const SHELL = ["./", "index.html", "css/fonts.css", "css/app.css", "js/config.js", "js/vendor/jspdf.umd.min.js", "js/util.js", "js/store.js",
   "js/templates.js", "js/protokoll.js", "js/exif.js", "js/image.js", "js/signature.js", "js/license.js", "js/pdf.js", "js/werbebild.js", "js/kamera.js", "js/demo.js", "js/app.js", "js/vendor/pdf.min.js", "js/vendor/pdf.worker.min.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",

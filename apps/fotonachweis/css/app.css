@@ -595,3 +595,53 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
   h1 { font-size: 1.8rem; }
   .blatt { padding: 20px; }
 }
+
+/* ---------- Schneller Ablauf (3 Schritte) ---------- */
+/* Raum-Leiste: ein Tipp wählt den Raum, der große Kamera-Knopf fotografiert in diesen Raum */
+.raum-wahl { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: thin; }
+.raum-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 99px; background: var(--blatt); color: var(--tinte); font: 600 .95rem var(--f-text); cursor: pointer; white-space: nowrap; }
+.raum-chip:hover { background: var(--blatt-2); }
+.raum-chip[aria-pressed="true"] { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); }
+.raum-anz { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--fertig-hell); color: var(--fertig); font: 600 .75rem/22px var(--f-mono); text-align: center; }
+.raum-chip[aria-pressed="true"] .raum-anz { background: var(--auf-akzent); color: var(--akzent); }
+.raum-chip.neu { border-style: dashed; color: var(--akzent); font-weight: 500; }
+.raum-chip .i { width: 16px; height: 16px; }
+.gross-knoepfe { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+/* Mit »Vergleich« steht der Kamera-Knopf allein in der ersten Zeile, damit der Raumname lesbar bleibt */
+.gross-knoepfe:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr; }
+.gross-knoepfe:has(> :nth-child(3)) > .btn-gross { grid-column: 1 / -1; }
+.gross-knoepfe .btn { min-height: 64px; }
+.btn-gross { font-size: 1.08rem; gap: 10px; }
+.btn-gross .i { width: 24px; height: 24px; }
+.btn-gross span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (max-width: 400px) { .gross-knoepfe .btn:not(.btn-gross) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.foto.kompakt .foto-info { gap: 6px; }
+.foto.kompakt .foto-aktionen .btn-klein { min-height: 42px; }
+.foto-sperre { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--fertig); }
+.referenz-bild .ref-tag.schaden { background: #C9261B; }
+
+/* Aufklappbare Bereiche für alles, was selten gebraucht wird */
+details.mehr { border-top: 1px solid var(--linie); padding-top: 10px; }
+details.mehr.blatt { border-top: 1px solid var(--linie); padding-top: 16px; }
+details.mehr > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 40px; font-weight: 600; color: var(--akzent); }
+details.mehr > summary::-webkit-details-marker { display: none; }
+details.mehr > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+details.mehr[open] > summary::before { transform: rotate(45deg); }
+details.mehr > summary .muted { font-weight: 400; color: var(--tinte-2); }
+.mehr-inhalt { display: grid; gap: 14px; padding-top: 10px; }
+.mehr-inhalt .blatt { border: 0; padding: 0; background: transparent; }
+.mehr-inhalt textarea { min-height: 88px; }
+
+/* Unterschrift vor Beginn: die Punkte als Text, Rolle mit einem Tipp */
+.bestaetigt-text { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bestaetigt-text li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--blatt-2); font-size: 1rem; line-height: 1.45; }
+.bestaetigt-text .i { flex: none; margin-top: 3px; color: var(--akzent); }
+.bestaetigt-satz { margin-top: 4px; padding: 10px 12px; border-left: 3px solid var(--akzent); background: var(--blatt-2); border-radius: 0 10px 10px 0; }
+.chip-wahl { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 99px; background: var(--blatt); color: var(--tinte); font: 500 .95rem var(--f-text); cursor: pointer; }
+.chip-wahl:hover { background: var(--blatt-2); }
+.chip-wahl[aria-pressed="true"] { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); font-weight: 600; }
+
+/* Gespeicherte Unterschrift des Mitarbeiters */
+.sig-gemerkt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt-2); }
+.sig-gemerkt img { height: 56px; width: auto; max-width: 55%; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px 8px; }
+.sig-gemerkt > span { display: grid; gap: 2px; flex: 1 1 140px; min-width: 0; }

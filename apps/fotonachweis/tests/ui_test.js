@@ -120,6 +120,8 @@ async function fgPunkteAbhaken(page) {
     await page.fill("#e-telefon", "069 1234567");
     await page.fill("#e-email", "info@becker-beispiel.de");
     await page.fill("#e-mitarbeiter", "Jonas Weber");
+    assert.ok(await page.isChecked('input[data-e="ablauf"][value="schnell"]'), "Neue Protokolle starten im schnellen Ablauf");
+    await page.check('input[data-e="ablauf"][value="ausfuehrlich"]');
     await page.setInputFiles("#logo-datei", FIX("logo.png"));
     await page.waitForSelector(".logo-vorschau img");
     await page.click('.farbe[data-farbe="#0F6E78"]');
@@ -134,6 +136,7 @@ async function fgPunkteAbhaken(page) {
     await page.click('[data-act="zurueck"]');
     await page.waitForSelector(".marke-firma:has-text('Becker Entrümpelung')");
     assert.equal(await page.evaluate(() => FN.app.S.einst.bewertung), BEWERTUNG);
+    assert.equal(await page.evaluate(() => FN.app.S.einst.ablauf), "ausfuehrlich");
     schritt("Firma, Logo, Firmenfarbe und Bewertungslink gespeichert (falscher Link wird erkannt)");
 
     /* Neues Protokoll */
@@ -583,7 +586,8 @@ async function fgPunkteAbhaken(page) {
     await page.screenshot({ path: path.join(OUT, "desktop-dunkel-detail.png") });
     await page.click('[data-act="zurueck"]');
     await oeffnen(page, "Reinigung\"):has-text(\"Entwurf");
-    await page.click('.schritte [data-act="step"][data-i="3"]');
+    // Die Reinigung läuft im schnellen Ablauf und öffnet direkt bei »Nachher« mit den Vorher-Fotos zum Vergleich
+    await page.waitForSelector('.schritte [data-schritt="snachher"][aria-current="step"]');
     await page.waitForSelector(".referenz-bild");
     await page.waitForTimeout(400);
     await page.screenshot({ path: path.join(OUT, "desktop-dunkel-entwurf.png") });

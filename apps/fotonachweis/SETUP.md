@@ -80,7 +80,7 @@ Prüfen, ob ein Schlüssel stimmt: `python3 tools/lizenz.py pruefen FN1-…`
 
 ## 5. Neue Version ausliefern
 
-In `sw.js` die Cache-Version erhöhen (zurzeit `fotonachweis-v3`, beim nächsten Update `fotonachweis-v4`), dann `python3 build_site.py` und `dist/` neu hochladen.
+In `sw.js` die Cache-Version erhöhen (zurzeit `fotonachweis-v4`, beim nächsten Update `fotonachweis-v5`), dann `python3 build_site.py` und `dist/` neu hochladen.
 Die App holt sich beim nächsten Öffnen mit Internet die neue Fassung. Die Daten der Kunden bleiben erhalten.
 
 ## Wichtig zu wissen

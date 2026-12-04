@@ -133,14 +133,18 @@ async function keinEnglisch(page, wo) {
     await page.waitForFunction(() => /^V3$/.test((document.querySelector(".ansicht-titel .mono") || {}).textContent || ""));
     await page.click(".ansicht [data-zu]");
 
-    /* Offene Freigabe bei Familie Yilmaz: öffnet beim Schritt Freigabe, Entwurf als PDF */
+    /* Offene Unterschrift bei Familie Yilmaz (schneller Ablauf): öffnet beim Schritt Unterschrift, Rolle antippen, Entwurf als PDF */
     await page.click('[data-act="zurueck"]');
     await page.click('.karte:has-text("Yilmaz")');
-    await page.waitForSelector('.leiste [data-act="freigabe-erteilen"]');
-    assert.ok(await page.isVisible('.schritte [aria-current="step"]:has-text("Freigabe")'));
+    await page.waitForSelector('.leiste [data-act="freigabe-erteilen"]:has-text("Unterschrift bestätigen")');
+    assert.ok(await page.isVisible('.schritte [aria-current="step"]:has-text("Unterschrift")'));
+    assert.equal(await page.locator(".schritte .schritt").count(), 3, "schneller Ablauf mit drei Schritten");
+    await page.click('.chip-wahl:has-text("Eigentümer/in")');
+    await page.waitForSelector('.chip-wahl[aria-pressed="true"]:has-text("Eigentümer/in")');
     await keinEnglisch(page, "Freigabe");
     await page.screenshot({ path: path.join(OUT, "demo-freigabe.png"), fullPage: true });
-    await page.click('[data-act="fg-pdf"]');
+    await page.click("#nicht-da > summary");
+    await page.click('#nicht-da [data-act="fg-pdf"]');
     await page.waitForSelector(".vorschau [data-v='speichern']:not([disabled])", { timeout: 30000 });
     await page.click(".vorschau [data-v='speichern']");
     await page.waitForFunction(() => window.__gespeichert.length === 4);
@@ -162,14 +166,16 @@ async function keinEnglisch(page, wo) {
     await page.click('[data-tpl="umzug"]');
     await page.fill("#f-kunde-name", "Testkunde");
     await page.fill("#f-ort", "Teststraße 1");
-    await page.click('.leiste [data-act="step"]:has-text("Vorher")');
-    await page.setInputFiles('.raum:has(h3:text-is("Treppenhaus")) input[data-upload="vorher"]:not([data-kamera])', path.join(__dirname, "fixtures", "raum-exif.jpg"));
-    await page.waitForSelector('.raum:has(h3:text-is("Treppenhaus")) .foto');
+    await page.click('.raum-chip:has-text("Treppenhaus")');
+    await page.waitForSelector('.btn-gross:has-text("Foto · Treppenhaus")');
+    await page.setInputFiles('#fotos-vorher input[data-upload="vorher"]:not([data-kamera])', path.join(__dirname, "fixtures", "raum-exif.jpg"));
+    await page.waitForSelector('#fotos-vorher .foto');
+    assert.match(await page.textContent('.raum-chip:has-text("Treppenhaus") .raum-anz'), /^1$/);
     await keinEnglisch(page, "Neues Protokoll");
     assert.deepEqual(log.fremd, [], "Die Demo lädt etwas aus dem Netz nach");
     assert.deepEqual(log.fehler, [], "Fehler in der Konsole");
     await page.context().close();
-    console.log(`✓ Vorführung: vier Beispiele, Freigabe, Vorschau (${seiten} Seiten), Speichern über downloads, Werbebild, Freigabe-Entwurf, Blättern, Beispiel-Lizenz, Foto im Raum`);
+    console.log(`✓ Vorführung: vier Beispiele, Freigabe, Vorschau (${seiten} Seiten), Speichern über downloads, Werbebild, Unterschrift vor Beginn mit Rolle und Freigabe-Entwurf, Blättern, Beispiel-Lizenz, Foto im gewählten Raum`);
 
     /* ---------- 2. Ungünstige Umgebung ---------- */
     ({ page, log } = await kontext(browser, { feindlich: true }));

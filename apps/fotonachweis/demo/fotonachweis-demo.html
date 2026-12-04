@@ -628,6 +628,56 @@ textarea.lizenz { min-height: 70px; font-family: var(--f-mono); font-size: 13px;
   .blatt { padding: 20px; }
 }
 
+/* ---------- Schneller Ablauf (3 Schritte) ---------- */
+/* Raum-Leiste: ein Tipp wählt den Raum, der große Kamera-Knopf fotografiert in diesen Raum */
+.raum-wahl { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: thin; }
+.raum-chip { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 99px; background: var(--blatt); color: var(--tinte); font: 600 .95rem var(--f-text); cursor: pointer; white-space: nowrap; }
+.raum-chip:hover { background: var(--blatt-2); }
+.raum-chip[aria-pressed="true"] { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); }
+.raum-anz { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--fertig-hell); color: var(--fertig); font: 600 .75rem/22px var(--f-mono); text-align: center; }
+.raum-chip[aria-pressed="true"] .raum-anz { background: var(--auf-akzent); color: var(--akzent); }
+.raum-chip.neu { border-style: dashed; color: var(--akzent); font-weight: 500; }
+.raum-chip .i { width: 16px; height: 16px; }
+.gross-knoepfe { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+/* Mit »Vergleich« steht der Kamera-Knopf allein in der ersten Zeile, damit der Raumname lesbar bleibt */
+.gross-knoepfe:has(> :nth-child(3)) { grid-template-columns: 1fr 1fr; }
+.gross-knoepfe:has(> :nth-child(3)) > .btn-gross { grid-column: 1 / -1; }
+.gross-knoepfe .btn { min-height: 64px; }
+.btn-gross { font-size: 1.08rem; gap: 10px; }
+.btn-gross .i { width: 24px; height: 24px; }
+.btn-gross span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (max-width: 400px) { .gross-knoepfe .btn:not(.btn-gross) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+.foto.kompakt .foto-info { gap: 6px; }
+.foto.kompakt .foto-aktionen .btn-klein { min-height: 42px; }
+.foto-sperre { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--fertig); }
+.referenz-bild .ref-tag.schaden { background: #C9261B; }
+
+/* Aufklappbare Bereiche für alles, was selten gebraucht wird */
+details.mehr { border-top: 1px solid var(--linie); padding-top: 10px; }
+details.mehr.blatt { border-top: 1px solid var(--linie); padding-top: 16px; }
+details.mehr > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 40px; font-weight: 600; color: var(--akzent); }
+details.mehr > summary::-webkit-details-marker { display: none; }
+details.mehr > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+details.mehr[open] > summary::before { transform: rotate(45deg); }
+details.mehr > summary .muted { font-weight: 400; color: var(--tinte-2); }
+.mehr-inhalt { display: grid; gap: 14px; padding-top: 10px; }
+.mehr-inhalt .blatt { border: 0; padding: 0; background: transparent; }
+.mehr-inhalt textarea { min-height: 88px; }
+
+/* Unterschrift vor Beginn: die Punkte als Text, Rolle mit einem Tipp */
+.bestaetigt-text { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bestaetigt-text li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; background: var(--blatt-2); font-size: 1rem; line-height: 1.45; }
+.bestaetigt-text .i { flex: none; margin-top: 3px; color: var(--akzent); }
+.bestaetigt-satz { margin-top: 4px; padding: 10px 12px; border-left: 3px solid var(--akzent); background: var(--blatt-2); border-radius: 0 10px 10px 0; }
+.chip-wahl { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--linie); border-radius: 99px; background: var(--blatt); color: var(--tinte); font: 500 .95rem var(--f-text); cursor: pointer; }
+.chip-wahl:hover { background: var(--blatt-2); }
+.chip-wahl[aria-pressed="true"] { border-color: var(--akzent); background: var(--akzent); color: var(--auf-akzent); font-weight: 600; }
+
+/* Gespeicherte Unterschrift des Mitarbeiters */
+.sig-gemerkt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt-2); }
+.sig-gemerkt img { height: 56px; width: auto; max-width: 55%; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px 8px; }
+.sig-gemerkt > span { display: grid; gap: 2px; flex: 1 1 140px; min-width: 0; }
+
 </style>
 <div id="app"><main class="wrap"><p class="muted">FotoNachweis wird geladen …</p></main></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1435,6 +1485,8 @@ FN.protokoll = (() => {
     }
     if (!p.fund || typeof p.fund !== "object") p.fund = { uebergeben: true, verbleib: "" };
     if (typeof p.werbung !== "boolean") p.werbung = false;
+    /* Ablauf: »schnell« (Vorher, Unterschrift, Nachher) oder »ausfuehrlich« (6 Schritte). Nur Bedienung, gehört nicht zur Prüfsumme. */
+    if (p.ablauf !== "schnell") p.ablauf = "ausfuehrlich";
     (p.fotos || []).forEach((f) => {
       if (f.raum === undefined) f.raum = null;
       if (f.schaden === undefined) f.schaden = false;
@@ -1506,7 +1558,7 @@ FN.protokoll = (() => {
   /* Fotos, die der Auftraggeber freigegeben hat, sind gesperrt */
   const gesperrt = (p, f) => freigegeben(p) && p.freigabe.fotos.includes(f.id);
   const nachFreigabe = (p, f) => freigegeben(p) && f.phase === "vorher" && !p.freigabe.fotos.includes(f.id);
-  const ROLLEN = ["Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
+  const ROLLEN = ["Auftraggeber/in", "Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
   function neueFreigabe(punkte) {
     return { status: "offen", punkte: (punkte || []).map((text) => ({ id: uid(), text, ok: false })), name: "", rolle: "", art: "unterschrift", notiz: "",
       striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] };
@@ -2899,10 +2951,12 @@ FN.demo = (() => {
       firma: "Muster Entrümpelung Rhein-Main", inhaber: "Tom Berger (Beispiel)", strasse: "Musterweg 7", ort: "60311 Frankfurt am Main",
       telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), farbe: "#1F3B73", mitarbeiter: "Tom Berger", praefix: "FP",
       bewertung: "https://g.page/r/muster-entruempelung-beispiel/review",
+      // Schneller Ablauf mit gespeicherter Unterschrift, wie nach dem ersten echten Einsatz
+      ablauf: "schnell", sig: { name: "Tom Berger", striche: unterschrift(2) },
     });
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
-    const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0));
+    const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0), "ausfuehrlich");
     Object.assign(a, { ort: "Gutleutstraße 41, 2. OG rechts, 60329 Frankfurt", auftrag: "Übergabe nach Entrümpelung", datum: FN.util.isoDay(tag(-6, 10, 0)), mitarbeiter: "Tom Berger" });
     a.kunde = { name: "Hausverwaltung Mainblick (Beispiel)", telefon: "", email: "" };
     a.felder = { art: "Auszug", partei: "Hausverwaltung" };
@@ -2921,7 +2975,7 @@ FN.demo = (() => {
     await store.putProtocol(a);
 
     /* 2. Abgeschlossen: Haushaltsauflösung (gestern) mit Freigabe vor Beginn, »Bleibt«, Wertanrechnung und Fundstück */
-    const b = makeProtocol(FN.template("entruempelung"), tag(-1, 8, 40));
+    const b = makeProtocol(FN.template("entruempelung"), tag(-1, 8, 40), "ausfuehrlich");
     Object.assign(b, { ort: "Lindenstraße 12, 3. OG links, 60311 Frankfurt", auftrag: "Haushaltsauflösung, Angebot 2026-118", datum: FN.util.isoDay(tag(-1, 8, 40)), mitarbeiter: "Tom Berger" });
     b.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     b.felder = { umfang: "28", entsorgung: "Wertstoffhof Frankfurt-Ost" };
@@ -2951,12 +3005,12 @@ FN.demo = (() => {
     b.geaendert = tag(0, 8, 5).toISOString();
     await store.putProtocol(b);
 
-    /* 3. In Arbeit: Endreinigung (heute) */
-    const c = makeProtocol(FN.template("reinigung"), tag(0, 8, 30));
+    /* 3. In Arbeit: Endreinigung (heute), schneller Ablauf. Die Kundin war nicht da, deshalb ohne Unterschrift vor Beginn. */
+    const c = makeProtocol(FN.template("reinigung"), tag(0, 8, 30), "schnell");
+    c.freigabe = null;
     Object.assign(c, { ort: "Lindenstraße 12, 3. OG links, 60311 Frankfurt", auftrag: "Endreinigung nach Haushaltsauflösung", mitarbeiter: "Tom Berger" });
     c.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     c.felder = { art: "Endreinigung", flaeche: "74" };
-    c.pruefliste.forEach((x, i) => { x.ok = i < 3; });
     await addFoto(store, c, "kuecheSauber", "vorher", tag(0, 8, 39), "Küche vor der Reinigung", { raum: "Küche" });
     await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "", { raum: "Bad" });
     await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung", { raum: "Wohnräume" });
@@ -2965,8 +3019,8 @@ FN.demo = (() => {
     c.geaendert = tag(0, 8, 45).toISOString();
     await store.putProtocol(c);
 
-    /* 4. In Arbeit: Keller und Dachboden (heute), Fotos gemacht, Freigabe noch offen */
-    const d = makeProtocol(FN.template("entruempelung"), tag(0, 9, 0));
+    /* 4. In Arbeit: Keller und Dachboden (heute), schneller Ablauf: Fotos gemacht, Unterschrift des Kunden noch offen */
+    const d = makeProtocol(FN.template("entruempelung"), tag(0, 9, 0), "schnell");
     Object.assign(d, { ort: "Am Mühlberg 3, 61348 Bad Homburg", auftrag: "Keller und Dachboden räumen, Angebot 2026-131", mitarbeiter: "Tom Berger" });
     d.kunde = { name: "Familie Yilmaz (Beispiel)", telefon: "0176 0000000", email: "" };
     d.raeume = FN.protokoll.raeumeAus(["Dachboden", "Keller"]);
@@ -2990,12 +3044,18 @@ FN.demo = (() => {
   const U = FN.util, P = FN.protokoll;
   const { $, $$, esc, uid, fmtDT, fmtTime, isoDay, fmtDay, fmtBytes } = U;
   const ic = FN.icon;
-  const VERSION = "3.0";
+  const VERSION = "3.1";
   const CFG = window.FN_CONFIG || {};
   const ART = !!window.FN_ARTIFACT, DEMO = !!window.FN_DEMO;
-  /* Schritte als Schlüssel; die Freigabe vor Arbeitsbeginn gibt es nur, wenn sie im Protokoll eingeschaltet ist */
-  const SCHRITT_NAME = { auftrag: "Auftrag", vorher: "Vorher", freigabe: "Freigabe", pruef: "Prüfliste", nachher: "Nachher", abschluss: "Abschluss" };
-  const schritte = (p) => ["auftrag", "vorher", ...(p && p.freigabe ? ["freigabe"] : []), "pruef", "nachher", "abschluss"];
+  /* Schritte als Schlüssel; die Freigabe vor Arbeitsbeginn gibt es nur, wenn sie im Protokoll eingeschaltet ist.
+     Schneller Ablauf: Vorher (Kunde, Adresse, Fotos), Unterschrift des Kunden, Nachher (Fotos, Abnahme). Ausführlich: 6 Schritte. */
+  const SCHRITT_NAME = { auftrag: "Auftrag", vorher: "Vorher", freigabe: "Freigabe", pruef: "Prüfliste", nachher: "Nachher", abschluss: "Abschluss", svorher: "Vorher", sfreigabe: "Unterschrift", snachher: "Nachher" };
+  const schnell = (p) => !!(p && p.ablauf === "schnell");
+  const schritte = (p) => (schnell(p)
+    ? ["svorher", ...(p.freigabe ? ["sfreigabe"] : []), "snachher"]
+    : ["auftrag", "vorher", ...(p && p.freigabe ? ["freigabe"] : []), "pruef", "nachher", "abschluss"]);
+  const istFreigabe = (k) => k === "freigabe" || k === "sfreigabe";
+  const istEnde = (k) => k === "abschluss" || k === "snachher";
   /* iPhone/iPad im Safari-Tab: iOS darf dort gespeicherte Daten nach 7 Tagen ohne Nutzung löschen, auf dem Home-Bildschirm nicht */
   const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const STANDALONE = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
@@ -3007,11 +3067,11 @@ FN.demo = (() => {
   const GESPERRT = "Dieses Foto gehört zur Freigabe des Auftraggebers und kann nicht mehr geändert werden.";
   /* Nach der Freigabe nicht mehr änderbar, weil der Auftraggeber sie bestätigt hat */
   const FREIGABE_FELDER = ["kunde.name", "ort", "datum", "preis.festpreis"];
-  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null };
+  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null, ablauf: "schnell", sig: null };
   const S = {
     einst: { ...EINST0 }, liste: [], view: "liste", p: null, step: 0, suche: "", lic: { state: "test" },
     urls: new Map(), pads: [], verify: {}, fverify: {}, pdf: null, fehler: null, fgFehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
-    dl: undefined, nachricht: null,
+    dl: undefined, nachricht: null, raumWahl: null, mehr: {}, sigMerken: true,
   };
   const schritt = () => schritte(S.p)[S.step];
   const app = $("#app");
@@ -3170,19 +3230,21 @@ FN.demo = (() => {
     if (zaehlen) S.einst.nummern[y] = n;
     return `${(S.einst.praefix || "FP").trim() || "FP"}-${y}-${String(n).padStart(4, "0")}`;
   }
-  function makeProtocol(t, now = new Date()) {
-    const e = eigene(t.id);
+  function makeProtocol(t, now = new Date(), ablauf = S.einst.ablauf === "ausfuehrlich" ? "ausfuehrlich" : "schnell") {
+    const e = eigene(t.id), sch = ablauf === "schnell";
     return {
+      ablauf,
       v: P.VERSION, id: uid(), nr: nextNr(true), vorlage: t.id, status: "entwurf", erstellt: now.toISOString(), geaendert: now.toISOString(),
       kunde: { name: "", telefon: "", email: "" }, ort: "", auftrag: "", datum: isoDay(now), mitarbeiter: S.einst.mitarbeiter || "",
       felder: Object.fromEntries(t.felder.map((f) => [f.key, ""])),
       raeume: P.raeumeAus(e.raeume || t.raeume),
-      pruefliste: (e.pruefliste || t.pruefliste).map((text) => ({ id: uid(), text, ok: false })),
+      pruefliste: sch ? [] : (e.pruefliste || t.pruefliste).map((text) => ({ id: uid(), text, ok: false })),
       zaehler: t.zaehler.map((art) => ({ id: uid(), art, nummer: "", stand: "" })),
       schluessel: t.schluessel.map((art) => ({ id: uid(), art, anzahl: "" })),
       zeiten: { beginn: "", ende: "" },
       preis: { festpreis: "" },
-      freigabe: t.freigabe && t.freigabe.an ? P.neueFreigabe(e.freigabe || t.freigabe.punkte) : null,
+      // Im schnellen Ablauf unterschreibt der Kunde immer vor Beginn, sofern die Vorlage das kennt
+      freigabe: (sch ? !!t.freigabe : t.freigabe && t.freigabe.an) ? P.neueFreigabe(e.freigabe || t.freigabe.punkte) : null,
       fund: { uebergeben: true, verbleib: "" }, werbung: false,
       notizen: "", fotos: [], bestaetigung: t.bestaetigung, anmerkungen: "",
       unterschriften: {
@@ -3300,12 +3362,12 @@ FN.demo = (() => {
   function freigabeFehler(p) {
     const fg = p.freigabe, out = [];
     if (!p.kunde.name.trim() || !p.ort.trim()) out.push("Kunde und Einsatzort fehlen (Schritt 1).");
-    if (!vorher(p).length) out.push("Mindestens ein Foto vor Beginn ist nötig (Schritt 2).");
+    if (!vorher(p).length) out.push(`Mindestens ein Foto vor Beginn ist nötig (Schritt ${schnell(p) ? 1 : 2}).`);
     preisFehler(p, out);
     if (!fg.punkte.length) out.push("Es gibt keinen Punkt, den der Auftraggeber bestätigt.");
-    else if (fg.punkte.some((x) => !x.ok)) out.push("Noch nicht alle Punkte bestätigt.");
+    else if (!schnell(p) && fg.punkte.some((x) => !x.ok)) out.push("Noch nicht alle Punkte bestätigt.");
     if (!fg.name.trim()) out.push("Name des Auftraggebers fehlt.");
-    if (!fg.rolle) out.push("Bitte angeben, als was der Auftraggeber freigibt, zum Beispiel als Erbe.");
+    if (!fg.rolle) out.push(schnell(p) ? "Bitte antippen, als was der Kunde unterschreibt, zum Beispiel als Erbe." : "Bitte angeben, als was der Auftraggeber freigibt, zum Beispiel als Erbe.");
     if (fg.art === "unterschrift" && !fg.striche.length) out.push("Unterschrift des Auftraggebers fehlt.");
     if (fg.art === "schriftlich" && !fg.notiz.trim()) out.push("Bitte eintragen, wie und wann der Auftraggeber schriftlich zugestimmt hat.");
     return out;
@@ -3482,7 +3544,9 @@ FN.demo = (() => {
       const zurueck = S.step > 0 ? `<button class="btn btn-zurueck" data-act="step" data-i="${S.step - 1}" aria-label="Zurück zu ${SCHRITT_NAME[ks[S.step - 1]]}">${ic("back")}</button>` : "";
       let vor;
       if (key === "abschluss") vor = `<button class="btn btn-primary" data-act="abschliessen">${ic("lock")} Abschließen</button>`;
+      else if (key === "snachher") vor = `<button class="btn btn-primary" data-act="abschliessen">${ic("lock")} Fertig · PDF erstellen</button>`;
       else if (key === "freigabe" && !P.freigegeben(S.p)) vor = `<button class="btn btn-primary" data-act="freigabe-erteilen">${ic("freigabe")} Freigabe erteilen</button>`;
+      else if (key === "sfreigabe" && !P.freigegeben(S.p)) vor = `<button class="btn btn-primary" data-act="freigabe-erteilen">${ic("freigabe")} ${S.p.freigabe.art === "schriftlich" ? "Zustimmung eintragen" : "Unterschrift bestätigen"}</button>`;
       else vor = `<button class="btn btn-primary" data-act="step" data-i="${S.step + 1}">Weiter: ${SCHRITT_NAME[ks[S.step + 1]]} ${ic("next")}</button>`;
       return bar(zurueck + vor);
     }
@@ -3561,6 +3625,8 @@ FN.demo = (() => {
     if (key === "freigabe") return P.freigegeben(p);
     if (key === "pruef") return p.pruefliste.length > 0 && p.pruefliste.every((x) => x.ok);
     if (key === "nachher") return nachher(p).length > 0;
+    if (key === "svorher") return !!(p.kunde.name.trim() && p.ort.trim() && vorher(p).length);
+    if (key === "sfreigabe") return P.freigegeben(p);
     return false;
   }
   function vEditor() {
@@ -3572,6 +3638,7 @@ FN.demo = (() => {
     const body = {
       auftrag: () => stepAuftrag(p, t), vorher: () => stepFotos(p, "vorher"), freigabe: () => stepFreigabe(p, t),
       pruef: () => stepPruef(p), nachher: () => stepFotos(p, "nachher"), abschluss: () => stepAbschluss(p),
+      svorher: () => sVorher(p, t), sfreigabe: () => sFreigabe(p), snachher: () => sNachher(p, t),
     }[ks[S.step]]();
     return nav + body;
   }
@@ -3610,7 +3677,7 @@ FN.demo = (() => {
     ${fgMoeglich ? `<section class="blatt" id="freigabe-wahl"><label class="schalter lang"><input type="checkbox" data-fg-schalter ${p.freigabe ? "checked" : ""} ${lock ? "disabled" : ""}><span><strong>Freigabe vor Arbeitsbeginn</strong><span class="small muted">Der Auftraggeber bestätigt vor dem ersten Handgriff, was bleibt, was weg darf und welche Schäden schon da waren.</span></span></label></section>` : ""}
     <section class="blatt" id="raeume"><div><h2>Räume und Bereiche</h2><p class="muted small">Fotos werden Raum für Raum aufgenommen. Im PDF stehen Vorher und Nachher je Raum nebeneinander.</p></div>
       ${chips ? `<div class="chips">${chips}</div>` : '<p class="muted small">Noch keine Räume. Fotos landen dann unter »Fotos«.</p>'}${raumNeu()}<div>${standardKnopf("raeume", t)}</div></section>
-    <div><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Entwurf löschen</button></div>`;
+    <div class="btn-row"><button class="btn btn-klein btn-leise" data-act="ablauf" data-wert="schnell">${ic("next")} Schneller Ablauf (3 Schritte)</button><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Entwurf löschen</button></div>`;
   }
   /* Foto-Kachel mit Kennzeichnungen. Fotos aus der Freigabe sind gesperrt. */
   function fotoTags(f) {
@@ -3705,15 +3772,19 @@ FN.demo = (() => {
     const ver = S.fverify[p.id];
     return ver === undefined ? "Wird geprüft …" : ver ? "Unverändert seit der Freigabe" : "Achtung: Die Daten der Freigabe passen nicht mehr zum Freigabe-Code.";
   }
+  function fgSiegel(p) {
+    const fg = p.freigabe, ver = S.fverify[p.id];
+    const wie = fg.art === "unterschrift" ? "mit Unterschrift auf dem Gerät" : "schriftlich bestätigt";
+    return `<section class="siegel fg-siegel ${ver === false ? "gebrochen" : ""}" aria-live="polite">${ic(ver === false ? "alert" : "freigabe")}<div><div class="etikett">Freigabe vor Arbeitsbeginn</div><strong>Erteilt am ${fmtDT(fg.zeit)}</strong><p class="small">${esc(fg.name)}${fg.rolle ? ` (${esc(fg.rolle)})` : ""}, ${wie}</p><p class="small">Freigabe-Code <span class="mono fg-code">${esc(fg.code)}</span> · <span class="fg-stand">${fgStand(p)}</span></p></div></section>`;
+  }
   /* Freigabe als Siegel mit allem, was der Auftraggeber bestätigt hat */
   function freigabeKarte(p) {
     const fg = p.freigabe;
     if (!fg) return "";
     if (!P.freigegeben(p)) return `<section class="blatt"><h2>Freigabe vor Arbeitsbeginn</h2>${hinweis("warn", "alert", "Vor Beginn der Arbeiten wurde keine Freigabe eingeholt.")}${aufgehobenListe(fg)}</section>`;
-    const ver = S.fverify[p.id], nr = P.labels(p);
-    const wie = fg.art === "unterschrift" ? "mit Unterschrift auf dem Gerät" : "schriftlich bestätigt";
+    const nr = P.labels(p);
     const spaet = p.fotos.filter((f) => P.nachFreigabe(p, f));
-    return `<section class="siegel fg-siegel ${ver === false ? "gebrochen" : ""}" aria-live="polite">${ic(ver === false ? "alert" : "freigabe")}<div><div class="etikett">Freigabe vor Arbeitsbeginn</div><strong>Erteilt am ${fmtDT(fg.zeit)}</strong><p class="small">${esc(fg.name)}${fg.rolle ? ` (${esc(fg.rolle)})` : ""}, ${wie}</p><p class="small">Freigabe-Code <span class="mono fg-code">${esc(fg.code)}</span> · <span class="fg-stand">${fgStand(p)}</span></p></div></section>
+    return `${fgSiegel(p)}
       <section class="blatt" id="freigabe-inhalt"><h2>Das hat der Auftraggeber bestätigt</h2><div class="checks">${fg.punkte.map((x) => `<div class="check-lese">${ic("check")}<span>${esc(x.text)}</span></div>`).join("")}</div>
         ${fg.art === "unterschrift" && fg.png ? `<div class="sig-bilder"><div class="sig-bild"><img src="${esc(fg.png)}" alt="Unterschrift zur Freigabe"><strong>${esc(fg.name)}</strong><span class="small muted">${fmtDT(fg.zeit)}</span></div></div>` : `<div><div class="etikett">Schriftliche Bestätigung</div><p>${esc(fg.notiz)}</p></div>`}
         <p class="small">${fg.werbung ? "Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung gezeigt werden." : "Keine Einwilligung für Werbefotos in der Freigabe."}</p>
@@ -3765,16 +3836,20 @@ FN.demo = (() => {
         <p class="small muted">Mit der Freigabe bestätigt der Auftraggeber die Punkte oben sowie die aufgeführten Fotos, Kennzeichnungen und Preise.</p></section>
       <section class="blatt"><div><h2>Auftraggeber nicht vor Ort?</h2><p class="muted small">Schick ihm die Freigabe als PDF. Er prüft die Fotos und antwortet mit »Einverstanden«. Dann wählst du oben »Schriftlich bestätigt«.</p></div><div class="btn-row"><button class="btn" data-act="fg-pdf">${ic("doc")} Freigabe-PDF ansehen und senden</button></div></section>`;
   }
+  const reihe = (list, key, arten) => list.map((z) => `<div class="reihe ${key === "s" ? "zwei" : ""}">${arten.map(([k, ph, mode]) => `<input type="text" data-${key}="${z.id}" data-k="${k}" value="${esc(z[k])}" placeholder="${ph}" aria-label="${ph}${k !== "art" ? " " + esc(z.art) : ""}" ${mode ? `inputmode="${mode}"` : ""}>`).join("")}<button class="check-del" data-act="${key === "z" ? "zaehler" : "schluessel"}-weg" data-id="${z.id}" aria-label="Zeile entfernen">${ic("x")}</button></div>`).join("");
+  const zaehlerBlatt = (p) => `<section class="blatt"><h2>Zählerstände</h2>${p.zaehler.length ? `<div class="reihen">${reihe(p.zaehler, "z", [["art", "Zähler"], ["nummer", "Zählernummer"], ["stand", "Stand", "decimal"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="zaehler-neu">${ic("plus")} Zähler hinzufügen</button></div></section>`;
+  const schluesselBlatt = (p) => `<section class="blatt"><h2>Schlüssel</h2>${p.schluessel.length ? `<div class="reihen">${reihe(p.schluessel, "s", [["art", "Schlüssel"], ["anzahl", "Anzahl", "numeric"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="schluessel-neu">${ic("plus")} Schlüssel hinzufügen</button></div></section>`;
+  const zeitFeld = (p, k, label) => `<div class="feld"><label for="z-${k}">${label}</label><div class="zeit-zeile"><input type="time" id="z-${k}" data-zeit="${k}" value="${esc(p.zeiten[k] || "")}"><button class="btn btn-klein" data-act="zeit-jetzt" data-k="${k}">Jetzt</button></div></div>`;
+  const dauerText = (p) => { const d = P.dauer(p); return d !== null ? `Dauer: <strong>${P.fmtDauer(d)}</strong>` : ""; };
   function stepPruef(p) {
     const done = p.pruefliste.filter((x) => x.ok).length, t = FN.template(p.vorlage);
-    const reihe = (list, key, arten) => list.map((z) => `<div class="reihe ${key === "s" ? "zwei" : ""}">${arten.map(([k, ph, mode]) => `<input type="text" data-${key}="${z.id}" data-k="${k}" value="${esc(z[k])}" placeholder="${ph}" aria-label="${ph}${k !== "art" ? " " + esc(z.art) : ""}" ${mode ? `inputmode="${mode}"` : ""}>`).join("")}<button class="check-del" data-act="${key === "z" ? "zaehler" : "schluessel"}-weg" data-id="${z.id}" aria-label="Zeile entfernen">${ic("x")}</button></div>`).join("");
     return `${zurFreigabe(p)}<section class="blatt"><div class="blatt-kopf"><div><h2>Prüfliste</h2><p class="muted small">Antippen zum Abhaken.</p></div><span class="pill ${p.pruefliste.length && done === p.pruefliste.length ? "pill-fertig" : "pill-entwurf"}">${done} von ${p.pruefliste.length}</span></div>
       <div class="checks" role="group" aria-label="Prüfliste">${p.pruefliste.map((x) => `<div class="check" role="checkbox" tabindex="0" aria-checked="${!!x.ok}" data-act="haken" data-id="${x.id}"><span class="check-box">${ic("check")}</span><span>${esc(x.text)}</span><button class="check-del" data-act="punkt-weg" data-id="${x.id}" aria-label="Punkt entfernen: ${esc(x.text)}">${ic("x")}</button></div>`).join("")}</div>
       <div class="check-neu"><input type="text" id="neuer-punkt" placeholder="Eigenen Prüfpunkt hinzufügen" aria-label="Eigener Prüfpunkt" autocomplete="off"><button class="btn" data-act="punkt-neu">${ic("plus")} <span>Hinzufügen</span></button></div>
       <div>${standardKnopf("pruefliste", t)}</div>
     </section>
-    <section class="blatt"><h2>Zählerstände</h2>${p.zaehler.length ? `<div class="reihen">${reihe(p.zaehler, "z", [["art", "Zähler"], ["nummer", "Zählernummer"], ["stand", "Stand", "decimal"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="zaehler-neu">${ic("plus")} Zähler hinzufügen</button></div></section>
-    <section class="blatt"><h2>Schlüssel</h2>${p.schluessel.length ? `<div class="reihen">${reihe(p.schluessel, "s", [["art", "Schlüssel"], ["anzahl", "Anzahl", "numeric"]])}</div>` : ""}<div><button class="btn btn-klein" data-act="schluessel-neu">${ic("plus")} Schlüssel hinzufügen</button></div></section>
+    ${zaehlerBlatt(p)}
+    ${schluesselBlatt(p)}
     <section class="blatt"><div class="feld"><label for="f-notizen">Notizen</label><textarea id="f-notizen" data-f="notizen" placeholder="Besonderheiten, Absprachen, Restarbeiten">${esc(p.notizen)}</textarea></div></section>`;
   }
   function sigBlock(who, title, s, { name = true } = {}) {
@@ -3798,6 +3873,11 @@ FN.demo = (() => {
   const fundSatz = (p) => (p.fund.uebergeben && !p.unterschriften.kundeAbwesend
     ? "Die Fundstücke wurden dem Auftraggeber übergeben. Er bestätigt den Empfang mit seiner Unterschrift."
     : `Verbleib der Fundstücke: ${p.fund.verbleib || "nicht angegeben"}`);
+  const werbeSchalter = (p) => `<label class="schalter lang"><input type="checkbox" data-werbung ${p.werbung ? "checked" : ""}><span>Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden. <span class="muted">Freiwillig.</span></span></label>`;
+  const fundWahl = (p) => `<div class="wahl" role="radiogroup" aria-label="Verbleib der Fundstücke">
+          <label class="wahl-option"><input type="radio" name="fund" value="ja" data-fund ${p.fund.uebergeben ? "checked" : ""}><span><strong>An den Auftraggeber übergeben</strong><span class="small muted">Er bestätigt den Empfang mit seiner Unterschrift.</span></span></label>
+          <label class="wahl-option"><input type="radio" name="fund" value="nein" data-fund ${p.fund.uebergeben ? "" : "checked"}><span><strong>Anders geregelt</strong><span class="small muted">Zum Beispiel in Verwahrung bis zur Übergabe.</span></span></label>
+        </div>${p.fund.uebergeben ? "" : feld("fund.verbleib", "Wo bleiben die Fundstücke?", p.fund.verbleib, { req: true, ph: "z. B. im Büro verwahrt, Übergabe am Freitag" })}`;
   function stepAbschluss(p) {
     const done = p.pruefliste.filter((x) => x.ok).length, u = p.unterschriften, fg = p.freigabe, fu = P.funde(p);
     const auftragOk = p.kunde.name.trim() && p.ort.trim();
@@ -3815,25 +3895,167 @@ FN.demo = (() => {
     const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
     const fehler = S.fehler && S.fehler.length
       ? `<div class="hinweis fehler" id="fehler" tabindex="-1">${ic("alert")}<div><p><strong>Noch nicht fertig:</strong></p><ul class="anleitung">${S.fehler.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div></div>` : "";
-    const d = P.dauer(p);
-    const zeit = (k, label) => `<div class="feld"><label for="z-${k}">${label}</label><div class="zeit-zeile"><input type="time" id="z-${k}" data-zeit="${k}" value="${esc(p.zeiten[k] || "")}"><button class="btn btn-klein" data-act="zeit-jetzt" data-k="${k}">Jetzt</button></div></div>`;
+    const zeit = (k, label) => zeitFeld(p, k, label);
     const fundBlatt = fu.length ? `<section class="blatt" id="funde"><div><h2>Fundstücke</h2><p class="muted small">${anzahl(fu.length, "Fundstück", "Fundstücke")} gefunden. Sie gehören dem Auftraggeber.</p></div>${eintragListe(p, fu, "fund")}
-        <div class="wahl" role="radiogroup" aria-label="Verbleib der Fundstücke">
-          <label class="wahl-option"><input type="radio" name="fund" value="ja" data-fund ${p.fund.uebergeben ? "checked" : ""}><span><strong>An den Auftraggeber übergeben</strong><span class="small muted">Er bestätigt den Empfang mit seiner Unterschrift.</span></span></label>
-          <label class="wahl-option"><input type="radio" name="fund" value="nein" data-fund ${p.fund.uebergeben ? "" : "checked"}><span><strong>Anders geregelt</strong><span class="small muted">Zum Beispiel in Verwahrung bis zur Übergabe.</span></span></label>
-        </div>${p.fund.uebergeben ? "" : feld("fund.verbleib", "Wo bleiben die Fundstücke?", p.fund.verbleib, { req: true, ph: "z. B. im Büro verwahrt, Übergabe am Freitag" })}</section>` : "";
+        ${fundWahl(p)}</section>` : "";
     const werbung = u.kundeAbwesend ? "" : fg && P.freigegeben(p) && fg.werbung
       ? `<p class="small muted">${ic("check")} Einwilligung für Werbefotos liegt aus der Freigabe vor.</p>`
-      : `<label class="schalter lang"><input type="checkbox" data-werbung ${p.werbung ? "checked" : ""}><span>Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden. <span class="muted">Freiwillig.</span></span></label>`;
+      : werbeSchalter(p);
     return `${fehler}<section class="blatt"><h2>Zusammenfassung</h2>${kennzahlen(p)}<ul class="liste-status">${items.map(li).join("")}</ul></section>
       ${fundBlatt}
-      <section class="blatt"><div><h2>Arbeitszeit</h2><p class="muted small">Der Beginn wird beim ersten Foto eingetragen, das Ende beim Abschließen. Beides lässt sich ändern.</p></div><div class="felder">${zeit("beginn", "Beginn")}${zeit("ende", "Ende")}</div><p class="small" id="dauer">${d !== null ? `Dauer: <strong>${P.fmtDauer(d)}</strong>` : ""}</p></section>
+      <section class="blatt"><div><h2>Arbeitszeit</h2><p class="muted small">Der Beginn wird beim ersten Foto eingetragen, das Ende beim Abschließen. Beides lässt sich ändern.</p></div><div class="felder">${zeit("beginn", "Beginn")}${zeit("ende", "Ende")}</div><p class="small" id="dauer">${dauerText(p)}</p></section>
       <section class="blatt"><div class="feld"><label for="f-bestaetigung">Bestätigungstext</label><textarea id="f-bestaetigung" data-f="bestaetigung">${esc(p.bestaetigung)}</textarea></div>
         <div class="feld"><label for="f-anmerkungen">Anmerkungen des Kunden</label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Kratzer im Flur war schon vorher da. Oder: Beanstandung am Fenster im Bad.">${esc(p.anmerkungen)}</textarea></div></section>
       <section class="blatt">${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}</section>
       <section class="blatt"><label class="schalter"><input type="checkbox" id="abwesend" data-abwesend ${u.kundeAbwesend ? "checked" : ""}> Kunde ist nicht anwesend</label>
         ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" }) : `${werbung}${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}`}</section>
       ${hinweis("", "lock", "Mit »Abschließen« wird das Protokoll gesperrt und bekommt einen Prüfcode. Danach sind nur noch Nachträge möglich.")}`;
+  }
+
+  /* ---------- Schneller Ablauf: Vorher, Unterschrift, Nachher ---------- */
+  const fehlerBox = (list, titel) => (list && list.length
+    ? `<div class="hinweis fehler" id="fehler" tabindex="-1">${ic("alert")}<div><p><strong>${esc(titel)}</strong></p><ul class="anleitung">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "");
+  const restName = (p) => (p.raeume.length ? "Sonstiges" : "Fotos");
+  /* Gewählter Raum für die großen Foto-Knöpfe; ohne Wahl der erste Raum */
+  function raumAktiv(p) {
+    const w = S.raumWahl && S.raumWahl.pid === p.id ? S.raumWahl.raum : undefined;
+    if (w === null || (w && p.raeume.some((r) => r.id === w))) return w;
+    return p.raeume.length ? p.raeume[0].id : null;
+  }
+  const refStreifen = (p, list, titel) => {
+    const nr = P.labels(p);
+    return `<div class="referenz"><span class="etikett">${esc(titel)}</span><div class="referenz-bilder">${list.map((f) => `<button class="referenz-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${nr.get(f.id)} ansehen"><img data-foto="${esc(f.id)}" alt=""><span>${nr.get(f.id)}</span>${f.schaden ? `<i class="ref-tag schaden">${ic("flag")}</i>` : f.art === "bleibt" ? `<i class="ref-tag bleibt">${ic("bleibt")}</i>` : ""}</button>`).join("")}</div></div>`;
+  };
+  /* Kompakte Kachel: Kennzeichnen mit einem Tipp. Ein Textfeld gibt es nur bei Schaden, »Bleibt« und Fundstücken. */
+  function kachelS(f, label) {
+    const p = S.p, lock = P.gesperrt(p, f), spaet = P.nachFreigabe(p, f), mk = marken(p), tags = fotoTags(f);
+    const knopf = (act, art, icon, text, an) => `<button class="btn btn-klein tag-knopf ${art}" data-act="${act}" ${act === "art" ? `data-art="${art}"` : ""} data-id="${esc(f.id)}" aria-pressed="${!!an}">${ic(icon)} ${text}</button>`;
+    const zeit = `${isoDay(new Date(f.zeit)) === p.datum ? `${fmtTime(f.zeit)} Uhr` : fmtDT(f.zeit)}${f.quelle === "datei" ? " · Dateidatum" : ""}${spaet ? " · nach der Unterschrift" : ""}`;
+    let unten;
+    if (lock) unten = `<p class="foto-sperre">${ic("lock")} Vom Kunden bestätigt</p>${f.notiz ? `<p class="foto-notiz">${esc(f.notiz)}</p>` : ""}`;
+    else {
+      const kennz = f.phase === "vorher" ? knopf("schaden", "schaden", "flag", "Schaden", f.schaden) + (mk.includes("bleibt") ? knopf("art", "bleibt", "bleibt", "Bleibt", f.art === "bleibt") : "") : "";
+      const notiz = f.phase === "fund" || f.schaden || f.art || f.notiz;
+      const ph = f.phase === "fund" ? "Was wurde gefunden, wo? z. B. Goldring, Nachttisch" : f.schaden ? "Was ist kaputt? z. B. Kratzer an der Tür" : f.art === "bleibt" ? "Was bleibt? z. B. Vitrine links" : "Notiz";
+      unten = `<div class="foto-aktionen tags">${kennz}<button class="btn btn-klein btn-danger" data-act="foto-loeschen" data-id="${esc(f.id)}" aria-label="Foto ${label} löschen">${ic("trash")}</button></div>
+        ${notiz ? `<input type="text" data-notiz="${esc(f.id)}" value="${esc(f.notiz)}" placeholder="${esc(ph)}" aria-label="Notiz zu Foto ${label}">` : ""}
+        ${f.schaden || f.phase === "fund" ? `<button class="btn btn-klein" data-act="markieren" data-id="${esc(f.id)}">${ic("pen")} Im Foto einkreisen</button>` : ""}`;
+    }
+    return `<figure class="foto kompakt ${f.schaden ? "ist-schaden" : ""} ${f.art ? "ist-" + f.art : ""} ${f.phase === "fund" ? "ist-fund" : ""}" style="margin:0"><button class="foto-bild" data-act="ansehen" data-id="${esc(f.id)}" aria-label="Foto ${label} groß ansehen"><img data-foto="${esc(f.id)}" alt="Foto ${label}"><span class="foto-marke ${f.markiert ? "rot" : ""}">${label}</span>${tags ? `<span class="foto-tags">${tags}</span>` : ""}</button>
+      <figcaption class="foto-info"><span class="foto-zeit">${zeit}</span>${unten}</figcaption></figure>`;
+  }
+  /* Räume als Leiste, ein großer Kamera-Knopf für den gewählten Raum, darunter die Fotos dieses Raums */
+  function fotoBereich(p, phase) {
+    const nr = P.labels(p), aktiv = raumAktiv(p), gs = P.gruppen(p);
+    const g = gs.find((x) => x.id === aktiv) || gs[gs.length - 1];
+    const name = aktiv ? g.name : restName(p), r = esc(aktiv || "");
+    const liste = g[phase], ref = phase === "nachher" ? g.vorher : [];
+    const gesamt = p.fotos.filter((f) => f.phase === phase).length;
+    const chips = [...p.raeume.map((x) => [x.id, x.name]), [null, restName(p)]].map(([id, n]) => {
+      const k = gs.find((x) => x.id === id), anz = k ? k[phase].length : 0;
+      return `<button class="raum-chip ${anz ? "hat" : ""}" aria-pressed="${id === aktiv}" data-act="raum-wahl" data-raum="${esc(id || "")}">${esc(n)}${anz ? `<span class="raum-anz" aria-label=", ${anzahl(anz, "Foto", "Fotos")}">${anz}</span>` : ""}</button>`;
+    }).join("");
+    const vergleich = phase === "nachher" && ref.length && FN.kamera && FN.kamera.moeglich();
+    const titel = phase === "vorher" ? "Fotos vor Beginn" : "Fotos nach der Arbeit";
+    const tipp = phase === "vorher"
+      ? `Raum antippen, dann fotografieren. Was schon kaputt ist: »Schaden« antippen.${marken(p).includes("bleibt") ? " Was der Kunde behält: »Bleibt«." : ""}`
+      : "Dieselben Stellen noch einmal fotografieren. Das Vorher-Foto steht zum Vergleich dabei.";
+    return `<section class="blatt foto-bereich" id="fotos-${phase}">
+      <div class="blatt-kopf"><div><h2>${titel}</h2><p class="muted small">${tipp}</p></div><span class="pill ${gesamt ? "pill-fertig" : "pill-entwurf"}">${anzahl(gesamt, "Foto", "Fotos")}</span></div>
+      <div class="raum-wahl" role="group" aria-label="Raum wählen">${chips}<button class="raum-chip neu" data-act="raum-fenster">${ic("plus")} Raum</button></div>
+      <div class="gross-knoepfe"><label class="btn btn-primary btn-gross datei">${ic("camera")} <span>Foto · ${esc(name)}</span><input type="file" accept="image/*" capture="environment" data-upload="${phase}" data-raum="${r}" data-kamera="1" aria-label="${esc(name)}: Foto mit der Kamera aufnehmen"></label><label class="btn datei">${ic("image")} <span>Galerie</span><input type="file" accept="image/*" multiple data-upload="${phase}" data-raum="${r}" aria-label="${esc(name)}: Fotos aus der Galerie wählen"></label>${vergleich ? `<button class="btn" data-act="vergleich" data-raum="${r}" aria-label="${esc(name)}: Vergleichsfoto mit dem Vorher-Bild als Vorlage">${ic("ebenen")} <span>Vergleich</span></button>` : ""}</div>
+      ${ref.length ? refStreifen(p, ref, `So sah ${name} vorher aus`) : ""}
+      ${liste.length ? `<div class="fotos">${liste.map((f) => kachelS(f, nr.get(f.id))).join("")}</div>` : `<p class="muted small">Noch kein Foto in »${esc(name)}«.</p>`}
+    </section>`;
+  }
+  function sVorher(p, t) {
+    const lock = P.freigegeben(p), fgMoeglich = t.freigabe !== null && t.freigabe !== undefined;
+    return `${lock ? hinweis("ok", "lock", `Der Kunde hat am ${fmtDT(p.freigabe.zeit)} unterschrieben. Name, Adresse und die bestätigten Fotos sind gesperrt. Neue Fotos werden als »nach der Unterschrift« vermerkt.`) : ""}
+      <section class="blatt" id="kunde"><div class="felder">${feld("kunde.name", "Kunde", p.kunde.name, { req: true, ph: "Vor- und Nachname oder Firma", ro: lock })}${feld("ort", "Adresse", p.ort, { req: true, ph: "Straße, Hausnummer, Etage, Ort", ro: lock })}</div>
+        <details class="mehr" data-mehr="vorher" ${S.mehr.vorher ? "open" : ""}><summary>Mehr Angaben <span class="muted small">Telefon, Preis, Datum …</span></summary><div class="mehr-inhalt">
+          <div class="felder">${feld("kunde.telefon", "Telefon", p.kunde.telefon, { type: "tel", ph: "für Rückfragen" })}${feld("kunde.email", "E-Mail", p.kunde.email, { type: "email", ph: "für den PDF-Versand" })}${t.preis !== false ? feld("preis.festpreis", "Festpreis laut Angebot (€)", p.preis.festpreis, { ph: "z. B. 1.890", mode: "decimal", ro: lock }) : ""}</div>
+          ${t.preis !== false ? `<p class="small" id="preis-info">${preisInfo(p)}</p>` : ""}
+          <div class="felder">${feld("datum", "Datum", p.datum, { type: "date", ro: lock })}${feld("mitarbeiter", "Mitarbeiter vor Ort", p.mitarbeiter, { ph: "Name" })}${feld("auftrag", "Auftrag / Bezeichnung", p.auftrag, { ph: "z. B. Auftrag 2026-118" })}${t.felder.map((x) => feld(`felder.${x.key}`, x.label, p.felder[x.key] || "", { ph: x.ph })).join("")}</div>
+          ${fgMoeglich ? `<label class="schalter lang"><input type="checkbox" data-fg-schalter ${p.freigabe ? "checked" : ""} ${lock ? "disabled" : ""}><span><strong>Kunde unterschreibt vor Beginn</strong><span class="small muted">Empfohlen. Er bestätigt die Fotos und Vorschäden, bevor ihr anfangt.</span></span></label>` : ""}
+          <div class="btn-row"><button class="btn btn-klein btn-leise" data-act="ablauf" data-wert="ausfuehrlich">${ic("doc")} Ausführlicher Ablauf</button><button class="btn btn-klein btn-danger" data-act="loeschen">${ic("trash")} Entwurf löschen</button></div>
+          <p class="small muted">Ausführlich: 6 Schritte mit Prüfliste, Zählerständen, Wertanrechnung und Arbeitszeit.</p>
+        </div></details></section>
+      ${fotoBereich(p, "vorher")}`;
+  }
+  const ROLLEN_ENTRUEMPELUNG = ["Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Mieter/in", "Hausverwaltung", "Sonstige"];
+  const ROLLEN_KURZ = ["Auftraggeber/in", "Eigentümer/in", "Mieter/in", "Hausverwaltung", "Sonstige"];
+  const rollenVon = (p) => (p.vorlage === "entruempelung" ? ROLLEN_ENTRUEMPELUNG : ROLLEN_KURZ);
+  function sFreigabe(p) {
+    const fg = p.freigabe;
+    if (P.freigegeben(p)) {
+      return `${fgSiegel(p)}
+        <section class="blatt"><div><h2>Kopie für den Kunden</h2><p class="muted small">Gleich per WhatsApp schicken. Dann hat er schwarz auf weiß, was vereinbart ist.</p></div><div class="btn-row"><button class="btn" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button></div></section>
+        ${freigabeListen(p, true)}
+        <div><button class="btn btn-klein btn-danger" data-act="freigabe-aufheben">${ic("undo")} Unterschrift aufheben</button></div>`;
+    }
+    const vv = vorher(p), sch = vv.filter((f) => f.schaden).length, bl = P.bleibt(p).length, fern = fg.art === "schriftlich";
+    const kz = [
+      [String(vv.length), "Fotos", "vor Beginn", vv.length ? "" : "rot"],
+      [String(sch), sch === 1 ? "Vorschaden" : "Vorschäden", sch ? "fotografiert" : "keine", ""],
+      marken(p).includes("bleibt") || bl ? [String(bl), "Bleibt", bl ? "beim Kunden" : "nichts", ""] : null,
+    ].filter(Boolean);
+    let rollen = rollenVon(p);
+    if (fg.rolle && !rollen.includes(fg.rolle)) rollen = [fg.rolle, ...rollen];
+    return `${fehlerBox(S.fgFehler, "Noch nicht bereit:")}
+      <section class="blatt"><div><h2>Kunde bestätigt vor Beginn</h2><p class="muted small">Gib dem Kunden das Handy. Er sieht die Fotos, liest die Punkte und unterschreibt. Danach sind die Fotos gesperrt.</p></div>
+        <div class="kennzahlen">${kz.map(([w, l, x, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(x)}</small></div>`).join("")}</div>
+        ${vv.length ? refStreifen(p, vv, "Alle Fotos vor Beginn") : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren.", `<button class="btn btn-klein" data-act="step" data-i="0">Zu den Fotos</button>`)}</section>
+      ${freigabeListen(p, false)}
+      <section class="blatt" id="bestaetigen"><h2>${fern ? "Der Kunde bestätigt schriftlich:" : "Mit meiner Unterschrift bestätige ich:"}</h2>
+        <ul class="bestaetigt-text">${fg.punkte.map((x) => `<li>${ic("check")}<span>${esc(x.text)}</span></li>`).join("")}</ul>
+        <div class="felder">${feld("freigabe.name", "Name", fg.name, { req: true, ph: "Vor- und Nachname" })}</div>
+        <div class="feld"><span class="label" id="rolle-label">Unterschreibt als <span class="pflicht" aria-hidden="true">*</span></span><div class="chips rollen" role="group" aria-labelledby="rolle-label">${rollen.map((r) => `<button class="chip-wahl" aria-pressed="${fg.rolle === r}" data-act="fg-rolle" data-rolle="${esc(r)}">${esc(r)}</button>`).join("")}</div></div>
+        ${fern ? `${feld("freigabe.notiz", "Wie und wann hat er zugestimmt?", fg.notiz, { req: true, ph: "z. B. per WhatsApp am 03.12. um 07:58 Uhr: »Einverstanden«" })}<p class="muted small">Mach einen Screenshot von seiner Antwort.</p><div><button class="btn btn-klein" data-act="fg-vorort">${ic("pen")} Doch hier unterschreiben</button></div>`
+          : sigBlock("freigabe", "Unterschrift Kunde", fg, { name: false })}
+        <label class="schalter lang"><input type="checkbox" data-fg-werbung ${fg.werbung ? "checked" : ""}><span>Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung der Firma gezeigt werden. <span class="muted">Freiwillig.</span></span></label></section>
+      ${fern ? "" : `<details class="mehr" id="nicht-da"><summary>Kunde ist nicht da?</summary><div class="mehr-inhalt">
+        <ol class="anleitung small"><li>Freigabe-PDF per WhatsApp schicken.</li><li>Er antwortet »Einverstanden«.</li><li>Zustimmung hier eintragen.</li></ol>
+        <div class="btn-row"><button class="btn" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button><button class="btn" data-act="fg-fern">${ic("pen")} Zustimmung eintragen</button></div>
+        <p class="small muted">Geht beides nicht, könnt ihr ohne Bestätigung weitermachen. Dann zeigen nur die Fotos mit Uhrzeit, wie es vorher aussah.</p>
+        <div><button class="btn btn-klein btn-danger" data-act="fg-ohne">Ohne Bestätigung weiter</button></div></div></details>`}`;
+  }
+  const gleicheStriche = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+  const sigGemerkt = (s) => !!(S.einst.sig && s.striche.length && s.name.trim() && gleicheStriche(s.striche, S.einst.sig.striche));
+  function sNachher(p, t) {
+    const u = p.unterschriften, fu = P.funde(p), nr = P.labels(p), fg = p.freigabe;
+    const v = vorher(p).length, n = nachher(p).length, fuOk = fu.every((f) => f.notiz.trim());
+    const ohneNachher = P.gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
+    const items = [
+      [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
+      fg ? (P.freigegeben(p) ? ["ok", `Kunde hat vor Beginn unterschrieben (${fmtTime(fg.zeit)} Uhr)`] : ["warn", "Kunde hat vor Beginn nicht unterschrieben"]) : null,
+      [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach der Arbeit` : "Noch keine Fotos nach der Arbeit"],
+      ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
+      fu.length ? [fuOk ? "ok" : "warn", `${anzahl(fu.length, "Fundstück", "Fundstücke")}${fuOk ? " dokumentiert" : ", bitte kurz beschreiben"}`] : null,
+    ].filter(Boolean);
+    const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
+    const fund = marken(p).includes("fund") ? `<section class="raum fund-karte" id="fundstuecke"><div class="raum-kopf"><div><h3>${ic("fund")} Fundstücke</h3><span class="small muted">Geld, Schmuck, Dokumente gefunden? Sofort fotografieren. Sie gehören dem Kunden.</span></div>${uploadKnoepfe("fund", null, "Fundstück")}</div>
+        ${fu.length ? `<div class="fotos">${fu.map((f) => kachelS(f, nr.get(f.id))).join("")}</div>${fundWahl(p)}` : ""}</section>` : "";
+    const werbung = fg && P.freigegeben(p) && fg.werbung ? `<p class="small muted">${ic("check")} Einwilligung für Werbefotos liegt aus der Unterschrift vor Beginn vor.</p>` : werbeSchalter(p);
+    const offen = S.mehr.nachher !== undefined ? S.mehr.nachher : !t.freigabe && (p.zaehler.length + p.schluessel.length > 0);
+    const weitere = `<details class="mehr blatt" data-mehr="nachher" ${offen ? "open" : ""}><summary>Weitere Angaben <span class="muted small">Arbeitszeit${p.zaehler.length ? ", Zähler" : ""}${p.schluessel.length ? ", Schlüssel" : ""}, Notizen</span></summary><div class="mehr-inhalt">
+        <div class="felder">${zeitFeld(p, "beginn", "Beginn")}${zeitFeld(p, "ende", "Ende")}</div><p class="small muted">Der Beginn steht automatisch beim ersten Foto, das Ende beim Fertigstellen.</p><p class="small" id="dauer">${dauerText(p)}</p>
+        ${p.zaehler.length || t.zaehler.length ? zaehlerBlatt(p) : ""}${p.schluessel.length || t.schluessel.length ? schluesselBlatt(p) : ""}
+        <div class="feld"><label for="f-notizen">Notizen</label><textarea id="f-notizen" data-f="notizen" placeholder="Besonderheiten, Absprachen, Restarbeiten">${esc(p.notizen)}</textarea></div></div></details>`;
+    const kunde = `<section class="blatt" id="abnahme"><div><h2>Abnahme durch den Kunden</h2><p class="bestaetigt-satz">${esc(p.bestaetigung)}</p></div>
+        <label class="schalter"><input type="checkbox" id="abwesend" data-abwesend ${u.kundeAbwesend ? "checked" : ""}> Kunde ist nicht da</label>
+        ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" })
+          : `${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}
+        <details class="mehr" ${(p.anmerkungen || "").trim() ? "open" : ""}><summary>Anmerkung des Kunden</summary><div class="mehr-inhalt"><textarea id="f-anmerkungen" data-f="anmerkungen" aria-label="Anmerkung des Kunden" placeholder="z. B. Beanstandung am Fenster im Bad">${esc(p.anmerkungen)}</textarea></div></details>
+        ${werbung}`}</section>`;
+    const ma = sigGemerkt(u.mitarbeiter)
+      ? `<div class="unterschrift"><div class="sig-kopf"><h2>Unterschrift Mitarbeiter</h2><button class="btn btn-klein" data-act="sig-leeren" data-wer="mitarbeiter">Neu</button></div><div class="sig-gemerkt"><img src="${esc(FN.signature.toPNG(u.mitarbeiter.striche, 600))}" alt="Gespeicherte Unterschrift von ${esc(u.mitarbeiter.name)}"><span><strong>${esc(u.mitarbeiter.name)}</strong><span class="small muted">Gespeicherte Unterschrift, wird mit Uhrzeit eingesetzt</span></span></div></div>`
+      : `${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}<label class="schalter"><input type="checkbox" data-sig-merken ${S.sigMerken ? "checked" : ""}> Unterschrift auf diesem Handy merken</label>`;
+    return `${fehlerBox(S.fehler, "Noch nicht fertig:")}
+      ${fg && !P.freigegeben(p) ? hinweis("warn", "alert", "Der Kunde hat vor Beginn noch nicht unterschrieben. Holt das nach, bevor ihr anfangt.", `<button class="btn btn-klein" data-act="zur-freigabe">${ic("freigabe")} Zur Unterschrift</button>`) : ""}
+      ${fotoBereich(p, "nachher")}${fund}
+      <section class="blatt"><h2>Stand</h2><ul class="liste-status">${items.map(li).join("")}</ul></section>
+      ${weitere}${kunde}<section class="blatt">${ma}</section>
+      ${hinweis("", "lock", "»Fertig« sperrt das Protokoll mit Prüfcode und erstellt das PDF. Danach sind nur noch Nachträge möglich.")}`;
   }
 
   function siegel(p) {
@@ -3909,6 +4131,7 @@ FN.demo = (() => {
         <div class="feld"><label for="e-bewertung">Link zu deinen Bewertungen</label><input type="url" id="e-bewertung" data-e="bewertung" value="${esc(e.bewertung || "")}" placeholder="https://g.page/r/…/review" autocomplete="off" inputmode="url"></div>
         <p class="small ${linkOk ? "muted" : "text-rot"}" id="bewertung-info">${linkOk ? (e.bewertung ? "Wird in Nachricht und PDF eingefügt." : "Ohne Link entfällt die Bitte um eine Bewertung.") : "Das ist kein gültiger Link. Am besten direkt aus Google kopieren, er beginnt mit https://"}</p></section>
       <section class="blatt"><h2>Protokolle</h2><div class="felder">${f("mitarbeiter", "Standard-Mitarbeiter", { ph: "wird in neue Protokolle eingetragen" })}${f("praefix", "Kürzel für Nummern", { ph: "FP" })}</div><p class="muted small">Nächstes Protokoll: <span class="mono" id="naechste-nr">${esc(nextNr(false))}</span></p></section>
+      ${ablaufBlatt()}
       ${eigeneBlatt()}
       ${lizenzBlatt()}
       <section class="blatt" id="sicherung"><div><h2>Datensicherung</h2><p class="muted small">Alle Protokolle und Fotos ${speicherText}. Speichere einmal im Monat eine Sicherung, zum Beispiel in deiner E-Mail oder Cloud. Geht das Handy verloren, lädst du sie auf dem neuen Gerät.</p></div>
@@ -3916,6 +4139,13 @@ FN.demo = (() => {
         <div class="btn-row"><button class="btn" data-act="export">${ic("save")} Sicherung speichern</button><label class="btn datei">${ic("upload")} Sicherung laden<input type="file" id="import-datei" accept="application/json,.json" aria-label="Sicherung laden"></label></div></section>
       <section class="blatt" id="installieren"><h2>App aufs Handy holen</h2><ol class="anleitung"><li><strong>iPhone:</strong> in Safari unten auf Teilen tippen, dann »Zum Home-Bildschirm«.</li><li><strong>Android:</strong> in Chrome oben rechts das Menü öffnen, dann »App installieren« oder »Zum Startbildschirm hinzufügen«.</li></ol><p class="muted small">Danach startet FotoNachweis wie eine normale App und funktioniert auch ohne Internet.</p></section>
       <section class="blatt"><h2>Hilfe</h2>${kontaktZeile("Fragen, Lizenz, Einrichtung")}<p class="muted small">FotoNachweis ${VERSION}. Die Unterschrift mit dem Finger ist eine einfache elektronische Signatur. Zusammen mit Fotos, Uhrzeiten und Prüfcode dient sie als Beweis, ersetzt aber keine gesetzlich vorgeschriebene Schriftform.</p>${rechtLinks()}</section>`;
+  }
+  function ablaufBlatt() {
+    const e = S.einst, sch = e.ablauf !== "ausfuehrlich";
+    const opt = (wert, an, titel, text) => `<label class="wahl-option"><input type="radio" name="ablauf" value="${wert}" data-e="ablauf" ${an ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
+    return `<section class="blatt" id="ablauf"><div><h2>Ablauf beim Kunden</h2><p class="muted small">Gilt für neue Protokolle. In jedem Protokoll lässt sich der Ablauf noch wechseln.</p></div>
+      <div class="wahl" role="radiogroup" aria-label="Ablauf für neue Protokolle">${opt("schnell", sch, "Schnell: 3 Schritte", "Vorher fotografieren, Kunde unterschreibt, nachher fotografieren. Für den Alltag.")}${opt("ausfuehrlich", !sch, "Ausführlich: 6 Schritte", "Zusätzlich Prüfliste, Zählerstände, Schlüssel, Wertanrechnung und Arbeitszeit.")}</div>
+      ${e.sig && e.sig.striche && e.sig.striche.length ? `<div class="sig-gemerkt"><img src="${esc(FN.signature.toPNG(e.sig.striche, 600))}" alt="Gespeicherte Unterschrift"><span><strong>${esc(e.sig.name || "Mitarbeiter")}</strong><span class="small muted">Gespeicherte Unterschrift auf diesem Handy</span></span><button class="btn btn-klein btn-danger" data-act="sig-vergessen">Löschen</button></div>` : '<p class="small muted">Deine Unterschrift kann sich die App beim ersten »Fertig« merken. Danach setzt sie sie automatisch ein.</p>'}</section>`;
   }
   function eigeneBlatt() {
     const e = S.einst.eigene || {}, was = { raeume: "Räume", pruefliste: "Prüfliste", freigabe: "Punkte der Freigabe" };
@@ -4116,13 +4346,28 @@ FN.demo = (() => {
   }
   function prepStep() {
     const p = S.p, key = schritt();
-    if (key === "abschluss") {
+    if (istEnde(key)) {
       const u = p.unterschriften;
       if (!u.kunde.name.trim()) u.kunde.name = (P.freigegeben(p) && p.freigabe.name) || p.kunde.name;
       if (!u.mitarbeiter.name.trim()) u.mitarbeiter.name = p.mitarbeiter;
+      if (key === "snachher") sigEinsetzen(p);
     }
-    if (key === "freigabe" && !P.freigegeben(p) && !p.freigabe.name.trim()) p.freigabe.name = p.kunde.name;
+    if (istFreigabe(key) && !P.freigegeben(p)) {
+      if (!p.freigabe.name.trim()) p.freigabe.name = p.kunde.name;
+      // Im schnellen Ablauf ist der Auftraggeber meist auch der Unterschreibende; bei Entrümpelungen muss die Rolle bewusst gewählt werden
+      if (key === "sfreigabe" && !p.freigabe.rolle && p.vorlage !== "entruempelung") p.freigabe.rolle = "Auftraggeber/in";
+    }
   }
+  /* Gespeicherte Unterschrift des Mitarbeiters einsetzen, wenn der Name passt. Zeit und Prüfsumme entstehen erst beim Fertigstellen. */
+  function sigEinsetzen(p) {
+    const m = p.unterschriften.mitarbeiter, g = S.einst.sig;
+    if (!g || !Array.isArray(g.striche) || !g.striche.length || m.striche.length) return;
+    if (m.name.trim() && g.name && m.name.trim().toLowerCase() !== g.name.trim().toLowerCase()) return;
+    m.striche = JSON.parse(JSON.stringify(g.striche));
+    if (!m.name.trim()) m.name = g.name || "";
+    saveSoon();
+  }
+  const ersterOffenerSchritt = (p) => { const ks = schritte(p); const i = ks.findIndex((k) => !istEnde(k) && !stepDone(p, k)); return i < 0 ? ks.length - 1 : i; };
   function geheZuSchritt(i) {
     const ks = schritte(S.p);
     S.step = Math.max(0, Math.min(ks.length - 1, i));
@@ -4145,8 +4390,7 @@ FN.demo = (() => {
     if (p.status === "abgeschlossen") delete S.verify[p.id];
     delete S.fverify[p.id];
     const ks = schritte(p);
-    let i = ks.findIndex((k) => k !== "abschluss" && !stepDone(p, k));
-    if (i < 0) i = ks.length - 1;
+    let i = ersterOffenerSchritt(p);
     if (ks[i] === "pruef" && p.pruefliste.length === 0) i++;
     S.step = i;
     prepStep();
@@ -4163,7 +4407,7 @@ FN.demo = (() => {
     await FN.store.putProtocol(p);
     await saveEinstNow();
     requestPersist();
-    S.p = p; S.step = 0; S.view = "protokoll"; S.fehler = null; S.fgFehler = null;
+    S.p = p; S.step = 0; S.view = "protokoll"; S.fehler = null; S.fgFehler = null; S.raumWahl = null; S.mehr = {};
     render(); scrollTop();
     const first = $("#f-kunde-name", app); if (first) first.focus();
   }
@@ -4176,6 +4420,8 @@ FN.demo = (() => {
       return;
     }
     S.fehler = null;
+    const m = S.p.unterschriften.mitarbeiter;
+    if (schnell(S.p) && S.sigMerken && !sigGemerkt(m)) { S.einst.sig = { name: m.name.trim(), striche: JSON.parse(JSON.stringify(m.striche)) }; await saveEinstNow(); }
     await finalize(S.p);
     await saveP();
     S.verify[S.p.id] = true;
@@ -4192,11 +4438,54 @@ FN.demo = (() => {
       return;
     }
     S.fgFehler = null;
+    // Im schnellen Ablauf bestätigt die Unterschrift alle aufgeführten Punkte auf einmal
+    if (schnell(p)) p.freigabe.punkte.forEach((x) => { x.ok = true; });
     await gewaehren(p);
     await saveP();
     S.fverify[p.id] = true;
     render(); scrollTop();
-    toast("Freigabe erteilt. Ihr könnt anfangen.", 3500);
+    toast(schnell(p) ? "Unterschrieben. Ihr könnt anfangen." : "Freigabe erteilt. Ihr könnt anfangen.", 3500);
+  }
+  function ohneBestaetigung() {
+    const p = S.p;
+    bestaetigen("Ohne Bestätigung weiter?", "Dann fehlt die Unterschrift des Kunden vor Beginn. Die Fotos mit Uhrzeit bleiben im Protokoll. Ihr könnt die Unterschrift später wieder einschalten (Vorher, »Mehr Angaben«).", "Ohne Bestätigung weiter", async () => {
+      // Gab es schon eine aufgehobene Freigabe, bleibt sie als offener Vermerk im Protokoll
+      if (!p.freigabe.aufgehoben.length) p.freigabe = null;
+      await saveP();
+      geheZuSchritt(schritte(p).indexOf("snachher"));
+      toast("Weiter ohne Bestätigung");
+    });
+  }
+  function ablaufWechseln(wert) {
+    const p = S.p, t = FN.template(p.vorlage), std = eigene(t.id).pruefliste || t.pruefliste;
+    if (p.ablauf === wert) return;
+    if (wert === "ausfuehrlich" && !p.pruefliste.length) p.pruefliste = std.map((text) => ({ id: uid(), text, ok: false }));
+    // Unberührte Standard-Prüfliste fällt im schnellen Ablauf weg, damit sie nicht als »offen« im PDF steht
+    if (wert === "schnell" && p.pruefliste.every((x, i) => !x.ok && x.text === std[i]) && p.pruefliste.length === std.length) p.pruefliste = [];
+    p.ablauf = wert;
+    saveSoon();
+    S.step = ersterOffenerSchritt(p); S.fehler = null; S.fgFehler = null;
+    prepStep(); render(); scrollTop();
+    toast(wert === "schnell" ? "Schneller Ablauf: Vorher, Unterschrift, Nachher" : "Ausführlicher Ablauf mit 6 Schritten");
+  }
+  function raumFenster() {
+    sheet(`<h2>Raum hinzufügen</h2><div class="feld"><label for="raum-name">Name des Raums oder Bereichs</label><input type="text" id="raum-name" placeholder="z. B. Dachboden" autocomplete="off"></div><div class="btn-row"><button class="btn" data-sheet-close>Abbrechen</button><button class="btn btn-primary" data-ok>${ic("plus")} Hinzufügen</button></div>`, {
+      onOpen: (el, close) => {
+        const inp = $("#raum-name", el); inp.focus();
+        const ok = () => {
+          const name = inp.value.trim(), p = S.p;
+          if (!name) { inp.focus(); return; }
+          const da = p.raeume.find((r) => r.name.toLowerCase() === name.toLowerCase());
+          const r = da || { id: uid(), name };
+          if (!da) p.raeume.push(r);
+          S.raumWahl = { pid: p.id, raum: r.id };
+          close(); saveSoon(); render();
+          toast(da ? `»${name}« gibt es schon, ist jetzt gewählt.` : `Raum »${name}« hinzugefügt`);
+        };
+        $("[data-ok]", el).addEventListener("click", ok);
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+      },
+    });
   }
   function freigabeAufheben() {
     const p = S.p, fg = p.freigabe;
@@ -4347,7 +4636,32 @@ FN.demo = (() => {
       case "neu": await neuesProtokoll(b.dataset.tpl); break;
       case "oeffnen": await oeffnen(b.dataset.id); break;
       case "step": await saveSoon.flush(); geheZuSchritt(+b.dataset.i); break;
-      case "zur-freigabe": await saveSoon.flush(); geheZuSchritt(schritte(p).indexOf("freigabe")); break;
+      case "zur-freigabe": await saveSoon.flush(); geheZuSchritt(schritte(p).findIndex(istFreigabe)); break;
+      case "raum-wahl": {
+        S.raumWahl = { pid: p.id, raum: b.dataset.raum || null }; render();
+        const k = $(`.raum-chip[data-raum="${b.dataset.raum}"]`, app); if (k) k.focus({ preventScroll: true });
+        break;
+      }
+      case "raum-fenster": raumFenster(); break;
+      case "fg-rolle": {
+        if (P.freigegeben(p)) break;
+        p.freigabe.rolle = b.dataset.rolle; saveSoon(); render();
+        const k = $(`.chip-wahl[data-rolle="${b.dataset.rolle}"]`, app); if (k) k.focus({ preventScroll: true });
+        break;
+      }
+      case "fg-fern": {
+        const fg = p.freigabe; if (P.freigegeben(p)) break;
+        fg.art = "schriftlich";
+        if (!fg.notiz.trim()) fg.notiz = `per WhatsApp am ${fmtDay(isoDay())} um ${P.jetztHHMM()} Uhr: »Einverstanden«`;
+        await saveP(); render();
+        { const n = $("#f-freigabe-notiz", app); if (n) { n.scrollIntoView({ block: "center" }); n.focus({ preventScroll: true }); } }
+        toast("Zustimmung eintragen: Uhrzeit und Wortlaut prüfen.", 3500);
+        break;
+      }
+      case "fg-vorort": if (!P.freigegeben(p)) { p.freigabe.art = "unterschrift"; await saveP(); render(); } break;
+      case "fg-ohne": ohneBestaetigung(); break;
+      case "ablauf": await saveSoon.flush(); ablaufWechseln(b.dataset.wert); break;
+      case "sig-vergessen": S.einst.sig = null; await saveEinstNow(); render(); { const el = $("#ablauf", app); if (el) el.scrollIntoView({ block: "start" }); } toast("Gespeicherte Unterschrift gelöscht"); break;
       case "haken": { const x = item(p.pruefliste); if (!x) break; x.ok = !x.ok; saveSoon(); render(); const el = $(`.check[data-act="haken"][data-id="${x.id}"]`, app); if (el) el.focus({ preventScroll: true }); break; }
       case "punkt-weg": p.pruefliste = p.pruefliste.filter((x) => x.id !== b.dataset.id); saveSoon(); render(); break;
       case "punkt-neu": {
@@ -4506,6 +4820,8 @@ FN.demo = (() => {
     try {
       if (d.upload) { const files = Array.from(el.files || []); el.value = ""; if (files.length) await addPhotos(files, d.upload, !!d.kamera, d.raum || null); return; }
       if (d.abwesend !== undefined) { S.p.unterschriften.kundeAbwesend = el.checked; await saveP(); render(); return; }
+      if (d.sigMerken !== undefined) { S.sigMerken = el.checked; return; }
+      if (d.e === "ablauf") { S.einst.ablauf = el.value; await saveEinstNow(); return; }
       if (d.fgSchalter !== undefined) { freigabeSchalter(el.checked); return; }
       if (d.fgArt !== undefined) { S.p.freigabe.art = el.value; await saveP(); render(); return; }
       if (d.fgWerbung !== undefined) { S.p.freigabe.werbung = el.checked; saveSoon(); return; }
@@ -4516,6 +4832,8 @@ FN.demo = (() => {
       if (el.id === "import-datei" && el.files[0]) { const f = el.files[0]; el.value = ""; await importieren(f); }
     } catch (err) { console.warn(err); toast(fehlerText(err), 5000); }
   });
+  /* Aufgeklappte Bereiche (»Mehr Angaben«) bleiben beim Neuzeichnen offen */
+  app.addEventListener("toggle", (e) => { const el = e.target; if (el && el.matches && el.matches("details[data-mehr]")) S.mehr[el.dataset.mehr] = el.open; }, true);
   window.addEventListener("pagehide", () => { saveSoon.flush(); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveSoon.flush(); });
   /* Letzte Absicherung: unerwartete Fehler nie als englischen Text zeigen */

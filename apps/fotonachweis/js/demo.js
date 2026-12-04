@@ -212,10 +212,12 @@ FN.demo = (() => {
       firma: "Muster Entrümpelung Rhein-Main", inhaber: "Tom Berger (Beispiel)", strasse: "Musterweg 7", ort: "60311 Frankfurt am Main",
       telefon: "069 123 456 78", email: "info@muster-entruempelung.example", web: "", logo: logo(), farbe: "#1F3B73", mitarbeiter: "Tom Berger", praefix: "FP",
       bewertung: "https://g.page/r/muster-entruempelung-beispiel/review",
+      // Schneller Ablauf mit gespeicherter Unterschrift, wie nach dem ersten echten Einsatz
+      ablauf: "schnell", sig: { name: "Tom Berger", striche: unterschrift(2) },
     });
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
-    const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0));
+    const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0), "ausfuehrlich");
     Object.assign(a, { ort: "Gutleutstraße 41, 2. OG rechts, 60329 Frankfurt", auftrag: "Übergabe nach Entrümpelung", datum: FN.util.isoDay(tag(-6, 10, 0)), mitarbeiter: "Tom Berger" });
     a.kunde = { name: "Hausverwaltung Mainblick (Beispiel)", telefon: "", email: "" };
     a.felder = { art: "Auszug", partei: "Hausverwaltung" };
@@ -234,7 +236,7 @@ FN.demo = (() => {
     await store.putProtocol(a);
 
     /* 2. Abgeschlossen: Haushaltsauflösung (gestern) mit Freigabe vor Beginn, »Bleibt«, Wertanrechnung und Fundstück */
-    const b = makeProtocol(FN.template("entruempelung"), tag(-1, 8, 40));
+    const b = makeProtocol(FN.template("entruempelung"), tag(-1, 8, 40), "ausfuehrlich");
     Object.assign(b, { ort: "Lindenstraße 12, 3. OG links, 60311 Frankfurt", auftrag: "Haushaltsauflösung, Angebot 2026-118", datum: FN.util.isoDay(tag(-1, 8, 40)), mitarbeiter: "Tom Berger" });
     b.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     b.felder = { umfang: "28", entsorgung: "Wertstoffhof Frankfurt-Ost" };
@@ -264,12 +266,12 @@ FN.demo = (() => {
     b.geaendert = tag(0, 8, 5).toISOString();
     await store.putProtocol(b);
 
-    /* 3. In Arbeit: Endreinigung (heute) */
-    const c = makeProtocol(FN.template("reinigung"), tag(0, 8, 30));
+    /* 3. In Arbeit: Endreinigung (heute), schneller Ablauf. Die Kundin war nicht da, deshalb ohne Unterschrift vor Beginn. */
+    const c = makeProtocol(FN.template("reinigung"), tag(0, 8, 30), "schnell");
+    c.freigabe = null;
     Object.assign(c, { ort: "Lindenstraße 12, 3. OG links, 60311 Frankfurt", auftrag: "Endreinigung nach Haushaltsauflösung", mitarbeiter: "Tom Berger" });
     c.kunde = { name: "Sabine Becker (Beispiel)", telefon: "0171 0000000", email: "" };
     c.felder = { art: "Endreinigung", flaeche: "74" };
-    c.pruefliste.forEach((x, i) => { x.ok = i < 3; });
     await addFoto(store, c, "kuecheSauber", "vorher", tag(0, 8, 39), "Küche vor der Reinigung", { raum: "Küche" });
     await addFoto(store, c, "bad", "vorher", tag(0, 8, 44), "", { raum: "Bad" });
     await addFoto(store, c, "zimmerLeer", "vorher", tag(0, 8, 41), "Wohnzimmer vor der Reinigung", { raum: "Wohnräume" });
@@ -278,8 +280,8 @@ FN.demo = (() => {
     c.geaendert = tag(0, 8, 45).toISOString();
     await store.putProtocol(c);
 
-    /* 4. In Arbeit: Keller und Dachboden (heute), Fotos gemacht, Freigabe noch offen */
-    const d = makeProtocol(FN.template("entruempelung"), tag(0, 9, 0));
+    /* 4. In Arbeit: Keller und Dachboden (heute), schneller Ablauf: Fotos gemacht, Unterschrift des Kunden noch offen */
+    const d = makeProtocol(FN.template("entruempelung"), tag(0, 9, 0), "schnell");
     Object.assign(d, { ort: "Am Mühlberg 3, 61348 Bad Homburg", auftrag: "Keller und Dachboden räumen, Angebot 2026-131", mitarbeiter: "Tom Berger" });
     d.kunde = { name: "Familie Yilmaz (Beispiel)", telefon: "0176 0000000", email: "" };
     d.raeume = FN.protokoll.raeumeAus(["Dachboden", "Keller"]);

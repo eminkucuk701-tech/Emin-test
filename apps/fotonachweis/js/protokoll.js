@@ -22,6 +22,8 @@ FN.protokoll = (() => {
     }
     if (!p.fund || typeof p.fund !== "object") p.fund = { uebergeben: true, verbleib: "" };
     if (typeof p.werbung !== "boolean") p.werbung = false;
+    /* Ablauf: »schnell« (Vorher, Unterschrift, Nachher) oder »ausfuehrlich« (6 Schritte). Nur Bedienung, gehört nicht zur Prüfsumme. */
+    if (p.ablauf !== "schnell") p.ablauf = "ausfuehrlich";
     (p.fotos || []).forEach((f) => {
       if (f.raum === undefined) f.raum = null;
       if (f.schaden === undefined) f.schaden = false;
@@ -93,7 +95,7 @@ FN.protokoll = (() => {
   /* Fotos, die der Auftraggeber freigegeben hat, sind gesperrt */
   const gesperrt = (p, f) => freigegeben(p) && p.freigabe.fotos.includes(f.id);
   const nachFreigabe = (p, f) => freigegeben(p) && f.phase === "vorher" && !p.freigabe.fotos.includes(f.id);
-  const ROLLEN = ["Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
+  const ROLLEN = ["Auftraggeber/in", "Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
   function neueFreigabe(punkte) {
     return { status: "offen", punkte: (punkte || []).map((text) => ({ id: uid(), text, ok: false })), name: "", rolle: "", art: "unterschrift", notiz: "",
       striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] };

@@ -7,7 +7,19 @@ Nach der Arbeit: Nachher-Fotos aus demselben Winkel, Fundstücke, Unterschrift, 
 **Online-Vorführung:** https://claude.ai/artifact/WorBP4yzWar6GMGocLNbop (mit Beispieldaten, privat bis du sie teilst)
 **Verkaufsseite (Vorschau):** https://claude.ai/artifact/8bKfZM7kZ3AWy134JfzQGd (privat bis du sie teilst, gelbe Stellen sind Platzhalter)
 
-## Was die App kann (Version 3.0)
+## Was die App kann (Version 3.1)
+
+### Neu in Version 3.1: schneller Ablauf mit 3 Schritten
+
+Für den Alltag beim Kunden: weniger tippen, weniger erklären, gleiche Beweise.
+
+- **3 statt 6 Schritte:** Vorher → Unterschrift → Nachher. Neue Protokolle starten so (Einstellungen → »Ablauf beim Kunden«). Der ausführliche Ablauf mit 6 Schritten bleibt wählbar, auch mitten im Protokoll.
+- **Vorher:** Nur Kunde und Adresse sind sichtbar. Telefon, Preis, Datum, Auftrag und Zusatzfelder stecken unter »Mehr Angaben«. Räume als Leiste zum Antippen, ein großer Knopf »Foto · Küche« fotografiert direkt in den gewählten Raum. »Schaden« und »Bleibt« mit einem Tipp, ein Textfeld erscheint nur dann.
+- **Unterschrift vor Beginn:** Der Kunde sieht alle Vorher-Fotos, die Punkte stehen als Text da (»Mit meiner Unterschrift bestätige ich:«), kein einzelnes Abhaken. Rolle mit einem Tipp (bei Entrümpelungen bewusst ohne Vorauswahl, sonst »Auftraggeber/in«). Bei jeder Vorlage mit Freigabe eingeschaltet, auch bei der Reinigung.
+- **Kunde nicht da:** Freigabe-PDF per WhatsApp, dann »Zustimmung eintragen« (Text mit Datum und Uhrzeit ist vorbereitet). Oder bewusst »Ohne Bestätigung weiter«, mit Rückfrage.
+- **Nachher:** Fotos je Raum mit dem Vorher-Foto als Vergleich, Fundstücke, Abnahme durch den Kunden. Arbeitszeit, Zähler, Schlüssel und Notizen unter »Weitere Angaben« (bei der Wohnungsübergabe aufgeklappt).
+- **Gespeicherte Unterschrift:** Beim ersten »Fertig« merkt sich das Handy die Unterschrift des Mitarbeiters (abwählbar, in den Einstellungen löschbar). Danach wird sie bei gleichem Namen eingesetzt und beim Fertigstellen mit Uhrzeit versehen.
+- **Unverändert:** Uhrzeit je Foto, Freigabe-Code, Prüfcode, Sperre nach der Unterschrift, PDF. Der Ablauf ist nur Bedienung und gehört nicht zur Prüfsumme. Ältere Entwürfe öffnen im ausführlichen Ablauf.
 
 ### Neu in Version 3.0
 
@@ -24,7 +36,7 @@ Nach der Arbeit: Nachher-Fotos aus demselben Winkel, Fundstücke, Unterschrift, 
 ### Grundfunktionen
 
 - **6 Vorlagen:** Entrümpelung, Reinigung, Handwerk-Abnahme, Umzug, Wohnungsübergabe, Freies Protokoll. Jede bringt passende Räume, Prüfpunkte, Zähler, Schlüssel, Kennzeichnungen und einen Bestätigungstext mit. Alles ist pro Protokoll änderbar.
-- **6 Schritte:** Auftrag → Fotos vorher → Freigabe → Prüfliste → Fotos nachher → Abschluss. Ohne Freigabe sind es 5. Beim ersten Start erklärt ein Willkommen-Bildschirm den Ablauf.
+- **Zwei Abläufe:** schnell mit 3 Schritten (Vorher → Unterschrift → Nachher) oder ausführlich mit 6 (Auftrag → Fotos vorher → Freigabe → Prüfliste → Fotos nachher → Abschluss; ohne Freigabe 5). Beim ersten Start erklärt ein Willkommen-Bildschirm den Ablauf.
 - **Raum für Raum:** Räume und Bereiche (Flur, Küche, Keller …) als Chips, ergänzen und entfernen. Fotos landen direkt im richtigen Raum. Beim Nachher-Foto steht das Vorher-Foto desselben Raums daneben.
 - **Fotos mit Zeitnachweis:** Die App liest die Aufnahmezeit aus dem Foto (EXIF). Ein Foto direkt aus der Kamera bekommt die Uhrzeit der App. Fotos werden verkleinert (max. 1600 px), damit das Handy nicht voll läuft.
 - **Schäden dokumentieren:** Ein Tipp auf »Schaden« kennzeichnet ein Foto. Dazu Kreis, Pfeil oder Stift in Rot. Das Original bleibt erhalten, die Markierung lässt sich entfernen. Alle Schäden stehen gesammelt im Protokoll und im PDF.
@@ -44,7 +56,7 @@ Nach der Arbeit: Nachher-Fotos aus demselben Winkel, Fundstücke, Unterschrift, 
 
 Die Vorführung (`demo/fotonachweis-demo.html`) läuft nur im Arbeitsspeicher und beginnt bei jedem Öffnen frisch mit vier Beispielprotokollen:
 eine abgeschlossene Wohnungsübergabe, eine abgeschlossene Haushaltsauflösung mit Freigabe, »Bleibt«, Wertanrechnung und Fundstück,
-eine Endreinigung in Arbeit und eine Entrümpelung, bei der die Freigabe noch offen ist. Dort lässt sich die Unterschrift vor Arbeitsbeginn selbst ausprobieren.
+eine Endreinigung in Arbeit (schneller Ablauf, Kundin nicht da) und eine Entrümpelung im schnellen Ablauf, bei der die Unterschrift noch offen ist. Dort lässt sich die Unterschrift vor Arbeitsbeginn selbst ausprobieren. Die gespeicherte Unterschrift von »Tom Berger« ist schon hinterlegt.
 In der echten App zeigt `?demo=1` hinter der Adresse dieselben Beispiele, in einem eigenen Speicher.
 
 ## Verkaufsseite
@@ -85,7 +97,7 @@ tests/                   Einzeltests, Ablauftest im Browser, Demo-Test
 ## Tests
 
 ```
-npm test          # Einzeltests + Rauchtest + kompletter Ablauf im Browser (braucht Playwright und pdftotext)
+npm test          # Einzeltests + Rauchtest + ausführlicher und schneller Ablauf im Browser (braucht Playwright und pdftotext)
 npm run demo      # Vorführ-Datei bauen und prüfen
 ```
 
@@ -95,5 +107,10 @@ Arbeitsbeginn, das Aufheben und neu Erteilen, die Sperren danach und eine Manipu
 Nachher-Fotos mit der Vergleichskamera (Kamera simuliert), ein Fundstück, Abschluss, PDF mit anklickbarem Bewertungslink und das Werbebild.
 Danach testet er Neuladen, Lizenz, Nachtrag, Sicherung, Manipulation, Protokolle aus Version 1 und 2, Lizenz-Link,
 iPhone-Hinweis und den dunklen Modus. Bilder und PDFs landen in `tests/ausgabe/`.
+
+Der Test für den schnellen Ablauf (`tests/schnell_test.js`) fotografiert eine Entrümpelung Raum für Raum, kennzeichnet Schaden und »Bleibt«,
+prüft die Fehler ohne Rolle und Unterschrift, lässt unterschreiben, nimmt Nachher-Fotos und ein Fundstück auf und prüft das PDF.
+Danach: gespeicherte Unterschrift bei einer Reinigung ohne Kundin, »Ohne Bestätigung weiter«, Zustimmung per WhatsApp,
+Wechsel zum ausführlichen Ablauf und zurück, Löschen der gespeicherten Unterschrift und Neuladen.
 
 Wie du Website und App ins Netz stellst und Lizenzen verkaufst, steht in [SETUP.md](SETUP.md).
