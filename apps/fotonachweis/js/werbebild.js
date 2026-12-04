@@ -83,5 +83,47 @@ FN.werbebild = (() => {
     return new Promise((res, rej) => c.toBlob((blob) => (blob ? res(blob) : rej(new Error("Bild konnte nicht erstellt werden."))), "image/jpeg", 0.9));
   }
 
-  return { erstellen, BREITE, HOEHE };
+  /* Beweisfoto für die Antwort auf eine Beschwerde: das Foto aus dem Protokoll, oben Art, Nummer, Raum und Uhrzeit,
+     unten die Belege (Freigabe-Code, Protokoll, Prüfcode) in einem Band in der Firmenfarbe */
+  async function beweis({ foto, kopf, zeilen = [], einst = {} }) {
+    try { await Promise.all([document.fonts.load(`800 34px ${TITEL}`), document.fonts.load(`600 28px ${TEXT}`)]); } catch (e) { /* Ersatzschrift */ }
+    const img = await bildVon(foto);
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    const W = Math.max(960, Math.min(1600, iw)), H = Math.round((ih * W) / iw);
+    const fs = Math.round(W / 40), rand = Math.round(fs * 1.1), zh = Math.round(fs * 1.5);
+    const KOPF = Math.round(fs * 2.4);
+    const firma = [einst.firma, einst.telefon].filter(Boolean).join("  ·  ");
+    const c = document.createElement("canvas");
+    const ctx = c.getContext("2d");
+    /* Belege nie abschneiden: lange Zeilen umbrechen, damit Codes vollständig lesbar bleiben */
+    ctx.font = `600 ${Math.round(fs * 0.86)}px ${TEXT}`;
+    const umbrochen = [];
+    for (const z of zeilen) {
+      let zeile = "";
+      for (const wort of String(z).split(" ")) {
+        const probe = zeile ? `${zeile} ${wort}` : wort;
+        if (zeile && ctx.measureText(probe).width > W - 2 * rand) { umbrochen.push(zeile); zeile = wort; } else zeile = probe;
+      }
+      if (zeile) umbrochen.push(zeile);
+    }
+    const FUSS = rand * 2 + umbrochen.length * zh + (firma ? Math.round(zh * 1.15) : 0);
+    c.width = W; c.height = KOPF + H + FUSS;
+    ctx.fillStyle = "#0E1418"; ctx.fillRect(0, 0, W, KOPF);
+    ctx.drawImage(img, 0, KOPF, W, H);
+    ctx.fillStyle = "#FFFFFF"; ctx.textBaseline = "middle"; ctx.font = `800 ${fs}px ${TITEL}`;
+    ctx.fillText(passt(ctx, kopf, W - 2 * rand), rand, KOPF / 2 + 1);
+
+    const basis = FN.pdf.hexRgb(einst.farbe) || FN.pdf.hexRgb(FN.pdf.STANDARD_FARBE);
+    const lum = (0.2126 * basis[0] + 0.7152 * basis[1] + 0.0722 * basis[2]) / 255;
+    const y0 = KOPF + H;
+    ctx.fillStyle = `rgb(${basis.join(",")})`; ctx.fillRect(0, y0, W, FUSS);
+    ctx.fillStyle = lum > 0.6 ? "#17222C" : "#FFFFFF"; ctx.textBaseline = "alphabetic";
+    let y = y0 + rand + Math.round(zh * 0.72);
+    ctx.font = `600 ${Math.round(fs * 0.86)}px ${TEXT}`;
+    for (const z of umbrochen) { ctx.fillText(passt(ctx, z, W - 2 * rand), rand, y); y += zh; }
+    if (firma) { ctx.globalAlpha = 0.85; ctx.font = `800 ${Math.round(fs * 0.86)}px ${TITEL}`; ctx.fillText(passt(ctx, firma, W - 2 * rand), rand, y + Math.round(zh * 0.15)); ctx.globalAlpha = 1; }
+    return new Promise((res, rej) => c.toBlob((blob) => (blob ? res(blob) : rej(new Error("Bild konnte nicht erstellt werden."))), "image/jpeg", 0.9));
+  }
+
+  return { erstellen, beweis, BREITE, HOEHE };
 })();

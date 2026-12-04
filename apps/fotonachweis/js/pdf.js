@@ -304,6 +304,7 @@ FN.pdf = (() => {
         paragraph(`Vor Beginn der Arbeiten hat ${fg.name}${fg.rolle ? ` (${fg.rolle})` : ""} die ${anz(fg.fotos.length, "Aufnahme", "Aufnahmen")} vor Beginn mit ihren Kennzeichnungen und Preisen freigegeben und bestätigt:`);
         haken(fg.punkte);
         haken(vertragPunkte);
+        if (P.textformNoetig(fg) && fg.textform && fg.textform.zeit) paragraph(`Zusätzlich schriftlich: Der Auftraggeber hat auf die Kopie dieser Freigabe mit »Einverstanden« geantwortet und damit verlangt, dass sofort begonnen wird (eingetragen am ${fmtDT(fg.textform.zeit)}).`, 8.8, INK);
         if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
         fgBestaetigt();
         const spaeter = p.fotos.filter((f) => P.nachFreigabe(p, f)).map((f) => nr.get(f.id));
@@ -313,6 +314,58 @@ FN.pdf = (() => {
         paragraph("Vor Beginn der Arbeiten wurde keine Freigabe des Auftraggebers eingeholt.", 10, RED, "bold");
       }
       aufgehoben();
+    }
+
+    /* ---------- Bezahlung: Quittung oder GiroCode zum Scannen ---------- */
+    const girocode = (g, x, y0, size) => {
+      const m = FN.zahlung.matrix(g.text), q = 2, mod = size / (m.n + 2 * q);
+      fill(WHITE); doc.rect(x, y0, size, size, "F");
+      fill([0, 0, 0]);
+      for (let r = 0; r < m.n; r++) {
+        for (let c = 0; c < m.n; c++) {
+          if (!m.dunkel(r, c)) continue;
+          let l = 1;
+          while (c + l < m.n && m.dunkel(r, c + l)) l++;
+          doc.rect(x + (c + q) * mod, y0 + (r + q) * mod, l * mod, mod + 0.02, "F");
+          c += l - 1;
+        }
+      }
+    };
+    function bezahlung() {
+      const b = P.bezahlt(p), zahlen = P.preis(p).zahlen;
+      if (zahlen === null || Math.abs(zahlen) < 0.01) return;
+      if (b) {
+        const aus = b.betrag !== null ? b.betrag < 0 : zahlen < 0, quittung = b.art === "bar" && !aus;
+        const satz = quittung
+          ? `Betrag von ${P.euro(Math.abs(b.betrag ?? zahlen))} in bar erhalten am ${fmtDT(b.zeit)}${b.spaeter ? " (Nachtrag)" : ""}. ${p.mitarbeiter || einst.inhaber ? `Für ${einst.firma || "die Firma"}: ${p.mitarbeiter || einst.inhaber}` : ""}`.trim()
+          : `${P.zahlungSatz(p)}${b.spaeter ? " (Nachtrag)" : ""}`;
+        const ls = wrap(satz, CW - 12, "normal", 9.5);
+        const hh = 8.5 + ls.length * lh(9.5);
+        need(hh + 4);
+        fill(mix(GREEN, WHITE, 0.9)); doc.roundedRect(M, y, CW, hh, 2, 2, "F");
+        fill(GREEN); doc.rect(M, y, 1.3, hh, "F");
+        font("bold", 9.5); color(GREEN); doc.text(T(quittung ? "QUITTUNG" : aus ? "AUSGEZAHLT" : "BEZAHLT"), M + 5, y + 5.4);
+        font("normal", 9.5); color(INK); doc.text(ls, M + 5, y + 5.4 + lh(9.5));
+        y += hh + 5;
+        return;
+      }
+      const g = zahlen > 0 ? FN.zahlung.girocode(p, einst) : null;
+      if (!g) return;
+      const size = 34, hh = size + 8;
+      need(hh + 4);
+      fill(TINT); doc.roundedRect(M, y, CW, hh, 2, 2, "F");
+      girocode(g, M + 4, y + 4, size);
+      const tx = M + size + 10, tw = W - M - 4 - tx;
+      font("bold", 11); color(INK); doc.text(T("Bezahlen mit GiroCode"), tx, y + 8);
+      const hilfe = wrap("Mit der Banking-App scannen: Empfänger, IBAN, Betrag und Verwendungszweck sind ausgefüllt.", tw, "normal", 8.3);
+      font("normal", 8.3); color(MUTED); doc.text(hilfe, tx, y + 12.5);
+      let ty = y + 12.5 + hilfe.length * lh(8.3) + 2;
+      [["Betrag", P.euro(g.betrag)], ["Empfänger", g.name], ["IBAN", FN.zahlung.ibanFormat(g.iban)], ["Zweck", g.zweck]].forEach(([k, v]) => {
+        font("bold", 7); color(MUTED); doc.text(T(k.toUpperCase()), tx, ty);
+        font(k === "Betrag" ? "bold" : "normal", 9.2); color(INK); doc.text(T(v), tx + 22, ty, { maxWidth: tw - 22 });
+        ty += 4.6;
+      });
+      y += hh + 5;
     }
 
     /* ---------- Preis und Wertanrechnung ---------- */
@@ -339,6 +392,7 @@ FN.pdf = (() => {
         zy += 6.6;
       });
       y += hh + 4;
+      if (!FG) bezahlung();
     }
 
     /* ---------- Gegenstände, die bleiben ---------- */

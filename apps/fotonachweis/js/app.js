@@ -3,7 +3,7 @@
   const U = FN.util, P = FN.protokoll;
   const { $, $$, esc, uid, fmtDT, fmtTime, isoDay, fmtDay, fmtBytes } = U;
   const ic = FN.icon;
-  const VERSION = "3.2";
+  const VERSION = "3.3";
   const CFG = window.FN_CONFIG || {};
   const ART = !!window.FN_ARTIFACT, DEMO = !!window.FN_DEMO;
   /* Schritte als Schlüssel; die Freigabe vor Arbeitsbeginn gibt es nur, wenn sie im Protokoll eingeschaltet ist.
@@ -26,7 +26,7 @@
   const GESPERRT = "Dieses Foto gehört zur Freigabe des Auftraggebers und kann nicht mehr geändert werden.";
   /* Nach der Freigabe nicht mehr änderbar, weil der Auftraggeber sie bestätigt hat */
   const FREIGABE_FELDER = ["kunde.name", "ort", "datum", "preis.festpreis"];
-  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null, ablauf: "schnell", sig: null, agb: "", widerruf: true };
+  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null, ablauf: "schnell", sig: null, agb: "", widerruf: true, iban: "", kontoinhaber: "", girocode: true };
   const S = {
     einst: { ...EINST0 }, liste: [], view: "liste", p: null, step: 0, suche: "", lic: { state: "test" },
     urls: new Map(), pads: [], verify: {}, fverify: {}, pdf: null, fehler: null, fgFehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
@@ -204,7 +204,7 @@
       preis: { festpreis: "" },
       // Im schnellen Ablauf unterschreibt der Kunde immer vor Beginn, sofern die Vorlage das kennt
       freigabe: (sch ? !!t.freigabe : t.freigabe && t.freigabe.an) ? P.neueFreigabe(e.freigabe || t.freigabe.punkte) : null,
-      fund: { uebergeben: true, verbleib: "" }, werbung: false,
+      fund: { uebergeben: true, verbleib: "" }, werbung: false, zahlung: { art: "", zeit: null, betrag: null },
       notizen: "", fotos: [], bestaetigung: t.bestaetigung, anmerkungen: "",
       unterschriften: {
         kunde: { name: "", striche: [], png: null, zeit: null },
@@ -255,6 +255,13 @@
       inhalt.werbung = !!p.werbung;
     }
     if (v4) { inhalt.v = 4; inhalt.abnahme = p.abnahme || ""; }
+    /* Ab Version 5: Bezahlung vor der Abfahrt und das »Einverstanden« des Privatkunden auf die Kopie */
+    if (ver >= 5) {
+      const z = p.zahlung || {};
+      inhalt.v = 5;
+      inhalt.zahlung = { art: z.art || "", zeit: z.zeit || null, betrag: z.betrag ?? null };
+      if (inhalt.freigabe) inhalt.freigabe.textform = p.freigabe.textform ? { zeit: p.freigabe.textform.zeit } : null;
+    }
     return U.sha256(U.canonical(inhalt));
   }
   const codeOf = (hash) => hash.slice(0, 12).toUpperCase().match(/.{4}/g).join("-");
@@ -301,6 +308,7 @@
     u.mitarbeiter.png = FN.signature.toPNG(u.mitarbeiter.striche); u.mitarbeiter.zeit = t;
     if (u.kundeAbwesend) { u.kunde.png = null; u.kunde.zeit = null; p.werbung = false; } else { u.kunde.png = FN.signature.toPNG(u.kunde.striche); u.kunde.zeit = t; }
     if (u.kundeAbwesend || !mitAbnahme(p)) p.abnahme = "";
+    { const z = P.preis(p).zahlen; if (z === null || Math.abs(z) < 0.01) p.zahlung = { art: "", zeit: null, betrag: null }; }
     if (p.zeiten.beginn && !p.zeiten.ende && p.datum === isoDay(now)) p.zeiten.ende = P.jetztHHMM(now);
     p.abgeschlossen = t; p.status = "abgeschlossen";
     p.hash = await hashOf(p); p.pruefcode = codeOf(p.hash);
@@ -313,12 +321,14 @@
   }
   /* Abnahme der Arbeit gibt es bei Aufträgen mit Freigabe (Entrümpelung, Reinigung, Handwerk, Umzug, frei), nicht bei der Wohnungsübergabe */
   const mitAbnahme = (p) => { const t = FN.template(p.vorlage); return !!(t && t.freigabe); };
+  const zahlungGeaendert = (p) => { const z = p.zahlung, n = P.preis(p).zahlen; return !!(z && z.art && z.betrag !== null && n !== null && Math.abs(z.betrag - n) >= 0.01); };
   function pruefen(p) {
     const f = [], u = p.unterschriften, nr = P.labels(p), fu = P.funde(p);
     if (!p.kunde.name.trim()) f.push("Name des Kunden fehlt (Schritt 1).");
     if (!p.ort.trim()) f.push("Einsatzort fehlt (Schritt 1).");
     if (!p.fotos.length) f.push("Mindestens ein Foto ist nötig.");
     preisFehler(p, f);
+    if (zahlungGeaendert(p)) f.push("Der Betrag hat sich geändert, nachdem die Bezahlung eingetragen wurde. Bitte bei »Bezahlung« neu eintragen.");
     fu.forEach((x) => { if (!x.notiz.trim()) f.push(`Fundstück ${nr.get(x.id)}: bitte kurz beschreiben, was gefunden wurde.`); });
     if (fu.length && p.fund.uebergeben && u.kundeAbwesend) f.push("Der Auftraggeber ist nicht da und kann die Fundstücke nicht entgegennehmen. Bitte bei »Fundstücke« angeben, wo sie bleiben.");
     if (fu.length && !p.fund.uebergeben && !p.fund.verbleib.trim()) f.push("Bitte angeben, wo die Fundstücke bleiben.");
@@ -562,11 +572,15 @@
     const match = (p) => !q || [p.nr, p.kunde.name, p.ort, p.auftrag].join(" ").toLowerCase().includes(q);
     return [S.liste.filter((p) => p.status !== "abgeschlossen" && match(p)), S.liste.filter((p) => p.status === "abgeschlossen" && match(p))];
   }
+  function schutzPill(p) {
+    const a = P.absicherung(p, FN.template(p.vorlage), S.einst);
+    return `<span class="pill pill-schutz ${a.ok === a.gesamt ? "voll" : ""}" title="Schutz-Check">${ic("shield")} ${a.ok}/${a.gesamt}</span>`;
+  }
   function karte(p) {
     const t = FN.template(p.vorlage), f = p.fotos[0], sch = p.fotos.filter((x) => x.schaden).length;
     const fg = p.freigabe && p.status !== "abgeschlossen"
       ? (P.freigegeben(p) ? `<span class="pill pill-fertig">${ic("check")} Freigegeben</span>` : `<span class="pill pill-offen">${ic("freigabe")} Freigabe offen</span>`) : "";
-    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${anzahl(p.fotos.length, "Foto", "Fotos")}${sch ? ` · <span class="text-rot">${anzahl(sch, "Schaden", "Schäden")}</span>` : ""}</span><span class="karte-status">${pill(p)}${fg}</span></span></button>`;
+    return `<button class="karte" data-act="oeffnen" data-id="${esc(p.id)}"><span class="karte-bild">${f ? `<img data-foto="${esc(f.id)}" alt="">` : ic(t.icon)}</span><span class="karte-text"><strong>${esc(p.kunde.name || "Kunde noch nicht eingetragen")}</strong><span>${esc(p.ort || t.name)}</span><span><span class="mono">${esc(p.nr)}</span> · ${esc(t.name)} · ${anzahl(p.fotos.length, "Foto", "Fotos")}${sch ? ` · <span class="text-rot">${anzahl(sch, "Schaden", "Schäden")}</span>` : ""}</span><span class="karte-status">${pill(p)}${fg}${schutzPill(p)}</span></span></button>`;
   }
   function gruppen() {
     const [offen, fertig] = filtered();
@@ -785,8 +799,9 @@
   function stepFreigabe(p, t) {
     const fg = p.freigabe;
     if (P.freigegeben(p)) {
-      return `${freigabeKarte(p)}${freigabeListen(p, true)}
-        <section class="blatt"><div><h2>Kopie für den Auftraggeber</h2><p class="muted small">Schick ihm die Freigabe gleich als PDF. Dann hat er schwarz auf weiß, was bleibt und was vereinbart ist.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF ansehen und senden</button></div></section>
+      const tf = textformBlock(p);
+      return `${freigabeKarte(p)}${tf}${tf && !fg.textform ? "" : `
+        <section class="blatt"><div><h2>Kopie für den Auftraggeber</h2><p class="muted small">Schick ihm die Freigabe gleich als PDF. Dann hat er schwarz auf weiß, was bleibt und was vereinbart ist.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF ansehen und senden</button></div></section>`}${freigabeListen(p, true)}
         <div><button class="btn btn-klein btn-danger" data-act="freigabe-aufheben">${ic("undo")} Freigabe aufheben</button></div>`;
     }
     const vv = vorher(p), sch = vv.filter((f) => f.schaden).length, bl = P.bleibt(p).length, pr = P.preis(p), mk = marken(p);
@@ -870,14 +885,13 @@
     const auftragOk = p.kunde.name.trim() && p.ort.trim();
     const v = vorher(p).length, n = nachher(p).length;
     const ohneNachher = P.gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
+    const mitFg = !!FN.template(p.vorlage).freigabe;
     const items = [
       [auftragOk ? "ok" : "fehlt", auftragOk ? `${p.kunde.name}, ${p.ort}` : "Kunde und Einsatzort fehlen (Schritt 1)"],
-      [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
-      fg ? (P.freigegeben(p) ? ["ok", `Freigabe vor Arbeitsbeginn: ${fmtTime(fg.zeit)} Uhr, ${fg.name}`] : ["warn", "Keine Freigabe vor Arbeitsbeginn"]) : null,
       [!p.pruefliste.length || done === p.pruefliste.length ? "ok" : "warn", p.pruefliste.length ? `${done} von ${p.pruefliste.length} Prüfpunkten erledigt` : "Keine Prüfpunkte"],
-      [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach Abschluss` : "Keine Fotos nach Abschluss"],
-      fu.length ? [fu.every((f) => f.notiz.trim()) ? "ok" : "warn", `${anzahl(fu.length, "Fundstück", "Fundstücke")} dokumentiert`] : null,
-      ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
+      mitFg ? null : [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
+      mitFg ? null : [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach Abschluss` : "Keine Fotos nach Abschluss"],
+      !mitFg && ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
     ].filter(Boolean);
     const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
     const fehler = S.fehler && S.fehler.length
@@ -888,9 +902,11 @@
     const werbung = u.kundeAbwesend ? "" : fg && P.freigegeben(p) && fg.werbung
       ? `<p class="small muted">${ic("check")} Einwilligung für Werbefotos liegt aus der Freigabe vor.</p>`
       : werbeSchalter(p);
-    return `${fehler}<section class="blatt"><h2>Zusammenfassung</h2>${kennzahlen(p)}<ul class="liste-status">${items.map(li).join("")}</ul></section>
+    return `${fehler}${textformBlock(p, { nurOffen: true })}<section class="blatt"><h2>Zusammenfassung</h2>${kennzahlen(p)}<ul class="liste-status">${items.map(li).join("")}</ul></section>
+      ${schutzKarte(p)}
       ${fundBlatt}
       <section class="blatt"><div><h2>Arbeitszeit</h2><p class="muted small">Der Beginn wird beim ersten Foto eingetragen, das Ende beim Abschließen. Beides lässt sich ändern.</p></div><div class="felder">${zeit("beginn", "Beginn")}${zeit("ende", "Ende")}</div><p class="small" id="dauer">${dauerText(p)}</p></section>
+      ${zahlungBlatt(p)}
       <section class="blatt"><div class="feld"><label for="f-bestaetigung">Bestätigungstext</label><textarea id="f-bestaetigung" data-f="bestaetigung">${esc(p.bestaetigung)}</textarea></div>
         <div class="feld"><label for="f-anmerkungen">Anmerkungen des Kunden</label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Kratzer im Flur war schon vorher da. Oder: Beanstandung am Fenster im Bad.">${esc(p.anmerkungen)}</textarea></div></section>
       <section class="blatt">${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}</section>
@@ -986,7 +1002,8 @@
     }
     if (e.widerruf) {
       const opt = (wert, an, titel, text) => `<label class="wahl-option"><input type="radio" name="fg-kunde" value="${wert}" data-fg-kunde ${an ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
-      teile.push(`<div class="wahl" role="radiogroup" aria-label="Art des Kunden">${opt("privat", fg.verbraucher, "Privatkunde", "Hat ein Widerrufsrecht.")}${opt("firma", !fg.verbraucher, "Firmenkunde", "Firma, Hausverwaltung, Gewerbe.")}</div>`);
+      teile.push(`<div class="wahl" role="radiogroup" aria-label="Art des Kunden">${opt("privat", fg.verbraucher, "Privatkunde", "Hat ein Widerrufsrecht.")}${opt("firma", !fg.verbraucher, "Firmenkunde", "Firma oder Gewerbe, Auftrag für den Betrieb.")}</div>`);
+      if (fg.rolle === "Hausverwaltung") teile.push(hinweis("", "alert", "Hausverwaltung: Gehört das Haus einer Firma, zum Beispiel einer Wohnungsgesellschaft, »Firmenkunde« wählen. Gehört es einer Privatperson oder einer Eigentümergemeinschaft, »Privatkunde« lassen. Im Zweifel »Privatkunde«: Dann ist die Belehrung dabei."));
       if (fg.verbraucher) {
         teile.push(`${lu.length ? hinweis("warn", "alert", `Für die Widerrufsbelehrung fehlen in den Einstellungen: ${lu.join(", ")}.`, `<button class="btn btn-klein" data-act="einst" data-ziel="firma">Firmendaten ergänzen</button>`) : ""}
           <details class="mehr lesen" id="widerruf-lesen"><summary>Widerrufsbelehrung lesen</summary><div class="mehr-inhalt"><div class="vertrag-text">${textBloecke(P.widerrufsBelehrung(e))}</div></div></details>
@@ -1019,9 +1036,9 @@
   function sFreigabe(p) {
     const fg = p.freigabe;
     if (P.freigegeben(p)) {
-      const vz = vertragLese(fg);
-      return `${fgSiegel(p)}
-        <section class="blatt"><div><h2>Kopie für den Kunden</h2><p class="muted small">Gleich per WhatsApp schicken. Dann hat er schwarz auf weiß, was vereinbart ist${fg.widerruf && fg.verbraucher && P.mitVertrag(fg) ? ", und die Widerrufsbelehrung ist zugestellt" : ""}.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button></div></section>
+      const vz = vertragLese(fg), tf = textformBlock(p);
+      return `${fgSiegel(p)}${tf}${tf && !fg.textform ? "" : `
+        <section class="blatt"><div><h2>Kopie für den Kunden</h2><p class="muted small">Gleich per WhatsApp schicken. Dann hat er schwarz auf weiß, was vereinbart ist${fg.widerruf && fg.verbraucher && P.mitVertrag(fg) ? ", und die Widerrufsbelehrung ist zugestellt" : ""}.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button></div></section>`}
         ${vz ? `<section class="blatt" id="vertrag"><h2>Vertrag</h2><div class="checks">${vz}</div></section>` : ""}
         ${freigabeListen(p, true)}
         <div><button class="btn btn-klein btn-danger" data-act="freigabe-aufheben">${ic("undo")} Unterschrift aufheben</button></div>`;
@@ -1060,12 +1077,10 @@
     const u = p.unterschriften, fu = P.funde(p), nr = P.labels(p), fg = p.freigabe;
     const v = vorher(p).length, n = nachher(p).length, fuOk = fu.every((f) => f.notiz.trim());
     const ohneNachher = P.gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
-    const items = [
-      [v ? "ok" : "warn", v ? `${anzahl(v, "Foto", "Fotos")} vor Beginn` : "Keine Fotos vor Beginn"],
-      fg ? (P.freigegeben(p) ? ["ok", `Kunde hat vor Beginn unterschrieben (${fmtTime(fg.zeit)} Uhr)`] : ["warn", "Kunde hat vor Beginn nicht unterschrieben"]) : null,
+    /* Ohne Freigabe-Vorlage (Wohnungsübergabe) zeigt der Schutz-Check keine Nachher-Fotos: dafür die kurze Liste */
+    const items = t.freigabe ? [] : [
       [n ? "ok" : "warn", n ? `${anzahl(n, "Foto", "Fotos")} nach der Arbeit` : "Noch keine Fotos nach der Arbeit"],
       ohneNachher.length ? ["warn", `Noch kein Nachher-Foto: ${ohneNachher.join(", ")}`] : null,
-      fu.length ? [fuOk ? "ok" : "warn", `${anzahl(fu.length, "Fundstück", "Fundstücke")}${fuOk ? " dokumentiert" : ", bitte kurz beschreiben"}`] : null,
     ].filter(Boolean);
     const li = ([cls, text]) => `<li class="${cls}">${ic(cls === "ok" ? "check" : "alert")}<span>${esc(text)}</span></li>`;
     const fund = marken(p).includes("fund") ? `<section class="raum fund-karte" id="fundstuecke"><div class="raum-kopf"><div><h3>${ic("fund")} Fundstücke</h3><span class="small muted">Geld, Schmuck, Dokumente gefunden? Sofort fotografieren. Sie gehören dem Kunden.</span></div>${uploadKnoepfe("fund", null, "Fundstück")}</div>
@@ -1089,10 +1104,70 @@
       : `${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}<label class="schalter"><input type="checkbox" data-sig-merken ${S.sigMerken ? "checked" : ""}> Unterschrift auf diesem Handy merken</label>`;
     return `${fehlerBox(S.fehler, "Noch nicht fertig:")}
       ${fg && !P.freigegeben(p) ? hinweis("warn", "alert", "Der Kunde hat vor Beginn noch nicht unterschrieben. Holt das nach, bevor ihr anfangt.", `<button class="btn btn-klein" data-act="zur-freigabe">${ic("freigabe")} Zur Unterschrift</button>`) : ""}
+      ${textformBlock(p, { nurOffen: true })}
       ${fotoBereich(p, "nachher")}${fund}
-      <section class="blatt"><h2>Stand</h2><ul class="liste-status">${items.map(li).join("")}</ul></section>
-      ${weitere}${kunde}<section class="blatt">${ma}</section>
+      ${items.length ? `<section class="blatt"><h2>Stand</h2><ul class="liste-status">${items.map(li).join("")}</ul></section>` : ""}
+      ${schutzKarte(p)}
+      ${weitere}${kunde}${zahlungBlatt(p)}<section class="blatt">${ma}</section>
       ${hinweis("", "lock", "»Fertig« sperrt das Protokoll mit Prüfcode und erstellt das PDF. Danach sind nur noch Nachträge möglich.")}`;
+  }
+
+  /* ---------- »Einverstanden« per WhatsApp ----------
+     Privatkunde, Vertrag beim Kunden zu Hause, Unterschrift auf dem Handy: Er soll das sofortige Anfangen zusätzlich selbst
+     schriftlich schicken (dauerhafter Datenträger). Dafür antwortet er auf die Kopie mit »Einverstanden«. */
+  function textformBlock(p, { nurOffen = false } = {}) {
+    const fg = p.freigabe;
+    if (!fg || !P.freigegeben(p) || !P.textformNoetig(fg)) return "";
+    const tf = fg.textform;
+    if (tf && tf.zeit) return nurOffen ? "" : `<section class="blatt textform fertig" id="textform"><label class="schalter lang"><input type="checkbox" data-fg-textform checked><span><strong>»Einverstanden« ist da</strong><span class="small muted">Eingetragen am ${fmtDT(tf.zeit)}. Den Screenshot der Antwort aufheben.</span></span></label></section>`;
+    return `<section class="blatt textform" id="textform"><div><h2>${ic("chat")} Vor dem Start: »Einverstanden« per WhatsApp</h2><p class="small muted">Das Gesetz will, dass ein Privatkunde das sofortige Anfangen selbst schriftlich schickt. Die Unterschrift auf eurem Handy allein ist dafür unsicher. Schick ihm die Kopie, er antwortet mit »Einverstanden«. Eine Minute, und euer Lohn ist auch bei einem Widerruf gesichert.</p></div>
+      <div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Kopie per WhatsApp senden</button></div>
+      <label class="schalter lang pflicht-haken"><input type="checkbox" data-fg-textform><span><strong>Kunde hat mit »Einverstanden« geantwortet</strong><span class="small muted">Per WhatsApp, E-Mail oder SMS. Den Screenshot aufheben.</span></span></label></section>`;
+  }
+
+  /* ---------- Schutz-Check: wovor die Firma bei diesem Auftrag abgesichert ist ---------- */
+  function schutzKarte(p) {
+    const a = P.absicherung(p, FN.template(p.vorlage), S.einst), fertig = p.status === "abgeschlossen", alle = a.ok === a.gesamt;
+    const knopf = (x) => {
+      if (x.ok || !fertig) return "";
+      if (x.key === "zahlung") return `<button class="btn btn-klein" data-act="zahlung-nachtrag">${ic("check")} Bezahlung eintragen</button>`;
+      if (x.key === "widerruf" && P.textformNoetig(p.freigabe)) return `<button class="btn btn-klein" data-act="textform-nachtrag">${ic("chat")} »Einverstanden« ist da</button>`;
+      return "";
+    };
+    const unter = alle ? "Alles abgesichert. Bei einer Beschwerde hast du jeden Beleg." : fertig ? "So gut ist dieser Auftrag abgesichert." : "Wovor du bei diesem Auftrag abgesichert bist. Rot heißt: noch offen.";
+    return `<section class="blatt schutz ${alle ? "voll" : ""}" id="schutz" aria-labelledby="schutz-titel">
+      <div class="schutz-kopf"><span class="schutz-schild">${ic("shield")}</span><div><h2 id="schutz-titel">Schutz-Check</h2><p class="small muted">${unter}</p></div><div class="schutz-zahl"><strong>${a.ok}</strong><span>von ${a.gesamt}</span></div></div>
+      <div class="schutz-balken" role="progressbar" aria-label="Abgesichert" aria-valuemin="0" aria-valuemax="${a.gesamt}" aria-valuenow="${a.ok}"><span style="width:${Math.round((100 * a.ok) / a.gesamt)}%"></span></div>
+      <ul class="schutz-liste">${a.punkte.map((x) => `<li class="${x.ok ? "ok" : "offen"}" data-schutz="${x.key}">${ic(x.ok ? "check" : "alert")}<div><strong>${esc(x.titel)}</strong><span class="small muted">Schützt vor: ${esc(x.vor)}</span>${x.tipp ? `<span class="small tipp">${esc(x.tipp)}</span>` : ""}${knopf(x)}</div></li>`).join("")}</ul></section>`;
+  }
+
+  /* ---------- Bezahlung vor der Abfahrt ---------- */
+  function zahlungBlatt(p) {
+    const pr = P.preis(p);
+    if (pr.zahlen === null || Math.abs(pr.zahlen) < 0.01) return "";
+    if (!p.zahlung) p.zahlung = { art: "", zeit: null, betrag: null };
+    const aus = pr.zahlen < 0, z = p.zahlung, betrag = P.euro(Math.abs(pr.zahlen));
+    const g = aus ? null : FN.zahlung.girocode(p, S.einst);
+    const opt = (wert, titel, text) => `<label class="wahl-option"><input type="radio" name="zahlung" value="${wert}" data-zahlung ${z.art === wert ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
+    const giro = aus || z.art ? "" : g ? `<button class="btn btn-primary btn-block" data-act="girocode">${ic("qr")} GiroCode zeigen</button>`
+      : S.einst.girocode === false ? "" : `<p class="small muted">Mit deiner IBAN in den Einstellungen zeigt die App hier einen GiroCode: Der Kunde scannt ihn mit seiner Banking-App, Empfänger, Betrag und Verwendungszweck sind schon ausgefüllt. <button class="btn btn-klein btn-leise" data-act="einst" data-ziel="bank">IBAN eintragen</button></p>`;
+    const geaendert = zahlungGeaendert(p);
+    return `<section class="blatt" id="zahlung"><div class="blatt-kopf"><div><h2>${aus ? "Auszahlung" : "Bezahlung"}</h2><p class="muted small">${aus ? "Die Wertanrechnung ist höher als der Preis. Ihr zahlt dem Auftraggeber den Rest aus." : "Vor der Abfahrt kassieren: keine Rechnung hinterherschicken, kein Mahnen, kein Warten."}</p></div><span class="pill ${z.art ? "pill-fertig" : "pill-entwurf"}">${z.art ? "Erledigt" : "Offen"}</span></div>
+      <div class="zahl-betrag"><span>${aus ? "Auszahlung an den Auftraggeber" : "Zu zahlen"}</span><strong class="mono">${esc(betrag)}</strong></div>
+      ${giro}
+      <div class="wahl" role="radiogroup" aria-label="${aus ? "Auszahlung" : "Bezahlung"}">${opt("", "Noch offen", aus ? "Wird später ausgezahlt." : g ? "Der GiroCode steht im PDF, der Kunde zahlt später." : "Die Rechnung folgt.")}${opt("ueberweisung", aus ? "Überwiesen" : "Per Überweisung bezahlt", aus ? "Ihr habt den Betrag überwiesen." : "Echtzeitüberweisungen sind in Sekunden da. Erst antippen, wenn das Geld auf dem Konto ist.")}${opt("bar", aus ? "Bar ausgezahlt" : "Bar erhalten", aus ? "Der Auftraggeber bestätigt den Empfang mit seiner Unterschrift." : "Die Quittung steht im PDF.")}</div>
+      ${geaendert ? hinweis("warn", "alert", `Der Betrag hat sich nach dem Eintragen geändert (eingetragen waren ${P.euro(Math.abs(z.betrag))}).`, `<button class="btn btn-klein" data-act="zahlung-neu">${esc(`${betrag} ${P.ZAHLART[z.art]} ${aus ? "ausgezahlt" : "erhalten"}`)}</button>`) : ""}
+      ${!aus && z.art !== "ueberweisung" ? '<p class="small muted">Gut zu wissen: Privatkunden können Arbeitskosten oft von der Steuer absetzen (§ 35a EStG). Das geht nur mit Rechnung und Überweisung, nicht mit Bargeld.</p>' : ""}</section>`;
+  }
+  /* Nach dem Abschluss: bezahlt, oder GiroCode zeigen und Bezahlung als Nachtrag eintragen */
+  function zahlungFertig(p) {
+    const pr = P.preis(p);
+    if (pr.zahlen === null || Math.abs(pr.zahlen) < 0.01) return "";
+    const b = P.bezahlt(p), aus = pr.zahlen < 0;
+    if (b) return `<section class="blatt" id="zahlung"><h2>${aus ? "Auszahlung" : "Bezahlung"}</h2><p>${ic("check")} ${esc(P.zahlungSatz(p))}${b.spaeter ? " (Nachtrag)" : ""}</p></section>`;
+    const g = aus ? null : FN.zahlung.girocode(p, S.einst);
+    return `<section class="blatt" id="zahlung"><div class="blatt-kopf"><div><h2>${aus ? "Auszahlung" : "Bezahlung"}</h2><p class="muted small">${aus ? "Auszahlung an den Auftraggeber" : "Noch offen"}: <strong class="mono">${esc(P.euro(Math.abs(pr.zahlen)))}</strong></p></div><span class="pill pill-entwurf">Offen</span></div>
+      <div class="btn-row">${g ? `<button class="btn btn-primary" data-act="girocode">${ic("qr")} GiroCode zeigen</button>` : ""}<button class="btn" data-act="zahlung-nachtrag">${ic("check")} ${aus ? "Auszahlung" : "Bezahlung"} eintragen</button></div></section>`;
   }
 
   function siegel(p) {
@@ -1127,8 +1202,9 @@
     return `${siegel(p)}
       ${FN.license.gilt(S.lic) ? "" : hinweis("warn", "lock", "Testversion: Das PDF trägt den Hinweis »Testversion«.", `<button class="btn btn-klein" data-act="einst" data-ziel="lizenz">Lizenz eingeben</button>`)}
       <section class="blatt"><div><h2>${esc(t.titel)}</h2><p class="muted small">Abgeschlossen am ${fmtDT(p.abgeschlossen)}</p></div>${kennzahlen(p)}<dl class="daten">${daten.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>
+      ${schutzKarte(p)}
       ${freigabeKarte(p)}
-      ${preisBlatt(p)}
+      ${preisBlatt(p)}${zahlungFertig(p)}
       ${bl.length ? `<section class="blatt"><h2>Gegenstände, die bleiben</h2>${eintragListe(p, bl, "bleibt")}</section>` : ""}
       ${schaeden.length ? `<section class="blatt"><h2>Festgestellte Schäden</h2><div class="schaeden">${schaeden.map((f, i) => `<button class="schaden-zeile" data-act="ansehen" data-id="${esc(f.id)}"><span class="schaden-bild"><img data-foto="${esc(f.id)}" alt=""></span><span><strong>Schaden ${i + 1}: ${esc(P.raumName(p, f.raum) || "ohne Raum")}</strong><span class="small muted">${nr.get(f.id)} · ${f.phase === "vorher" ? "bei Ankunft bereits vorhanden" : "nach der Arbeit festgestellt"}</span><span class="small">${esc(f.notiz || "Keine Beschreibung")}</span></span></button>`).join("")}</div></section>` : ""}
       ${fu.length ? `<section class="blatt" id="funde"><h2>Fundstücke</h2>${eintragListe(p, fu, "fund")}<p class="small">${esc(fundSatz(p))}</p></section>` : ""}
@@ -1140,6 +1216,7 @@
       ${werbeBlatt(p)}
       <section class="blatt"><h2>Bestätigung</h2><p>${esc(p.bestaetigung)}</p>${p.abnahme ? `<p><strong>${esc(abnahmeSatz(p))}</strong></p>` : ""}${(p.anmerkungen || "").trim() ? `<div><div class="etikett">${p.abnahme === "maengel" ? "Mängel laut Kunde" : "Anmerkungen des Kunden"}</div><p style="white-space:pre-line">${esc(p.anmerkungen)}</p></div>` : ""}
         <div class="sig-bilder">${u.kundeAbwesend ? `<div class="sig-bild"><p class="muted">Kunde nicht anwesend. Grund: ${esc(u.abwesendGrund)}</p><strong>Auftraggeber</strong></div>` : sigImg("Auftraggeber", u.kunde)}${sigImg("Mitarbeiter", u.mitarbeiter)}</div></section>
+      <section class="blatt" id="beschwerde"><div><h2>Kunde beschwert sich?</h2><p class="muted small">Thema antippen: Die App schreibt eine sachliche Antwort mit Uhrzeiten, Unterschrift und Freigabe-Code aus dem Protokoll. Dazu ein Beweisfoto mit Datum und Code im Bild.</p></div><div class="btn-row"><button class="btn" data-act="reklamation">${ic("chat")} Antwort mit Beweisfoto</button></div></section>
       <section class="blatt" id="nachricht"><div><h2>Nachricht an den Kunden</h2><p class="muted small">${shareFiles() ? "Wird beim Senden des PDFs mitgeschickt. Du kannst den Text anpassen." : "Zum Einfügen in WhatsApp oder E-Mail, zusammen mit dem PDF."}</p></div>
         <textarea id="nachricht-text" data-nachricht rows="9" aria-label="Nachricht an den Kunden">${esc(nachrichtText(p))}</textarea>
         <div class="btn-row"><button class="btn" data-act="nachricht-kopieren">${ic("copy")} Text kopieren</button></div></section>
@@ -1165,6 +1242,7 @@
           <p class="muted small">Für den Balken oben, Überschriften und Kennzahlen im PDF. Lädst du ein Logo hoch, schlägt die App die Farbe aus dem Logo vor.</p></div>
       </section>
       ${vertragBlatt()}
+      ${bankBlatt()}
       <section class="blatt" id="bewertungen"><div><h2>Bewertungen sammeln</h2><p class="muted small">Zufriedene Kunden bekommen mit dem PDF einen Link zu deinen Google-Bewertungen, in der Nachricht und als Link im PDF. Den Link findest du in deinem Google-Unternehmensprofil unter »Nach Rezensionen fragen«.</p></div>
         <div class="feld"><label for="e-bewertung">Link zu deinen Bewertungen</label><input type="url" id="e-bewertung" data-e="bewertung" value="${esc(e.bewertung || "")}" placeholder="https://g.page/r/…/review" autocomplete="off" inputmode="url"></div>
         <p class="small ${linkOk ? "muted" : "text-rot"}" id="bewertung-info">${linkOk ? (e.bewertung ? "Wird in Nachricht und PDF eingefügt." : "Ohne Link entfällt die Bitte um eine Bewertung.") : "Das ist kein gültiger Link. Am besten direkt aus Google kopieren, er beginnt mit https://"}</p></section>
@@ -1198,6 +1276,21 @@
       <label class="schalter lang"><input type="checkbox" data-e-widerruf ${e.widerruf ? "checked" : ""}><span><strong>Widerrufsbelehrung für Privatkunden</strong><span class="small muted">Amtliches Muster (Fassung ab 19. Juni 2026) mit deinen Firmendaten. Der Kunde verlangt mit seiner Unterschrift, dass ihr sofort anfangt. Widerruft er später, muss er die geleistete Arbeit bezahlen.</span></span></label>
       <p class="small ${wc}" id="widerruf-info">${esc(wt)}</p></section>`;
   }
+  /* Bankverbindung für den GiroCode */
+  const ibanInfo = (e) => {
+    const r = FN.zahlung.ibanPruefen(e.iban);
+    if (!String(e.iban || "").trim()) return ["muted", "Ohne IBAN gibt es keinen GiroCode."];
+    if (!r.ok) return ["text-rot", r.fehler];
+    return (e.kontoinhaber || e.firma || "").trim() ? ["muted", `Gültige IBAN. Empfänger im GiroCode: ${(e.kontoinhaber || e.firma).trim()}.`] : ["text-rot", "Bitte den Kontoinhaber eintragen, oder oben den Firmennamen."];
+  };
+  function bankBlatt() {
+    const e = S.einst, [ic1, it] = ibanInfo(e);
+    return `<section class="blatt" id="bank"><div><h2>Bezahlen vor Ort</h2><p class="muted small">Am Ende zeigt die App einen GiroCode. Der Kunde scannt ihn mit seiner Banking-App: Empfänger, IBAN, Betrag und Verwendungszweck sind ausgefüllt. Mit Echtzeitüberweisung ist das Geld da, bevor ihr losfahrt.</p></div>
+      <div class="felder"><div class="feld"><label for="e-iban">IBAN</label><input type="text" id="e-iban" data-e="iban" value="${esc(FN.zahlung.ibanFormat(e.iban))}" placeholder="DE00 0000 0000 0000 0000 00" autocomplete="off" autocapitalize="characters" spellcheck="false" class="mono"></div>
+        <div class="feld"><label for="e-kontoinhaber">Kontoinhaber</label><input type="text" id="e-kontoinhaber" data-e="kontoinhaber" value="${esc(e.kontoinhaber || "")}" placeholder="${esc(e.firma || "wie bei der Bank")}" autocomplete="off"></div></div>
+      <p class="small ${ic1}" id="iban-info">${esc(it)}</p>
+      <label class="schalter lang"><input type="checkbox" data-e-girocode ${e.girocode !== false ? "checked" : ""}><span><strong>GiroCode in App und PDF</strong><span class="small muted">Ist noch etwas offen, steht der Code auch im PDF und die Bankdaten in der Nachricht an den Kunden.</span></span></label></section>`;
+  }
   function ablaufBlatt() {
     const e = S.einst, sch = e.ablauf !== "ausfuehrlich";
     const opt = (wert, an, titel, text) => `<label class="wahl-option"><input type="radio" name="ablauf" value="${wert}" data-e="ablauf" ${an ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
@@ -1229,11 +1322,11 @@
   }
 
   /* ---------- Fenster ---------- */
-  function sheet(html, { onOpen } = {}) {
+  function sheet(html, { onOpen, onClose, cls = "" } = {}) {
     const el = document.createElement("div");
     el.className = "schleier";
-    el.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
-    const close = () => { el.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("no-scroll"); };
+    el.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-modal="true">${html}</div>`;
+    const close = () => { el.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("no-scroll"); if (onClose) onClose(); };
     const key = (e) => { if (e.key === "Escape") close(); };
     el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-sheet-close]")) close(); });
     document.addEventListener("keydown", key);
@@ -1294,16 +1387,162 @@
     await zeichnen();
     $("[data-zu]", el).focus();
   }
-  function nachtragFenster() {
-    sheet(`<h2>Nachtrag</h2><p class="muted small">Erscheint mit Datum und Uhrzeit im PDF. Das unterschriebene Protokoll bleibt unverändert.</p><div class="feld"><label for="nachtrag-text">Text</label><textarea id="nachtrag-text" placeholder="z. B. Kunde meldet sich wegen der Kellertür, Termin am Freitag"></textarea></div><div class="btn-row"><button class="btn" data-sheet-close>Abbrechen</button><button class="btn btn-primary" data-ok>Nachtrag speichern</button></div>`, {
+  async function nachtragHinzu(eintrag, meldung = "Nachtrag gespeichert") {
+    const p = S.p;
+    p.nachtraege = p.nachtraege || [];
+    p.nachtraege.push({ id: uid(), zeit: new Date().toISOString(), von: S.einst.mitarbeiter || "", ...eintrag });
+    await saveP(); render(); preparePdf(); if (meldung) toast(meldung);
+  }
+  function nachtragFenster({ titel = "Nachtrag", text = "", extra = {}, hilfe = "" } = {}) {
+    sheet(`<h2>${esc(titel)}</h2><p class="muted small">${esc(hilfe || "Erscheint mit Datum und Uhrzeit im PDF. Das unterschriebene Protokoll bleibt unverändert.")}</p><div class="feld"><label for="nachtrag-text">Text</label><textarea id="nachtrag-text" placeholder="z. B. Kunde meldet sich wegen der Kellertür, Termin am Freitag">${esc(text)}</textarea></div><div class="btn-row"><button class="btn" data-sheet-close>Abbrechen</button><button class="btn btn-primary" data-ok>Nachtrag speichern</button></div>`, {
       onOpen: (el, close) => {
         const ta = $("#nachtrag-text", el); ta.focus();
         $("[data-ok]", el).addEventListener("click", async () => {
-          const text = ta.value.trim();
-          if (!text) { ta.focus(); return; }
-          S.p.nachtraege = S.p.nachtraege || [];
-          S.p.nachtraege.push({ id: uid(), zeit: new Date().toISOString(), text, von: S.einst.mitarbeiter || "" });
-          await saveP(); close(); render(); preparePdf(); toast("Nachtrag gespeichert");
+          const t = ta.value.trim();
+          if (!t) { ta.focus(); return; }
+          close(); await nachtragHinzu({ text: t, ...extra });
+        });
+      },
+    });
+  }
+  /* GiroCode groß zeigen: schwarz auf weiß, auch im dunklen Modus */
+  function girocodeFenster(p) {
+    const g = FN.zahlung.girocode(p, S.einst);
+    if (!g) { toast("Für den GiroCode fehlt eine gültige IBAN (Einstellungen)."); return; }
+    const offen = p.status !== "abgeschlossen";
+    toastWeg();
+    const { el, close } = overlay("giro", "GiroCode");
+    el.innerHTML = `<div class="giro-karte"><div class="giro-kopf"><strong>Bezahlen mit GiroCode</strong><button class="btn btn-klein" data-zu aria-label="Schließen">${ic("x")}</button></div>
+      ${FN.zahlung.svg(g.text, `GiroCode über ${P.euro(g.betrag)}`)}
+      <div class="giro-betrag mono">${esc(P.euro(g.betrag))}</div>
+      <p class="small">Banking-App öffnen, »Scannen« oder »Foto-Überweisung« wählen und den Code scannen. Alles ist ausgefüllt.</p>
+      ${DEMO ? '<p class="small giro-demo"><strong>Vorführung:</strong> Das ist eine Beispiel-IBAN. Bitte nichts überweisen.</p>' : ""}
+      <dl class="giro-daten"><div><dt>Empfänger</dt><dd>${esc(g.name)}</dd></div><div><dt>IBAN</dt><dd class="mono">${esc(FN.zahlung.ibanFormat(g.iban))}</dd></div><div><dt>Verwendungszweck</dt><dd>${esc(g.zweck)}</dd></div></dl>
+      <div class="btn-row"><button class="btn" data-zu>Schließen</button><button class="btn btn-primary" data-giro-bezahlt>${ic("check")} Geld ist da</button></div></div>`;
+    el.addEventListener("click", async (e) => {
+      if (e.target === el || e.target.closest("[data-zu]")) { close(); return; }
+      if (!e.target.closest("[data-giro-bezahlt]")) return;
+      close();
+      try {
+        if (offen) { p.zahlung = { art: "ueberweisung", zeit: new Date().toISOString(), betrag: P.preis(p).zahlen }; await saveP(); render(); const z = $("#zahlung", app); if (z) z.scrollIntoView({ block: "center" }); toast("Bezahlt per Überweisung. Steht so im PDF."); }
+        else await nachtragHinzu({ text: `Bezahlt: ${P.euro(g.betrag)} per Überweisung.`, zahlung: "ueberweisung", betrag: P.preis(p).zahlen }, "Bezahlung eingetragen");
+      } catch (err) { toast(fehlerText(err), 5000); }
+    });
+    $("[data-zu]", el).focus();
+  }
+  function zahlungNachtragFenster() {
+    const p = S.p, pr = P.preis(p);
+    if (pr.zahlen === null || Math.abs(pr.zahlen) < 0.01 || P.bezahlt(p)) return;
+    const aus = pr.zahlen < 0, betrag = P.euro(Math.abs(pr.zahlen));
+    sheet(`<h2>${aus ? "Auszahlung" : "Bezahlung"} eintragen</h2><p class="muted small">${esc(betrag)}. Wird als Nachtrag mit Datum und Uhrzeit im PDF vermerkt, das Protokoll selbst bleibt unverändert.</p>
+      <div class="btn-row"><button class="btn btn-primary" data-art="ueberweisung">${aus ? "Überwiesen" : "Per Überweisung bezahlt"}</button><button class="btn" data-art="bar">${aus ? "Bar ausgezahlt" : "Bar erhalten"}</button></div>
+      <div><button class="btn btn-klein btn-leise" data-sheet-close>Abbrechen</button></div>`, {
+      onOpen: (el, close) => {
+        $("[data-art]", el).focus();
+        el.addEventListener("click", async (e) => {
+          const b = e.target.closest("[data-art]");
+          if (!b) return;
+          close();
+          try { await nachtragHinzu({ text: `${aus ? "Ausgezahlt" : "Bezahlt"}: ${betrag} ${P.ZAHLART[b.dataset.art]}.`, zahlung: b.dataset.art, betrag: pr.zahlen }, aus ? "Auszahlung eingetragen" : "Bezahlung eingetragen"); }
+          catch (err) { toast(fehlerText(err), 5000); }
+        });
+      },
+    });
+  }
+
+  /* ---------- Kunde beschwert sich: Antwort mit Belegen und Beweisfoto ---------- */
+  const PHASE_GROSS = { vorher: "VORHER", nachher: "NACHHER", fund: "FUNDSTÜCK" };
+  async function beweisBild(p, f) {
+    const rec = await FN.store.getPhoto(f.id);
+    if (!rec) throw new Error("Foto fehlt");
+    const nr = P.labels(p), fg = p.freigabe, raum = P.raumName(p, f.raum);
+    const kopf = [PHASE_GROSS[f.phase] || "FOTO", `Foto ${nr.get(f.id)}`, raum, fmtDT(f.zeit)].filter(Boolean).join("  ·  ");
+    const zeilen = [
+      f.schaden && f.phase === "vorher" ? `Vorschaden: ${f.notiz || "im Protokoll eingetragen"}` : f.art === "bleibt" ? `Bleibt beim Kunden: ${f.notiz || "ohne Beschreibung"}` : f.notiz ? `Notiz: ${f.notiz}` : "",
+      P.freigegeben(p) && fg.fotos.includes(f.id) ? `Vom Auftraggeber vor Beginn bestätigt: ${fmtDT(fg.zeit)} · Freigabe-Code ${fg.code}` : "",
+      `Protokoll ${p.nr}${p.datum ? ` vom ${fmtDay(p.datum)}` : ""}${p.pruefcode ? ` · Prüfcode ${p.pruefcode}` : ""}`,
+    ].filter(Boolean);
+    return FN.werbebild.beweis({ foto: new Blob([rec.buf], { type: rec.type || "image/jpeg" }), kopf, zeilen, einst: S.einst });
+  }
+  function reklamationFenster(p) {
+    const nr = P.labels(p), vv = vorher(p), nn = nachher(p);
+    const st = { thema: "schaden", foto: null, text: "", blob: null, url: null, gemerkt: false, token: 0 };
+    const teilenBild = kannTeilen("t.jpg", "image/jpeg"), teilenText = !ART && !!navigator.share, speichern = !(ART && S.dl === null);
+    const kandidaten = () => ({
+      schaden: [...vv.filter((f) => f.schaden), ...vv.filter((f) => !f.schaden), ...nn],
+      fehlt: [...P.bleibt(p), ...vv.filter((f) => f.art !== "bleibt")],
+      sauber: [...nn, ...vv],
+      fund: P.funde(p),
+      preis: P.werte(p),
+    }[st.thema] || []);
+    const themaName = () => (P.THEMEN.find(([k]) => k === st.thema) || [, ""])[1];
+    const neuText = () => { st.text = P.reklamation(p, st.thema, st.foto, S.einst); };
+    let sh = null;
+    const zeichnen = () => {
+      if (!sh) return;
+      const ks = kandidaten(), oben = sh.scrollTop;
+      const knoepfe = [
+        `<button class="btn" data-rek="kopieren">${ic("copy")} Text kopieren</button>`,
+        st.foto && teilenBild ? `<button class="btn btn-primary" data-rek="senden" ${st.blob ? "" : "disabled"}>${ic("share")} Mit Foto senden</button>` : "",
+        st.foto && !teilenBild && speichern ? `<button class="btn btn-primary" data-rek="bild" ${st.blob ? "" : "disabled"}>${ic("download")} Beweisfoto speichern</button>` : "",
+        !st.foto && teilenText ? `<button class="btn btn-primary" data-rek="senden">${ic("share")} Senden</button>` : "",
+      ].filter(Boolean).join("");
+      sh.innerHTML = `<div class="blatt-kopf"><h2>Antwort auf eine Beschwerde</h2><button class="btn btn-klein" data-sheet-close aria-label="Schließen">${ic("x")}</button></div>
+        <div class="feld"><span class="label" id="rek-thema">Worum geht es?</span><div class="chips" role="group" aria-labelledby="rek-thema">${P.THEMEN.map(([k, t]) => `<button class="chip-wahl" aria-pressed="${st.thema === k}" data-thema="${k}">${esc(t)}</button>`).join("")}</div></div>
+        ${ks.length ? `<div class="feld"><span class="label" id="rek-foto">Beweisfoto <span class="muted small">antippen, freiwillig</span></span><div class="rek-fotos" role="group" aria-labelledby="rek-foto">${ks.map((f) => `<button class="rek-foto" aria-pressed="${st.foto === f.id}" data-foto-wahl="${esc(f.id)}" aria-label="Foto ${nr.get(f.id)}"><img data-foto="${esc(f.id)}" alt=""><span class="mono">${nr.get(f.id)}</span>${f.schaden ? `<i class="rek-marke">${ic("flag")}</i>` : ""}</button>`).join("")}</div></div>` : ""}
+        ${st.foto ? `<div class="rek-bild">${st.url ? `<img src="${st.url}" alt="Beweisfoto mit Datum und Code">` : '<p class="small muted">Beweisfoto wird erstellt …</p>'}</div>` : ""}
+        <div class="feld"><label for="rek-text">Antwort an den Kunden</label><textarea id="rek-text" rows="11">${esc(st.text)}</textarea></div>
+        <div class="btn-row">${knoepfe}</div>
+        <p class="small muted">Sachlich bleiben, nichts zugeben, was nicht stimmt. Die Antwort wird als Nachtrag mit Uhrzeit im Protokoll vermerkt.</p>`;
+      fillImages(sh);
+      sh.scrollTop = oben;
+    };
+    const bild = async () => {
+      const tok = ++st.token;
+      st.blob = null;
+      if (st.url) { URL.revokeObjectURL(st.url); st.url = null; }
+      if (!st.foto) return;
+      try {
+        const blob = await beweisBild(p, p.fotos.find((x) => x.id === st.foto));
+        if (tok !== st.token || !sh || !sh.isConnected) return;
+        st.blob = blob; st.url = URL.createObjectURL(blob); zeichnen();
+      } catch (e) { console.warn("Beweisfoto", e); if (tok === st.token) { st.foto = null; neuText(); zeichnen(); toast("Das Beweisfoto konnte nicht erstellt werden."); } }
+    };
+    const merken = async (wie) => {
+      if (st.gemerkt) return;
+      st.gemerkt = true;
+      p.nachtraege.push({ id: uid(), zeit: new Date().toISOString(), von: S.einst.mitarbeiter || "", text: `Kunde hat sich beschwert (${themaName()}). Antwort mit den Belegen aus dem Protokoll${st.foto ? ` und Foto ${nr.get(st.foto)}` : ""} ${wie}.` });
+      await saveP();
+    };
+    const name = () => `${U.fileName(`Beweisfoto ${p.nr} ${nr.get(st.foto) || ""}`)}.jpg`;
+    neuText();
+    sheet("", {
+      cls: "sheet-breit",
+      onClose: () => { st.token++; if (st.url) URL.revokeObjectURL(st.url); if (st.gemerkt && S.p === p) { render(); preparePdf(); } },
+      onOpen: (el) => {
+        sh = $(".sheet", el); sh.setAttribute("aria-label", "Antwort auf eine Beschwerde");
+        zeichnen();
+        el.addEventListener("input", (e) => { if (e.target.id === "rek-text") st.text = e.target.value; });
+        el.addEventListener("click", (e) => {
+          const th = e.target.closest("[data-thema]");
+          if (th) { st.thema = th.dataset.thema; st.foto = null; bild(); neuText(); zeichnen(); const k = $(`[data-thema="${st.thema}"]`, sh); if (k) k.focus({ preventScroll: true }); return; }
+          const fw = e.target.closest("[data-foto-wahl]");
+          if (fw) { st.foto = st.foto === fw.dataset.fotoWahl ? null : fw.dataset.fotoWahl; neuText(); zeichnen(); bild(); const k = $(`[data-foto-wahl="${fw.dataset.fotoWahl}"]`, sh); if (k) k.focus({ preventScroll: true }); return; }
+          const b = e.target.closest("[data-rek]");
+          if (!b || b.disabled) return;
+          const text = ($("#rek-text", sh) || {}).value || st.text;
+          if (b.dataset.rek === "kopieren") {
+            const ok = () => { toast("Text kopiert. Jetzt in WhatsApp oder E-Mail einfügen."); merken("zum Senden kopiert"); };
+            const markieren = () => { const ta = $("#rek-text", sh); if (ta) { ta.focus(); ta.select(); } toast("Text ist markiert. Jetzt kopieren und einfügen.", 4000); };
+            try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, markieren); else markieren(); } catch (err) { markieren(); }
+            return;
+          }
+          if (b.dataset.rek === "senden") {
+            const daten = st.foto && st.blob ? { files: [new File([st.blob], name(), { type: "image/jpeg" })], text } : { text };
+            navigator.share(daten).then(() => merken("gesendet"), (err) => { if (err && err.name === "AbortError") return; if (st.blob) saveFile(name(), st.blob); });
+            return;
+          }
+          if (b.dataset.rek === "bild" && st.blob) saveFile(name(), st.blob).then((ok) => { if (ok) merken("mit Beweisfoto vorbereitet"); });
         });
       },
     });
@@ -1549,7 +1788,7 @@
     const p = S.p, fg = p.freigabe;
     bestaetigen("Freigabe aufheben?", "Die Unterschrift wird gelöscht und die Fotos sind wieder änderbar. Im Protokoll bleibt vermerkt, dass es eine frühere Freigabe gab. Danach muss der Auftraggeber neu freigeben.", "Freigabe aufheben", async () => {
       fg.aufgehoben.push({ zeit: fg.zeit, code: fg.code, name: fg.name, am: new Date().toISOString() });
-      Object.assign(fg, { status: "offen", zeit: null, png: null, striche: [], fotos: [], hash: null, code: null, notiz: "", werbung: false, agbOk: false, sofort: false });
+      Object.assign(fg, { status: "offen", zeit: null, png: null, striche: [], fotos: [], hash: null, code: null, notiz: "", werbung: false, agbOk: false, sofort: false, textform: null });
       fg.punkte.forEach((x) => { x.ok = false; });
       delete S.fverify[p.id];
       await saveP(); render(); scrollTop(); toast("Freigabe aufgehoben");
@@ -1703,8 +1942,7 @@
       case "raum-fenster": raumFenster(); break;
       case "fg-rolle": {
         if (P.freigegeben(p)) break;
-        { const fg = p.freigabe, war = fg.rolle; fg.rolle = b.dataset.rolle;
-          if (fg.rolle === "Hausverwaltung") fg.verbraucher = false; else if (war === "Hausverwaltung") fg.verbraucher = true; }
+        p.freigabe.rolle = b.dataset.rolle;
         saveSoon(); render();
         const k = $(`.chip-wahl[data-rolle="${b.dataset.rolle}"]`, app); if (k) k.focus({ preventScroll: true });
         break;
@@ -1814,6 +2052,16 @@
       case "pdf-vorschau": await vorschau(); break;
       case "pdf-neu": preparePdf(); updateLeiste(); break;
       case "nachtrag": nachtragFenster(); break;
+      case "girocode": girocodeFenster(p); break;
+      case "zahlung-nachtrag": zahlungNachtragFenster(); break;
+      case "zahlung-neu": {
+        if (p.status === "abgeschlossen" || !p.zahlung.art) break;
+        p.zahlung = { ...p.zahlung, zeit: new Date().toISOString(), betrag: P.preis(p).zahlen };
+        await saveP(); render(); { const z = $("#zahlung", app); if (z) z.scrollIntoView({ block: "center" }); } toast("Bezahlung neu eingetragen");
+        break;
+      }
+      case "textform-nachtrag": nachtragFenster({ titel: "»Einverstanden« eingetroffen", hilfe: "Uhrzeit und Weg so eintragen, wie sie in der Nachricht des Kunden stehen. Den Screenshot aufheben.", text: `Der Auftraggeber hat auf die Kopie der Freigabe mit »Einverstanden« geantwortet: per WhatsApp am ${fmtDay(p.datum || isoDay())} um … Uhr.`, extra: { textform: true } }); break;
+      case "reklamation": reklamationFenster(p); break;
       case "loeschen": await loeschen(); break;
       case "logo-weg": S.einst.logo = null; await saveEinstNow(); render(); break;
       case "farbe": S.einst.farbe = b.dataset.farbe; await saveEinstNow(); render(); { const k = $(`.farbe[data-farbe="${b.dataset.farbe}"]`, app); if (k) k.focus({ preventScroll: true }); } break;
@@ -1846,12 +2094,13 @@
     if (d.suche !== undefined) { S.suche = el.value; const g = $("#gruppen", app); if (g) { g.innerHTML = gruppen(); fillImages(g); } return; }
     if (d.lizenz !== undefined) { S.licEntwurf = el.value; return; }
     if (d.e) {
-      S.einst[d.e] = d.e === "praefix" ? el.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8) : d.e === "farbe" ? el.value.toUpperCase() : el.value;
+      S.einst[d.e] = d.e === "praefix" ? el.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8) : d.e === "farbe" ? el.value.toUpperCase() : d.e === "iban" ? el.value.replace(/\s+/g, "").toUpperCase() : el.value;
       saveEinst();
       if (d.e === "firma") refreshLicSoon();
       if (d.e === "agb") { const i = $("#agb-info", app); if (i) i.innerHTML = agbInfo(el.value); }
       if (["firma", "strasse", "ort", "telefon", "email"].includes(d.e)) { const i = $("#widerruf-info", app); if (i) { const [c, t] = widerrufInfo(S.einst); i.className = `small ${c}`; i.textContent = t; } }
       if (d.e === "praefix") { const n = $("#naechste-nr", app); if (n) n.textContent = nextNr(false); }
+      if (["iban", "kontoinhaber", "firma"].includes(d.e)) { const i = $("#iban-info", app); if (i) { const [c, t] = ibanInfo(S.einst); i.className = `small ${c}`; i.textContent = t; } }
       if (d.e === "farbe") { $$(".pdf-mini, .farbe.eigene", app).forEach((x) => x.style.setProperty("--f", el.value)); $$(".farbe[role=radio]", app).forEach((x) => x.setAttribute("aria-checked", "false")); const eg = $(".farbe.eigene", app); if (eg) eg.classList.add("an"); }
       if (d.e === "bewertung") {
         const ok = !el.value.trim() || P.bewertungsLink(el.value), info = $("#bewertung-info", app);
@@ -1896,6 +2145,24 @@
       if (d.fgAgb !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.agbOk = el.checked; saveSoon(); } return; }
       if (d.fgSofort !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.sofort = el.checked; saveSoon(); } return; }
       if (d.fgKunde !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.verbraucher = el.value === "privat"; await saveP(); render(); } return; }
+      if (d.fgTextform !== undefined) {
+        const p = S.p, fg = p.freigabe;
+        if (p.status === "abgeschlossen" || !P.freigegeben(p)) return;
+        fg.textform = el.checked ? { zeit: new Date().toISOString() } : null;
+        await saveP(); render();
+        if (el.checked) toast("Eingetragen. Den Screenshot der Antwort aufheben.", 3500);
+        return;
+      }
+      if (d.zahlung !== undefined) {
+        const p = S.p;
+        if (p.status === "abgeschlossen") return;
+        p.zahlung = el.value ? { art: el.value, zeit: new Date().toISOString(), betrag: P.preis(p).zahlen } : { art: "", zeit: null, betrag: null };
+        await saveP(); render();
+        { const z = $("#zahlung", app); if (z) z.scrollIntoView({ block: "nearest" }); }
+        if (el.value) toast(el.value === "bar" ? "Bar erhalten. Die Quittung steht im PDF." : "Per Überweisung bezahlt. Steht so im PDF.", 3500);
+        return;
+      }
+      if (d.eGirocode !== undefined) { S.einst.girocode = el.checked; await saveEinstNow(); return; }
       if (d.eWiderruf !== undefined) { S.einst.widerruf = el.checked; await saveEinstNow(); const i = $("#widerruf-info", app); if (i) { const [c, t] = widerrufInfo(S.einst); i.className = `small ${c}`; i.textContent = t; } return; }
       if (d.abnahme !== undefined) {
         S.p.abnahme = el.value; await saveP(); render();

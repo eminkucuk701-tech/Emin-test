@@ -7,15 +7,27 @@ Nach der Arbeit: Nachher-Fotos aus demselben Winkel, Fundstücke, Unterschrift, 
 **Online-Vorführung:** https://claude.ai/artifact/WorBP4yzWar6GMGocLNbop (mit Beispieldaten, privat bis du sie teilst)
 **Verkaufsseite (Vorschau):** https://claude.ai/artifact/8bKfZM7kZ3AWy134JfzQGd (privat bis du sie teilst, gelbe Stellen sind Platzhalter)
 
-## Was die App kann (Version 3.2)
+## Was die App kann (Version 3.3)
 
-### Neu in Version 3.2: Vertrag, Widerruf und Abnahme
+### Neu in Version 3.3: Schutz-Check, Bezahlen vor Ort, Antwort auf Beschwerden
+
+Alles, was nach dem Auftrag Ärger und Geld kostet, ist jetzt in der App gelöst: Ist der Betrieb abgesichert? Ist bezahlt? Was antworte ich, wenn sich der Kunde beschwert?
+
+- **Schutz-Check:** Bis zu 10 Punkte je Auftrag (Vorher-Fotos, Vorschäden, Unterschrift vor Beginn, Auftragsbedingungen, Widerruf, Nachher-Fotos, Fundstücke, Abnahme, Bezahlung, Prüfcode). Jeder Punkt nennt den Vorwurf, vor dem er schützt (»Den Kratzer habt ihr gemacht.«), offene Punkte einen Tipp und, wo es geht, einen Knopf, der direkt hinführt. In der Liste steht der Stand als kleines Schild (zum Beispiel 7/10).
+- **Bezahlen mit GiroCode:** IBAN einmal in den Einstellungen eintragen (Prüfziffer wird geprüft). Am Ende zeigt die App einen QR-Code nach dem EPC-Standard. Der Kunde scannt ihn mit seiner Banking-App, Empfänger, IBAN, Betrag und Verwendungszweck (Protokollnummer und Name) sind ausgefüllt. Mit Echtzeitüberweisung ist das Geld meist in Sekunden da. Danach »Geld ist da« antippen.
+- **Quittung im PDF:** Bar oder per Überweisung bezahlt? Ein Tipp, dann steht »Bezahlt: 1.640,00 € per Überweisung am … um … Uhr« im Protokoll, im PDF als grüner Kasten (bei bar als Quittung) und gehört zum Prüfcode. Ist noch offen, druckt das PDF den GiroCode mit Bankdaten, und die Nachricht an den Kunden enthält IBAN und Verwendungszweck. Wird später bezahlt, kommt es als Nachtrag dazu. Hinweis für Privatkunden: Für die Steuerermäßigung nach § 35a EStG brauchen sie eine Rechnung und eine Überweisung, Barzahlung zählt nicht.
+- **»Einverstanden« per WhatsApp festhalten:** Hat ein Privatkunde vor Ort unterschrieben und sofortigen Beginn verlangt, erinnert die App daran, die Kopie zu schicken, und hält seine Antwort »Einverstanden« mit Datum und Uhrzeit fest (vor Abschluss im Protokoll, danach als Nachtrag). Bis dahin bleibt der Punkt im Schutz-Check offen. Das PDF vermerkt die Antwort. Der Freigabe-Code ändert sich dadurch nicht.
+- **Kunde beschwert sich?** Im abgeschlossenen Protokoll: Thema antippen (Schaden, Etwas fehlt, Nicht sauber oder nicht leer, Preis, Fundstück). Die App schreibt eine sachliche Antwort mit Uhrzeiten, Foto-Nummern, Unterschrift und Freigabe-Code aus dem Protokoll. Dazu ein **Beweisfoto**: das gewählte Foto mit Kopfzeile (VORHER, Foto-Nummer, Raum, Datum und Uhrzeit) und Fußzeile (Vorschaden, Freigabe-Code, Prüfcode, Firma). Antwort kopieren oder senden, Foto teilen oder speichern. Dass geantwortet wurde, steht als Nachtrag im Protokoll.
+- **Hausverwaltung:** Die Rolle wählt nicht mehr automatisch »Firmenkunde«. Ein Hinweis erklärt: WEG oder privater Eigentümer → Privatkunde, Gebäude einer Firma → Firmenkunde, im Zweifel Privatkunde (dann gilt das Widerrufsrecht und die Belehrung ist dabei).
+- **Ältere Daten:** Prüfcodes und Freigabe-Codes aus 3.2 und früher bleiben gültig. Neue Protokolle haben Datenversion 5 (mit Bezahlung und »Einverstanden«).
+
+### Version 3.2: Vertrag, Widerruf und Abnahme
 
 Der Kunde bestätigt vor Beginn nicht nur Fotos und Vorschäden, sondern auch den Vertrag. Nach der Arbeit erklärt er ausdrücklich, ob er abnimmt.
 
 - **Auftragsbedingungen (AGB):** Eigener Text in den Einstellungen (»Auftragsbedingungen und Widerruf«) oder die Vorlage einsetzen. Die Vorlage regelt Berechtigung, Umfang (»Bleibt«), Eigentum am Räumgut, Fundstücke, Vorschäden, Mitwirkung, Mehraufwand, Zahlung, Abnahme und die Haftung, soweit das in AGB zulässig ist: unbeschränkt bei Vorsatz, grober Fahrlässigkeit und Verletzung von Leben, Körper oder Gesundheit, bei leichter Fahrlässigkeit nur für wesentliche Pflichten und begrenzt auf den typischen, vorhersehbaren Schaden. Platzhalter in eckigen Klammern werden angemahnt, eine Freigabe mit Platzhaltern ist gesperrt. Muster ohne Gewähr: vor dem Einsatz von Anwalt, Kammer oder Fachverband prüfen lassen.
 - **Bestätigung vor Beginn:** Gibt es AGB, muss der Kunde »Die Auftragsbedingungen habe ich erhalten und bin mit ihnen einverstanden« ankreuzen. Die bestätigte Fassung wird in der Freigabe gespeichert und gehört zum Freigabe-Code. Spätere Änderungen in den Einstellungen ändern sie nicht.
-- **Widerruf bei Privatkunden:** Widerrufsbelehrung nach dem amtlichen Muster (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB, Fassung ab 19.06.2026) und Muster-Widerrufsformular (Anlage 2), ausgefüllt mit den Firmendaten. Der Kunde verlangt ausdrücklich, dass vor Ablauf der Frist begonnen wird, und bestätigt, dass das Widerrufsrecht mit vollständiger Ausführung erlischt und er bei einem Widerruf Wertersatz schuldet (§ 356 Abs. 5 Nr. 2, § 357a Abs. 2 BGB). Ohne diesen Haken und ohne vollständige Firmendaten (Name, Anschrift, Telefon, E-Mail) lässt sich die Freigabe nicht erteilen. Firmenkunden (bei der Rolle »Hausverwaltung« vorgewählt) brauchen das nicht.
+- **Widerruf bei Privatkunden:** Widerrufsbelehrung nach dem amtlichen Muster (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB, Fassung ab 19.06.2026) und Muster-Widerrufsformular (Anlage 2), ausgefüllt mit den Firmendaten. Der Kunde verlangt ausdrücklich, dass vor Ablauf der Frist begonnen wird, und bestätigt, dass das Widerrufsrecht mit vollständiger Ausführung erlischt und er bei einem Widerruf Wertersatz schuldet (§ 356 Abs. 5 Nr. 2, § 357a Abs. 2 BGB). Ohne diesen Haken und ohne vollständige Firmendaten (Name, Anschrift, Telefon, E-Mail) lässt sich die Freigabe nicht erteilen. Firmenkunden brauchen das nicht.
 - **Kopie für den Kunden:** Freigabe-PDF und Protokoll-PDF enthalten AGB, Belehrung und Formular als Anlage. Die Begleitnachricht bittet den Kunden, den sofortigen Beginn kurz mit »Einverstanden« zu bestätigen. Damit übermittelt er sein Verlangen selbst auf einem dauerhaften Datenträger.
 - **Abnahme:** Bei Aufträgen mit Freigabe wählt der Kunde vor seiner Unterschrift »Alles in Ordnung« oder »Es gibt Mängel« (dann sind die Mängel Pflicht). Das steht im PDF und gehört zum Prüfcode.
 - **Vorschäden:** Ist vor der Unterschrift kein Schaden markiert, fragt die App nach Böden, Türen, Wänden, Treppenhaus und Aufzug. Die Entrümpelung hat »Treppenhaus« als Standardraum.
@@ -93,9 +105,11 @@ js/config.js             DEINE Kontaktdaten als Anbieter, Links zu Impressum und
 js/app.js                Oberfläche und Ablauf
 js/protokoll.js          Räume, Nummern, Schäden, Preis, Freigabe, Kundennachricht
 js/pdf.js                PDF-Erzeugung (jsPDF, in js/vendor, MIT-Lizenz)
-js/werbebild.js          Vorher-Nachher-Bild für Werbung
+js/werbebild.js          Vorher-Nachher-Bild für Werbung, Beweisfoto bei Beschwerden
+js/zahlung.js            GiroCode (EPC-QR-Code) und IBAN-Prüfung
 js/kamera.js             Vergleichskamera
 js/vendor/pdf*.js        PDF-Vorschau (PDF.js 3.11, Apache 2.0, siehe PDFJS-LICENSE.txt)
+js/vendor/qrcode.js      QR-Code-Erzeugung (qrcode-generator 2.0.4, MIT-Lizenz)
 js/license.js            Lizenzprüfung (öffentlicher Schlüssel)
 js/templates.js          Vorlagen und Symbole: hier neue Branchen ergänzen
 js/store.js, exif.js, image.js, signature.js, util.js, demo.js
@@ -126,5 +140,8 @@ kennzeichnet Schaden und »Bleibt«, prüft die Fehler ohne Rolle, Unterschrift,
 prüft, dass eine spätere AGB-Änderung den Freigabe-Code nicht bricht, nimmt Nachher-Fotos und ein Fundstück auf, nimmt mit Mängeln ab und prüft das PDF mit Anlagen.
 Danach: gespeicherte Unterschrift bei einer Reinigung ohne Kundin, »Ohne Bestätigung weiter«, Zustimmung per WhatsApp,
 Wechsel zum ausführlichen Ablauf und zurück, Löschen der gespeicherten Unterschrift und Neuladen.
+Seit 3.3 außerdem: IBAN mit Tippfehler, »Einverstanden« per WhatsApp, Schutz-Check, GiroCode (Inhalt wird gegen den EPC-Text geprüft),
+»Geld ist da« mit Quittung im PDF, Antwort auf eine Beschwerde mit Beweisfoto und die Rolle »Hausverwaltung«.
+Die Einzeltests lesen den erzeugten QR-Code mit einem eigenen kleinen QR-Leser zurück (Format, Maske, Datenblöcke), auch mit Umlauten und langem Verwendungszweck.
 
 Wie du Website und App ins Netz stellst und Lizenzen verkaufst, steht in [SETUP.md](SETUP.md).

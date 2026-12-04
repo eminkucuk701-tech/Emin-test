@@ -3,7 +3,7 @@
    Preis, Freigabe vor Arbeitsbeginn, Arbeitszeit, Nachrichten an den Kunden. */
 FN.protokoll = (() => {
   const { uid, fmtDay, fmtDate, fmtTime } = FN.util;
-  const VERSION = 4;
+  const VERSION = 5;
 
   /* Ältere Protokolle kennen manche Felder nicht: ergänzen.
      Entwürfe werden auf die aktuelle Version gehoben; abgeschlossene behalten ihre Version und damit ihren Prüfcode. */
@@ -17,12 +17,15 @@ FN.protokoll = (() => {
     if (p.freigabe) {
       const fg = p.freigabe;
       for (const [k, v] of Object.entries({ status: "offen", punkte: [], name: "", rolle: "", art: "unterschrift", notiz: "", striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
-        agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null })) {
+        agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null, textform: null })) {
         if (fg[k] === undefined || fg[k] === null && Array.isArray(v)) fg[k] = Array.isArray(v) ? [] : v;
       }
     }
     /* Abnahme durch den Kunden: "" (noch offen), "ok" (ohne Beanstandung) oder "maengel" (mit Vorbehalt, Mängel in den Anmerkungen) */
     if (!["", "ok", "maengel"].includes(p.abnahme)) p.abnahme = "";
+    /* Bezahlung vor der Abfahrt: art "" (offen), "ueberweisung" oder "bar"; betrag ist der Betrag beim Eintragen (negativ = Auszahlung) */
+    if (!p.zahlung || typeof p.zahlung !== "object") p.zahlung = { art: "", zeit: null, betrag: null };
+    if (!["", "ueberweisung", "bar"].includes(p.zahlung.art)) p.zahlung.art = "";
     if (!p.fund || typeof p.fund !== "object") p.fund = { uebergeben: true, verbleib: "" };
     if (typeof p.werbung !== "boolean") p.werbung = false;
     /* Ablauf: »schnell« (Vorher, Unterschrift, Nachher) oder »ausfuehrlich« (6 Schritte). Nur Bedienung, gehört nicht zur Prüfsumme. */
@@ -102,7 +105,7 @@ FN.protokoll = (() => {
   function neueFreigabe(punkte) {
     return { status: "offen", punkte: (punkte || []).map((text) => ({ id: uid(), text, ok: false })), name: "", rolle: "", art: "unterschrift", notiz: "",
       striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
-      agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null };
+      agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null, textform: null };
   }
 
   /* ---------- Vertrag: Auftragsbedingungen und Widerruf ----------
@@ -222,6 +225,143 @@ Fotos und Angaben verwenden wir für die Durchführung und den Nachweis des Auft
   }
   const gruss = (p, einst) => ["Viele Grüße", p.mitarbeiter || einst.inhaber || "", einst.firma || ""];
 
+
+  /* ---------- »Einverstanden« per WhatsApp ----------
+     Wird der Vertrag außerhalb der Geschäftsräume geschlossen, soll der Privatkunde sein Verlangen nach sofortigem Beginn
+     auf einem dauerhaften Datenträger übermitteln. Die Unterschrift auf dem Handy wird darum mit seiner Antwort
+     »Einverstanden« auf die Kopie ergänzt. Bei der schriftlichen Freigabe aus der Ferne kam die Zustimmung ohnehin schriftlich. */
+  const textformNoetig = (fg) => !!(fg && mitVertrag(fg) && fg.widerruf && fg.verbraucher && fg.sofort && fg.art === "unterschrift");
+  /* Vor dem Abschluss abgehakt (gehört zum Prüfcode) oder danach als Nachtrag festgehalten */
+  const textformOk = (fg, p) => !textformNoetig(fg) || !!(fg.textform && fg.textform.zeit) || !!(p && (p.nachtraege || []).some((n) => n.textform));
+
+  /* ---------- Bezahlung ---------- */
+  const ZAHLART = { ueberweisung: "per Überweisung", bar: "in bar" };
+  /* Vor dem Abschluss eingetragen (gehört zum Prüfcode) oder danach als Nachtrag */
+  function bezahlt(p) {
+    const z = p.zahlung || {};
+    if (z.art) return { art: z.art, zeit: z.zeit, betrag: z.betrag ?? null, spaeter: false };
+    const n = (p.nachtraege || []).find((x) => x.zahlung);
+    return n ? { art: n.zahlung, zeit: n.zeit, betrag: n.betrag ?? null, spaeter: true } : null;
+  }
+  function zahlungSatz(p) {
+    const b = bezahlt(p);
+    if (!b) return "";
+    const aus = b.betrag !== null && b.betrag < 0, betrag = b.betrag !== null ? `${euro(Math.abs(b.betrag))} ` : "";
+    const wann = b.zeit ? ` am ${fmtDate(b.zeit)} um ${fmtTime(b.zeit)} Uhr` : "";
+    return `${aus ? "Ausgezahlt an den Auftraggeber" : "Bezahlt"}: ${betrag}${ZAHLART[b.art]}${wann}.`;
+  }
+
+  /* ---------- Schutz-Check: wovor die Firma bei diesem Auftrag abgesichert ist ----------
+     Jeder Punkt nennt den Vorwurf, gegen den er hilft, und was noch fehlt. Nur Anzeige, gehört nicht zum Prüfcode. */
+  function absicherung(p, tpl, einst = {}) {
+    const fg = p.freigabe, frei = freigegeben(p), fertig = p.status === "abgeschlossen", u = p.unterschriften || {};
+    const mitFg = !!(tpl && tpl.freigabe);
+    const vv = p.fotos.filter((f) => f.phase === "vorher"), nn = p.fotos.filter((f) => f.phase === "nachher");
+    const vs = vv.filter((f) => f.schaden).length, fu = funde(p), pr = preis(p);
+    const punkte = [];
+    const add = (key, ok, titel, vor, tipp) => punkte.push({ key, ok: !!ok, titel, vor, tipp: ok ? "" : tipp || "" });
+    add("vorher", vv.length, vv.length ? `Zustand vorher: ${vv.length === 1 ? "1 Foto" : `${vv.length} Fotos`} mit Uhrzeit` : "Zustand vorher fotografiert",
+      "»Das war vorher nicht so.«", "Raum für Raum fotografieren, bevor ihr anfangt.");
+    add("schaeden", vs || frei || (!mitFg && vv.length), vs ? `${vs === 1 ? "1 Vorschaden" : `${vs} Vorschäden`} markiert` : frei ? "Keine Vorschäden, vom Kunden bestätigt" : "Vorschäden geprüft",
+      "»Den Kratzer habt ihr gemacht.«", "Böden, Türen, Wände und Treppenhaus anschauen. Was kaputt ist: fotografieren, »Schaden« antippen.");
+    if (mitFg) {
+      add("freigabe", frei, frei ? `Kunde hat vor Beginn unterschrieben (${fmtTime(fg.zeit)} Uhr)` : "Kunde unterschreibt vor Beginn",
+        "»Das hätte nicht weg dürfen.« »So war das nicht ausgemacht.«", "Vor dem ersten Handgriff unterschreiben lassen.");
+      const vertrag = frei && mitVertrag(fg), agb = vertrag ? !!fg.agb : !!String(einst.agb || "").trim();
+      add("agb", agb && frei && fg.agbOk, agb && frei && fg.agbOk ? "Auftragsbedingungen bestätigt" : agb ? "Auftragsbedingungen bestätigen lassen" : "Keine Auftragsbedingungen",
+        "»Davon wusste ich nichts.«", agb ? "Der Kunde hakt sie bei der Unterschrift ab." : "In den Einstellungen die Vorlage einsetzen und prüfen lassen.");
+      if (fg && !fg.verbraucher) add("widerruf", true, "Firmenkunde: kein Widerrufsrecht", "»Ich widerrufe und zahle nichts.«");
+      else if (vertrag && fg.widerruf && fg.sofort) {
+        const ok = textformOk(fg, p);
+        add("widerruf", ok, ok ? "Widerruf geregelt: Belehrung, sofortiger Beginn, schriftlich bestätigt" : "Widerruf: »Einverstanden« per WhatsApp fehlt",
+          "»Ich widerrufe und zahle nichts.«", "Kopie per WhatsApp schicken, Kunde antwortet »Einverstanden«, dann abhaken.");
+      } else add("widerruf", false, "Widerruf geregelt", "»Ich widerrufe und zahle nichts.«",
+        einst.widerruf === false ? "In den Einstellungen die Widerrufsbelehrung einschalten." : "Bei der Unterschrift verlangt der Kunde, dass ihr sofort anfangt.");
+      const ohne = gruppen(p).filter((g) => g.id && g.vorher.length && !g.nachher.length).map((g) => g.name);
+      add("nachher", nn.length && !ohne.length, !nn.length ? "Ergebnis fotografiert" : ohne.length ? `Nachher-Foto fehlt: ${ohne.join(", ")}` : `Ergebnis: ${nn.length === 1 ? "1 Foto" : `${nn.length} Fotos`} nach der Arbeit`,
+        "»Das war nicht sauber.« »Da steht noch was.«", "Jeden Raum nach der Arbeit aus demselben Winkel fotografieren.");
+    }
+    if (fu.length) {
+      const ok = fu.every((f) => String(f.notiz || "").trim()) && (p.fund.uebergeben ? !u.kundeAbwesend : !!String(p.fund.verbleib || "").trim());
+      add("funde", ok, `${fu.length === 1 ? "1 Fundstück" : `${fu.length} Fundstücke`} festgehalten${ok && p.fund.uebergeben ? " und übergeben" : ""}`,
+        "»Da war noch Geld drin.«", "Beschreiben und dem Kunden übergeben, oder den Verbleib eintragen.");
+    }
+    if (mitFg) {
+      if (u.kundeAbwesend) add("abnahme", false, "Abnahme durch den Kunden", "»Die Arbeit war schlecht.«", "Kunde war nicht da: Protokoll schicken, seine Antwort als Nachtrag festhalten.");
+      else {
+        const ok = p.abnahme === "ok" || (p.abnahme === "maengel" && !!String(p.anmerkungen || "").trim());
+        add("abnahme", ok, p.abnahme === "ok" ? "Abnahme ohne Beanstandung" : p.abnahme === "maengel" ? "Abnahme mit Mängeln, schriftlich festgehalten" : "Abnahme durch den Kunden",
+          "»Die Arbeit war schlecht.«", "Am Ende »Alles in Ordnung« oder die Mängel antippen lassen.");
+      }
+    }
+    if (pr.zahlen !== null && Math.abs(pr.zahlen) >= 0.01) {
+      const b = bezahlt(p), betrag = euro(Math.abs(b && b.betrag !== null ? b.betrag : pr.zahlen));
+      add("zahlung", b, b ? `${pr.zahlen < 0 ? "Ausgezahlt" : "Bezahlt"}: ${betrag} ${ZAHLART[b.art]}` : pr.zahlen < 0 ? `Auszahlung offen: ${betrag}` : `Noch offen: ${betrag}`,
+        "»Ich habe doch schon bezahlt.« Monatelang offene Rechnungen.", pr.zahlen < 0 ? "Auszahlung eintragen." : "Vor der Abfahrt kassieren: GiroCode zeigen, Kunde zahlt per Banking-App.");
+    }
+    add("pruefcode", fertig, fertig ? `Gesperrt mit Prüfcode ${p.pruefcode}` : "Mit Prüfcode gesperrt", "»Das PDF wurde nachträglich geändert.«", "Zum Schluss abschließen: Dann ist nichts mehr änderbar.");
+    return { punkte, ok: punkte.filter((x) => x.ok).length, gesamt: punkte.length };
+  }
+
+  /* ---------- Antwort auf eine Beschwerde ----------
+     Sachlich und freundlich, mit den Belegen aus dem Protokoll: Uhrzeit, Fotonummer, Unterschrift, Freigabe-Code, Prüfcode. */
+  const THEMEN = [["schaden", "Schaden"], ["fehlt", "Etwas fehlt"], ["sauber", "Nicht sauber oder nicht leer"], ["preis", "Preis"], ["fund", "Fundstück"]];
+  function reklamation(p, thema, fotoId, einst = {}) {
+    const fg = p.freigabe, frei = freigegeben(p), nr = labels(p), u = p.unterschriften || {};
+    const f = fotoId ? p.fotos.find((x) => x.id === fotoId) : null, raum = f ? raumName(p, f.raum) : "";
+    const wann = (iso) => `am ${fmtDate(iso)} um ${fmtTime(iso)} Uhr`;
+    const liste = (l) => l.map((x) => `${String(x.notiz || "").trim() || "ohne Beschreibung"} (${nr.get(x.id)})`).join(", ");
+    const bestaetigt = frei ? `Den Zustand vor Beginn mit allen Fotos haben Sie ${wann(fg.zeit)} ${fg.art === "unterschrift" ? "mit Ihrer Unterschrift" : "schriftlich"} bestätigt (Freigabe-Code ${fg.code}).` : "";
+    const fu = funde(p);
+    const fundVerbleib = p.fund.uebergeben && !u.kundeAbwesend ? "Wir haben sie Ihnen übergeben, den Empfang haben Sie mit Ihrer Unterschrift bestätigt." : p.fund.verbleib ? `Verbleib laut Protokoll: ${p.fund.verbleib}.` : "";
+    const kern = [];
+    if (thema === "schaden") {
+      const vv = p.fotos.filter((x) => x.phase === "vorher"), vs = vv.filter((x) => x.schaden).length;
+      if (f && f.phase === "vorher") kern.push(`Vor Beginn der Arbeiten haben wir ${raum ? `den Bereich »${raum}«` : "die Räume"} ${wann(f.zeit)} fotografiert (Foto ${nr.get(f.id)}). ${f.schaden ? "Der Schaden ist darauf bereits zu sehen und im Protokoll als Vorschaden eingetragen." : "Das Foto zeigt den Zustand vor unserer Arbeit."}`);
+      else kern.push(`Vor Beginn der Arbeiten haben wir alle Räume fotografiert (${vv.length === 1 ? "1 Foto" : `${vv.length} Fotos`})${vs ? ` und ${vs === 1 ? "einen vorhandenen Schaden" : `${vs} vorhandene Schäden`} im Protokoll eingetragen` : ""}.`);
+      if (f && f.phase !== "vorher") kern.push(`Foto ${nr.get(f.id)} zeigt den Zustand ${f.phase === "nachher" ? "nach Abschluss" : "während der Arbeit"}, aufgenommen ${wann(f.zeit)}.`);
+      kern.push(bestaetigt);
+    } else if (thema === "fehlt") {
+      const bl = bleibt(p);
+      const was = bl.length ? `welche Gegenstände bleiben: ${liste(bl)}.` : "was bleibt. Als »Bleibt« war kein Gegenstand gekennzeichnet.";
+      kern.push(frei ? `Mit Ihrer ${fg.art === "unterschrift" ? "Unterschrift" : "Zustimmung"} ${wann(fg.zeit)} haben Sie festgelegt, ${was}` : `Im Protokoll ist festgehalten, ${was}`);
+      kern.push(`Alle übrigen Gegenstände waren zur Räumung freigegeben${frei && mitVertrag(fg) && fg.agb && fg.agbOk ? ", so wie es auch in unseren Auftragsbedingungen steht" : ""}.`);
+      if (fu.length) kern.push(`Diese Fundstücke haben wir sofort festgehalten: ${liste(fu)}. ${fundVerbleib}`);
+    } else if (thema === "sauber") {
+      const nn = p.fotos.filter((x) => x.phase === "nachher");
+      kern.push(nn.length ? `Nach Abschluss der Arbeiten haben wir jeden Bereich fotografiert (${nn.length === 1 ? "1 Foto" : `${nn.length} Fotos`}).` : "Nach Abschluss der Arbeiten haben wir das Ergebnis im Protokoll festgehalten.");
+      if (f) kern.push(`Foto ${nr.get(f.id)}${raum ? ` (${raum})` : ""} zeigt den Zustand ${f.phase === "vorher" ? "vor Beginn" : "nach unserer Arbeit"}, aufgenommen ${wann(f.zeit)}.`);
+      if (!u.kundeAbwesend && p.abnahme === "ok") kern.push(`Sie haben die Arbeit ${wann((u.kunde && u.kunde.zeit) || p.abgeschlossen)} ohne Beanstandung abgenommen.`);
+      if (!u.kundeAbwesend && p.abnahme === "maengel") kern.push(`Bei der Abnahme haben Sie diese Mängel genannt: ${String(p.anmerkungen || "").trim()}`.replace(/([^.!?])$/, "$1."));
+    } else if (thema === "preis") {
+      const pr = preis(p), b = bezahlt(p);
+      kern.push(pr.fest !== null ? `Vereinbart war ein Festpreis von ${euro(pr.fest)}${frei ? `, den Sie vor Beginn ${wann(fg.zeit)} ${fg.art === "unterschrift" ? "mit Ihrer Unterschrift" : "schriftlich"} bestätigt haben` : ""}.` : "Im Protokoll ist kein Festpreis eingetragen.");
+      if (pr.posten.length) kern.push(`Für ${pr.posten.length === 1 ? "einen Gegenstand" : `${pr.posten.length} Gegenstände`}, die wir übernommen haben, haben wir ${euro(pr.anrechnung)} angerechnet (${liste(pr.posten.map((x) => x.f))}). ${pr.zahlen < 0 ? `Wir zahlen Ihnen damit ${euro(-pr.zahlen)} aus.` : `Zu zahlen sind damit ${euro(pr.zahlen)}.`}`);
+      if (b) kern.push(b.betrag !== null && b.betrag < 0 ? `Den Betrag haben wir Ihnen ${wann(b.zeit)} ${ZAHLART[b.art]} ausgezahlt.` : `Den Betrag haben Sie ${wann(b.zeit)} ${ZAHLART[b.art]} bezahlt, vielen Dank.`);
+    } else if (thema === "fund") {
+      kern.push(fu.length ? `Während der Arbeit haben wir ${fu.length === 1 ? "ein Fundstück" : `${fu.length} Fundstücke`} sofort fotografiert und festgehalten: ${fu.map((x) => `${String(x.notiz || "").trim() || "ohne Beschreibung"} (${nr.get(x.id)}, ${fmtTime(x.zeit)} Uhr)`).join(", ")}. ${fundVerbleib}`
+        : "Bei der Arbeit haben wir nichts gefunden, was wir Ihnen hätten übergeben müssen. Im Protokoll ist kein Fundstück eingetragen.");
+    }
+    const teile = [
+      `Guten Tag${p.kunde.name ? " " + p.kunde.name : ""},`, "",
+      `vielen Dank für Ihre Nachricht. Wir haben im Protokoll ${p.nr}${p.datum ? ` vom ${fmtDay(p.datum)}` : ""} nachgesehen.`, "",
+      kern.filter(Boolean).join(" ").replace(/\s+/g, " ").trim(),
+      f ? "" : null, f ? `Das Foto ${nr.get(f.id)} schicken wir Ihnen mit.` : null, "",
+      `Das vollständige Protokoll${p.pruefcode ? ` mit dem Prüfcode ${p.pruefcode}` : ""} schicken wir Ihnen gern noch einmal. ${einst.telefon ? `Am Telefon klären wir das auch gern persönlich: ${einst.telefon}.` : "Gern klären wir das auch persönlich."}`, "",
+      ...gruss(p, einst),
+    ];
+    return teile.filter((x) => x !== null).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  /* Zeilen zur Bezahlung in der Nachricht an den Kunden */
+  function zahlZeilen(p, einst) {
+    const b = bezahlt(p);
+    if (b) return ["", b.betrag !== null && b.betrag < 0 ? `Den Betrag von ${euro(-b.betrag)} haben wir Ihnen ${ZAHLART[b.art]} ausgezahlt.` : `Den Betrag${b.betrag !== null ? ` von ${euro(b.betrag)}` : ""} haben wir ${ZAHLART[b.art]} erhalten. Vielen Dank!`];
+    const g = FN.zahlung && FN.zahlung.girocode(p, einst);
+    if (!g) return [];
+    return ["", `Offener Betrag: ${euro(g.betrag)}`, `Empfänger: ${g.name}`, `IBAN: ${FN.zahlung.ibanFormat(g.iban)}`, `Verwendungszweck: ${g.zweck}`,
+      "Im PDF steht dazu ein GiroCode: einfach mit der Banking-App scannen."];
+  }
+
   /* Begleittext für WhatsApp oder E-Mail */
   function nachricht(p, einst, tpl) {
     const fotos = p.fotos.length, sch = p.fotos.filter((f) => f.schaden).length, fu = funde(p).length;
@@ -232,6 +372,7 @@ Fotos und Angaben verwenden wir für die Durchführung und den Nachweis des Auft
       `anbei erhalten Sie das ${tpl.titel} ${p.nr}${p.ort ? ` für ${p.ort}` : ""}${p.datum ? ` vom ${fmtDay(p.datum)}` : ""}.`,
       `Es enthält ${fotos} ${fotos === 1 ? "Foto" : "Fotos"}${sch ? `, ${sch} ${sch === 1 ? "dokumentierten Schaden" : "dokumentierte Schäden"}` : ""}${fu ? `, ${fu} ${fu === 1 ? "Fundstück" : "Fundstücke"}` : ""} und die Unterschriften.`,
       p.pruefcode ? `Prüfcode: ${p.pruefcode}` : "",
+      ...zahlZeilen(p, einst),
       "",
       einst.telefon ? `Bei Fragen erreichen Sie uns unter ${einst.telefon}.` : "",
       einst.telefon ? "" : null,
@@ -266,5 +407,6 @@ Fotos und Angaben verwenden wir für die Durchführung und den Nachweis des Auft
 
   return { VERSION, normalize, raeumeAus, raumName, gruppen, funde, labels, schaeden, bleibt, werte, betrag, euro, preis,
     freigegeben, gesperrt, nachFreigabe, ROLLEN, neueFreigabe, werbungOk, dauer, fmtDauer, minuten, jetztHHMM, bewertungsLink, nachricht, nachrichtFreigabe,
-    firmaVon, widerrufLuecken, sofortText, AGB_SATZ, widerrufsBelehrung, widerrufsFormular, agbVorlage, platzhalter, mitVertrag };
+    firmaVon, widerrufLuecken, sofortText, AGB_SATZ, widerrufsBelehrung, widerrufsFormular, agbVorlage, platzhalter, mitVertrag,
+    textformNoetig, textformOk, ZAHLART, bezahlt, zahlungSatz, absicherung, THEMEN, reklamation };
 })();

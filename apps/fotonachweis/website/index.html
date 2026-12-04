@@ -8,7 +8,7 @@
 <link rel="icon" href="bilder/icon-192.png">
 <link rel="apple-touch-icon" href="bilder/icon-192.png">
 <meta property="og:title" content="FotoNachweis – Erst unterschreiben, dann räumen">
-<meta property="og:description" content="Fotoprotokoll mit Freigabe vor Arbeitsbeginn, Bleibt-Kennzeichnung, Wertanrechnung, Fundstücken und PDF per WhatsApp.">
+<meta property="og:description" content="Fotoprotokoll mit Freigabe vor Arbeitsbeginn, Bleibt-Kennzeichnung, Wertanrechnung, Fundstücken, Bezahlen per GiroCode und PDF per WhatsApp.">
 <meta property="og:image" content="bilder/werbebild.jpg">
 <style>
 /* Schriften liegen auf dem eigenen Server (keine Verbindung zu Google). Lizenz: SIL Open Font License, siehe fonts/OFL.txt */
@@ -170,6 +170,39 @@ p { margin: 0; }
   .schritte .handy img { border-radius: 18px; }
 }
 
+/* Nach dem Einsatz */
+.schritte.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; }
+.schritte.drei .handy { max-width: 270px; }
+.nr .i { width: 18px; height: 18px; }
+.nr.gruen { background: var(--gruen); color: #FFFFFF; }
+.nr.orange { background: var(--orange); color: #FFFFFF; }
+.schritt-text .zitat-klein { font-style: italic; color: var(--tinte); }
+@media (max-width: 900px) { .schritte.drei { grid-template-columns: minmax(0, 1fr); } }
+
+/* Vergleich */
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.vergleich-rahmen { overflow-x: auto; border: 1px solid var(--linie); border-radius: var(--r); background: var(--blatt); box-shadow: var(--schatten); }
+.vergleich { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .97rem; }
+.vergleich th, .vergleich td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--linie); }
+.vergleich tr:last-child th, .vergleich tr:last-child td { border-bottom: 0; }
+.vergleich thead th { font: 800 .82rem/1.2 var(--f-titel); letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2); background: var(--blatt-2); }
+.vergleich thead th.wir { color: var(--akzent); }
+.vergleich tbody th { font-weight: 700; width: 26%; }
+.vergleich td { color: var(--tinte-2); width: 37%; }
+.vergleich td.wir { color: var(--tinte); background: var(--akzent-hell); }
+.vergleich td.wir .i { color: var(--gruen); width: 1.05em; height: 1.05em; vertical-align: -.15em; margin-right: 6px; }
+@media (max-width: 640px) {
+  .vergleich-rahmen { overflow: visible; border: 0; background: transparent; box-shadow: none; }
+  .vergleich, .vergleich tbody, .vergleich tr, .vergleich th, .vergleich td { display: block; width: auto; min-width: 0; }
+  .vergleich thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .vergleich tr { background: var(--blatt); border: 1px solid var(--linie); border-radius: var(--r); overflow: hidden; margin-bottom: 12px; box-shadow: var(--schatten); }
+  .vergleich tbody th { width: auto; padding: 14px 16px 6px; border: 0; }
+  .vergleich td { width: auto; padding: 4px 16px 12px; border: 0; }
+  .vergleich td::before { content: attr(data-label); display: block; font: 800 .72rem/1.4 var(--f-titel); letter-spacing: .06em; text-transform: uppercase; color: var(--tinte-2); margin-bottom: 2px; }
+  .vergleich td.wir { padding-top: 10px; padding-bottom: 14px; }
+  .vergleich td.wir::before { color: var(--akzent); }
+}
+
 /* Freigabe-Code */
 .band { padding-block: clamp(56px, 8vw, 104px); }
 .nacht { background: var(--nacht); color: var(--auf-nacht); }
@@ -305,6 +338,8 @@ p { margin: 0; }
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L3 21l1.9-6.3A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></symbol>
     <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 4h16v12l-4 4H4z"/><path d="M8 9h8M8 13h5"/></symbol>
   </defs>
 </svg>
@@ -314,6 +349,7 @@ p { margin: 0; }
     <a class="logo" href="#" aria-label="FotoNachweis, zum Seitenanfang"><span class="logo-zeichen"><svg class="i"><use href="#i-camera"/></svg></span>FotoNachweis</a>
     <nav aria-label="Seitenbereiche">
       <a href="#ablauf">So geht’s</a>
+      <a href="#danach">Neu</a>
       <a href="#funktionen">Funktionen</a>
       <a href="#preise">Preise</a>
       <a href="#fragen">Fragen</a>
@@ -424,6 +460,54 @@ p { margin: 0; }
           <span class="code">3730-B688-3B86</span>
           <span class="text">Achtung: Die Daten der Freigabe passen nicht mehr zum Freigabe-Code.</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="danach">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <p class="dachzeile">Neu in Version 3.3</p>
+        <h2>Nach dem Einsatz: Geld da, Ärger vom Tisch</h2>
+        <p class="einleitung">Der teuerste Teil eines Auftrags kommt oft erst danach: offene Rechnungen und Beschwerden. FotoNachweis regelt beides, bevor Sie vom Hof fahren.</p>
+      </div>
+      <ol class="schritte drei">
+        <li>
+          <figure class="handy kurz"><img src="bilder/app-schutz.jpg" width="600" height="1298" loading="lazy" alt="Schutz-Check mit 10 von 10 Punkten: Zustand vorher, Vorschaden markiert, Unterschrift vor Beginn, jeweils mit dem Vorwurf, vor dem der Punkt schützt"></figure>
+          <div class="schritt-text"><span class="nr gruen"><svg class="i"><use href="#i-shield"/></svg></span><h3>Schutz-Check</h3><p>Bis zu zehn Punkte je Auftrag, und jeder sagt, wovor er schützt: <span class="zitat-klein">»Den Kratzer habt ihr gemacht.«</span> Fehlt noch etwas, zeigt die App es mit einem Tipp, solange Sie noch beim Kunden sind.</p></div>
+        </li>
+        <li>
+          <figure class="handy kurz"><img src="bilder/app-giro.jpg" width="600" height="1298" loading="lazy" alt="GiroCode auf dem Handy mit Betrag 690,00 Euro, darunter Empfänger und IBAN"></figure>
+          <div class="schritt-text"><span class="nr"><svg class="i"><use href="#i-qr"/></svg></span><h3>Bezahlen mit GiroCode</h3><p>Der Kunde scannt den Code mit seiner Banking-App. Empfänger, IBAN, Betrag und Verwendungszweck sind schon ausgefüllt. Bar oder überwiesen: Die Quittung steht im PDF. Ist noch offen, druckt das PDF den Code gleich mit.</p></div>
+        </li>
+        <li>
+          <figure class="handy kurz"><img src="bilder/app-beschwerde.jpg" width="600" height="1298" loading="lazy" alt="Antwort auf eine Beschwerde: gewähltes Vorher-Foto mit rot markiertem Kratzer, Kopfzeile mit Datum und Uhrzeit, Fußzeile mit Freigabe-Code und Prüfcode, darunter der Antworttext"></figure>
+          <div class="schritt-text"><span class="nr orange"><svg class="i"><use href="#i-chat"/></svg></span><h3>Kunde beschwert sich?</h3><p>Thema antippen, Foto wählen. Die App schreibt eine sachliche Antwort mit Uhrzeiten, Unterschrift und Freigabe-Code aus dem Protokoll. Dazu ein Beweisfoto mit Datum und Code im Bild, fertig für WhatsApp.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="vergleich" style="padding-top:0">
+    <div class="wrap">
+      <div class="kopfzeile">
+        <h2>Handyfotos reichen nicht</h2>
+        <p class="einleitung">Fotos machen die meisten Betriebe schon. Was im Streit fehlt, ist der Zusammenhang: wann, wo, wer hat was bestätigt, und ist das noch der Stand von damals?</p>
+      </div>
+      <div class="vergleich-rahmen">
+        <table class="vergleich">
+          <thead><tr><th scope="col"><span class="sr">Thema</span></th><th scope="col">Handyfotos und Zettel</th><th scope="col" class="wir">FotoNachweis</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Zustand vorher</th><td data-label="Handyfotos und Zettel">In der Galerie, gemischt mit allem anderen</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Je Raum sortiert, Uhrzeit aus dem Foto</td></tr>
+            <tr><th scope="row">Vorschäden</th><td data-label="Handyfotos und Zettel">Mündlich besprochen</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Rot markiert und vor Beginn unterschrieben</td></tr>
+            <tr><th scope="row">Was bleibt</th><td data-label="Handyfotos und Zettel">Auf einem Zettel, wenn überhaupt</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Mit Foto in der Liste »Bleibt«, auch beim Nachher-Foto sichtbar</td></tr>
+            <tr><th scope="row">Widerruf bei Privatkunden</th><td data-label="Handyfotos und Zettel">Daran muss man selbst denken</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Belehrung nach amtlichem Muster, sofortiger Beginn verlangt, »Einverstanden« festgehalten</td></tr>
+            <tr><th scope="row">Fundstücke</th><td data-label="Handyfotos und Zettel">Wort gegen Wort</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Sofort fotografiert, gegen Unterschrift übergeben</td></tr>
+            <tr><th scope="row">Bezahlung</th><td data-label="Handyfotos und Zettel">Rechnung schreiben, warten, mahnen</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>GiroCode vor Ort, Quittung im PDF</td></tr>
+            <tr><th scope="row">Beschwerde</th><td data-label="Handyfotos und Zettel">Fotos suchen, Antwort tippen</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Antwort und Beweisfoto mit wenigen Tipps</td></tr>
+            <tr><th scope="row">Nachträglich geändert?</th><td data-label="Handyfotos und Zettel">Nicht zu erkennen</td><td class="wir" data-label="FotoNachweis"><svg class="i"><use href="#i-check"/></svg>Der Prüfcode zeigt jede Änderung</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -566,11 +650,15 @@ p { margin: 0; }
         </details>
         <details>
           <summary>Was ist mit dem Widerrufsrecht? <svg class="i"><use href="#i-next"/></svg></summary>
-          <p>Unterschreibt ein Privatkunde bei sich zu Hause, kann er in der Regel 14 Tage widerrufen. Die App legt die Widerrufsbelehrung nach dem amtlichen Muster mit Ihren Firmendaten bei. Der Kunde verlangt ausdrücklich, dass Sie sofort anfangen, und bestätigt, dass er bei einem Widerruf die geleistete Arbeit bezahlt. Ohne diese Angaben lässt sich die Unterschrift vor Beginn nicht abschließen.</p>
+          <p>Unterschreibt ein Privatkunde bei sich zu Hause, kann er in der Regel 14 Tage widerrufen. Die App legt die Widerrufsbelehrung nach dem amtlichen Muster mit Ihren Firmendaten bei. Der Kunde verlangt ausdrücklich, dass Sie sofort anfangen, und bestätigt, dass er bei einem Widerruf die geleistete Arbeit bezahlt. Ohne diese Angaben lässt sich die Unterschrift vor Beginn nicht abschließen. Danach schicken Sie ihm die Kopie, und er antwortet kurz mit »Einverstanden«. Die App hält das mit Datum und Uhrzeit fest und erinnert daran, solange es fehlt.</p>
         </details>
         <details>
           <summary>Was, wenn der Auftraggeber nicht vor Ort ist? <svg class="i"><use href="#i-next"/></svg></summary>
           <p>Sie schicken ihm das Freigabe-PDF per WhatsApp oder E-Mail. Er prüft Fotos, Kennzeichnungen und Preise und antwortet mit »Einverstanden«. In der App wählen Sie »Schriftlich bestätigt« und notieren, wann und wie er zugestimmt hat.</p>
+        </details>
+        <details>
+          <summary>Ist das Geld per GiroCode sofort da? <svg class="i"><use href="#i-next"/></svg></summary>
+          <p>Wenn der Kunde Echtzeitüberweisung wählt, meist in Sekunden. Banken in der EU müssen sie seit Oktober 2025 anbieten, und sie darf nicht mehr kosten als eine normale Überweisung. Tippen Sie »Geld ist da« erst, wenn der Betrag auf Ihrem Konto steht. Gut zu wissen für Privatkunden: Wer Arbeitskosten von der Steuer absetzen will (§ 35a EStG), braucht eine Rechnung und eine Überweisung. Barzahlung zählt dafür nicht.</p>
         </details>
         <details>
           <summary>Wo liegen meine Daten? <svg class="i"><use href="#i-next"/></svg></summary>

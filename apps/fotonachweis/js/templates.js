@@ -170,6 +170,8 @@ FN.ICONS = {
   freigabe: '<path d="M3 17.5c2.2-.2 3.3-4.5 5.2-4.5 1.9 0 .9 4.3 2.9 4.3s2.8-6.3 5-6.3c1.5 0 1.5 3.1 4.9 3"/><path d="M3 21h18"/>',
   stern: '<path d="m12 2.8 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.6l-5.8 3.1 1.1-6.5L2.6 9.6l6.5-.9z"/>',
   ebenen: '<path d="m12 2.5 9.5 5-9.5 5-9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.1A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/>',
   bild: '<rect x="3" y="2" width="18" height="20" rx="2"/><path d="M3 12h18"/><path d="m6 9 2.5-3 2 2 1.5-1.5L15 9"/><path d="m6 19 2.5-3 2 2 1.5-1.5L15 19"/>',
 };
 FN.icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${FN.ICONS[name] || ""}</svg>`;

@@ -86,8 +86,22 @@ async function keinEnglisch(page, wo) {
     const nachricht = await page.inputValue("#nachricht-text");
     assert.match(nachricht, /Prüfcode: [0-9A-F]{4}-/);
     assert.match(nachricht, /https:\/\/g\.page\/r\/muster-entruempelung-beispiel\/review/);
+    assert.equal(await page.innerText(".schutz-zahl strong"), "10", "Schutz-Check im Beispiel komplett");
+    assert.equal(await page.innerText(".schutz-zahl span"), "von 10");
+    assert.ok(detail.includes("Bezahlt: 1.640,00 € per Überweisung"), "Bezahlung im Beispiel eingetragen");
     await keinEnglisch(page, "Detail");
     await page.screenshot({ path: path.join(OUT, "demo-detail.png"), fullPage: true });
+
+    /* Beschwerde: Antwort und Beweisfoto entstehen auch in der Vorführung */
+    await page.click('[data-act="reklamation"]');
+    await page.click('[data-thema="schaden"]');
+    await page.waitForFunction(() => /Freigabe-Code/.test((document.querySelector("#rek-text") || {}).value || ""), null, { timeout: 10000 });
+    await page.locator("[data-foto-wahl]").first().click();
+    await page.waitForSelector(".rek-bild img", { timeout: 15000 });
+    await keinEnglisch(page, "Beschwerde");
+    await page.screenshot({ path: path.join(OUT, "demo-beschwerde.png") });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".rek-bild", { state: "detached", timeout: 5000 });
 
     /* PDF-Vorschau */
     const vor = page.locator('.leiste [data-act="pdf-vorschau"]:not([disabled])');

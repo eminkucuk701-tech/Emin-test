@@ -215,9 +215,11 @@ FN.demo = (() => {
       // Schneller Ablauf mit gespeicherter Unterschrift, wie nach dem ersten echten Einsatz
       ablauf: "schnell", sig: { name: "Tom Berger", striche: unterschrift(2) },
       widerruf: true,
+      // Beispiel-IBAN aus der Bankdokumentation: In der Vorführung bitte nichts überweisen
+      iban: "DE89370400440532013000", kontoinhaber: "Muster Entrümpelung Rhein-Main", girocode: true,
     });
     // Auftragsbedingungen aus der Vorlage, Platzhalter ausgefüllt
-    S.einst.agb = FN.protokoll.agbVorlage(S.einst).replace(/\[Zahlungsweise[^\]]*\]/, "per Überweisung innerhalb von 7 Tagen nach Rechnung");
+    S.einst.agb = FN.protokoll.agbVorlage(S.einst).replace(/\[Zahlungsweise[^\]]*\]/, "vor Ort per Überweisung (GiroCode) oder in bar, sonst innerhalb von 7 Tagen nach Rechnung");
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
     const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0), "ausfuehrlich");
@@ -256,6 +258,8 @@ FN.demo = (() => {
     Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true, agbOk: true, verbraucher: true, sofort: true });
     b.freigabe.punkte.forEach((x) => { x.ok = true; });
     await gewaehren(b, tag(-1, 9, 26));
+    // Kopie per WhatsApp geschickt, Frau Becker hat mit »Einverstanden« geantwortet
+    b.freigabe.textform = { zeit: tag(-1, 9, 31).toISOString() };
     await addFoto(store, b, "fund", "fund", tag(-1, 11, 47), "Umschlag mit Bargeld und Sparbuch, im Nachttisch gefunden", { raum: "Schlafzimmer" });
     await addFoto(store, b, "zimmerLeer", "nachher", tag(-1, 15, 38), "Wohnzimmer besenrein", { raum: "Wohnzimmer" });
     await addFoto(store, b, "kuecheSauber", "nachher", tag(-1, 15, 41), "Küche leer und besenrein", { raum: "Küche" });
@@ -263,6 +267,8 @@ FN.demo = (() => {
     b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
     b.abnahme = "ok";
+    // Vor der Abfahrt per GiroCode bezahlt: 1.890 € Festpreis minus 250 € Wertanrechnung
+    b.zahlung = { art: "ueberweisung", zeit: tag(-1, 15, 49).toISOString(), betrag: 1640 };
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
     b.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
     await finalize(b, tag(-1, 15, 52));

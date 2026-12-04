@@ -83,6 +83,11 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.match(agb, /Verletzung des Lebens, des Körpers oder der Gesundheit/);
     await page.fill("#e-agb", agb.replace(/\[Zahlungsweise[^\]]*\]/, "per Überweisung innerhalb von 7 Tagen nach Rechnung"));
     await page.waitForSelector("#agb-info:has-text('Der Kunde bestätigt sie vor Beginn')");
+    /* Bankverbindung für den GiroCode: Tippfehler wird erkannt */
+    await page.fill("#e-iban", "DE89 3704 0044 0532 0130 01");
+    await page.waitForSelector("#iban-info:has-text('Prüfziffer')");
+    await page.fill("#e-iban", "de89 3704 0044 0532 0130 00");
+    await page.waitForSelector("#iban-info:has-text('Gültige IBAN. Empfänger im GiroCode: Becker Entrümpelung')");
     await page.screenshot({ path: path.join(OUT, "schnell-0-vertrag.png"), fullPage: true });
     await page.click('[data-act="zurueck"]');
     await page.waitForSelector(".marke-firma:has-text('Becker Entrümpelung')");
@@ -168,6 +173,14 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     /* Spätere Änderung der AGB in den Einstellungen ändert die bestätigte Fassung nicht */
     await S(page, () => { FN.app.S.einst.agb += "\n13. Neu"; });
     assert.equal(await S(page, async () => (await FN.app.freigabeHash(FN.app.S.p)) === FN.app.S.p.freigabe.hash), true);
+    /* Privatkunde zu Hause: »Einverstanden« per WhatsApp vor dem Start */
+    await page.waitForSelector("#textform:has-text('Einverstanden')");
+    assert.equal(await page.locator('[data-act="fg-pdf"]').count(), 1, "nur ein Knopf zum Senden der Kopie");
+    await page.screenshot({ path: path.join(OUT, "schnell-2b-einverstanden.png"), fullPage: true });
+    await page.check("[data-fg-textform]");
+    await page.waitForSelector("#textform.fertig");
+    assert.ok(await S(page, () => !!FN.app.S.p.freigabe.textform.zeit), "Zeitpunkt festgehalten");
+    assert.equal(await S(page, async () => (await FN.app.freigabeHash(FN.app.S.p)) === FN.app.S.p.freigabe.hash), true, "Freigabe-Code bleibt gültig");
     assert.match(await leiste(page).textContent(), /Weiter: Nachher/);
     schritt(`Unterschrift vor Beginn: ohne Rolle und Unterschrift verhindert, dann erteilt (Freigabe-Code ${fg.code})`);
 
@@ -181,6 +194,20 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     await hochladen(page, '#fotos-nachher input[data-upload="nachher"][data-kamera]', [FIX("raum-exif.jpg")]);
     await hochladen(page, '#fundstuecke input[data-upload="fund"]:not([data-kamera])', [FIX("hochkant-exif.jpg")]);
     const fund = await S(page, () => FN.app.S.p.fotos.find((f) => f.phase === "fund").id);
+    /* Schutz-Check statt Liste, Bezahlung per GiroCode vor der Abfahrt */
+    await page.waitForSelector("#schutz");
+    assert.equal(await page.locator('#schutz [data-schutz="widerruf"].ok').count(), 1, "»Einverstanden« zählt im Schutz-Check");
+    assert.equal(await page.locator('#schutz [data-schutz="zahlung"].offen').count(), 1, "Bezahlung offen");
+    assert.match(await page.textContent("#zahlung .zahl-betrag"), /1\.290,00/);
+    await page.click('[data-act="girocode"]');
+    await page.waitForSelector(".giro .qr");
+    const giro = await S(page, () => ({ g: FN.zahlung.girocode(FN.app.S.p, FN.app.S.einst), nr: FN.app.S.p.nr }));
+    assert.equal(giro.g.text, ["BCD", "002", "1", "SCT", "", "Becker Entrümpelung", "DE89370400440532013000", "EUR1290.00", "", "", `${giro.nr} Sabine Krüger`].join("\n"), "GiroCode nach EPC-Standard");
+    await page.screenshot({ path: path.join(OUT, "schnell-giro.png") });
+    await page.click("[data-giro-bezahlt]");
+    await page.waitForSelector("#zahlung .pill-fertig");
+    assert.deepEqual(await S(page, () => ({ art: FN.app.S.p.zahlung.art, betrag: FN.app.S.p.zahlung.betrag })), { art: "ueberweisung", betrag: 1290 });
+    assert.equal(await page.locator('#schutz [data-schutz="zahlung"].ok').count(), 1);
     await page.click('.leiste [data-act="abschliessen"]');
     await page.waitForSelector("#fehler");
     const fertigFehler = await page.textContent("#fehler");
@@ -214,6 +241,26 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
       if (t === "13. Neu") assert.ok(!text1.includes(t), "spätere AGB-Änderung darf nicht ins PDF"); else assert.ok(text1.includes(t), `PDF enthält »${t}«`);
     }
     assert.ok(!/Prüfliste/.test(text1), "keine leere Prüfliste im PDF");
+    for (const t of ["BEZAHLT", "per Überweisung", "Zusätzlich schriftlich", "Einverstanden"]) assert.ok(text1.includes(t), `PDF enthält »${t}«`);
+    assert.ok(!text1.includes("Bezahlen mit GiroCode"), "bezahlt: kein GiroCode mehr im PDF");
+    /* Abgeschlossen: Schutz-Check und Antwort auf eine Beschwerde mit Beweisfoto */
+    await page.waitForSelector('#schutz [data-schutz="pruefcode"].ok');
+    assert.equal(await page.locator('#schutz [data-schutz="zahlung"].ok').count(), 1);
+    await page.click('[data-act="reklamation"]');
+    await page.waitForSelector(".sheet #rek-text");
+    assert.match(await page.inputValue("#rek-text"), new RegExp(`Freigabe-Code ${fg.code}`));
+    await page.click("[data-foto-wahl] >> nth=0");
+    await page.waitForSelector(".rek-bild img");
+    const rek = await page.inputValue("#rek-text");
+    assert.match(rek, /als Vorschaden eingetragen/);
+    assert.match(rek, /schicken wir Ihnen mit/);
+    assert.ok(await page.evaluate(() => document.querySelector(".rek-bild img").naturalWidth) >= 960, "Beweisfoto in guter Größe");
+    await page.screenshot({ path: path.join(OUT, "schnell-5-beschwerde.png") });
+    await page.click('.chip-wahl[data-thema="preis"]');
+    await page.waitForFunction(() => /Festpreis von 1\.290,00/.test(document.querySelector("#rek-text").value));
+    assert.match(await page.inputValue("#rek-text"), /per Überweisung bezahlt/);
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".sheet", { state: "detached" });
     schritt(`Nachher mit Vergleich, Fundstück, Abnahme und Fertig: Prüfcode ${p1.code}, PDF vollständig, Unterschrift gemerkt`);
 
     /* 4. Nächster Einsatz: Reinigung, Kundin nicht da, gespeicherte Unterschrift */
@@ -230,7 +277,10 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.equal(await page.textContent('.chip-wahl[aria-pressed="true"]'), "Auftraggeber/in", "Rolle vorgewählt");
     await page.waitForSelector('.hinweis:has-text("Noch kein Vorschaden markiert")');
     await page.click('.chip-wahl:has-text("Hausverwaltung")');
-    await page.waitForSelector('[data-fg-kunde][value="firma"]:checked');
+    await page.waitForSelector('.hinweis:has-text("Eigentümergemeinschaft")');
+    assert.ok(await page.isChecked('[data-fg-kunde][value="privat"]'), "Hausverwaltung bleibt Privatkunde, bis man es bewusst ändert");
+    await page.check('[data-fg-kunde][value="firma"]');
+    await page.waitForSelector("[data-fg-sofort]", { state: "detached" });
     assert.equal(await page.locator("[data-fg-sofort]").count(), 0, "Firmenkunde braucht keinen sofortigen Beginn");
     await page.click("#nicht-da > summary");
     await page.click('[data-act="fg-ohne"]');
