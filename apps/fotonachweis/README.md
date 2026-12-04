@@ -7,9 +7,22 @@ Nach der Arbeit: Nachher-Fotos aus demselben Winkel, Fundstücke, Unterschrift, 
 **Online-Vorführung:** https://claude.ai/artifact/WorBP4yzWar6GMGocLNbop (mit Beispieldaten, privat bis du sie teilst)
 **Verkaufsseite (Vorschau):** https://claude.ai/artifact/8bKfZM7kZ3AWy134JfzQGd (privat bis du sie teilst, gelbe Stellen sind Platzhalter)
 
-## Was die App kann (Version 3.1)
+## Was die App kann (Version 3.2)
 
-### Neu in Version 3.1: schneller Ablauf mit 3 Schritten
+### Neu in Version 3.2: Vertrag, Widerruf und Abnahme
+
+Der Kunde bestätigt vor Beginn nicht nur Fotos und Vorschäden, sondern auch den Vertrag. Nach der Arbeit erklärt er ausdrücklich, ob er abnimmt.
+
+- **Auftragsbedingungen (AGB):** Eigener Text in den Einstellungen (»Auftragsbedingungen und Widerruf«) oder die Vorlage einsetzen. Die Vorlage regelt Berechtigung, Umfang (»Bleibt«), Eigentum am Räumgut, Fundstücke, Vorschäden, Mitwirkung, Mehraufwand, Zahlung, Abnahme und die Haftung, soweit das in AGB zulässig ist: unbeschränkt bei Vorsatz, grober Fahrlässigkeit und Verletzung von Leben, Körper oder Gesundheit, bei leichter Fahrlässigkeit nur für wesentliche Pflichten und begrenzt auf den typischen, vorhersehbaren Schaden. Platzhalter in eckigen Klammern werden angemahnt, eine Freigabe mit Platzhaltern ist gesperrt. Muster ohne Gewähr: vor dem Einsatz von Anwalt, Kammer oder Fachverband prüfen lassen.
+- **Bestätigung vor Beginn:** Gibt es AGB, muss der Kunde »Die Auftragsbedingungen habe ich erhalten und bin mit ihnen einverstanden« ankreuzen. Die bestätigte Fassung wird in der Freigabe gespeichert und gehört zum Freigabe-Code. Spätere Änderungen in den Einstellungen ändern sie nicht.
+- **Widerruf bei Privatkunden:** Widerrufsbelehrung nach dem amtlichen Muster (Anlage 1 zu Art. 246a § 1 Abs. 2 Satz 2 EGBGB, Fassung ab 19.06.2026) und Muster-Widerrufsformular (Anlage 2), ausgefüllt mit den Firmendaten. Der Kunde verlangt ausdrücklich, dass vor Ablauf der Frist begonnen wird, und bestätigt, dass das Widerrufsrecht mit vollständiger Ausführung erlischt und er bei einem Widerruf Wertersatz schuldet (§ 356 Abs. 5 Nr. 2, § 357a Abs. 2 BGB). Ohne diesen Haken und ohne vollständige Firmendaten (Name, Anschrift, Telefon, E-Mail) lässt sich die Freigabe nicht erteilen. Firmenkunden (bei der Rolle »Hausverwaltung« vorgewählt) brauchen das nicht.
+- **Kopie für den Kunden:** Freigabe-PDF und Protokoll-PDF enthalten AGB, Belehrung und Formular als Anlage. Die Begleitnachricht bittet den Kunden, den sofortigen Beginn kurz mit »Einverstanden« zu bestätigen. Damit übermittelt er sein Verlangen selbst auf einem dauerhaften Datenträger.
+- **Abnahme:** Bei Aufträgen mit Freigabe wählt der Kunde vor seiner Unterschrift »Alles in Ordnung« oder »Es gibt Mängel« (dann sind die Mängel Pflicht). Das steht im PDF und gehört zum Prüfcode.
+- **Vorschäden:** Ist vor der Unterschrift kein Schaden markiert, fragt die App nach Böden, Türen, Wänden, Treppenhaus und Aufzug. Die Entrümpelung hat »Treppenhaus« als Standardraum.
+- **Ältere Daten:** Prüfcodes und Freigabe-Codes aus Version 3.1 und früher bleiben gültig. Neue Protokolle haben Datenversion 4.
+- **Grenzen:** Für Schäden, die das Team selbst verursacht, haftet die Firma weiter. Das lässt sich auch mit AGB nicht ausschließen. Eine Betriebshaftpflicht bleibt nötig.
+
+### Version 3.1: schneller Ablauf mit 3 Schritten
 
 Für den Alltag beim Kunden: weniger tippen, weniger erklären, gleiche Beweise.
 
@@ -108,8 +121,9 @@ Nachher-Fotos mit der Vergleichskamera (Kamera simuliert), ein Fundstück, Absch
 Danach testet er Neuladen, Lizenz, Nachtrag, Sicherung, Manipulation, Protokolle aus Version 1 und 2, Lizenz-Link,
 iPhone-Hinweis und den dunklen Modus. Bilder und PDFs landen in `tests/ausgabe/`.
 
-Der Test für den schnellen Ablauf (`tests/schnell_test.js`) fotografiert eine Entrümpelung Raum für Raum, kennzeichnet Schaden und »Bleibt«,
-prüft die Fehler ohne Rolle und Unterschrift, lässt unterschreiben, nimmt Nachher-Fotos und ein Fundstück auf und prüft das PDF.
+Der Test für den schnellen Ablauf (`tests/schnell_test.js`) richtet Firmendaten und die AGB-Vorlage ein, fotografiert eine Entrümpelung Raum für Raum,
+kennzeichnet Schaden und »Bleibt«, prüft die Fehler ohne Rolle, Unterschrift, AGB-Haken und Verlangen nach sofortigem Beginn, lässt unterschreiben,
+prüft, dass eine spätere AGB-Änderung den Freigabe-Code nicht bricht, nimmt Nachher-Fotos und ein Fundstück auf, nimmt mit Mängeln ab und prüft das PDF mit Anlagen.
 Danach: gespeicherte Unterschrift bei einer Reinigung ohne Kundin, »Ohne Bestätigung weiter«, Zustimmung per WhatsApp,
 Wechsel zum ausführlichen Ablauf und zurück, Löschen der gespeicherten Unterschrift und Neuladen.
 

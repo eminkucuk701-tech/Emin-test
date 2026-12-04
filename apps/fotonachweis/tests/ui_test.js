@@ -158,12 +158,13 @@ async function fgPunkteAbhaken(page) {
     await page.waitForSelector("#preis-info:has-text('Festpreis 1.890,00 €')");
     assert.equal(await page.inputValue("#f-mitarbeiter"), "Jonas Weber");
     assert.equal((await page.textContent("#kopf-titel")).trim(), "Sabine Krüger");
-    assert.equal(await page.locator("#raeume .chip").count(), 6);
+    assert.equal(await page.locator("#raeume .chip").count(), 7);
+    assert.equal(await page.locator('#raeume .chip:has-text("Treppenhaus")').count(), 1, "Treppenhaus fehlt bei der Entrümpelung");
     await page.fill("#neuer-raum", "Dachboden");
     await page.press("#neuer-raum", "Enter");
     await page.waitForSelector('#raeume .chip:has-text("Dachboden")');
     await page.click('[data-act="raum-weg"][aria-label="Raum entfernen: Schlafzimmer"]');
-    assert.equal(await page.locator("#raeume .chip").count(), 6);
+    assert.equal(await page.locator("#raeume .chip").count(), 7);
     assert.equal(await page.locator('#raeume .chip:has-text("Schlafzimmer")').count(), 0);
     await page.click('.leiste [data-act="step"]:has-text("Vorher")');
     schritt("Auftrag mit Festpreis (falsche Zahl wird erkannt), Raum ergänzt und entfernt");
@@ -217,15 +218,23 @@ async function fgPunkteAbhaken(page) {
     assert.match(fgFehler, /Noch nicht alle Punkte bestätigt/);
     assert.match(fgFehler, /als was der Auftraggeber freigibt/);
     assert.match(fgFehler, /Unterschrift des Auftraggebers fehlt/);
+    assert.match(fgFehler, /verlangen, dass ihr sofort anfangt/);
     assert.equal(await page.evaluate(() => document.activeElement.id), "fehler");
-    schritt("Freigabe ohne Haken, Rolle und Unterschrift wird verhindert");
+    /* Vertrag: Privatkunde mit Widerrufsbelehrung (Firmendaten sind vollständig), keine eigenen AGB */
+    assert.equal(await page.isChecked('[data-fg-kunde][value="privat"]'), true);
+    await page.click("#widerruf-lesen > summary");
+    await page.waitForSelector("#widerruf-lesen .vertrag-text:has-text('binnen vierzehn Tagen')");
+    assert.match(await page.textContent("#widerruf-lesen"), /Becker Entrümpelung, Hanauer Landstraße 101, 60314 Frankfurt am Main, Telefon 069 1234567, E-Mail info@becker-beispiel\.de/);
+    assert.equal(await page.locator("[data-fg-agb]").count(), 0, "AGB-Haken ohne AGB-Text");
+    schritt("Freigabe ohne Haken, Rolle, Unterschrift und ohne Verlangen nach sofortigem Beginn wird verhindert; Belehrung mit Firmendaten");
 
     await page.click('[data-act="fg-pdf"]');
     const fgEntwurf = await vorschauLaden(page, "freigabe-entwurf.pdf");
     assert.equal(fgEntwurf.vorschlag, `FP-${jahr}-0001 Freigabe Sabine Krueger.pdf`);
     for (const t of ["Freigabe vor Arbeitsbeginn", "Entwurf zur Freigabe", "So geht es weiter", "Einverstanden", "Gegenstände, die bleiben", "Vitrine bleibt",
       "Wertanrechnung", "Eichenschrank", "-120,00 €", "Zu zahlen", "1.770,00 €", "1.890,00 €", "Schäden vor Beginn", "Kratzer an der Wohnungstür", "Fotos vor Beginn", "Ort, Datum",
-      "Bestätigung des Auftraggebers", "TESTVERSION"]) {
+      "Bestätigung des Auftraggebers", "TESTVERSION", "Ich verlange ausdrücklich", "Anlage: Widerrufsrecht für Privatkunden", "Widerrufsbelehrung",
+      "Vertragsabschlusses", "Muster-Widerrufsformular", "Unzutreffendes streichen"]) {
       assert.ok(fgEntwurf.text.includes(t), `Freigabe-Entwurf enthält nicht: ${t}`);
     }
     execFileSync("pdftoppm", ["-r", "60", "-png", fgEntwurf.file, path.join(OUT, "pdf-freigabe-entwurf")]);
@@ -235,6 +244,7 @@ async function fgPunkteAbhaken(page) {
     assert.equal(nPunkte, 4);
     await page.selectOption("#f-freigabe-rolle", "Erbe/Erbin");
     await unterschreiben(page, "freigabe", ZUG);
+    await page.check("[data-fg-sofort]");
     await page.check("[data-fg-werbung]");
     await page.screenshot({ path: path.join(OUT, "freigabe.png"), fullPage: true });
     await page.click('.leiste [data-act="freigabe-erteilen"]');
@@ -252,7 +262,9 @@ async function fgPunkteAbhaken(page) {
     assert.equal(await page.locator('.check[data-act="fg-haken"][aria-checked="true"]').count(), 0, "Haken nach dem Aufheben nicht zurückgesetzt");
     assert.equal(await page.inputValue("#f-freigabe-rolle"), "Erbe/Erbin");
     await fgPunkteAbhaken(page);
+    assert.equal(await page.isChecked("[data-fg-sofort]"), false, "Verlangen nach sofortigem Beginn nach dem Aufheben nicht zurückgesetzt");
     await unterschreiben(page, "freigabe", [[0.15, 0.5], [0.3, 0.25], [0.45, 0.7], [0.7, 0.3], [0.88, 0.55]]);
+    await page.check("[data-fg-sofort]");
     await page.check("[data-fg-werbung]");
     await page.click('.leiste [data-act="freigabe-erteilen"]');
     await page.waitForSelector(".fg-siegel");
@@ -295,7 +307,8 @@ async function fgPunkteAbhaken(page) {
 
     await page.click('[data-act="fg-pdf"]');
     const fgPdf = await vorschauLaden(page, "freigabe-erteilt.pdf");
-    for (const t of ["Freigegeben am", `Freigabe-Code ${fgCode}`, "FREIGABE-CODE", "Sabine Krüger", "Erbe/Erbin", "wurde am", "aufgehoben", "1.770,00 €"]) {
+    for (const t of ["Freigegeben am", `Freigabe-Code ${fgCode}`, "FREIGABE-CODE", "Sabine Krüger", "Erbe/Erbin", "wurde am", "aufgehoben", "1.770,00 €",
+      "Ich verlange ausdrücklich", "Widerrufsbelehrung", "Muster-Widerrufsformular"]) {
       assert.ok(fgPdf.text.includes(t), `Erteilte Freigabe enthält nicht: ${t}`);
     }
     assert.ok(!fgPdf.text.includes("Entwurf zur Freigabe"));
@@ -371,6 +384,7 @@ async function fgPunkteAbhaken(page) {
     assert.match(fehlerText, /Unterschrift des Kunden fehlt/);
     assert.match(fehlerText, /Ende der Arbeitszeit liegt vor dem Beginn/);
     assert.match(fehlerText, /Fundstück F1: bitte kurz beschreiben/);
+    assert.match(fehlerText, /ohne Beanstandung oder mit Mängeln abnimmt/);
     assert.equal(await page.evaluate(() => document.activeElement.id), "fehler");
     await page.fill("#z-ende", "12:30");
     await page.waitForSelector("#dauer:has-text('3:30 h')");
@@ -380,6 +394,7 @@ async function fgPunkteAbhaken(page) {
     await zuSchritt(page, 5);
     await page.waitForSelector("#funde:has-text('Umschlag mit Bargeld')");
     await page.fill("#f-anmerkungen", "Kratzer an der Tür war schon vorher da.");
+    await page.check('[data-abnahme][value="ok"]');
     await unterschreiben(page, "mitarbeiter", ZUG);
     await unterschreiben(page, "kunde", [[0.12, 0.5], [0.25, 0.25], [0.35, 0.75], [0.5, 0.3], [0.7, 0.7], [0.9, 0.45]]);
     await ziehen(page, 'canvas[data-pad="kunde"]', [[0.3, 0.8], [0.75, 0.78]]);
@@ -400,7 +415,8 @@ async function fgPunkteAbhaken(page) {
       "3:30 h", "09:00 bis 12:30 Uhr", "PROTOKOLL-NR.",
       "Freigabe vor Arbeitsbeginn", "FREIGABE-CODE", fgCode, "Nach der Freigabe aufgenommen", "Preis und Wertanrechnung", "Festpreis laut Angebot",
       "1.890,00 €", "-120,00 €", "Zu zahlen", "1.770,00 €", "Gegenstände, die bleiben", "Vitrine bleibt", "BLEIBT", "Fundstücke", "FUND",
-      "Umschlag mit Bargeld", "Die Fundstücke F1 wurden dem Auftraggeber übergeben", "Waren Sie zufrieden?", "g.page/r/becker-beispiel/review"]) {
+      "Umschlag mit Bargeld", "Die Fundstücke F1 wurden dem Auftraggeber übergeben", "Waren Sie zufrieden?", "g.page/r/becker-beispiel/review",
+      "ohne Beanstandung abgenommen", "Ich verlange ausdrücklich", "Widerrufsbelehrung", "Muster-Widerrufsformular"]) {
       assert.ok(pdf1.text.includes(t), `PDF enthält nicht: ${t}`);
     }
     assert.ok(!pdf1.text.includes("Gas"), "gelöschter Zähler im PDF");

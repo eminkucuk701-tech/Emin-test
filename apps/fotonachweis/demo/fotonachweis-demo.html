@@ -678,6 +678,18 @@ details.mehr > summary .muted { font-weight: 400; color: var(--tinte-2); }
 .sig-gemerkt img { height: 56px; width: auto; max-width: 55%; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px 8px; }
 .sig-gemerkt > span { display: grid; gap: 2px; flex: 1 1 140px; min-width: 0; }
 
+/* ---------- Vertrag: Auftragsbedingungen, Widerruf, Abnahme (3.2) ---------- */
+.vertrag { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); }
+.vertrag > h3 { margin: 0; font-size: 1.05rem; }
+.vertrag-text { white-space: pre-line; max-height: 55vh; overflow: auto; overscroll-behavior: contain; padding: 12px 14px; border-radius: 10px; background: var(--blatt-2); font-size: .92rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.vertrag-text h4 { margin: 0 0 8px; font-size: 1rem; }
+.vertrag-text h5 { margin: 12px 0 4px; font-size: .95rem; }
+.vertrag-text p { margin: 0 0 8px; white-space: normal; }
+.vertrag-text .zeile { display: block; height: 1px; background: var(--linie); margin: 14px 0 10px; }
+details.mehr.lesen { border-top: 0; padding-top: 0; }
+.pflicht-haken { padding: 10px 12px; border: 1px solid var(--linie); border-radius: 10px; background: var(--blatt); line-height: 1.45; }
+.pflicht-haken:has(input:checked) { border-color: var(--akzent); background: var(--akzent-hell); }
+
 </style>
 <div id="app"><main class="wrap"><p class="muted">FotoNachweis wird geladen …</p></main></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -1293,7 +1305,7 @@ FN.templates = [
   {
     id: "entruempelung", name: "Entrümpelung", titel: "Protokoll Entrümpelung / Haushaltsauflösung", icon: "box",
     info: "Räume vorher und nachher, Wertsachen, besenrein",
-    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller"],
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller", "Treppenhaus"],
     felder: [{ key: "umfang", label: "Umfang (ca. m³)", ph: "z. B. 25" }, { key: "entsorgung", label: "Entsorgung über", ph: "z. B. Wertstoffhof, Container" }],
     pruefliste: [
       "Alle Räume vor Beginn gemeinsam besichtigt",
@@ -1466,7 +1478,7 @@ FN.icon = (name, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hi
    Preis, Freigabe vor Arbeitsbeginn, Arbeitszeit, Nachrichten an den Kunden. */
 FN.protokoll = (() => {
   const { uid, fmtDay, fmtDate, fmtTime } = FN.util;
-  const VERSION = 3;
+  const VERSION = 4;
 
   /* Ältere Protokolle kennen manche Felder nicht: ergänzen.
      Entwürfe werden auf die aktuelle Version gehoben; abgeschlossene behalten ihre Version und damit ihren Prüfcode. */
@@ -1479,10 +1491,13 @@ FN.protokoll = (() => {
     if (p.freigabe === undefined) p.freigabe = null;
     if (p.freigabe) {
       const fg = p.freigabe;
-      for (const [k, v] of Object.entries({ status: "offen", punkte: [], name: "", rolle: "", art: "unterschrift", notiz: "", striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] })) {
+      for (const [k, v] of Object.entries({ status: "offen", punkte: [], name: "", rolle: "", art: "unterschrift", notiz: "", striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
+        agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null })) {
         if (fg[k] === undefined || fg[k] === null && Array.isArray(v)) fg[k] = Array.isArray(v) ? [] : v;
       }
     }
+    /* Abnahme durch den Kunden: "" (noch offen), "ok" (ohne Beanstandung) oder "maengel" (mit Vorbehalt, Mängel in den Anmerkungen) */
+    if (!["", "ok", "maengel"].includes(p.abnahme)) p.abnahme = "";
     if (!p.fund || typeof p.fund !== "object") p.fund = { uebergeben: true, verbleib: "" };
     if (typeof p.werbung !== "boolean") p.werbung = false;
     /* Ablauf: »schnell« (Vorher, Unterschrift, Nachher) oder »ausfuehrlich« (6 Schritte). Nur Bedienung, gehört nicht zur Prüfsumme. */
@@ -1561,8 +1576,105 @@ FN.protokoll = (() => {
   const ROLLEN = ["Auftraggeber/in", "Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
   function neueFreigabe(punkte) {
     return { status: "offen", punkte: (punkte || []).map((text) => ({ id: uid(), text, ok: false })), name: "", rolle: "", art: "unterschrift", notiz: "",
-      striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] };
+      striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
+      agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null };
   }
+
+  /* ---------- Vertrag: Auftragsbedingungen und Widerruf ----------
+     Bei der Freigabe werden die Auftragsbedingungen und die Firmendaten in der Freigabe festgehalten (fg.agb, fg.firma),
+     damit spätere Änderungen in den Einstellungen die bestätigte Fassung nicht verändern. */
+  const FIRMA_FELDER = ["firma", "strasse", "ort", "telefon", "email"];
+  const firmaVon = (e) => Object.fromEntries(FIRMA_FELDER.map((k) => [k, String((e && e[k]) || "").trim()]));
+  /* Was für eine vollständige Widerrufsbelehrung fehlt (Gestaltungshinweis 2: Name, Anschrift, Telefon, E-Mail) */
+  function widerrufLuecken(e) {
+    const f = firmaVon(e), out = [];
+    if (!f.firma) out.push("Firmenname");
+    if (!f.strasse || !f.ort) out.push("Anschrift");
+    if (!f.telefon) out.push("Telefon");
+    if (!f.email) out.push("E-Mail");
+    return out;
+  }
+  const anschrift = (f) => [f.strasse, f.ort].filter(Boolean).join(", ");
+  /* Ausdrückliches Verlangen nach sofortigem Beginn mit Kenntnis vom Erlöschen (§ 356 Abs. 5 Nr. 2 BGB) und vom Wertersatz (§ 357a Abs. 2 BGB) */
+  const sofortText = (e) => `Ich verlange ausdrücklich, dass ${firmaVon(e).firma || "die Firma"} vor Ablauf der Widerrufsfrist mit den Arbeiten beginnt. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Ausführung der Arbeiten erlischt und dass ich bei einem Widerruf für die bis dahin erbrachten Leistungen einen angemessenen Betrag (Wertersatz) zahlen muss.`;
+  const AGB_SATZ = "Die Auftragsbedingungen habe ich erhalten und bin mit ihnen einverstanden.";
+  /* Widerrufsbelehrung nach dem Muster der Anlage 1 zu Artikel 246a § 1 Absatz 2 Satz 2 EGBGB (Fassung ab 19.06.2026),
+     ausgefüllt für einen Dienstleistungsvertrag außerhalb von Geschäftsräumen: Gestaltungshinweis 1 a, 2 und 6;
+     3 (keine Widerrufsfunktion, der Vertrag wird nicht online geschlossen), 4 und 5 (keine Waren) entfallen. */
+  function widerrufsBelehrung(e) {
+    const f = firmaVon(e);
+    return [
+      ["titel", "Widerrufsbelehrung"],
+      ["kopf", "Widerrufsrecht"],
+      ["text", "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen."],
+      ["text", "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses."],
+      ["text", `Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${[f.firma, anschrift(f), f.telefon && `Telefon ${f.telefon}`, f.email && `E-Mail ${f.email}`].filter(Boolean).join(", ")}) mittels einer eindeutigen Erklärung (z.B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.`],
+      ["text", "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden."],
+      ["kopf", "Folgen des Widerrufs"],
+      ["text", "Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet."],
+      ["text", "Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht."],
+    ];
+  }
+  /* Muster-Widerrufsformular nach Anlage 2 zu Artikel 246a EGBGB; »zeile« ist eine Linie zum Ausfüllen */
+  function widerrufsFormular(e) {
+    const f = firmaVon(e);
+    return [
+      ["titel", "Muster-Widerrufsformular"],
+      ["text", "(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)"],
+      ["punkt", `An ${[f.firma, anschrift(f), f.email].filter(Boolean).join(", ")}:`],
+      ["punkt", "Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)"], ["zeile"],
+      ["punkt", "Bestellt am (*)/erhalten am (*)"], ["zeile"],
+      ["punkt", "Name des/der Verbraucher(s)"], ["zeile"],
+      ["punkt", "Anschrift des/der Verbraucher(s)"], ["zeile"],
+      ["punkt", "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)"], ["zeile"],
+      ["punkt", "Datum"], ["zeile"],
+      ["klein", "(*) Unzutreffendes streichen."],
+    ];
+  }
+  /* Vorlage für eigene Auftragsbedingungen. Muster ohne Gewähr: Teile in [eckigen Klammern] ergänzen und einmal prüfen lassen. */
+  function agbVorlage(e) {
+    const firma = firmaVon(e).firma || "[Firmenname]";
+    return `Auftragsbedingungen von ${firma}
+
+1. Geltung
+Diese Bedingungen gelten für Entrümpelungen, Räumungen, Reinigungen und ähnliche Arbeiten, die wir für Sie ausführen. Was Sie im Protokoll mit uns vereinbaren und bestätigen, geht diesen Bedingungen vor.
+
+2. Berechtigung
+Sie versichern, dass Sie über die Räume und die Gegenstände darin verfügen dürfen, zum Beispiel als Eigentümer, Erbe, Bevollmächtigter oder mit Zustimmung des Berechtigten.
+
+3. Räumung
+Bei Räumungen räumen wir die vereinbarten Räume vollständig. Ausgenommen sind die Gegenstände, die im Protokoll mit »Bleibt« fotografiert sind. Alle übrigen Gegenstände geben Sie zur Entsorgung oder Verwertung frei; mit dem Abtransport gehen sie in unser Eigentum über. Gegenstände mit Wertanrechnung stehen mit Betrag im Protokoll.
+
+4. Fundstücke
+Bargeld, Wertsachen, Dokumente, Fotos und andere erkennbar persönliche Dinge, die wir bei der Arbeit finden, fotografieren wir sofort und übergeben sie Ihnen.
+
+5. Zustand vor Beginn
+Vor Beginn fotografieren wir die Räume, das Treppenhaus und die Zugänge und halten vorhandene Schäden fest. Sie können die Fotos prüfen und Ergänzungen verlangen, bevor wir anfangen.
+
+6. Ihre Mitwirkung
+Sie sorgen am vereinbarten Termin für den Zugang zu den Räumen und, soweit für die Arbeiten nötig, für Strom und Wasser. Gefahren, die Sie kennen (zum Beispiel Schimmel, Asbest, Ungeziefer, Chemikalien oder Waffen), teilen Sie uns vorher mit.
+
+7. Preis und Mehraufwand
+Es gilt der vereinbarte Preis. Zeigt sich ein Mehraufwand, der bei Vertragsschluss nicht erkennbar war (zum Beispiel verschlossene Räume oder Sondermüll), besprechen wir ihn mit Ihnen, bevor wir ihn ausführen.
+
+8. Zahlung
+Der Preis ist nach Abschluss der Arbeiten fällig [Zahlungsweise und Frist ergänzen, zum Beispiel: per Überweisung innerhalb von 7 Tagen nach Rechnung].
+
+9. Haftung
+Wir haften unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, für Schäden, die wir vorsätzlich oder grob fahrlässig verursachen, sowie nach dem Produkthaftungsgesetz. Bei leichter Fahrlässigkeit haften wir nur, wenn wir eine wesentliche Vertragspflicht verletzen, also eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Auftrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen. In diesem Fall ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Diese Regeln gelten auch für unsere Mitarbeiter und Erfüllungsgehilfen.
+
+10. Abnahme
+Nach Abschluss sehen wir uns das Ergebnis gemeinsam an. Mängel, die Ihnen auffallen, tragen wir ins Protokoll ein und beheben sie im Rahmen der gesetzlichen Gewährleistung.
+
+11. Widerrufsrecht
+Sind Sie Verbraucher und wurde der Vertrag außerhalb unserer Geschäftsräume oder per Telefon, E-Mail oder Internet geschlossen, haben Sie ein gesetzliches Widerrufsrecht. Die Belehrung dazu erhalten Sie gesondert.
+
+12. Fotos und Daten
+Fotos und Angaben verwenden wir für die Durchführung und den Nachweis des Auftrags und bewahren sie auf, solange es dafür nötig ist. Für Werbung zeigen wir Fotos nur mit Ihrer gesonderten Einwilligung.`;
+  }
+  const platzhalter = (t) => (String(t || "").match(/\[[^\]]{2,}\]/g) || []);
+  /* Gilt für diese Freigabe die neue Fassung mit Vertrag (Freigaben ab Version 4) */
+  const mitVertrag = (fg) => !!(fg && fg.status === "erteilt" && (fg.v || 3) >= 4);
   /* Einwilligung für Werbefotos: in der Freigabe oder beim Abschluss erteilt */
   const werbungOk = (p) => !!((freigegeben(p) && p.freigabe.werbung) || p.werbung);
 
@@ -1607,7 +1719,9 @@ FN.protokoll = (() => {
   }
   /* Begleittext zur Freigabe: vorher zur Bestätigung, nachher als Kopie für den Kunden */
   function nachrichtFreigabe(p, einst) {
-    const fg = p.freigabe, ok = freigegeben(p);
+    const fg = p.freigabe, ok = freigegeben(p), vertrag = ok ? mitVertrag(fg) : true;
+    const agb = vertrag && (ok ? fg.agb : (einst.agb || "").trim()), wr = vertrag && (ok ? fg.widerruf : !!einst.widerruf) && fg.verbraucher;
+    const anlagen = [agb && "unsere Auftragsbedingungen", wr && "die Widerrufsbelehrung mit Formular"].filter(Boolean).join(" und ");
     const teile = [
       `Guten Tag${p.kunde.name ? " " + p.kunde.name : ""},`,
       "",
@@ -1615,6 +1729,8 @@ FN.protokoll = (() => {
         ? `anbei Ihre Freigabe vom ${fmtDate(fg.zeit)} um ${fmtTime(fg.zeit)} Uhr${p.ort ? ` für ${p.ort}` : ""}. Freigabe-Code: ${fg.code}`
         : `anbei die Fotos und Angaben vor Beginn der Arbeiten${p.ort ? ` für ${p.ort}` : ""}. Bitte prüfen Sie alles in Ruhe. Wenn es so stimmt, antworten Sie bitte mit »Einverstanden«. Erst dann fangen wir an.`,
       ok ? "Darin stehen die Gegenstände, die bleiben, die vereinbarten Preise und die Schäden, die schon vorher da waren." : "",
+      anlagen ? `Am Ende des PDFs finden Sie ${anlagen}.` : null,
+      ok && wr && fg.sofort ? "Bitte bestätigen Sie uns kurz mit »Einverstanden« auf diese Nachricht, dass wir wie besprochen sofort mit den Arbeiten beginnen." : null,
       "",
       einst.telefon ? `Bei Fragen erreichen Sie uns unter ${einst.telefon}.` : null,
       einst.telefon ? "" : null,
@@ -1624,7 +1740,8 @@ FN.protokoll = (() => {
   }
 
   return { VERSION, normalize, raeumeAus, raumName, gruppen, funde, labels, schaeden, bleibt, werte, betrag, euro, preis,
-    freigegeben, gesperrt, nachFreigabe, ROLLEN, neueFreigabe, werbungOk, dauer, fmtDauer, minuten, jetztHHMM, bewertungsLink, nachricht, nachrichtFreigabe };
+    freigegeben, gesperrt, nachFreigabe, ROLLEN, neueFreigabe, werbungOk, dauer, fmtDauer, minuten, jetztHHMM, bewertungsLink, nachricht, nachrichtFreigabe,
+    firmaVon, widerrufLuecken, sofortText, AGB_SATZ, widerrufsBelehrung, widerrufsFormular, agbVorlage, platzhalter, mitVertrag };
 })();
 
 /* FotoNachweis – liest das Aufnahmedatum (EXIF DateTimeOriginal) aus einem JPEG */
@@ -2044,6 +2161,18 @@ FN.pdf = (() => {
     const nr = P.labels(p);
     /* Im Freigabe-PDF nur die Fotos vor Beginn; nach der Freigabe nur die freigegebenen */
     const imFoto = (f) => !FG || (f.phase === "vorher" && (!frei || fg.fotos.includes(f.id)));
+    /* Vertrag: nach der Freigabe die bestätigte Fassung (ab Version 4), im Entwurf der Freigabe die aktuellen Einstellungen */
+    const vertragFrei = frei && P.mitVertrag(fg), vertragEntwurf = FG && !frei;
+    const mitVertrag = !!fg && (vertragFrei || vertragEntwurf);
+    const firmaV = vertragFrei ? fg.firma || {} : einst;
+    const agbText = !mitVertrag ? "" : vertragFrei ? fg.agb || "" : (einst.agb || "").trim();
+    const widerrufAn = mitVertrag && (vertragFrei ? !!fg.widerruf : !!einst.widerruf);
+    const mitWiderruf = widerrufAn && !!fg.verbraucher;
+    const vertragPunkte = !mitVertrag ? [] : [
+      agbText && { text: `${P.AGB_SATZ} (siehe Anlage)`, ok: !!fg.agbOk },
+      mitWiderruf && { text: P.sofortText(firmaV), ok: !!fg.sofort },
+      widerrufAn && !fg.verbraucher && { text: "Ich erteile den Auftrag gewerblich (als Firma oder Unternehmer), nicht als Privatperson.", ok: true },
+    ].filter(Boolean);
     let y = 14;
     const color = (c) => doc.setTextColor(c[0], c[1], c[2]);
     const draw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
@@ -2301,6 +2430,7 @@ FN.pdf = (() => {
         section("Freigabe vor Arbeitsbeginn", 40, `erteilt am ${fmtDT(fg.zeit)}`);
         paragraph(`Vor Beginn der Arbeiten hat ${fg.name}${fg.rolle ? ` (${fg.rolle})` : ""} die ${anz(fg.fotos.length, "Aufnahme", "Aufnahmen")} vor Beginn mit ihren Kennzeichnungen und Preisen freigegeben und bestätigt:`);
         haken(fg.punkte);
+        haken(vertragPunkte);
         if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
         fgBestaetigt();
         const spaeter = p.fotos.filter((f) => P.nachFreigabe(p, f)).map((f) => nr.get(f.id));
@@ -2438,12 +2568,13 @@ FN.pdf = (() => {
 
     if (FG) {
       /* ---------- Freigabe-PDF: Bestätigung des Auftraggebers, möglichst auf einer Seite ---------- */
-      const punkteH = fg.punkte.reduce((s, x) => s + wrap(x.text, CW - 8, "normal", 10).length * lh(10) + 1.7, 0);
+      const punkteH = [...fg.punkte, ...vertragPunkte].reduce((s, x) => s + wrap(x.text, CW - 8, "normal", 10).length * lh(10) + 1.7, 0);
       const block = 12 + 8.6 + lh(10) * 2 + punkteH + 14 + (frei ? 36 : 42);
       if (block <= BOTTOM - TOP - 2) need(block);
       section("Bestätigung des Auftraggebers", 40);
       paragraph(frei ? "Der Auftraggeber hat vor Beginn der Arbeiten die Fotos, Kennzeichnungen und Preise in diesem Blatt freigegeben und bestätigt:" : "Mit seiner Zustimmung gibt der Auftraggeber die Fotos, Kennzeichnungen und Preise in diesem Blatt frei und bestätigt:");
       haken(fg.punkte, { papier: !frei });
+      haken(vertragPunkte, { papier: !frei });
       if (frei) {
         if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
         fgBestaetigt();
@@ -2468,16 +2599,19 @@ FN.pdf = (() => {
       const anm = (p.anmerkungen || "").trim();
       const funde = fu.length && uebergeben ? `Die Fundstücke ${fu.map((f) => nr.get(f.id)).join(", ")} wurden dem Auftraggeber übergeben.` : "";
       const werbung = p.werbung && !u.kundeAbwesend ? werbeSatz : "";
-      const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
+      const abnahme = u.kundeAbwesend ? "" : p.abnahme === "ok" ? "Abnahme: Der Auftraggeber hat die Arbeit ohne Beanstandung abgenommen."
+        : p.abnahme === "maengel" ? "Abnahme unter Vorbehalt: Der Auftraggeber hat die unten aufgeführten Mängel beanstandet." : "";
+      const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5 + (abnahme ? wrap(abnahme, CW, "bold", 10).length * lh(10) + 1.5 : 0)
         + (funde ? wrap(funde, CW, "normal", 10).length * lh(10) + 1.5 : 0) + (werbung ? wrap(werbung, CW, "normal", 8.8).length * lh(8.8) + 1.5 : 0)
         + (anm ? lh(9) + 0.5 + wrap(anm, CW, "normal", 10).length * lh(10) + 1.5 : 0) + 3 + sh + 14;
       if (block <= BOTTOM - TOP - 2) need(block);
       section("Bestätigung", 50);
       paragraph(p.bestaetigung);
+      if (abnahme) paragraph(abnahme, 10, p.abnahme === "maengel" ? ORANGE : INK, "bold");
       if (funde) paragraph(funde);
       if (werbung) paragraph(werbung, 8.8, MUTED);
       if (anm) {
-        need(12); font("bold", 9); color(INK); doc.text(T("Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
+        need(12); font("bold", 9); color(INK); doc.text(T(p.abnahme === "maengel" && !u.kundeAbwesend ? "Mängel laut Auftraggeber" : "Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
         paragraph(p.anmerkungen, 10);
       }
       need(sh + 20);
@@ -2524,6 +2658,38 @@ FN.pdf = (() => {
         });
       }
     }
+
+    /* ---------- Anlagen: Auftragsbedingungen, Widerrufsbelehrung, Muster-Widerrufsformular ---------- */
+    const bloecke = (list) => list.forEach(([art, text]) => {
+      if (art === "titel") { need(16); font("bold", 13); color(INK); doc.text(T(text), M, y); y += lh(13) + 2.5; }
+      else if (art === "kopf") { need(14); y += 1.5; font("bold", 10.5); color(INK); doc.text(T(text), M, y); y += lh(10.5) + 0.8; }
+      else if (art === "zeile") { need(10); y += 5.5; draw(MUTED); doc.setLineWidth(0.25); doc.line(M, y, W - M, y); y += 5; }
+      else if (art === "klein") paragraph(text, 8.3, MUTED);
+      else paragraph(text, 9.8);
+    });
+    const anlagen = [agbText && "agb", mitWiderruf && "widerruf"].filter(Boolean);
+    anlagen.forEach((a, i) => {
+      doc.addPage(); y = TOP + 2;
+      const nrA = anlagen.length > 1 ? `Anlage ${i + 1}` : "Anlage";
+      if (a === "agb") {
+        section(`${nrA}: Auftragsbedingungen`, 20, vertragFrei ? `bestätigt am ${fmtDT(fg.zeit)}` : "");
+        const zeilen = String(agbText).replace(/\r/g, "").split("\n");
+        let erste = true;
+        zeilen.forEach((z) => {
+          const t = z.trim();
+          if (!t) { y += 1.2; return; }
+          if (erste && t.length < 90) { need(14); font("bold", 12); color(INK); doc.text(wrap(t, CW, "bold", 12), M, y); y += wrap(t, CW, "bold", 12).length * lh(12) + 2; }
+          else if (/^(\d{1,2}\.|§\s*\d+)\s*\S/.test(t) && t.length < 70) { need(12); y += 0.6; font("bold", 9.2); color(INK); doc.text(T(t), M, y); y += lh(9.2) + 0.2; }
+          else { const ls = wrap(t, CW, "normal", 8.8); ls.forEach((l) => { need(lh(8.8)); font("normal", 8.8); color(INK); doc.text(l, M, y); y += lh(8.8); }); y += 0.8; }
+          erste = false;
+        });
+      } else {
+        section(`${nrA}: Widerrufsrecht für Privatkunden`, 20);
+        bloecke(P.widerrufsBelehrung(firmaV));
+        doc.addPage(); y = TOP + 2;
+        bloecke(P.widerrufsFormular(firmaV));
+      }
+    });
 
     /* ---------- Kopf ab Seite 2, Fußzeile, Wasserzeichen der Testversion ---------- */
     const seiten = doc.getNumberOfPages();
@@ -2953,7 +3119,10 @@ FN.demo = (() => {
       bewertung: "https://g.page/r/muster-entruempelung-beispiel/review",
       // Schneller Ablauf mit gespeicherter Unterschrift, wie nach dem ersten echten Einsatz
       ablauf: "schnell", sig: { name: "Tom Berger", striche: unterschrift(2) },
+      widerruf: true,
     });
+    // Auftragsbedingungen aus der Vorlage, Platzhalter ausgefüllt
+    S.einst.agb = FN.protokoll.agbVorlage(S.einst).replace(/\[Zahlungsweise[^\]]*\]/, "per Überweisung innerhalb von 7 Tagen nach Rechnung");
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
     const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0), "ausfuehrlich");
@@ -2989,7 +3158,7 @@ FN.demo = (() => {
     await addFoto(store, b, "kommode", "vorher", tag(-1, 9, 17), "Biedermeier-Kommode, Ankauf durch die Firma", { raum: "Wohnzimmer", art: "wert", wert: "250" });
     await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Einbauküche mit Geräten bleibt in der Wohnung", { raum: "Küche", art: "bleibt" });
     await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14, Holzregal bleibt", { raum: "Keller", art: "bleibt" });
-    Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true });
+    Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true, agbOk: true, verbraucher: true, sofort: true });
     b.freigabe.punkte.forEach((x) => { x.ok = true; });
     await gewaehren(b, tag(-1, 9, 26));
     await addFoto(store, b, "fund", "fund", tag(-1, 11, 47), "Umschlag mit Bargeld und Sparbuch, im Nachttisch gefunden", { raum: "Schlafzimmer" });
@@ -2998,6 +3167,7 @@ FN.demo = (() => {
     await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Holzregal steht noch", { raum: "Keller" });
     b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
+    b.abnahme = "ok";
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
     b.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
     await finalize(b, tag(-1, 15, 52));
@@ -3044,7 +3214,7 @@ FN.demo = (() => {
   const U = FN.util, P = FN.protokoll;
   const { $, $$, esc, uid, fmtDT, fmtTime, isoDay, fmtDay, fmtBytes } = U;
   const ic = FN.icon;
-  const VERSION = "3.1";
+  const VERSION = "3.2";
   const CFG = window.FN_CONFIG || {};
   const ART = !!window.FN_ARTIFACT, DEMO = !!window.FN_DEMO;
   /* Schritte als Schlüssel; die Freigabe vor Arbeitsbeginn gibt es nur, wenn sie im Protokoll eingeschaltet ist.
@@ -3067,7 +3237,7 @@ FN.demo = (() => {
   const GESPERRT = "Dieses Foto gehört zur Freigabe des Auftraggebers und kann nicht mehr geändert werden.";
   /* Nach der Freigabe nicht mehr änderbar, weil der Auftraggeber sie bestätigt hat */
   const FREIGABE_FELDER = ["kunde.name", "ort", "datum", "preis.festpreis"];
-  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null, ablauf: "schnell", sig: null };
+  const EINST0 = { firma: "", inhaber: "", strasse: "", ort: "", telefon: "", email: "", web: "", bewertung: "", logo: null, farbe: STANDARD_FARBE, mitarbeiter: "", praefix: "FP", nummern: {}, eigene: {}, lizenz: "", letzteSicherung: null, ablauf: "schnell", sig: null, agb: "", widerruf: true };
   const S = {
     einst: { ...EINST0 }, liste: [], view: "liste", p: null, step: 0, suche: "", lic: { state: "test" },
     urls: new Map(), pads: [], verify: {}, fverify: {}, pdf: null, fehler: null, fgFehler: null, licMsg: null, licEntwurf: null, licEdit: false, licFirma: null, storeWarn: false,
@@ -3261,7 +3431,7 @@ FN.demo = (() => {
      Ältere Protokolle behalten ihre Prüfsumme. */
   async function hashOf(p) {
     P.normalize(p);
-    const ver = p.v || 1, v2 = ver >= 2, v3 = ver >= 3;
+    const ver = p.v || 1, v2 = ver >= 2, v3 = ver >= 3, v4 = ver >= 4;
     const fotos = [];
     for (const f of p.fotos) {
       const rec = await FN.store.getPhoto(f.id);
@@ -3295,6 +3465,7 @@ FN.demo = (() => {
       inhalt.fund = P.funde(p).length ? { uebergeben: !!p.fund.uebergeben, verbleib: p.fund.verbleib || "" } : null;
       inhalt.werbung = !!p.werbung;
     }
+    if (v4) { inhalt.v = 4; inhalt.abnahme = p.abnahme || ""; }
     return U.sha256(U.canonical(inhalt));
   }
   const codeOf = (hash) => hash.slice(0, 12).toUpperCase().match(/.{4}/g).join("-");
@@ -3309,11 +3480,14 @@ FN.demo = (() => {
       fotos.push({ id: f.id, zeit: f.zeit, quelle: f.quelle, raum: P.raumName(p, f.raum), art: f.art || null, wert: f.art === "wert" ? String(f.wert || "") : "",
         notiz: f.notiz, schaden: !!f.schaden, markiert: !!f.markiert, sha: rec ? await U.sha256(rec.buf) : "fehlt" });
     }
-    return U.sha256(U.canonical({
+    const inhalt = {
       nr: p.nr, kunde: p.kunde.name, ort: p.ort, datum: p.datum, festpreis: String(p.preis.festpreis || ""),
       zeit: fg.zeit, art: fg.art, name: fg.name, rolle: fg.rolle, notiz: fg.notiz, werbung: !!fg.werbung,
       punkte: fg.punkte.map((x) => ({ text: x.text, ok: !!x.ok })), png: fg.png ? await U.sha256(fg.png) : null, fotos,
-    }));
+    };
+    /* Ab Version 4: Auftragsbedingungen (Wortlaut), Widerruf und die Firmendaten der Belehrung. Ältere Freigaben behalten ihren Code. */
+    if ((fg.v || 3) >= 4) inhalt.vertrag = { v: 4, agb: fg.agb ? await U.sha256(fg.agb) : "", agbOk: !!fg.agbOk, widerruf: !!fg.widerruf, verbraucher: !!fg.verbraucher, sofort: !!fg.sofort, firma: fg.firma };
+    return U.sha256(U.canonical(inhalt));
   }
   async function gewaehren(p, now = new Date()) {
     const fg = p.freigabe;
@@ -3321,6 +3495,13 @@ FN.demo = (() => {
     else { fg.png = null; fg.striche = []; }
     fg.zeit = now.toISOString(); fg.status = "erteilt";
     fg.fotos = vorher(p).map((f) => f.id);
+    /* Bestätigte Fassung festhalten: Auftragsbedingungen und Firmendaten für die Widerrufsbelehrung */
+    fg.v = 4;
+    fg.agb = (S.einst.agb || "").trim();
+    if (!fg.agb) fg.agbOk = false;
+    fg.widerruf = !!S.einst.widerruf;
+    if (!fg.widerruf || !fg.verbraucher) fg.sofort = false;
+    fg.firma = P.firmaVon(S.einst);
     fg.hash = await freigabeHash(p); fg.code = codeOf(fg.hash);
     return p;
   }
@@ -3330,6 +3511,7 @@ FN.demo = (() => {
     const u = p.unterschriften, t = now.toISOString();
     u.mitarbeiter.png = FN.signature.toPNG(u.mitarbeiter.striche); u.mitarbeiter.zeit = t;
     if (u.kundeAbwesend) { u.kunde.png = null; u.kunde.zeit = null; p.werbung = false; } else { u.kunde.png = FN.signature.toPNG(u.kunde.striche); u.kunde.zeit = t; }
+    if (u.kundeAbwesend || !mitAbnahme(p)) p.abnahme = "";
     if (p.zeiten.beginn && !p.zeiten.ende && p.datum === isoDay(now)) p.zeiten.ende = P.jetztHHMM(now);
     p.abgeschlossen = t; p.status = "abgeschlossen";
     p.hash = await hashOf(p); p.pruefcode = codeOf(p.hash);
@@ -3340,6 +3522,8 @@ FN.demo = (() => {
     if (String(p.preis.festpreis || "").trim() && P.betrag(p.preis.festpreis) === null) out.push("Der Festpreis ist keine Zahl, z. B. 1.890 oder 1890,50 (Schritt 1).");
     P.werte(p).forEach((f) => { if (P.betrag(f.wert) === null) out.push(`Wertanrechnung ${nr.get(f.id)}: Betrag fehlt (Schritt 2).`); });
   }
+  /* Abnahme der Arbeit gibt es bei Aufträgen mit Freigabe (Entrümpelung, Reinigung, Handwerk, Umzug, frei), nicht bei der Wohnungsübergabe */
+  const mitAbnahme = (p) => { const t = FN.template(p.vorlage); return !!(t && t.freigabe); };
   function pruefen(p) {
     const f = [], u = p.unterschriften, nr = P.labels(p), fu = P.funde(p);
     if (!p.kunde.name.trim()) f.push("Name des Kunden fehlt (Schritt 1).");
@@ -3354,6 +3538,10 @@ FN.demo = (() => {
     if (!u.mitarbeiter.striche.length) f.push("Unterschrift des Mitarbeiters fehlt.");
     if (u.kundeAbwesend) { if (!u.abwesendGrund.trim()) f.push("Bitte angeben, warum der Kunde nicht anwesend ist."); }
     else {
+      if (mitAbnahme(p)) {
+        if (!p.abnahme) f.push("Bitte antippen, ob der Kunde die Arbeit ohne Beanstandung oder mit Mängeln abnimmt.");
+        else if (p.abnahme === "maengel" && !(p.anmerkungen || "").trim()) f.push("Bitte die Mängel kurz beschreiben, die der Kunde beanstandet.");
+      }
       if (!u.kunde.name.trim()) f.push("Name des Kunden unter der Unterschrift fehlt.");
       if (!u.kunde.striche.length) f.push("Unterschrift des Kunden fehlt.");
     }
@@ -3370,6 +3558,14 @@ FN.demo = (() => {
     if (!fg.rolle) out.push(schnell(p) ? "Bitte antippen, als was der Kunde unterschreibt, zum Beispiel als Erbe." : "Bitte angeben, als was der Auftraggeber freigibt, zum Beispiel als Erbe.");
     if (fg.art === "unterschrift" && !fg.striche.length) out.push("Unterschrift des Auftraggebers fehlt.");
     if (fg.art === "schriftlich" && !fg.notiz.trim()) out.push("Bitte eintragen, wie und wann der Auftraggeber schriftlich zugestimmt hat.");
+    const e = S.einst;
+    if ((e.agb || "").trim() && !fg.agbOk) out.push("Der Kunde muss die Auftragsbedingungen bestätigen (Haken bei »Vertrag«).");
+    if (P.platzhalter(e.agb).length) out.push("In den Auftragsbedingungen stehen noch Platzhalter in eckigen Klammern (Einstellungen).");
+    if (e.widerruf && fg.verbraucher) {
+      const l = P.widerrufLuecken(e);
+      if (l.length) out.push(`Für die Widerrufsbelehrung fehlen in den Einstellungen: ${l.join(", ")}.`);
+      if (!fg.sofort) out.push("Der Kunde muss verlangen, dass ihr sofort anfangt (Haken bei »Vertrag«). Ohne diesen Haken bekommt ihr bei einem Widerruf nichts für die Arbeit.");
+    }
     return out;
   }
 
@@ -3785,7 +3981,7 @@ FN.demo = (() => {
     const nr = P.labels(p);
     const spaet = p.fotos.filter((f) => P.nachFreigabe(p, f));
     return `${fgSiegel(p)}
-      <section class="blatt" id="freigabe-inhalt"><h2>Das hat der Auftraggeber bestätigt</h2><div class="checks">${fg.punkte.map((x) => `<div class="check-lese">${ic("check")}<span>${esc(x.text)}</span></div>`).join("")}</div>
+      <section class="blatt" id="freigabe-inhalt"><h2>Das hat der Auftraggeber bestätigt</h2><div class="checks">${fg.punkte.map((x) => `<div class="check-lese">${ic("check")}<span>${esc(x.text)}</span></div>`).join("")}${vertragLese(fg)}</div>
         ${fg.art === "unterschrift" && fg.png ? `<div class="sig-bilder"><div class="sig-bild"><img src="${esc(fg.png)}" alt="Unterschrift zur Freigabe"><strong>${esc(fg.name)}</strong><span class="small muted">${fmtDT(fg.zeit)}</span></div></div>` : `<div><div class="etikett">Schriftliche Bestätigung</div><p>${esc(fg.notiz)}</p></div>`}
         <p class="small">${fg.werbung ? "Einverstanden, dass Vorher-Nachher-Fotos ohne Namen und Adresse für Werbung gezeigt werden." : "Keine Einwilligung für Werbefotos in der Freigabe."}</p>
         ${spaet.length ? `<p class="small muted">Nach der Freigabe aufgenommen: ${spaet.map((f) => nr.get(f.id)).join(", ")}</p>` : ""}${aufgehobenListe(fg)}</section>`;
@@ -3818,12 +4014,14 @@ FN.demo = (() => {
     const rollen = `<div class="feld"><label for="f-freigabe-rolle">Gibt frei als <span class="pflicht" aria-hidden="true">*</span></label><select id="f-freigabe-rolle" data-f="freigabe.rolle"><option value="">Bitte wählen</option>${P.ROLLEN.map((r) => `<option ${fg.rolle === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select></div>`;
     return `${fehler}<section class="blatt"><div class="blatt-kopf"><div><h2>Freigabe vor Arbeitsbeginn</h2><p class="muted small">Bevor das erste Teil bewegt wird: Der Auftraggeber bestätigt, was bleibt, was weg darf und welche Schäden schon da waren. Danach sind die Fotos gesperrt.</p></div><span class="pill pill-entwurf">Offen</span></div>
         <div class="kennzahlen">${kz.map(([w, l, s, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join("")}</div>
-        ${vv.length ? "" : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren (Schritt 2).", `<button class="btn btn-klein" data-act="step" data-i="1">Zu den Fotos</button>`)}</section>
+        ${vv.length ? "" : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren (Schritt 2).", `<button class="btn btn-klein" data-act="step" data-i="1">Zu den Fotos</button>`)}
+        ${schadenHinweis(p, 1)}</section>
       ${freigabeListen(p, false)}
       <section class="blatt"><div class="blatt-kopf"><div><h2>Das bestätigt der Auftraggeber</h2><p class="muted small">Gemeinsam durchgehen und antippen.</p></div><span class="pill ${fg.punkte.length && done === fg.punkte.length ? "pill-fertig" : "pill-entwurf"}">${done} von ${fg.punkte.length}</span></div>
         <div class="checks" role="group" aria-label="Punkte der Freigabe">${fg.punkte.map((x) => `<div class="check" role="checkbox" tabindex="0" aria-checked="${!!x.ok}" data-act="fg-haken" data-id="${x.id}"><span class="check-box">${ic("check")}</span><span>${esc(x.text)}</span><button class="check-del" data-act="fg-punkt-weg" data-id="${x.id}" aria-label="Punkt entfernen">${ic("x")}</button></div>`).join("")}</div>
         <div class="check-neu"><input type="text" id="neuer-fg-punkt" placeholder="Eigenen Punkt hinzufügen" aria-label="Eigener Punkt für die Freigabe" autocomplete="off"><button class="btn" data-act="fg-punkt-neu">${ic("plus")} <span>Hinzufügen</span></button></div>
         <div>${standardKnopf("freigabe", t)}</div></section>
+      <section class="blatt" id="vertrag"><div><h2>Vertrag</h2><p class="muted small">Der Auftraggeber bestätigt die Auftragsbedingungen und, als Privatkunde, dass ihr sofort anfangen sollt.</p></div>${vertragInhalt(p) || ohneVertrag()}</section>
       <section class="blatt"><h2>Wer gibt frei?</h2><div class="felder">${feld("freigabe.name", "Name in Druckbuchstaben", fg.name, { req: true })}${rollen}</div></section>
       <section class="blatt"><h2>Wie gibt er frei?</h2>
         <div class="wahl" role="radiogroup" aria-label="Wie gibt der Auftraggeber frei?">
@@ -3908,7 +4106,7 @@ FN.demo = (() => {
         <div class="feld"><label for="f-anmerkungen">Anmerkungen des Kunden</label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Kratzer im Flur war schon vorher da. Oder: Beanstandung am Fenster im Bad.">${esc(p.anmerkungen)}</textarea></div></section>
       <section class="blatt">${sigBlock("mitarbeiter", "Unterschrift Mitarbeiter", u.mitarbeiter)}</section>
       <section class="blatt"><label class="schalter"><input type="checkbox" id="abwesend" data-abwesend ${u.kundeAbwesend ? "checked" : ""}> Kunde ist nicht anwesend</label>
-        ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" }) : `${werbung}${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}`}</section>
+        ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" }) : `${abnahmeWahl(p)}${p.abnahme === "maengel" ? '<p class="small">Die Mängel oben bei »Anmerkungen des Kunden« eintragen.</p>' : ""}${werbung}${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}`}</section>
       ${hinweis("", "lock", "Mit »Abschließen« wird das Protokoll gesperrt und bekommt einen Prüfcode. Danach sind nur noch Nachträge möglich.")}`;
   }
 
@@ -3985,11 +4183,57 @@ FN.demo = (() => {
   const ROLLEN_ENTRUEMPELUNG = ["Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Mieter/in", "Hausverwaltung", "Sonstige"];
   const ROLLEN_KURZ = ["Auftraggeber/in", "Eigentümer/in", "Mieter/in", "Hausverwaltung", "Sonstige"];
   const rollenVon = (p) => (p.vorlage === "entruempelung" ? ROLLEN_ENTRUEMPELUNG : ROLLEN_KURZ);
+
+  /* ---------- Vertrag: Auftragsbedingungen, Widerruf, Abnahme ---------- */
+  const textBloecke = (list) => list.map(([art, text]) => (art === "titel" ? `<h4>${esc(text)}</h4>` : art === "kopf" ? `<h5>${esc(text)}</h5>`
+    : art === "zeile" ? '<span class="zeile" aria-hidden="true"></span>' : `<p class="${art === "klein" ? "small muted" : art}">${esc(text)}</p>`)).join("");
+  /* Was der Kunde vor Beginn zum Vertrag bestätigt: AGB-Haken, Privat- oder Firmenkunde, sofortiger Beginn */
+  function vertragInhalt(p) {
+    const fg = p.freigabe, e = S.einst, agb = (e.agb || "").trim(), lu = P.widerrufLuecken(e), teile = [];
+    if (agb) {
+      teile.push(`<details class="mehr lesen" id="agb-lesen"><summary>Auftragsbedingungen lesen</summary><div class="mehr-inhalt"><div class="vertrag-text">${esc(agb)}</div></div></details>
+        ${P.platzhalter(agb).length ? hinweis("warn", "alert", "In den Auftragsbedingungen stehen noch Platzhalter in eckigen Klammern.", `<button class="btn btn-klein" data-act="einst" data-ziel="agb">Ergänzen</button>`) : ""}
+        <label class="schalter lang pflicht-haken"><input type="checkbox" data-fg-agb ${fg.agbOk ? "checked" : ""}><span>${esc(P.AGB_SATZ)}</span></label>`);
+    }
+    if (e.widerruf) {
+      const opt = (wert, an, titel, text) => `<label class="wahl-option"><input type="radio" name="fg-kunde" value="${wert}" data-fg-kunde ${an ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
+      teile.push(`<div class="wahl" role="radiogroup" aria-label="Art des Kunden">${opt("privat", fg.verbraucher, "Privatkunde", "Hat ein Widerrufsrecht.")}${opt("firma", !fg.verbraucher, "Firmenkunde", "Firma, Hausverwaltung, Gewerbe.")}</div>`);
+      if (fg.verbraucher) {
+        teile.push(`${lu.length ? hinweis("warn", "alert", `Für die Widerrufsbelehrung fehlen in den Einstellungen: ${lu.join(", ")}.`, `<button class="btn btn-klein" data-act="einst" data-ziel="firma">Firmendaten ergänzen</button>`) : ""}
+          <details class="mehr lesen" id="widerruf-lesen"><summary>Widerrufsbelehrung lesen</summary><div class="mehr-inhalt"><div class="vertrag-text">${textBloecke(P.widerrufsBelehrung(e))}</div></div></details>
+          <label class="schalter lang pflicht-haken"><input type="checkbox" data-fg-sofort ${fg.sofort ? "checked" : ""}><span>${esc(P.sofortText(e))}</span></label>
+          <p class="small muted">Belehrung und Widerrufsformular stehen in der Kopie für den Kunden. Schick sie ihm gleich nach der Unterschrift.</p>`);
+      }
+    }
+    return teile.join("");
+  }
+  const ohneVertrag = () => `<p class="small muted">Eigene Auftragsbedingungen und die Widerrufsbelehrung richtest du in den Einstellungen ein. <button class="btn btn-klein btn-leise" data-act="einst" data-ziel="agb">Einstellungen</button></p>`;
+  /* Nach der Unterschrift: was zum Vertrag bestätigt ist */
+  function vertragZeilen(fg) {
+    if (!P.mitVertrag(fg)) return [];
+    return [
+      fg.agb && fg.agbOk ? P.AGB_SATZ : null,
+      fg.widerruf && fg.verbraucher && fg.sofort ? "Privatkunde: hat verlangt, dass ihr sofort anfangt, und kennt Erlöschen des Widerrufsrechts und Wertersatz." : null,
+      fg.widerruf && !fg.verbraucher ? "Firmenkunde: Auftrag gewerblich erteilt." : null,
+    ].filter(Boolean);
+  }
+  const vertragLese = (fg) => vertragZeilen(fg).map((t) => `<div class="check-lese">${ic("check")}<span>${esc(t)}</span></div>`).join("");
+  const schadenHinweis = (p, i) => (vorher(p).length && !vorher(p).some((f) => f.schaden)
+    ? hinweis("warn", "flag", "Noch kein Vorschaden markiert. Böden, Türen, Wände, Treppenhaus und Aufzug angeschaut? Was schon kaputt ist: fotografieren und »Schaden« antippen.", `<button class="btn btn-klein" data-act="step" data-i="${i}">Zu den Fotos</button>`) : "");
+  function abnahmeWahl(p) {
+    if (!mitAbnahme(p)) return "";
+    const opt = (wert, titel, text) => `<label class="wahl-option"><input type="radio" name="abnahme" value="${wert}" data-abnahme ${p.abnahme === wert ? "checked" : ""}><span><strong>${titel}</strong><span class="small muted">${text}</span></span></label>`;
+    return `<div class="feld"><span class="label" id="abnahme-label">Abnahme <span class="pflicht" aria-hidden="true">*</span></span><div class="wahl" role="radiogroup" aria-labelledby="abnahme-label">${opt("ok", "Alles in Ordnung", "Der Kunde nimmt die Arbeit ohne Beanstandung ab.")}${opt("maengel", "Es gibt Mängel", "Der Kunde nimmt unter Vorbehalt ab. Die Mängel eintragen.")}</div></div>`;
+  }
+  const abnahmeSatz = (p) => (p.abnahme === "ok" ? "Der Auftraggeber hat die Arbeit ohne Beanstandung abgenommen."
+    : p.abnahme === "maengel" ? "Der Auftraggeber hat die Arbeit unter Vorbehalt der aufgeführten Mängel abgenommen." : "");
   function sFreigabe(p) {
     const fg = p.freigabe;
     if (P.freigegeben(p)) {
+      const vz = vertragLese(fg);
       return `${fgSiegel(p)}
-        <section class="blatt"><div><h2>Kopie für den Kunden</h2><p class="muted small">Gleich per WhatsApp schicken. Dann hat er schwarz auf weiß, was vereinbart ist.</p></div><div class="btn-row"><button class="btn" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button></div></section>
+        <section class="blatt"><div><h2>Kopie für den Kunden</h2><p class="muted small">Gleich per WhatsApp schicken. Dann hat er schwarz auf weiß, was vereinbart ist${fg.widerruf && fg.verbraucher && P.mitVertrag(fg) ? ", und die Widerrufsbelehrung ist zugestellt" : ""}.</p></div><div class="btn-row"><button class="btn btn-primary" data-act="fg-pdf">${ic("share")} Freigabe-PDF senden</button></div></section>
+        ${vz ? `<section class="blatt" id="vertrag"><h2>Vertrag</h2><div class="checks">${vz}</div></section>` : ""}
         ${freigabeListen(p, true)}
         <div><button class="btn btn-klein btn-danger" data-act="freigabe-aufheben">${ic("undo")} Unterschrift aufheben</button></div>`;
     }
@@ -4004,10 +4248,12 @@ FN.demo = (() => {
     return `${fehlerBox(S.fgFehler, "Noch nicht bereit:")}
       <section class="blatt"><div><h2>Kunde bestätigt vor Beginn</h2><p class="muted small">Gib dem Kunden das Handy. Er sieht die Fotos, liest die Punkte und unterschreibt. Danach sind die Fotos gesperrt.</p></div>
         <div class="kennzahlen">${kz.map(([w, l, x, c]) => `<div class="kennzahl ${c}"><strong>${esc(w)}</strong><span>${esc(l)}</span><small>${esc(x)}</small></div>`).join("")}</div>
-        ${vv.length ? refStreifen(p, vv, "Alle Fotos vor Beginn") : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren.", `<button class="btn btn-klein" data-act="step" data-i="0">Zu den Fotos</button>`)}</section>
+        ${vv.length ? refStreifen(p, vv, "Alle Fotos vor Beginn") : hinweis("warn", "camera", "Noch keine Fotos vor Beginn. Erst Raum für Raum fotografieren.", `<button class="btn btn-klein" data-act="step" data-i="0">Zu den Fotos</button>`)}
+        ${schadenHinweis(p, 0)}</section>
       ${freigabeListen(p, false)}
       <section class="blatt" id="bestaetigen"><h2>${fern ? "Der Kunde bestätigt schriftlich:" : "Mit meiner Unterschrift bestätige ich:"}</h2>
         <ul class="bestaetigt-text">${fg.punkte.map((x) => `<li>${ic("check")}<span>${esc(x.text)}</span></li>`).join("")}</ul>
+        ${vertragInhalt(p) ? `<div class="vertrag" id="vertrag"><h3>Vertrag</h3>${vertragInhalt(p)}</div>` : ohneVertrag()}
         <div class="felder">${feld("freigabe.name", "Name", fg.name, { req: true, ph: "Vor- und Nachname" })}</div>
         <div class="feld"><span class="label" id="rolle-label">Unterschreibt als <span class="pflicht" aria-hidden="true">*</span></span><div class="chips rollen" role="group" aria-labelledby="rolle-label">${rollen.map((r) => `<button class="chip-wahl" aria-pressed="${fg.rolle === r}" data-act="fg-rolle" data-rolle="${esc(r)}">${esc(r)}</button>`).join("")}</div></div>
         ${fern ? `${feld("freigabe.notiz", "Wie und wann hat er zugestimmt?", fg.notiz, { req: true, ph: "z. B. per WhatsApp am 03.12. um 07:58 Uhr: »Einverstanden«" })}<p class="muted small">Mach einen Screenshot von seiner Antwort.</p><div><button class="btn btn-klein" data-act="fg-vorort">${ic("pen")} Doch hier unterschreiben</button></div>`
@@ -4044,8 +4290,10 @@ FN.demo = (() => {
     const kunde = `<section class="blatt" id="abnahme"><div><h2>Abnahme durch den Kunden</h2><p class="bestaetigt-satz">${esc(p.bestaetigung)}</p></div>
         <label class="schalter"><input type="checkbox" id="abwesend" data-abwesend ${u.kundeAbwesend ? "checked" : ""}> Kunde ist nicht da</label>
         ${u.kundeAbwesend ? feld("unterschriften.abwesendGrund", "Grund", u.abwesendGrund, { req: true, ph: "z. B. Schlüssel vom Hausmeister erhalten" })
-          : `${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}
-        <details class="mehr" ${(p.anmerkungen || "").trim() ? "open" : ""}><summary>Anmerkung des Kunden</summary><div class="mehr-inhalt"><textarea id="f-anmerkungen" data-f="anmerkungen" aria-label="Anmerkung des Kunden" placeholder="z. B. Beanstandung am Fenster im Bad">${esc(p.anmerkungen)}</textarea></div></details>
+          : `${abnahmeWahl(p)}
+        ${p.abnahme === "maengel" ? `<div class="feld"><label for="f-anmerkungen">Welche Mängel? <span class="pflicht" aria-hidden="true">*</span></label><textarea id="f-anmerkungen" data-f="anmerkungen" placeholder="z. B. Fenster im Bad noch verschmiert, Kellerraum 2 nicht ganz leer">${esc(p.anmerkungen)}</textarea></div>` : ""}
+        ${sigBlock("kunde", "Unterschrift Kunde", u.kunde)}
+        ${p.abnahme === "maengel" ? "" : `<details class="mehr" ${(p.anmerkungen || "").trim() ? "open" : ""}><summary>Anmerkung des Kunden</summary><div class="mehr-inhalt"><textarea id="f-anmerkungen" data-f="anmerkungen" aria-label="Anmerkung des Kunden" placeholder="z. B. Kratzer im Flur war schon vorher da">${esc(p.anmerkungen)}</textarea></div></details>`}
         ${werbung}`}</section>`;
     const ma = sigGemerkt(u.mitarbeiter)
       ? `<div class="unterschrift"><div class="sig-kopf"><h2>Unterschrift Mitarbeiter</h2><button class="btn btn-klein" data-act="sig-leeren" data-wer="mitarbeiter">Neu</button></div><div class="sig-gemerkt"><img src="${esc(FN.signature.toPNG(u.mitarbeiter.striche, 600))}" alt="Gespeicherte Unterschrift von ${esc(u.mitarbeiter.name)}"><span><strong>${esc(u.mitarbeiter.name)}</strong><span class="small muted">Gespeicherte Unterschrift, wird mit Uhrzeit eingesetzt</span></span></div></div>`
@@ -4101,7 +4349,7 @@ FN.demo = (() => {
       ${(p.notizen || "").trim() ? `<section class="blatt"><h2>Notizen</h2><p style="white-space:pre-line">${esc(p.notizen)}</p></section>` : ""}
       <section class="blatt"><h2>Fotodokumentation</h2>${doku || '<p class="muted small">Keine Fotos.</p>'}</section>
       ${werbeBlatt(p)}
-      <section class="blatt"><h2>Bestätigung</h2><p>${esc(p.bestaetigung)}</p>${(p.anmerkungen || "").trim() ? `<div><div class="etikett">Anmerkungen des Kunden</div><p style="white-space:pre-line">${esc(p.anmerkungen)}</p></div>` : ""}
+      <section class="blatt"><h2>Bestätigung</h2><p>${esc(p.bestaetigung)}</p>${p.abnahme ? `<p><strong>${esc(abnahmeSatz(p))}</strong></p>` : ""}${(p.anmerkungen || "").trim() ? `<div><div class="etikett">${p.abnahme === "maengel" ? "Mängel laut Kunde" : "Anmerkungen des Kunden"}</div><p style="white-space:pre-line">${esc(p.anmerkungen)}</p></div>` : ""}
         <div class="sig-bilder">${u.kundeAbwesend ? `<div class="sig-bild"><p class="muted">Kunde nicht anwesend. Grund: ${esc(u.abwesendGrund)}</p><strong>Auftraggeber</strong></div>` : sigImg("Auftraggeber", u.kunde)}${sigImg("Mitarbeiter", u.mitarbeiter)}</div></section>
       <section class="blatt" id="nachricht"><div><h2>Nachricht an den Kunden</h2><p class="muted small">${shareFiles() ? "Wird beim Senden des PDFs mitgeschickt. Du kannst den Text anpassen." : "Zum Einfügen in WhatsApp oder E-Mail, zusammen mit dem PDF."}</p></div>
         <textarea id="nachricht-text" data-nachricht rows="9" aria-label="Nachricht an den Kunden">${esc(nachrichtText(p))}</textarea>
@@ -4127,6 +4375,7 @@ FN.demo = (() => {
           <div class="pdf-mini" aria-hidden="true" style="--f:${esc(farbe)}"><div class="pdf-mini-kopf">${e.logo ? `<img src="${esc(e.logo)}" alt="">` : "<span></span>"}<b>${esc(e.firma || "Deine Firma")}</b></div><i></i><strong>Protokoll</strong><div class="pdf-mini-blick"><span></span><span></span><span></span></div></div>
           <p class="muted small">Für den Balken oben, Überschriften und Kennzahlen im PDF. Lädst du ein Logo hoch, schlägt die App die Farbe aus dem Logo vor.</p></div>
       </section>
+      ${vertragBlatt()}
       <section class="blatt" id="bewertungen"><div><h2>Bewertungen sammeln</h2><p class="muted small">Zufriedene Kunden bekommen mit dem PDF einen Link zu deinen Google-Bewertungen, in der Nachricht und als Link im PDF. Den Link findest du in deinem Google-Unternehmensprofil unter »Nach Rezensionen fragen«.</p></div>
         <div class="feld"><label for="e-bewertung">Link zu deinen Bewertungen</label><input type="url" id="e-bewertung" data-e="bewertung" value="${esc(e.bewertung || "")}" placeholder="https://g.page/r/…/review" autocomplete="off" inputmode="url"></div>
         <p class="small ${linkOk ? "muted" : "text-rot"}" id="bewertung-info">${linkOk ? (e.bewertung ? "Wird in Nachricht und PDF eingefügt." : "Ohne Link entfällt die Bitte um eine Bewertung.") : "Das ist kein gültiger Link. Am besten direkt aus Google kopieren, er beginnt mit https://"}</p></section>
@@ -4139,6 +4388,26 @@ FN.demo = (() => {
         <div class="btn-row"><button class="btn" data-act="export">${ic("save")} Sicherung speichern</button><label class="btn datei">${ic("upload")} Sicherung laden<input type="file" id="import-datei" accept="application/json,.json" aria-label="Sicherung laden"></label></div></section>
       <section class="blatt" id="installieren"><h2>App aufs Handy holen</h2><ol class="anleitung"><li><strong>iPhone:</strong> in Safari unten auf Teilen tippen, dann »Zum Home-Bildschirm«.</li><li><strong>Android:</strong> in Chrome oben rechts das Menü öffnen, dann »App installieren« oder »Zum Startbildschirm hinzufügen«.</li></ol><p class="muted small">Danach startet FotoNachweis wie eine normale App und funktioniert auch ohne Internet.</p></section>
       <section class="blatt"><h2>Hilfe</h2>${kontaktZeile("Fragen, Lizenz, Einrichtung")}<p class="muted small">FotoNachweis ${VERSION}. Die Unterschrift mit dem Finger ist eine einfache elektronische Signatur. Zusammen mit Fotos, Uhrzeiten und Prüfcode dient sie als Beweis, ersetzt aber keine gesetzlich vorgeschriebene Schriftform.</p>${rechtLinks()}</section>`;
+  }
+  const agbInfo = (t) => {
+    const ph = P.platzhalter(t);
+    if (!String(t || "").trim()) return "Ohne Text gibt es keine AGB-Bestätigung.";
+    return ph.length ? `<span class="text-rot">Noch ${anzahl(ph.length, "Platzhalter", "Platzhalter")} in eckigen Klammern ergänzen, zum Beispiel ${esc(ph[0])}.</span>` : "Der Kunde bestätigt sie vor Beginn. Sie kommen als Anlage ins PDF.";
+  };
+  const widerrufInfo = (e) => {
+    const lu = P.widerrufLuecken(e);
+    if (!e.widerruf) return ["muted", "Aus. Bei Privatkunden fehlt dann die Belehrung, und bei einem Widerruf bekommt ihr womöglich nichts für die Arbeit."];
+    return lu.length ? ["text-rot", `Es fehlen noch: ${lu.join(", ")} (oben bei »Deine Firma«).`] : ["muted", "Firmendaten vollständig. Die Belehrung kommt als Anlage ins PDF."];
+  };
+  function vertragBlatt() {
+    const e = S.einst, [wc, wt] = widerrufInfo(e);
+    return `<section class="blatt" id="agb"><div><h2>Auftragsbedingungen und Widerruf</h2><p class="muted small">Der Kunde bestätigt beides vor Beginn mit seiner Unterschrift. Beides kommt als Anlage ins PDF.</p></div>
+      <div class="feld"><label for="e-agb">Deine Auftragsbedingungen (AGB)</label><textarea id="e-agb" data-e="agb" rows="9" placeholder="Eigene AGB einfügen oder die Vorlage einsetzen. Leer lassen: keine AGB.">${esc(e.agb || "")}</textarea></div>
+      <p class="small muted" id="agb-info">${agbInfo(e.agb)}</p>
+      <div class="btn-row"><button class="btn btn-klein" data-act="agb-vorlage">${ic("doc")} Vorlage einsetzen</button></div>
+      ${hinweis("", "alert", "Die Vorlage ist ein Muster ohne Gewähr und keine Rechtsberatung. Lass deine Fassung einmal von einem Anwalt, der Handwerkskammer oder deinem Fachverband prüfen.")}
+      <label class="schalter lang"><input type="checkbox" data-e-widerruf ${e.widerruf ? "checked" : ""}><span><strong>Widerrufsbelehrung für Privatkunden</strong><span class="small muted">Amtliches Muster (Fassung ab 19. Juni 2026) mit deinen Firmendaten. Der Kunde verlangt mit seiner Unterschrift, dass ihr sofort anfangt. Widerruft er später, muss er die geleistete Arbeit bezahlen.</span></span></label>
+      <p class="small ${wc}" id="widerruf-info">${esc(wt)}</p></section>`;
   }
   function ablaufBlatt() {
     const e = S.einst, sch = e.ablauf !== "ausfuehrlich";
@@ -4448,7 +4717,7 @@ FN.demo = (() => {
   }
   function ohneBestaetigung() {
     const p = S.p;
-    bestaetigen("Ohne Bestätigung weiter?", "Dann fehlt die Unterschrift des Kunden vor Beginn. Die Fotos mit Uhrzeit bleiben im Protokoll. Ihr könnt die Unterschrift später wieder einschalten (Vorher, »Mehr Angaben«).", "Ohne Bestätigung weiter", async () => {
+    bestaetigen("Ohne Bestätigung weiter?", "Dann fehlt die Unterschrift des Kunden vor Beginn: Er hat weder die Vorschäden noch die Auftragsbedingungen bestätigt, und bei Privatkunden fehlt das Verlangen, sofort anzufangen. Die Fotos mit Uhrzeit bleiben im Protokoll. Ihr könnt die Unterschrift später wieder einschalten (Vorher, »Mehr Angaben«).", "Ohne Bestätigung weiter", async () => {
       // Gab es schon eine aufgehobene Freigabe, bleibt sie als offener Vermerk im Protokoll
       if (!p.freigabe.aufgehoben.length) p.freigabe = null;
       await saveP();
@@ -4491,7 +4760,7 @@ FN.demo = (() => {
     const p = S.p, fg = p.freigabe;
     bestaetigen("Freigabe aufheben?", "Die Unterschrift wird gelöscht und die Fotos sind wieder änderbar. Im Protokoll bleibt vermerkt, dass es eine frühere Freigabe gab. Danach muss der Auftraggeber neu freigeben.", "Freigabe aufheben", async () => {
       fg.aufgehoben.push({ zeit: fg.zeit, code: fg.code, name: fg.name, am: new Date().toISOString() });
-      Object.assign(fg, { status: "offen", zeit: null, png: null, striche: [], fotos: [], hash: null, code: null, notiz: "", werbung: false });
+      Object.assign(fg, { status: "offen", zeit: null, png: null, striche: [], fotos: [], hash: null, code: null, notiz: "", werbung: false, agbOk: false, sofort: false });
       fg.punkte.forEach((x) => { x.ok = false; });
       delete S.fverify[p.id];
       await saveP(); render(); scrollTop(); toast("Freigabe aufgehoben");
@@ -4645,7 +4914,9 @@ FN.demo = (() => {
       case "raum-fenster": raumFenster(); break;
       case "fg-rolle": {
         if (P.freigegeben(p)) break;
-        p.freigabe.rolle = b.dataset.rolle; saveSoon(); render();
+        { const fg = p.freigabe, war = fg.rolle; fg.rolle = b.dataset.rolle;
+          if (fg.rolle === "Hausverwaltung") fg.verbraucher = false; else if (war === "Hausverwaltung") fg.verbraucher = true; }
+        saveSoon(); render();
         const k = $(`.chip-wahl[data-rolle="${b.dataset.rolle}"]`, app); if (k) k.focus({ preventScroll: true });
         break;
       }
@@ -4660,6 +4931,12 @@ FN.demo = (() => {
       }
       case "fg-vorort": if (!P.freigegeben(p)) { p.freigabe.art = "unterschrift"; await saveP(); render(); } break;
       case "fg-ohne": ohneBestaetigung(); break;
+      case "agb-vorlage": {
+        const setzen = async () => { S.einst.agb = P.agbVorlage(S.einst); await saveEinstNow(); render(); const t = $("#e-agb", app); if (t) { t.scrollIntoView({ block: "center" }); t.focus({ preventScroll: true }); } toast("Vorlage eingesetzt. Bitte die eckigen Klammern ergänzen.", 4000); };
+        if ((S.einst.agb || "").trim()) bestaetigen("Vorlage einsetzen?", "Dein bisheriger Text wird durch die Vorlage ersetzt.", "Vorlage einsetzen", setzen);
+        else await setzen();
+        break;
+      }
       case "ablauf": await saveSoon.flush(); ablaufWechseln(b.dataset.wert); break;
       case "sig-vergessen": S.einst.sig = null; await saveEinstNow(); render(); { const el = $("#ablauf", app); if (el) el.scrollIntoView({ block: "start" }); } toast("Gespeicherte Unterschrift gelöscht"); break;
       case "haken": { const x = item(p.pruefliste); if (!x) break; x.ok = !x.ok; saveSoon(); render(); const el = $(`.check[data-act="haken"][data-id="${x.id}"]`, app); if (el) el.focus({ preventScroll: true }); break; }
@@ -4783,6 +5060,8 @@ FN.demo = (() => {
       S.einst[d.e] = d.e === "praefix" ? el.value.toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8) : d.e === "farbe" ? el.value.toUpperCase() : el.value;
       saveEinst();
       if (d.e === "firma") refreshLicSoon();
+      if (d.e === "agb") { const i = $("#agb-info", app); if (i) i.innerHTML = agbInfo(el.value); }
+      if (["firma", "strasse", "ort", "telefon", "email"].includes(d.e)) { const i = $("#widerruf-info", app); if (i) { const [c, t] = widerrufInfo(S.einst); i.className = `small ${c}`; i.textContent = t; } }
       if (d.e === "praefix") { const n = $("#naechste-nr", app); if (n) n.textContent = nextNr(false); }
       if (d.e === "farbe") { $$(".pdf-mini, .farbe.eigene", app).forEach((x) => x.style.setProperty("--f", el.value)); $$(".farbe[role=radio]", app).forEach((x) => x.setAttribute("aria-checked", "false")); const eg = $(".farbe.eigene", app); if (eg) eg.classList.add("an"); }
       if (d.e === "bewertung") {
@@ -4825,6 +5104,15 @@ FN.demo = (() => {
       if (d.fgSchalter !== undefined) { freigabeSchalter(el.checked); return; }
       if (d.fgArt !== undefined) { S.p.freigabe.art = el.value; await saveP(); render(); return; }
       if (d.fgWerbung !== undefined) { S.p.freigabe.werbung = el.checked; saveSoon(); return; }
+      if (d.fgAgb !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.agbOk = el.checked; saveSoon(); } return; }
+      if (d.fgSofort !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.sofort = el.checked; saveSoon(); } return; }
+      if (d.fgKunde !== undefined) { if (!P.freigegeben(S.p)) { S.p.freigabe.verbraucher = el.value === "privat"; await saveP(); render(); } return; }
+      if (d.eWiderruf !== undefined) { S.einst.widerruf = el.checked; await saveEinstNow(); const i = $("#widerruf-info", app); if (i) { const [c, t] = widerrufInfo(S.einst); i.className = `small ${c}`; i.textContent = t; } return; }
+      if (d.abnahme !== undefined) {
+        S.p.abnahme = el.value; await saveP(); render();
+        if (el.value === "maengel") { const a = $("#f-anmerkungen", app); if (a) { a.scrollIntoView({ block: "center" }); a.focus({ preventScroll: true }); } }
+        return;
+      }
       if (d.werbung !== undefined) { S.p.werbung = el.checked; saveSoon(); return; }
       if (d.fund !== undefined) { S.p.fund.uebergeben = el.value === "ja"; await saveP(); render(); return; }
       if (d.e === "farbe") { await saveEinstNow(); render(); return; }

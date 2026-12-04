@@ -204,6 +204,41 @@ test("nachrichtFreigabe: erst Bitte um »Einverstanden«, danach Kopie mit Code"
   assert.match(t, /Freigabe-Code: AAAA-BBBB-CCCC/);
   assert.ok(!t.includes("Einverstanden"));
 });
+test("Vertrag: Widerrufsbelehrung nach Muster, Firmendaten, Vorlage für Auftragsbedingungen", () => {
+  const firma = { firma: "Becker Entrümpelung", strasse: "Hanauer Landstraße 101", ort: "60314 Frankfurt", telefon: "069 1234567", email: "info@becker.example" };
+  assert.deepEqual(P.widerrufLuecken({ firma: "Becker" }), ["Anschrift", "Telefon", "E-Mail"]);
+  assert.deepEqual(P.widerrufLuecken(firma), []);
+  const b = P.widerrufsBelehrung(firma).map((x) => x[1]).join("\n");
+  for (const satz of ["Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.",
+    "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.",
+    "(Becker Entrümpelung, Hanauer Landstraße 101, 60314 Frankfurt, Telefon 069 1234567, E-Mail info@becker.example)",
+    "Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll"]) assert.ok(b.includes(satz), satz);
+  assert.ok(!/\[|Wasser\/Gas|Waren abholen/.test(b), "keine Platzhalter oder unpassenden Bausteine");
+  const f = P.widerrufsFormular(firma).map((x) => x[1] || "").join("\n");
+  assert.ok(f.includes("An Becker Entrümpelung, Hanauer Landstraße 101, 60314 Frankfurt, info@becker.example:"));
+  assert.match(P.sofortText(firma), /^Ich verlange ausdrücklich, dass Becker Entrümpelung vor Ablauf der Widerrufsfrist/);
+  assert.match(P.sofortText(firma), /Widerrufsrecht mit vollständiger Ausführung der Arbeiten erlischt/);
+  const agb = P.agbVorlage(firma);
+  assert.match(agb, /^Auftragsbedingungen von Becker Entrümpelung/);
+  assert.match(agb, /unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit/);
+  assert.deepEqual(P.platzhalter(agb).length, 1);
+  assert.deepEqual(P.platzhalter(P.agbVorlage({})).length, 2, "ohne Firmenname bleibt [Firmenname] stehen");
+});
+test("Vertrag: Abnahme und neue Felder der Freigabe, Nachricht bittet um »Einverstanden« zum sofortigen Beginn", () => {
+  const p = P.normalize({ status: "entwurf", fotos: [], freigabe: { status: "offen", punkte: [] } });
+  assert.equal(p.abnahme, "");
+  assert.deepEqual([p.freigabe.agbOk, p.freigabe.verbraucher, p.freigabe.sofort, p.freigabe.agb], [false, true, false, ""]);
+  assert.equal(P.normalize({ status: "entwurf", fotos: [], abnahme: "irgendwas" }).abnahme, "");
+  const q = beispiel();
+  q.freigabe = P.neueFreigabe(["Punkt"]);
+  const einst = { firma: "Becker", agb: "AGB", widerruf: true };
+  assert.match(P.nachrichtFreigabe(q, einst), /Auftragsbedingungen und die Widerrufsbelehrung mit Formular/);
+  Object.assign(q.freigabe, { status: "erteilt", v: 4, zeit: "2026-12-03T07:58:00.000Z", code: "AAAA-BBBB-CCCC", agb: "AGB", agbOk: true, widerruf: true, sofort: true });
+  assert.ok(P.mitVertrag(q.freigabe));
+  assert.match(P.nachrichtFreigabe(q, einst), /bestätigen Sie uns kurz mit »Einverstanden«/);
+  q.freigabe.verbraucher = false;
+  assert.doesNotMatch(P.nachrichtFreigabe(q, einst), /Widerruf|Einverstanden/);
+});
 test("normalize: ältere Entwürfe werden ergänzt, abgeschlossene behalten ihre Version", () => {
   const alt = P.normalize({ status: "entwurf", fotos: [{ id: "x", phase: "vorher" }] });
   assert.equal(alt.v, P.VERSION);

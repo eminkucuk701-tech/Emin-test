@@ -214,7 +214,10 @@ FN.demo = (() => {
       bewertung: "https://g.page/r/muster-entruempelung-beispiel/review",
       // Schneller Ablauf mit gespeicherter Unterschrift, wie nach dem ersten echten Einsatz
       ablauf: "schnell", sig: { name: "Tom Berger", striche: unterschrift(2) },
+      widerruf: true,
     });
+    // Auftragsbedingungen aus der Vorlage, Platzhalter ausgefüllt
+    S.einst.agb = FN.protokoll.agbVorlage(S.einst).replace(/\[Zahlungsweise[^\]]*\]/, "per Überweisung innerhalb von 7 Tagen nach Rechnung");
 
     /* 1. Abgeschlossen: Wohnungsübergabe, Kunde nicht anwesend (vor 6 Tagen) */
     const a = makeProtocol(FN.template("uebergabe"), tag(-6, 10, 0), "ausfuehrlich");
@@ -250,7 +253,7 @@ FN.demo = (() => {
     await addFoto(store, b, "kommode", "vorher", tag(-1, 9, 17), "Biedermeier-Kommode, Ankauf durch die Firma", { raum: "Wohnzimmer", art: "wert", wert: "250" });
     await addFoto(store, b, "kueche", "vorher", tag(-1, 9, 18), "Einbauküche mit Geräten bleibt in der Wohnung", { raum: "Küche", art: "bleibt" });
     await addFoto(store, b, "keller", "vorher", tag(-1, 9, 21), "Kellerabteil Nr. 14, Holzregal bleibt", { raum: "Keller", art: "bleibt" });
-    Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true });
+    Object.assign(b.freigabe, { name: "Sabine Becker", rolle: "Erbe/Erbin", art: "unterschrift", striche: unterschrift(1), werbung: true, agbOk: true, verbraucher: true, sofort: true });
     b.freigabe.punkte.forEach((x) => { x.ok = true; });
     await gewaehren(b, tag(-1, 9, 26));
     await addFoto(store, b, "fund", "fund", tag(-1, 11, 47), "Umschlag mit Bargeld und Sparbuch, im Nachttisch gefunden", { raum: "Schlafzimmer" });
@@ -259,6 +262,7 @@ FN.demo = (() => {
     await addFoto(store, b, "kellerLeer", "nachher", tag(-1, 15, 44), "Keller geräumt, Holzregal steht noch", { raum: "Keller" });
     b.zeiten = { beginn: "08:45", ende: "15:50" };
     b.anmerkungen = "Kratzer im Parkett war schon vorher da.";
+    b.abnahme = "ok";
     b.unterschriften.kunde = { name: "Sabine Becker", striche: unterschrift(1), png: null, zeit: null };
     b.unterschriften.mitarbeiter = { name: "Tom Berger", striche: unterschrift(2), png: null, zeit: null };
     await finalize(b, tag(-1, 15, 52));

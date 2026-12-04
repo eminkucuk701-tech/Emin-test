@@ -67,6 +67,23 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     await page.fill("#e-firma", "Becker Entrümpelung");
     await page.fill("#e-mitarbeiter", "Jonas Weber");
     assert.ok(await page.isChecked('input[data-e="ablauf"][value="schnell"]'));
+    /* Vertrag: Widerrufsbelehrung ist an, braucht vollständige Firmendaten; AGB aus der Vorlage */
+    assert.ok(await page.isChecked("[data-e-widerruf]"), "Widerrufsbelehrung ist vorgewählt");
+    await page.waitForSelector("#widerruf-info:has-text('Es fehlen noch: Anschrift, Telefon, E-Mail')");
+    await page.fill("#e-strasse", "Hanauer Landstraße 101");
+    await page.fill("#e-ort", "60314 Frankfurt am Main");
+    await page.fill("#e-telefon", "069 1234567");
+    await page.fill("#e-email", "info@becker-beispiel.de");
+    await page.waitForSelector("#widerruf-info:has-text('Firmendaten vollständig')");
+    await page.click('[data-act="agb-vorlage"]');
+    await page.waitForSelector("#agb-info:has-text('Platzhalter')");
+    const agb = await page.inputValue("#e-agb");
+    assert.match(agb, /^Auftragsbedingungen von Becker Entrümpelung/);
+    assert.match(agb, /vertragstypischen, vorhersehbaren Schaden/);
+    assert.match(agb, /Verletzung des Lebens, des Körpers oder der Gesundheit/);
+    await page.fill("#e-agb", agb.replace(/\[Zahlungsweise[^\]]*\]/, "per Überweisung innerhalb von 7 Tagen nach Rechnung"));
+    await page.waitForSelector("#agb-info:has-text('Der Kunde bestätigt sie vor Beginn')");
+    await page.screenshot({ path: path.join(OUT, "schnell-0-vertrag.png"), fullPage: true });
     await page.click('[data-act="zurueck"]');
     await page.waitForSelector(".marke-firma:has-text('Becker Entrümpelung')");
 
@@ -84,7 +101,7 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     await page.click("details[data-mehr='vorher'] > summary");
     await page.fill("#f-preis-festpreis", "1.290");
     await page.waitForSelector("#preis-info:has-text('Festpreis 1.290,00 €')");
-    assert.equal(await page.locator(".raum-chip:not(.neu)").count(), 7, "6 Räume und »Sonstiges«");
+    assert.equal(await page.locator(".raum-chip:not(.neu)").count(), 8, "7 Räume mit Treppenhaus und »Sonstiges«");
     assert.equal(await page.getAttribute('.raum-chip[aria-pressed="true"]', "data-raum"), await S(page, () => FN.app.S.p.raeume[0].id));
     await hochladen(page, '#fotos-vorher input[data-upload="vorher"][data-kamera]', [FIX("raum-exif.jpg")]);
     await page.click('.raum-chip:has-text("Küche")');
@@ -122,6 +139,13 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.match(fgFehler, /als was der Kunde unterschreibt/);
     assert.match(fgFehler, /Unterschrift des Auftraggebers fehlt/);
     assert.doesNotMatch(fgFehler, /Punkte/, "im schnellen Ablauf gibt es keine Haken einzeln");
+    assert.match(fgFehler, /Auftragsbedingungen bestätigen/);
+    assert.match(fgFehler, /verlangen, dass ihr sofort anfangt/);
+    assert.equal(await page.isChecked('[data-fg-kunde][value="privat"]'), true, "Privatkunde ist vorgewählt");
+    await page.click("#agb-lesen > summary");
+    await page.waitForSelector("#agb-lesen .vertrag-text:has-text('vertragstypischen')");
+    await page.check("[data-fg-agb]");
+    await page.check("[data-fg-sofort]");
     await page.click('.chip-wahl:has-text("Erbe/Erbin")');
     await page.waitForSelector('.chip-wahl[aria-pressed="true"]:has-text("Erbe/Erbin")');
     await unterschreiben(page, "freigabe");
@@ -135,7 +159,15 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.ok(fg.punkte.every((x) => x.ok), "die Unterschrift bestätigt alle Punkte");
     assert.equal(fg.fotos.length, 3);
     assert.match(fg.code, CODE);
+    assert.equal(fg.v, 4);
+    assert.ok(fg.agbOk && fg.sofort && fg.verbraucher && fg.widerruf, "Vertrag in der Freigabe festgehalten");
+    assert.match(fg.agb, /7 Tagen nach Rechnung/);
+    assert.equal(fg.firma.telefon, "069 1234567");
     await page.waitForFunction(() => /Unverändert/.test(document.querySelector(".fg-siegel .fg-stand").textContent));
+    assert.match(await page.textContent("#vertrag"), /Auftragsbedingungen habe ich erhalten/);
+    /* Spätere Änderung der AGB in den Einstellungen ändert die bestätigte Fassung nicht */
+    await S(page, () => { FN.app.S.einst.agb += "\n13. Neu"; });
+    assert.equal(await S(page, async () => (await FN.app.freigabeHash(FN.app.S.p)) === FN.app.S.p.freigabe.hash), true);
     assert.match(await leiste(page).textContent(), /Weiter: Nachher/);
     schritt(`Unterschrift vor Beginn: ohne Rolle und Unterschrift verhindert, dann erteilt (Freigabe-Code ${fg.code})`);
 
@@ -155,7 +187,13 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.match(fertigFehler, /Fundstück F1/);
     assert.match(fertigFehler, /Unterschrift des Mitarbeiters fehlt/);
     assert.match(fertigFehler, /Unterschrift des Kunden fehlt/);
+    assert.match(fertigFehler, /ohne Beanstandung oder mit Mängeln abnimmt/);
     await page.fill(`[data-notiz="${fund}"]`, "Sparbuch im Küchenschrank");
+    await page.check('[data-abnahme][value="maengel"]');
+    await page.waitForSelector('label[for="f-anmerkungen"]:has-text("Welche Mängel?")');
+    await page.click('.leiste [data-act="abschliessen"]');
+    await page.waitForSelector("#fehler:has-text('Mängel kurz beschreiben')");
+    await page.fill("#f-anmerkungen", "Fensterbank im Bad noch staubig");
     assert.equal(await page.inputValue("#f-unterschriften-kunde-name"), "Sabine Krüger");
     assert.equal(await page.inputValue("#f-unterschriften-mitarbeiter-name"), "Jonas Weber");
     assert.ok(await page.isChecked("[data-sig-merken]"), "Unterschrift merken ist vorgewählt");
@@ -170,7 +208,11 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     assert.equal(p1.sig.name, "Jonas Weber");
     assert.ok(p1.sig.striche.length > 0);
     const text1 = await pdfLaden(page, "schnell-entruempelung.pdf");
-    for (const t of ["Sabine Krüger", "Erbe/Erbin", "Kratzer an der Küchentür", "Vitrine bleibt beim Kunden", "Sparbuch im Küchenschrank", "Gegenstände, die bleiben sollen", p1.code, fg.code]) assert.ok(text1.includes(t), `PDF enthält »${t}«`);
+    for (const t of ["Sabine Krüger", "Erbe/Erbin", "Kratzer an der Küchentür", "Vitrine bleibt beim Kunden", "Sparbuch im Küchenschrank", "Gegenstände, die bleiben sollen", p1.code, fg.code,
+      "Abnahme unter Vorbehalt", "Mängel laut Auftraggeber", "Fensterbank im Bad", "Anlage 1: Auftragsbedingungen", "Auftragsbedingungen von Becker Entrümpelung",
+      "vertragstypischen", "Anlage 2: Widerrufsrecht für Privatkunden", "Widerrufsbelehrung", "Muster-Widerrufsformular", "Ich verlange ausdrücklich", "13. Neu"]) {
+      if (t === "13. Neu") assert.ok(!text1.includes(t), "spätere AGB-Änderung darf nicht ins PDF"); else assert.ok(text1.includes(t), `PDF enthält »${t}«`);
+    }
     assert.ok(!/Prüfliste/.test(text1), "keine leere Prüfliste im PDF");
     schritt(`Nachher mit Vergleich, Fundstück, Abnahme und Fertig: Prüfcode ${p1.code}, PDF vollständig, Unterschrift gemerkt`);
 
@@ -186,6 +228,10 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     await leiste(page).click();
     await page.waitForSelector("#bestaetigen");
     assert.equal(await page.textContent('.chip-wahl[aria-pressed="true"]'), "Auftraggeber/in", "Rolle vorgewählt");
+    await page.waitForSelector('.hinweis:has-text("Noch kein Vorschaden markiert")');
+    await page.click('.chip-wahl:has-text("Hausverwaltung")');
+    await page.waitForSelector('[data-fg-kunde][value="firma"]:checked');
+    assert.equal(await page.locator("[data-fg-sofort]").count(), 0, "Firmenkunde braucht keinen sofortigen Beginn");
     await page.click("#nicht-da > summary");
     await page.click('[data-act="fg-ohne"]');
     await page.click(".sheet [data-ok]");
@@ -227,6 +273,9 @@ const aktiverSchritt = (page) => page.getAttribute('.schritte [aria-current="ste
     await page.click('[data-act="fg-fern"]');
     assert.match(await page.inputValue("#f-freigabe-notiz"), /^per WhatsApp am \d\d\.\d\d\.\d{4} um \d\d:\d\d Uhr: »Einverstanden«$/);
     assert.match(await leiste(page).textContent(), /Zustimmung eintragen/);
+    await page.check('[data-fg-kunde][value="firma"]');
+    await page.waitForSelector("[data-fg-sofort]", { state: "detached" });
+    await page.check("[data-fg-agb]");
     await leiste(page).click();
     await page.waitForSelector(".fg-siegel:has-text('schriftlich bestätigt')");
     schritt("Wechsel zum ausführlichen Ablauf und zurück, Zustimmung per WhatsApp eingetragen");

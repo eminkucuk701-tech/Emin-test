@@ -3,7 +3,7 @@
    Preis, Freigabe vor Arbeitsbeginn, Arbeitszeit, Nachrichten an den Kunden. */
 FN.protokoll = (() => {
   const { uid, fmtDay, fmtDate, fmtTime } = FN.util;
-  const VERSION = 3;
+  const VERSION = 4;
 
   /* Ältere Protokolle kennen manche Felder nicht: ergänzen.
      Entwürfe werden auf die aktuelle Version gehoben; abgeschlossene behalten ihre Version und damit ihren Prüfcode. */
@@ -16,10 +16,13 @@ FN.protokoll = (() => {
     if (p.freigabe === undefined) p.freigabe = null;
     if (p.freigabe) {
       const fg = p.freigabe;
-      for (const [k, v] of Object.entries({ status: "offen", punkte: [], name: "", rolle: "", art: "unterschrift", notiz: "", striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] })) {
+      for (const [k, v] of Object.entries({ status: "offen", punkte: [], name: "", rolle: "", art: "unterschrift", notiz: "", striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
+        agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null })) {
         if (fg[k] === undefined || fg[k] === null && Array.isArray(v)) fg[k] = Array.isArray(v) ? [] : v;
       }
     }
+    /* Abnahme durch den Kunden: "" (noch offen), "ok" (ohne Beanstandung) oder "maengel" (mit Vorbehalt, Mängel in den Anmerkungen) */
+    if (!["", "ok", "maengel"].includes(p.abnahme)) p.abnahme = "";
     if (!p.fund || typeof p.fund !== "object") p.fund = { uebergeben: true, verbleib: "" };
     if (typeof p.werbung !== "boolean") p.werbung = false;
     /* Ablauf: »schnell« (Vorher, Unterschrift, Nachher) oder »ausfuehrlich« (6 Schritte). Nur Bedienung, gehört nicht zur Prüfsumme. */
@@ -98,8 +101,105 @@ FN.protokoll = (() => {
   const ROLLEN = ["Auftraggeber/in", "Eigentümer/in", "Erbe/Erbin", "Bevollmächtigte/r", "Gesetzliche/r Betreuer/in", "Nachlasspfleger/in", "Mieter/in", "Vermieter/in", "Hausverwaltung", "Sonstige"];
   function neueFreigabe(punkte) {
     return { status: "offen", punkte: (punkte || []).map((text) => ({ id: uid(), text, ok: false })), name: "", rolle: "", art: "unterschrift", notiz: "",
-      striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [] };
+      striche: [], png: null, zeit: null, fotos: [], hash: null, code: null, werbung: false, aufgehoben: [],
+      agb: "", agbOk: false, widerruf: false, verbraucher: true, sofort: false, firma: null };
   }
+
+  /* ---------- Vertrag: Auftragsbedingungen und Widerruf ----------
+     Bei der Freigabe werden die Auftragsbedingungen und die Firmendaten in der Freigabe festgehalten (fg.agb, fg.firma),
+     damit spätere Änderungen in den Einstellungen die bestätigte Fassung nicht verändern. */
+  const FIRMA_FELDER = ["firma", "strasse", "ort", "telefon", "email"];
+  const firmaVon = (e) => Object.fromEntries(FIRMA_FELDER.map((k) => [k, String((e && e[k]) || "").trim()]));
+  /* Was für eine vollständige Widerrufsbelehrung fehlt (Gestaltungshinweis 2: Name, Anschrift, Telefon, E-Mail) */
+  function widerrufLuecken(e) {
+    const f = firmaVon(e), out = [];
+    if (!f.firma) out.push("Firmenname");
+    if (!f.strasse || !f.ort) out.push("Anschrift");
+    if (!f.telefon) out.push("Telefon");
+    if (!f.email) out.push("E-Mail");
+    return out;
+  }
+  const anschrift = (f) => [f.strasse, f.ort].filter(Boolean).join(", ");
+  /* Ausdrückliches Verlangen nach sofortigem Beginn mit Kenntnis vom Erlöschen (§ 356 Abs. 5 Nr. 2 BGB) und vom Wertersatz (§ 357a Abs. 2 BGB) */
+  const sofortText = (e) => `Ich verlange ausdrücklich, dass ${firmaVon(e).firma || "die Firma"} vor Ablauf der Widerrufsfrist mit den Arbeiten beginnt. Mir ist bekannt, dass mein Widerrufsrecht mit vollständiger Ausführung der Arbeiten erlischt und dass ich bei einem Widerruf für die bis dahin erbrachten Leistungen einen angemessenen Betrag (Wertersatz) zahlen muss.`;
+  const AGB_SATZ = "Die Auftragsbedingungen habe ich erhalten und bin mit ihnen einverstanden.";
+  /* Widerrufsbelehrung nach dem Muster der Anlage 1 zu Artikel 246a § 1 Absatz 2 Satz 2 EGBGB (Fassung ab 19.06.2026),
+     ausgefüllt für einen Dienstleistungsvertrag außerhalb von Geschäftsräumen: Gestaltungshinweis 1 a, 2 und 6;
+     3 (keine Widerrufsfunktion, der Vertrag wird nicht online geschlossen), 4 und 5 (keine Waren) entfallen. */
+  function widerrufsBelehrung(e) {
+    const f = firmaVon(e);
+    return [
+      ["titel", "Widerrufsbelehrung"],
+      ["kopf", "Widerrufsrecht"],
+      ["text", "Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen."],
+      ["text", "Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses."],
+      ["text", `Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (${[f.firma, anschrift(f), f.telefon && `Telefon ${f.telefon}`, f.email && `E-Mail ${f.email}`].filter(Boolean).join(", ")}) mittels einer eindeutigen Erklärung (z.B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.`],
+      ["text", "Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden."],
+      ["kopf", "Folgen des Widerrufs"],
+      ["text", "Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet."],
+      ["text", "Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht."],
+    ];
+  }
+  /* Muster-Widerrufsformular nach Anlage 2 zu Artikel 246a EGBGB; »zeile« ist eine Linie zum Ausfüllen */
+  function widerrufsFormular(e) {
+    const f = firmaVon(e);
+    return [
+      ["titel", "Muster-Widerrufsformular"],
+      ["text", "(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)"],
+      ["punkt", `An ${[f.firma, anschrift(f), f.email].filter(Boolean).join(", ")}:`],
+      ["punkt", "Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)"], ["zeile"],
+      ["punkt", "Bestellt am (*)/erhalten am (*)"], ["zeile"],
+      ["punkt", "Name des/der Verbraucher(s)"], ["zeile"],
+      ["punkt", "Anschrift des/der Verbraucher(s)"], ["zeile"],
+      ["punkt", "Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)"], ["zeile"],
+      ["punkt", "Datum"], ["zeile"],
+      ["klein", "(*) Unzutreffendes streichen."],
+    ];
+  }
+  /* Vorlage für eigene Auftragsbedingungen. Muster ohne Gewähr: Teile in [eckigen Klammern] ergänzen und einmal prüfen lassen. */
+  function agbVorlage(e) {
+    const firma = firmaVon(e).firma || "[Firmenname]";
+    return `Auftragsbedingungen von ${firma}
+
+1. Geltung
+Diese Bedingungen gelten für Entrümpelungen, Räumungen, Reinigungen und ähnliche Arbeiten, die wir für Sie ausführen. Was Sie im Protokoll mit uns vereinbaren und bestätigen, geht diesen Bedingungen vor.
+
+2. Berechtigung
+Sie versichern, dass Sie über die Räume und die Gegenstände darin verfügen dürfen, zum Beispiel als Eigentümer, Erbe, Bevollmächtigter oder mit Zustimmung des Berechtigten.
+
+3. Räumung
+Bei Räumungen räumen wir die vereinbarten Räume vollständig. Ausgenommen sind die Gegenstände, die im Protokoll mit »Bleibt« fotografiert sind. Alle übrigen Gegenstände geben Sie zur Entsorgung oder Verwertung frei; mit dem Abtransport gehen sie in unser Eigentum über. Gegenstände mit Wertanrechnung stehen mit Betrag im Protokoll.
+
+4. Fundstücke
+Bargeld, Wertsachen, Dokumente, Fotos und andere erkennbar persönliche Dinge, die wir bei der Arbeit finden, fotografieren wir sofort und übergeben sie Ihnen.
+
+5. Zustand vor Beginn
+Vor Beginn fotografieren wir die Räume, das Treppenhaus und die Zugänge und halten vorhandene Schäden fest. Sie können die Fotos prüfen und Ergänzungen verlangen, bevor wir anfangen.
+
+6. Ihre Mitwirkung
+Sie sorgen am vereinbarten Termin für den Zugang zu den Räumen und, soweit für die Arbeiten nötig, für Strom und Wasser. Gefahren, die Sie kennen (zum Beispiel Schimmel, Asbest, Ungeziefer, Chemikalien oder Waffen), teilen Sie uns vorher mit.
+
+7. Preis und Mehraufwand
+Es gilt der vereinbarte Preis. Zeigt sich ein Mehraufwand, der bei Vertragsschluss nicht erkennbar war (zum Beispiel verschlossene Räume oder Sondermüll), besprechen wir ihn mit Ihnen, bevor wir ihn ausführen.
+
+8. Zahlung
+Der Preis ist nach Abschluss der Arbeiten fällig [Zahlungsweise und Frist ergänzen, zum Beispiel: per Überweisung innerhalb von 7 Tagen nach Rechnung].
+
+9. Haftung
+Wir haften unbeschränkt für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, für Schäden, die wir vorsätzlich oder grob fahrlässig verursachen, sowie nach dem Produkthaftungsgesetz. Bei leichter Fahrlässigkeit haften wir nur, wenn wir eine wesentliche Vertragspflicht verletzen, also eine Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Auftrags überhaupt erst ermöglicht und auf deren Einhaltung Sie regelmäßig vertrauen dürfen. In diesem Fall ist die Haftung auf den vertragstypischen, vorhersehbaren Schaden begrenzt. Diese Regeln gelten auch für unsere Mitarbeiter und Erfüllungsgehilfen.
+
+10. Abnahme
+Nach Abschluss sehen wir uns das Ergebnis gemeinsam an. Mängel, die Ihnen auffallen, tragen wir ins Protokoll ein und beheben sie im Rahmen der gesetzlichen Gewährleistung.
+
+11. Widerrufsrecht
+Sind Sie Verbraucher und wurde der Vertrag außerhalb unserer Geschäftsräume oder per Telefon, E-Mail oder Internet geschlossen, haben Sie ein gesetzliches Widerrufsrecht. Die Belehrung dazu erhalten Sie gesondert.
+
+12. Fotos und Daten
+Fotos und Angaben verwenden wir für die Durchführung und den Nachweis des Auftrags und bewahren sie auf, solange es dafür nötig ist. Für Werbung zeigen wir Fotos nur mit Ihrer gesonderten Einwilligung.`;
+  }
+  const platzhalter = (t) => (String(t || "").match(/\[[^\]]{2,}\]/g) || []);
+  /* Gilt für diese Freigabe die neue Fassung mit Vertrag (Freigaben ab Version 4) */
+  const mitVertrag = (fg) => !!(fg && fg.status === "erteilt" && (fg.v || 3) >= 4);
   /* Einwilligung für Werbefotos: in der Freigabe oder beim Abschluss erteilt */
   const werbungOk = (p) => !!((freigegeben(p) && p.freigabe.werbung) || p.werbung);
 
@@ -144,7 +244,9 @@ FN.protokoll = (() => {
   }
   /* Begleittext zur Freigabe: vorher zur Bestätigung, nachher als Kopie für den Kunden */
   function nachrichtFreigabe(p, einst) {
-    const fg = p.freigabe, ok = freigegeben(p);
+    const fg = p.freigabe, ok = freigegeben(p), vertrag = ok ? mitVertrag(fg) : true;
+    const agb = vertrag && (ok ? fg.agb : (einst.agb || "").trim()), wr = vertrag && (ok ? fg.widerruf : !!einst.widerruf) && fg.verbraucher;
+    const anlagen = [agb && "unsere Auftragsbedingungen", wr && "die Widerrufsbelehrung mit Formular"].filter(Boolean).join(" und ");
     const teile = [
       `Guten Tag${p.kunde.name ? " " + p.kunde.name : ""},`,
       "",
@@ -152,6 +254,8 @@ FN.protokoll = (() => {
         ? `anbei Ihre Freigabe vom ${fmtDate(fg.zeit)} um ${fmtTime(fg.zeit)} Uhr${p.ort ? ` für ${p.ort}` : ""}. Freigabe-Code: ${fg.code}`
         : `anbei die Fotos und Angaben vor Beginn der Arbeiten${p.ort ? ` für ${p.ort}` : ""}. Bitte prüfen Sie alles in Ruhe. Wenn es so stimmt, antworten Sie bitte mit »Einverstanden«. Erst dann fangen wir an.`,
       ok ? "Darin stehen die Gegenstände, die bleiben, die vereinbarten Preise und die Schäden, die schon vorher da waren." : "",
+      anlagen ? `Am Ende des PDFs finden Sie ${anlagen}.` : null,
+      ok && wr && fg.sofort ? "Bitte bestätigen Sie uns kurz mit »Einverstanden« auf diese Nachricht, dass wir wie besprochen sofort mit den Arbeiten beginnen." : null,
       "",
       einst.telefon ? `Bei Fragen erreichen Sie uns unter ${einst.telefon}.` : null,
       einst.telefon ? "" : null,
@@ -161,5 +265,6 @@ FN.protokoll = (() => {
   }
 
   return { VERSION, normalize, raeumeAus, raumName, gruppen, funde, labels, schaeden, bleibt, werte, betrag, euro, preis,
-    freigegeben, gesperrt, nachFreigabe, ROLLEN, neueFreigabe, werbungOk, dauer, fmtDauer, minuten, jetztHHMM, bewertungsLink, nachricht, nachrichtFreigabe };
+    freigegeben, gesperrt, nachFreigabe, ROLLEN, neueFreigabe, werbungOk, dauer, fmtDauer, minuten, jetztHHMM, bewertungsLink, nachricht, nachrichtFreigabe,
+    firmaVon, widerrufLuecken, sofortText, AGB_SATZ, widerrufsBelehrung, widerrufsFormular, agbVorlage, platzhalter, mitVertrag };
 })();

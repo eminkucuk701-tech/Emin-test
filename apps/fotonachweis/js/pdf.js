@@ -34,6 +34,18 @@ FN.pdf = (() => {
     const nr = P.labels(p);
     /* Im Freigabe-PDF nur die Fotos vor Beginn; nach der Freigabe nur die freigegebenen */
     const imFoto = (f) => !FG || (f.phase === "vorher" && (!frei || fg.fotos.includes(f.id)));
+    /* Vertrag: nach der Freigabe die bestätigte Fassung (ab Version 4), im Entwurf der Freigabe die aktuellen Einstellungen */
+    const vertragFrei = frei && P.mitVertrag(fg), vertragEntwurf = FG && !frei;
+    const mitVertrag = !!fg && (vertragFrei || vertragEntwurf);
+    const firmaV = vertragFrei ? fg.firma || {} : einst;
+    const agbText = !mitVertrag ? "" : vertragFrei ? fg.agb || "" : (einst.agb || "").trim();
+    const widerrufAn = mitVertrag && (vertragFrei ? !!fg.widerruf : !!einst.widerruf);
+    const mitWiderruf = widerrufAn && !!fg.verbraucher;
+    const vertragPunkte = !mitVertrag ? [] : [
+      agbText && { text: `${P.AGB_SATZ} (siehe Anlage)`, ok: !!fg.agbOk },
+      mitWiderruf && { text: P.sofortText(firmaV), ok: !!fg.sofort },
+      widerrufAn && !fg.verbraucher && { text: "Ich erteile den Auftrag gewerblich (als Firma oder Unternehmer), nicht als Privatperson.", ok: true },
+    ].filter(Boolean);
     let y = 14;
     const color = (c) => doc.setTextColor(c[0], c[1], c[2]);
     const draw = (c) => doc.setDrawColor(c[0], c[1], c[2]);
@@ -291,6 +303,7 @@ FN.pdf = (() => {
         section("Freigabe vor Arbeitsbeginn", 40, `erteilt am ${fmtDT(fg.zeit)}`);
         paragraph(`Vor Beginn der Arbeiten hat ${fg.name}${fg.rolle ? ` (${fg.rolle})` : ""} die ${anz(fg.fotos.length, "Aufnahme", "Aufnahmen")} vor Beginn mit ihren Kennzeichnungen und Preisen freigegeben und bestätigt:`);
         haken(fg.punkte);
+        haken(vertragPunkte);
         if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
         fgBestaetigt();
         const spaeter = p.fotos.filter((f) => P.nachFreigabe(p, f)).map((f) => nr.get(f.id));
@@ -428,12 +441,13 @@ FN.pdf = (() => {
 
     if (FG) {
       /* ---------- Freigabe-PDF: Bestätigung des Auftraggebers, möglichst auf einer Seite ---------- */
-      const punkteH = fg.punkte.reduce((s, x) => s + wrap(x.text, CW - 8, "normal", 10).length * lh(10) + 1.7, 0);
+      const punkteH = [...fg.punkte, ...vertragPunkte].reduce((s, x) => s + wrap(x.text, CW - 8, "normal", 10).length * lh(10) + 1.7, 0);
       const block = 12 + 8.6 + lh(10) * 2 + punkteH + 14 + (frei ? 36 : 42);
       if (block <= BOTTOM - TOP - 2) need(block);
       section("Bestätigung des Auftraggebers", 40);
       paragraph(frei ? "Der Auftraggeber hat vor Beginn der Arbeiten die Fotos, Kennzeichnungen und Preise in diesem Blatt freigegeben und bestätigt:" : "Mit seiner Zustimmung gibt der Auftraggeber die Fotos, Kennzeichnungen und Preise in diesem Blatt frei und bestätigt:");
       haken(fg.punkte, { papier: !frei });
+      haken(vertragPunkte, { papier: !frei });
       if (frei) {
         if (fg.werbung) paragraph(werbeSatz, 8.8, MUTED);
         fgBestaetigt();
@@ -458,16 +472,19 @@ FN.pdf = (() => {
       const anm = (p.anmerkungen || "").trim();
       const funde = fu.length && uebergeben ? `Die Fundstücke ${fu.map((f) => nr.get(f.id)).join(", ")} wurden dem Auftraggeber übergeben.` : "";
       const werbung = p.werbung && !u.kundeAbwesend ? werbeSatz : "";
-      const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5
+      const abnahme = u.kundeAbwesend ? "" : p.abnahme === "ok" ? "Abnahme: Der Auftraggeber hat die Arbeit ohne Beanstandung abgenommen."
+        : p.abnahme === "maengel" ? "Abnahme unter Vorbehalt: Der Auftraggeber hat die unten aufgeführten Mängel beanstandet." : "";
+      const block = 4 + 8.6 + 12 + wrap(p.bestaetigung, CW, "normal", 10).length * lh(10) + 1.5 + (abnahme ? wrap(abnahme, CW, "bold", 10).length * lh(10) + 1.5 : 0)
         + (funde ? wrap(funde, CW, "normal", 10).length * lh(10) + 1.5 : 0) + (werbung ? wrap(werbung, CW, "normal", 8.8).length * lh(8.8) + 1.5 : 0)
         + (anm ? lh(9) + 0.5 + wrap(anm, CW, "normal", 10).length * lh(10) + 1.5 : 0) + 3 + sh + 14;
       if (block <= BOTTOM - TOP - 2) need(block);
       section("Bestätigung", 50);
       paragraph(p.bestaetigung);
+      if (abnahme) paragraph(abnahme, 10, p.abnahme === "maengel" ? ORANGE : INK, "bold");
       if (funde) paragraph(funde);
       if (werbung) paragraph(werbung, 8.8, MUTED);
       if (anm) {
-        need(12); font("bold", 9); color(INK); doc.text(T("Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
+        need(12); font("bold", 9); color(INK); doc.text(T(p.abnahme === "maengel" && !u.kundeAbwesend ? "Mängel laut Auftraggeber" : "Anmerkungen des Auftraggebers"), M, y); y += lh(9) + 0.5;
         paragraph(p.anmerkungen, 10);
       }
       need(sh + 20);
@@ -514,6 +531,38 @@ FN.pdf = (() => {
         });
       }
     }
+
+    /* ---------- Anlagen: Auftragsbedingungen, Widerrufsbelehrung, Muster-Widerrufsformular ---------- */
+    const bloecke = (list) => list.forEach(([art, text]) => {
+      if (art === "titel") { need(16); font("bold", 13); color(INK); doc.text(T(text), M, y); y += lh(13) + 2.5; }
+      else if (art === "kopf") { need(14); y += 1.5; font("bold", 10.5); color(INK); doc.text(T(text), M, y); y += lh(10.5) + 0.8; }
+      else if (art === "zeile") { need(10); y += 5.5; draw(MUTED); doc.setLineWidth(0.25); doc.line(M, y, W - M, y); y += 5; }
+      else if (art === "klein") paragraph(text, 8.3, MUTED);
+      else paragraph(text, 9.8);
+    });
+    const anlagen = [agbText && "agb", mitWiderruf && "widerruf"].filter(Boolean);
+    anlagen.forEach((a, i) => {
+      doc.addPage(); y = TOP + 2;
+      const nrA = anlagen.length > 1 ? `Anlage ${i + 1}` : "Anlage";
+      if (a === "agb") {
+        section(`${nrA}: Auftragsbedingungen`, 20, vertragFrei ? `bestätigt am ${fmtDT(fg.zeit)}` : "");
+        const zeilen = String(agbText).replace(/\r/g, "").split("\n");
+        let erste = true;
+        zeilen.forEach((z) => {
+          const t = z.trim();
+          if (!t) { y += 1.2; return; }
+          if (erste && t.length < 90) { need(14); font("bold", 12); color(INK); doc.text(wrap(t, CW, "bold", 12), M, y); y += wrap(t, CW, "bold", 12).length * lh(12) + 2; }
+          else if (/^(\d{1,2}\.|§\s*\d+)\s*\S/.test(t) && t.length < 70) { need(12); y += 0.6; font("bold", 9.2); color(INK); doc.text(T(t), M, y); y += lh(9.2) + 0.2; }
+          else { const ls = wrap(t, CW, "normal", 8.8); ls.forEach((l) => { need(lh(8.8)); font("normal", 8.8); color(INK); doc.text(l, M, y); y += lh(8.8); }); y += 0.8; }
+          erste = false;
+        });
+      } else {
+        section(`${nrA}: Widerrufsrecht für Privatkunden`, 20);
+        bloecke(P.widerrufsBelehrung(firmaV));
+        doc.addPage(); y = TOP + 2;
+        bloecke(P.widerrufsFormular(firmaV));
+      }
+    });
 
     /* ---------- Kopf ab Seite 2, Fußzeile, Wasserzeichen der Testversion ---------- */
     const seiten = doc.getNumberOfPages();

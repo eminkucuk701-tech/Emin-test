@@ -645,3 +645,15 @@ details.mehr > summary .muted { font-weight: 400; color: var(--tinte-2); }
 .sig-gemerkt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt-2); }
 .sig-gemerkt img { height: 56px; width: auto; max-width: 55%; object-fit: contain; background: #fff; border-radius: 6px; padding: 4px 8px; }
 .sig-gemerkt > span { display: grid; gap: 2px; flex: 1 1 140px; min-width: 0; }
+
+/* ---------- Vertrag: Auftragsbedingungen, Widerruf, Abnahme (3.2) ---------- */
+.vertrag { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--linie); border-radius: 12px; background: var(--blatt); }
+.vertrag > h3 { margin: 0; font-size: 1.05rem; }
+.vertrag-text { white-space: pre-line; max-height: 55vh; overflow: auto; overscroll-behavior: contain; padding: 12px 14px; border-radius: 10px; background: var(--blatt-2); font-size: .92rem; line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+.vertrag-text h4 { margin: 0 0 8px; font-size: 1rem; }
+.vertrag-text h5 { margin: 12px 0 4px; font-size: .95rem; }
+.vertrag-text p { margin: 0 0 8px; white-space: normal; }
+.vertrag-text .zeile { display: block; height: 1px; background: var(--linie); margin: 14px 0 10px; }
+details.mehr.lesen { border-top: 0; padding-top: 0; }
+.pflicht-haken { padding: 10px 12px; border: 1px solid var(--linie); border-radius: 10px; background: var(--blatt); line-height: 1.45; }
+.pflicht-haken:has(input:checked) { border-color: var(--akzent); background: var(--akzent-hell); }

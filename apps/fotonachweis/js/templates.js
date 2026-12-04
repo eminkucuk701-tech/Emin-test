@@ -6,7 +6,7 @@ FN.templates = [
   {
     id: "entruempelung", name: "Entrümpelung", titel: "Protokoll Entrümpelung / Haushaltsauflösung", icon: "box",
     info: "Räume vorher und nachher, Wertsachen, besenrein",
-    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller"],
+    raeume: ["Flur", "Wohnzimmer", "Küche", "Schlafzimmer", "Bad", "Keller", "Treppenhaus"],
     felder: [{ key: "umfang", label: "Umfang (ca. m³)", ph: "z. B. 25" }, { key: "entsorgung", label: "Entsorgung über", ph: "z. B. Wertstoffhof, Container" }],
     pruefliste: [
       "Alle Räume vor Beginn gemeinsam besichtigt",
