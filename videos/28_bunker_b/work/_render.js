@@ -5,7 +5,7 @@ const MONO = (s) => `700 ${s}px "JetBrains Mono", monospace`;
 const GRAIN = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const d = g.createImageData(256, 256); const r = rng(23); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
 const RB = document.createElement("canvas"); RB.width = W; RB.height = H; const RBX = RB.getContext("2d");
 const DRAW = { unlock: fUnlock, pull: fPull, radio: fRadio, math: fMath, hatch: fHatch, facedry: fFaceDry, count: fCount, kevchill: fKevChill, roomkev: fRoomKev, push: fPush,
-  map: fMap, valve: fValve, kevdrink: fKevDrink, night: fNight, choiceb: fChoiceB };
+  map: fMap, valve: fValve, kevdrink: fKevDrink, night: fNight, choiceb: fChoiceB, p1end: fP1End };
 function keyAt(K, t) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const [a, va] = K[i - 1], [b, vb] = K[i]; return lerp(va, vb, (t - a) / Math.max(1e-6, b - a)); } return K[K.length - 1][1]; }
 function dayAt(t) { return keyAt(DAYS, t); }
 function resAt(t, k) { return clamp(keyAt(RES[k], t)); }
@@ -17,8 +17,9 @@ function runtime(S, i) { if (!RT.has(i)) RT.set(i, Object.assign({}, S, S.p ? PR
 function sceneAt(t) { let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1].s) i++; return i; }
 function camera(S, t) {
   const u = eio(clamp((t - S.s) / Math.max(0.5, S.e - S.s))); let z = lerp(S.z0 ?? 1.0, S.z1 ?? 1.06, u);
+  let fx = lerp(S.fx0 ?? S.fx ?? 960, S.fx1 ?? S.fx ?? 960, u), fy = lerp(S.fy0 ?? S.fy ?? 600, S.fy1 ?? S.fy ?? 600, u);
+  for (const [a, b, z2, x2, y2, ty] of S.moves || []) { const v = clamp((t - a) / Math.max(1e-3, b - a)); if (v <= 0) continue; const k = ty === "in" ? v * v * v : eio(v); z = lerp(z, z2, k); fx = lerp(fx, x2, k); fy = lerp(fy, y2, k); }   // scripted push / dive
   for (const p of PUNCH) { const d = t - p; if (d >= 0 && d < 0.4) z *= 1 + 0.09 * Math.sin(Math.PI * Math.min(1, d / 0.12)) * (d < 0.12 ? 1 : Math.max(0, 1 - (d - 0.12) / 0.28)) + 0.0; }
-  const fx = lerp(S.fx0 ?? S.fx ?? 960, S.fx1 ?? S.fx ?? 960, u), fy = lerp(S.fy0 ?? S.fy ?? 600, S.fy1 ?? S.fy ?? 600, u);
   const hx = 480 / z, hy = 853 / z, cx = clamp(fx, hx - 400, 2320 - hx), cy = clamp(fy, hy - 520, 1600 - hy);
   ctx.scale(z, z); ctx.translate(-cx, -cy);
 }
@@ -29,6 +30,9 @@ function film(t) {
   ctx.save(); ctx.fillStyle = "#0B0D12"; ctx.fillRect(0, 0, W, H);
   ctx.translate(540 + sx, 960 + sy); ctx.rotate(rot); ctx.scale(BS * (1 + settle), BS * (1 + settle)); camera(S, t); DRAW[S.id](t, t - S.s, S); ctx.restore();
   grade(S);
+  const zb = clamp(1 - Math.abs(t - CUT1 + 0.04) / 0.28);   // zoom blur on the dive into door B
+  if (zb > 0) { RBX.globalCompositeOperation = "copy"; RBX.drawImage(MAIN.canvas, 0, 0); RBX.globalCompositeOperation = "source-over"; ctx.save(); ctx.globalAlpha = 0.24 * zb;
+    for (let k = 1; k <= 3; k++) { const s = 1 + 0.04 * k * zb; ctx.drawImage(RB, 540 - 540 * s, 960 - 960 * s, 1080 * s, 1920 * s); } ctx.restore(); }
   stamps(t); rewind(t);
   for (const [ft, fa, col] of FLASHES) if (t >= ft && t < ft + 0.2) { ctx.fillStyle = col.replace("A", String(fa * (1 - (t - ft) / 0.2))); ctx.fillRect(0, 0, W, H); }
   if (q > 0.2) { RBX.globalCompositeOperation = "copy"; RBX.drawImage(MAIN.canvas, 0, 0); RBX.globalCompositeOperation = "source-over"; ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.18 * q; ctx.drawImage(RB, 12 * q, 0); ctx.restore(); }   // chromatic smear on big hits
@@ -56,7 +60,7 @@ function rewind(t) {   // VHS rewind from TAG 97 back to TAG 1
   ctx.fillStyle = "#FFFFFF"; ctx.font = MONO(58); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText("◀◀ REW", 60, 470);
 }
 function hud(t) {   // series title, big day counter, resource bars – fades out for the A/B choice
-  const al = 1 - clamp((t - ENDCARD + 0.2) / 0.4); if (al <= 0) return; ctx.save(); ctx.globalAlpha = al;
+  const al = Math.min(1 - clamp((t - ENDCARD + 0.2) / 0.4), clamp((t - HUDIN) / 0.35)); if (al <= 0) return; ctx.save(); ctx.globalAlpha = al;
   const g = ctx.createLinearGradient(0, 0, 0, 470); g.addColorStop(0, "rgba(0,0,0,.82)"); g.addColorStop(0.75, "rgba(0,0,0,.45)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 470);
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   if (t >= TWIN[0] && t < TWIN[2]) { const ok = t >= TWIN[1], bl = ok ? 1 : 0.6 + 0.4 * Math.sin(t * 9), s0 = ok ? "WASSER ✓  GERETTET" : `OHNE WASSER  ${hms(Math.max(0, keyAt(TIMER, t)))}`;
@@ -69,6 +73,15 @@ function hud(t) {   // series title, big day counter, resource bars – fades ou
   items.forEach(([lab, k, col], i) => { const x = 62 + i * 245, y = 345, v = resAt(t, k), low = v < 0.22, bl = low ? 0.55 + 0.45 * Math.sin(t * 10) : 1;
     ctx.font = MONO(26); ctx.textAlign = "left"; ctx.fillStyle = low ? "#FF6B5A" : "#D5DAE2"; ctx.fillText(lab, x, y); ctx.textAlign = "right"; ctx.fillText(`${Math.round(v * 100)}%`, x + 215, y);
     ctx.fillStyle = "rgba(30,35,44,.9)"; rr(x, y + 20, 215, 20, 10); ctx.fill(); ctx.globalAlpha = al * bl; ctx.fillStyle = low ? "#FF5A45" : col; rr(x, y + 20, Math.max(20, 215 * v), 20, 10); ctx.fill(); ctx.globalAlpha = al; });
+  ctx.restore();
+}
+function p1chip(t) {   // on Teil 1's end card: "ENDE VON TEIL 1" flips to "JETZT BEGINNT TEIL 2" when door B is picked
+  if (t > CUT1 + 0.05) return; const al = 1 - clamp((t - CUT1 + 0.25) / 0.3); ctx.save(); ctx.globalAlpha = al;
+  const g = ctx.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, "rgba(0,0,0,.8)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 330);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = MS(44, 900); ctx.fillStyle = "#FFFFFF"; ctx.fillText("100 TAGE IM BUNKER", 540, 160);
+  const on = t >= SEL, s = on ? "JETZT BEGINNT TEIL 2" : "ENDE VON TEIL 1", u = on ? backOut(clamp((t - SEL) / 0.25)) : 1;
+  ctx.font = MS(42, 900); const w = ctx.measureText(s).width + 64; ctx.save(); ctx.translate(540, 240); ctx.scale(u, u);
+  ctx.fillStyle = on ? KEYC : "rgba(60,66,80,.95)"; rr(-w / 2, -34, w, 68, 34); ctx.fill(); ctx.fillStyle = on ? "#111" : "#FFFFFF"; ctx.fillText(s, 0, 2); ctx.restore();
   ctx.restore();
 }
 function bottomShade() { const g = ctx.createLinearGradient(0, 1480, 0, 1920); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.55)"); ctx.fillStyle = g; ctx.fillRect(0, 1480, W, 440); }
@@ -117,7 +130,7 @@ function render(t) {
   ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.globalCompositeOperation = "source-over"; ctx.letterSpacing = "0px";
   film(t);
   if (COVER) { coverOverlay(); return; }
-  bottomShade(); hud(t); factCards(t); morse(t); overlays(t); captions(t); endCta(t);
+  bottomShade(); hud(t); p1chip(t); factCards(t); morse(t); overlays(t); captions(t); endCta(t);
   if (t > DUR - 0.35) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.35) / 0.35)})`; ctx.fillRect(0, 0, W, H); }
 }
 Promise.all([document.fonts.load(MS(64, 900)), document.fonts.load(MS(40, 800)), document.fonts.load(MS(24, 600)), document.fonts.load(MONO(40))]).then(() => {

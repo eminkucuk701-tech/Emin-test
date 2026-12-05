@@ -2,10 +2,25 @@
  "title": "100 Tage im Bunker – Teil 2 (Ende B)",
  "lines": [
   {
-   "id": "l00",
-   "text": "Tag hundertvier. Es klopft wieder.",
+   "id": "n00",
+   "text": "Tür B!",
    "keys": [
-    "hundertvier.",
+    "B!"
+   ]
+  },
+  {
+   "id": "n01",
+   "text": "Du bleibst unten. So wie das Radio gesagt hat.",
+   "keys": [
+    "unten.",
+    "Radio"
+   ]
+  },
+  {
+   "id": "n02",
+   "text": "Gute Wahl? Vier Tage später klopft es.",
+   "keys": [
+    "später",
     "klopft"
    ]
   },
@@ -18,27 +33,17 @@
    ]
   },
   {
-   "id": "l02",
-   "text": "Tag hundert. Die Tür geht auf. Aber du bleibst unten.",
-   "keys": [
-    "hundert.",
-    "bleibst",
-    "unten."
-   ]
-  },
-  {
    "id": "l03",
-   "text": "Nur: Dein Wasser reichte für hundert Tage.",
+   "text": "Zurück zu Tag hunderteins.",
    "keys": [
-    "Wasser",
-    "hundert"
+    "hunderteins."
    ]
   },
   {
    "id": "l04",
-   "text": "Heute ist Tag hunderteins.",
+   "text": "Dein Wasser ist leer.",
    "keys": [
-    "hunderteins."
+    "leer."
    ]
   },
   {

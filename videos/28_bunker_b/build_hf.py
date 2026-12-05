@@ -37,13 +37,18 @@ def we(lid, sub, nth=0): return round(_hit(lid, sub, nth)["t1"], 3)
 def act(lid): return [[round(w["t0"], 3), round(w["t1"], 3)] for w in WORDS if w["line"] == lid]
 
 ENDHOLD = round(L1("l22") + 0.25, 3)
-DUR = round(L1("l22") + 1.4, 2)
-HOOKK = [0.0, 0.36, 0.72, round(we("l00", "wieder") + 0.12, 3)]             # frame 1: the hatch jumps – three bangs from below
+DUR = round(L1("l22") + 1.3, 2)
+# intro: Teil 1's end card (A or B?) -> door B is picked -> camera dives into B -> you pull the steel door shut (radio flashback) -> SLAM -> "TEIL 2"
+SEL = round(wt("n00", "B!") - 0.02, 3)                                      # door B lights up
+CUT1 = round(we("n01", "unten.") + 0.05, 3)                                 # end of the dive into panel B
+CLOSE, CLOSED = round(CUT1 + 0.08, 3), 2.4                                  # the door creaks shut over the whisper
+RAD = [round(wt("n01", "So") - 0.08, 3), round(we("n01", "gesagt") + 0.1, 3)]   # radio flashback: "Bleiben Sie unten."
+SLAM = round(L1("n01") + 0.04, 3); HUDIN = round(SLAM + 0.06, 3)
+V4 = round(wt("n02", "Vier") - 0.08, 3)                                     # "Vier Tage später" – flash-forward to Tag 104
+HOOKK = [round(we("n02", "es.") + 0.03, 3), round(we("n02", "es.") + 0.33, 3), round(we("n02", "es.") + 0.63, 3)]   # three bangs from below
 UNDER = [round(wt("l01", "Sondern") - 0.1, 3), round(L1("l01") + 0.02, 3)]
-REW = [round(L1("l01") + 0.3, 3), round(L0("l02") - 0.08, 3)]
-CLICK, OPEN = round(we("l02", "hundert") + 0.02, 3), round(wt("l02", "geht"), 3)
-CLOSE = round(wt("l02", "Aber") + 0.05, 3); SLAM = round(CLOSE + 0.85, 3)
-X101 = wt("l04", "hunderteins")
+REW = [round(L1("l01") + 0.12, 3), round(L0("l03") - 0.05, 3)]
+X101 = round(wt("l04", "leer.") - 0.02, 3)
 TSTART = round(L0("l05") - 0.05, 3)
 PUSH = round(wt("l09", "schiebst") - 0.15, 3); BACK = round(wt("l09", "Im") - 0.05, 3)
 LIT = round(wt("l10", "Notbrunnen") - 0.15, 3)
@@ -63,13 +68,17 @@ COVER_T = round(VOICE[0] + 0.9, 3)
 
 SC = []
 def scene(s, id, **kw): SC.append(dict(s=round(s, 3), id=id, **kw))
-scene(0.0, "hatch", knocks=HOOKK, lit=999, z0=1.32, z1=1.04, fy=600)
+scene(0.0, "p1end", sel=SEL, z0=1.0, z1=1.0, fy=620,
+      moves=[[SEL + 0.1, CUT1 - 0.38, 1.32, 1185, 560, "io"], [CUT1 - 0.38, CUT1, 3.4, 1185, 520, "in"]])
+scene(CUT1, "pull", close=CLOSE, cd=CLOSED, slam=SLAM, z0=1.22, z1=1.32, fx=1560, fy=640)
+scene(RAD[0], "radio", ann=RAD[0], annEnd=RAD[1] + 0.3, z0=1.0, z1=1.14, fy=560)
+scene(RAD[1], "pull", close=CLOSE, cd=CLOSED, slam=SLAM, z0=1.36, z1=1.18, fx=1560, fy=660)
+scene(wt("n02", "Gute") - 0.1, "facedry", mood="happy", z0=1.0, z1=1.14, fy=760)
+scene(V4, "hatch", knocks=HOOKK, lit=999, z0=1.32, z1=1.04, fy=600)
 scene(L0("l01") - 0.1, "facedry", mood="scared", dart=1, knock=None, z0=1.0, z1=1.12, fy=760)
 scene(UNDER[0], "hatch", knocks=UNDER, lit=999, z0=1.0, z1=1.22, fy=600)
-scene(REW[1], "unlock", click=CLICK, open=OPEN, z0=1.0, z1=1.12, fy=560)
-scene(wt("l02", "Aber") - 0.08, "pull", close=CLOSE, slam=SLAM, z0=1.3, z1=1.42, fx=1560, fy=640)
-scene(L0("l03") - 0.05, "math", x=X101, z0=1.0, z1=1.04, fy=540)
-scene(wt("l04", "Heute") - 0.05, "math", x=X101, base=L0("l03") - 0.05, z0=1.1, z1=1.16, fy=560)
+scene(REW[1], "math", x=X101, box="0 LITER", sub="TAG 101", z0=1.0, z1=1.04, fy=540)
+scene(wt("l04", "Dein") - 0.05, "math", x=X101, box="0 LITER", sub="TAG 101", base=REW[1], z0=1.1, z1=1.16, fy=560)
 scene(TSTART, "count", z0=1.0, z1=1.1, fy=600)
 scene(L0("l06") - 0.05, "facedry", mood="sad", dry=1, sweat=1, z0=1.05, z1=1.18, fy=780)
 scene(wt("l06", "reißen") - 0.05, "facedry", mood="sad", dry=1, sweat=1, z0=1.45, z1=1.55, fx=960, fy=747)
@@ -95,22 +104,22 @@ scene(L0("l22") - 0.05, "choiceb", z0=1.1, z1=1.0, fy=620)
 for i, S in enumerate(SC): S["e"] = SC[i + 1]["s"] if i + 1 < len(SC) else DUR
 SCENES = SC
 
-DAYS = [[0, 104], [REW[0], 104], [REW[1], 100], [X101 - 0.4, 100], [X101 + 0.1, 101], [L0("l06") - 0.4, 101], [L0("l06") + 0.1, 102], [L0("l14") - 0.5, 102], [L0("l14") + 0.1, 104]]
-STAMPS = [[0.04, "TAG 104"], [REW[1], "TAG 100"], [L0("l06") - 0.05, "TAG 102"], [L0("l14") - 0.05, "TAG 104"]]
-RES = {"water": [[0, 1.0], [REW[0], 1.0], [REW[1], 0.02], [X101, 0.02], [X101 + 0.3, 0.0], [FLOW, 0.0], [FLOW + 1.6, 1.0]],
-       "food": [[0, 0.0], [REW[0], 0.0], [REW[1], 0.04], [L0("l06"), 0.0]],
-       "air": [[0, 0.82], [REW[0], 0.82], [REW[1], 0.9], [L0("l14"), 0.86]],
-       "mind": [[0, 0.2], [REW[0], 0.2], [REW[1], 0.42], [X101, 0.42], [X101 + 0.5, 0.26], [L0("l06"), 0.26], [L0("l06") + 0.6, 0.12], [FLOW, 0.12], [FLOW + 1.0, 0.72],
+V4E = we("n02", "später")
+DAYS = [[0, 100], [V4 + 0.05, 100], [V4E, 104], [REW[0], 104], [REW[1], 101], [L0("l06") - 0.4, 101], [L0("l06") + 0.1, 102], [L0("l14") - 0.5, 102], [L0("l14") + 0.1, 104]]
+STAMPS = [[HUDIN, "TEIL 2"], [V4, "TAG 104"], [REW[1], "TAG 101"], [L0("l06") - 0.05, "TAG 102"], [L0("l14") - 0.05, "TAG 104"]]
+RES = {"water": [[0, 0.02], [V4, 0.02], [V4E, 1.0], [REW[0], 1.0], [REW[1], 0.02], [X101, 0.02], [X101 + 0.3, 0.0], [FLOW, 0.0], [FLOW + 1.6, 1.0]],
+       "food": [[0, 0.04], [V4, 0.04], [V4E, 0.0], [REW[0], 0.0], [REW[1], 0.04], [L0("l06"), 0.0]],
+       "air": [[0, 0.9], [V4, 0.9], [V4E, 0.82], [REW[0], 0.82], [REW[1], 0.9], [L0("l14"), 0.86]],
+       "mind": [[0, 0.42], [V4, 0.42], [V4E, 0.2], [REW[0], 0.2], [REW[1], 0.42], [X101, 0.42], [X101 + 0.5, 0.26], [L0("l06"), 0.26], [L0("l06") + 0.6, 0.12], [FLOW, 0.12], [FLOW + 1.0, 0.72],
                 [L0("l14"), 0.72], [L0("l14") + 1.2, 0.4], [VOICE[0], 0.4], [VOICE[0] + 1.0, 0.14], [ANS[0], 0.14], [ANS[0] + 0.5, 0.05]]}
 TIMER = [[TSTART, 72.0], [L0("l06") - 0.4, 69.2], [L0("l06") + 0.2, 48.0], [FLOW, 33.6]]
 TWIN = [TSTART, FLOW, FLOW + 1.8]
-KEYQ = [0.0, CLICK, SLAM, X101, FLOW, SOS, ANS[0]]
-QUAKES = [[k, 0.75 if i < 3 else 0.5, 0.45] for i, k in enumerate(HOOKK)] + [[UNDER[0], 0.55, 0.4], [UNDER[1], 0.8, 0.5], [CLICK, 0.3, 0.35], [OPEN, 0.25, 0.8], [SLAM, 0.85, 0.6],
+QUAKES = [[SEL, 0.4, 0.4], [CUT1, 0.45, 0.4]] + [[k, 0.75, 0.45] for k in HOOKK] + [[UNDER[0], 0.55, 0.4], [UNDER[1], 0.8, 0.5], [SLAM, 0.85, 0.6],
           [X101, 0.7, 0.5], [wt("l06", "reißen"), 0.3, 0.35], [PUSH + 0.3, 0.2, 1.2], [LIT, 0.3, 0.35], [FLOW, 0.6, 0.5]] + [[k, 0.5, 0.4] for k in NIGHTK] + \
          [[m[0], 0.3 if m[1] == "." else 0.5, 0.3] for m in MORSE_T] + [[SOS, 0.6, 0.45], [VOICE[0], 0.4, 0.5]] + [[k, 0.95, 0.6] for k in ANS] + \
          [[ENDCARD, 0.5, 0.5], [ENDHOLD, 0.6, 0.7]] + [[a, 0.28, 0.3] for a, s in STAMPS[1:]]
 QUAKES.sort()
-PUNCH = [wt("l00", "hundertvier"), wt("l01", "Tür"), wt("l02", "bleibst"), wt("l03", "Wasser"), wt("l05", "drei"), wt("l07", "prächtig"), wt("l08", "verschwindet"), wt("l09", "Luke"),
+PUNCH = [wt("n00", "B!"), wt("n02", "später"), wt("l01", "Tür"), wt("l03", "hunderteins."), wt("l04", "leer."), wt("l05", "drei"), wt("l07", "prächtig"), wt("l08", "verschwindet"), wt("l09", "Luke"),
          wt("l10", "Notbrunnen"), wt("l11", "fünftausend"), wt("l12", "Ventil"), wt("l13", "trinkt"), wt("l14", "Schacht"), wt("l17", "pumpen"), wt("l18", "Egal"), wt("l19", "krabbelt"),
          wt("l22", "Schreib"), wt("l22", "Mehrheit")]
 
@@ -118,7 +127,7 @@ KEYW = {}
 for lid, sl in SCRIPT.items():
     for k in sl.get("keys", []): KEYW.setdefault(lid, set()).add(k.lower())
 def caption_groups():
-    ws = [w for w in WORDS if w["w"]]; groups, cur = [], []
+    ws = [w for w in WORDS if w["w"] and w["line"] != "n00"]; groups, cur = [], []   # "Tür B!" is the big word on the end card
     for w in ws:
         if cur and (len(cur) >= 3 or cur[-1]["line"] != w["line"] or cur[-1]["w"][-1] in ".?!:,"
                     or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 15 or w["t0"] - cur[-1]["t1"] > 0.25):
@@ -134,12 +143,14 @@ def caption_groups():
 CAPG = caption_groups()
 SPK = {"l17": "#9BE0A0"}
 SPKL = {"l17": "AUS DEM SCHACHT"}
-CARDS = [[wt("l02", "Aber") - 0.05, L1("l02") + 0.3, "RÜCKBLENDE · TAG 3: „BLEIBEN SIE UNTEN.“"],
+CARDS = [[RAD[0] + 0.05, SLAM - 0.05, "RÜCKBLENDE · TAG 3: „BLEIBEN SIE UNTEN.“"],
          [wt("l05", "drei") - 0.1, L1("l05") + 0.4, "FAUSTREGEL: ETWA 3 TAGE OHNE WASSER"],
          [L0("l11") + 0.1, L1("l11") + 0.3, "QUELLE: BBK · RUND 5.200 NOTBRUNNEN"],
          [L0("l18") - 0.05, L1("l18") + 0.25, "RÜCKBLENDE · TAG 3: „EGAL, WAS SIE HÖREN.“"]]
 KEYC = "#FFD23F"
-OVL = [[0.0, L1("l00") + 0.05, "ES KLOPFT.", 600, 124, "#FFFFFF", "slam", -0.03],
+OVL = [[0.0, SEL, "A ODER B?", 1330, 150, KEYC, "still", 0], [0.0, SEL, "SCHREIB ES IN DIE KOMMENTARE", 1448, 50, "#FFFFFF", "still", 0],
+       [SEL, L0("n01") - 0.06, "TÜR B!", 1330, 170, KEYC, "slam", -0.03],
+       [wt("n02", "klopft") - 0.03, L0("l01") - 0.12, "ES KLOPFT.", 600, 124, "#FFFFFF", "slam", -0.03],
        [wt("l01", "unter") - 0.03, REW[0] + 0.2, "VON UNTEN?!", 600, 124, "#FF5A45", "slam", 0.03],
        [wt("l07", "prächtig") - 0.05, L1("l07") + 0.3, "KEVIN: 100 %", 600, 104, KEYC, "slam", 0.04],
        [wt("l09", "Luke") - 0.03, L1("l09") + 0.25, "EINE LUKE?!", 1440, 116, "#FFFFFF", "slam", -0.03],
@@ -148,9 +159,9 @@ OVL = [[0.0, L1("l00") + 0.05, "ES KLOPFT.", 600, 124, "#FFFFFF", "slam", -0.03]
        [SOS, VOICE[0] + 0.15, "SOS", 600, 200, "#FF5A45", "slam", -0.03],
        [ANS[0] - 0.02, ENDCARD - 0.1, "ES ANTWORTET.", 600, 110, "#FF5A45", "slam", 0.03]]
 MORSE = {"a": MORSE_T[0][0] - 0.05, "b": SOS, "s": MORSE_T}
-FLASHES = [[0.0, 0.9, "rgba(255,255,255,A)"], [UNDER[1], 0.6, "rgba(255,255,255,A)"], [REW[1], 0.5, "rgba(255,255,255,A)"], [SLAM, 0.5, "rgba(255,255,255,A)"], [X101, 0.5, "rgba(255,60,40,A)"],
+FLASHES = [[SEL, 0.55, "rgba(255,236,170,A)"], [CUT1, 0.7, "rgba(255,255,255,A)"], [V4, 0.5, "rgba(255,255,255,A)"], [UNDER[1], 0.6, "rgba(255,255,255,A)"], [REW[1], 0.5, "rgba(255,255,255,A)"], [SLAM, 0.5, "rgba(255,255,255,A)"], [X101, 0.5, "rgba(255,60,40,A)"],
            [FLOW, 0.6, "rgba(170,215,255,A)"], [SOS, 0.45, "rgba(255,60,40,A)"], [VOICE[0], 0.35, "rgba(255,226,170,A)"], [ENDCARD, 0.6, "rgba(255,255,255,A)"], [ENDHOLD, 0.5, "rgba(255,236,190,A)"]] + \
-          [[k, 0.75, "rgba(255,255,255,A)"] for k in ANS] + [[k, 0.4, "rgba(255,255,255,A)"] for k in HOOKK[:3]]
+          [[k, 0.75, "rgba(255,255,255,A)"] for k in ANS] + [[k, 0.4, "rgba(255,255,255,A)"] for k in HOOKK]
 
 # ---------------------------------------------------------------- audio
 SR = MB.SR
@@ -209,20 +220,26 @@ def sfx(f, t0, vol=0.4, dur=None, fade=0.0): SFX.append((f, round(max(0, t0), 3)
 SYN = []
 def syn(fn, t0, g=1.0): SYN.append((fn, t0, g))
 def plan_sfx():
-    # hook: the hatch jumps – three bangs from below, braam + sub on frame 1
-    sfx("fs_braam", -0.22, 0.32); sfx("fs_sub", 0.0, 0.26); sfx("impact-bass-1", 0.0, 0.5)
-    for i, k in enumerate(HOOKK): sfx(HB[i % 3], k, 0.95 if i < 3 else 0.75)
-    sfx("fs_ratchet", 0.78, 0.18, 0.6, 0.2); sfx("hum", 0.0, 0.08, REW[0], 0.4)
+    # intro: Teil 1's end card – suspense ticks, door B is picked, the camera dives into B
+    sfx("hum", 0.0, 0.08, SEL + 0.4, 0.3); sfx("fs_sub", 0.0, 0.22); sfx("fs_braam", -0.22, 0.26)
+    for j in range(3): syn(lambda j=j: tick(1.0, 900 + j * 300), 0.05 + j * 0.22, 0.32)
+    sfx("impact-bass-1", SEL, 0.55); sfx("ding1", SEL + 0.02, 0.28); sfx("fs_sparkle", SEL + 0.05, 0.22); sfx("pop", SEL, 0.3)
+    sfx("revswell", CUT1 - 0.95, 0.22); sfx("impact-bass-2", CUT1, 0.45); sfx("fs_sub", CUT1, 0.22)
+    # you pull the steel door shut – radio flashback "Bleiben Sie unten" – SLAM – TEIL 2
+    sfx("creak", CLOSE + 0.05, 0.3); sfx("fs_hiss", CLOSE, 0.18, 1.2, 0.5)
+    sfx("fs_tune", RAD[0] - 0.12, 0.16, 1.0, 0.3); sfx("fs_static", RAD[0], 0.08, RAD[1] - RAD[0] + 0.2, 0.3)
+    sfx("creak", RAD[1] + 0.05, 0.28)
+    sfx("fs_slam", SLAM - 0.34, 0.62); sfx("fs_lock", SLAM + 0.2, 0.4); sfx("fs_sub", SLAM, 0.25); sfx("impact-bass-2", SLAM, 0.4); sfx("fs_braam2", SLAM + 0.02, 0.24)
+    sfx("fs_breath", wt("n02", "Gute") - 0.25, 0.18, 1.2, 0.4)
+    # flash-forward: Tag 104 – three bangs from below
+    sfx("fs_braam", V4 - 0.22, 0.3); sfx("fs_sub", V4, 0.24)
+    for i, k in enumerate(HOOKK): sfx(HB[i % 3], k, 0.95)
+    sfx("fs_ratchet", HOOKK[2] + 0.1, 0.16, 0.5, 0.2); sfx("hum", V4, 0.08, REW[0] - V4, 0.4)
     sfx("heartbeat", L0("l01") - 0.1, 0.3, 2.4, 0.4)
     sfx(HB[1], UNDER[0], 0.8); sfx(HB[0], UNDER[1], 1.0); sfx("impact-bass-2", UNDER[1], 0.5); sfx("fs_braam2", UNDER[1], 0.3); sfx("fs_sub", UNDER[1], 0.24)
     sfx("rewind", REW[0] - 0.05, 0.35, REW[1] - REW[0] + 0.1, 0.1); sfx("glitch", REW[0], 0.3)
-    # Tag 100: the lock clicks, the door opens – you pull it shut and stay down
-    for j in range(3): syn(lambda: beep_sq(1800, 0.08), CLICK - 0.6 + j * 0.2, 0.16)
-    sfx("fs_vault", CLICK - 0.88, 0.45); sfx("fs_lock", CLICK + 0.1, 0.4); sfx("fs_hiss", OPEN - 0.05, 0.36); sfx("creak", OPEN + 0.1, 0.45)
-    sfx("creak", CLOSE, 0.45); sfx("fs_slam", SLAM - 0.34, 0.62); sfx("fs_lock", SLAM + 0.2, 0.4); sfx("fs_sub", SLAM, 0.25)
-    sfx("fs_static", CARDS[0][0], 0.08, 1.2, 0.4)
     # Tag 101: the water is gone, 72:00:00 starts to run
-    for i in range(0, 100, 4): syn(lambda i=i: tick(1.0, 1200 + i * 8), L0("l03") + 0.05 + i * 0.012, 0.2)
+    for i in range(0, 100, 4): syn(lambda i=i: tick(1.0, 1200 + i * 8), REW[1] + 0.1 + i * 0.012, 0.2)
     sfx("fs_hitwhoosh", X101 - 0.69, 0.36); sfx("impact-bass-2", X101, 0.55); sfx("fs_braam2", X101, 0.32); sfx("alarm", X101 + 0.1, 0.12, 1.2, 0.5); syn(lambda: plink(1.0), X101 + 0.12, 0.25)
     sfx("clockfast", TSTART + 0.1, 0.22, L0("l06") - TSTART - 0.1, 0.3); sfx("heartslow", TSTART + 0.3, 0.3, 2.6, 0.5)
     # Tag 102: cracked lips – Kevin is doing great
@@ -305,8 +322,8 @@ def mix_bed():
     lay(m1, 0.0, REW[1], FLOW - REW[1] + 0.6, 0.55, 0.3, 0.9)
     lay(m3, 0.0, L0("l14") - 0.6, DUR - L0("l14") + 1.0, 0.55, 1.0, 1.5)
     drone = (np.sin(2 * np.pi * 55 * t) + 0.6 * np.sin(2 * np.pi * 55.4 * t) + 0.45 * np.sin(2 * np.pi * 82.4 * t + np.sin(2 * np.pi * 0.09 * t))) * 0.05
-    music += drone * (ramp(0, REW[0], 0.3) + 0.4)
-    hi = (np.sin(2 * np.pi * 1760 * t) + np.sin(2 * np.pi * 1771 * t)) * 0.004 * (ramp(0, REW[0], 0.2) + ramp(VOICE[0], ANS[0], 0.8)); music += hi
+    music += drone * (ramp(V4, REW[0], 0.3) + 0.4 + 0.3 * ramp(0, CUT1, 0.3))
+    hi = (np.sin(2 * np.pi * 1760 * t) + np.sin(2 * np.pi * 1771 * t)) * 0.004 * (ramp(V4, REW[0], 0.2) + ramp(VOICE[0], ANS[0], 0.8)); music += hi
     pulse(music, L0("l14") + 0.2, VOICE[0], 0.3, 0.05)
     k = 0; seq = [523.25, 659.25, 783.99, 659.25]; tt = L0("l07")   # Kevin's pluck motif
     while tt < L1("l07"): add(music, pluck(seq[k % 4]), tt, 0.035); tt += 0.25; k += 1
@@ -349,7 +366,7 @@ def world_file():
     js = "\n".join(open(os.path.join(HERE, p)).read() for p in ("work/_prims.js", "work/_base.js", "work/_bunker.js", "work/_scenes.js", "work/_scenes28.js", "work/_render.js"))
     D_ = dict(SCENES=SCENES, CAPG=CAPG, DAYS=DAYS, RES=RES, STAMPS=STAMPS, CARDS=CARDS, QUAKES=QUAKES, PUNCH=PUNCH, FLASHES=FLASHES, REW=REW, OVL=OVL, SPK=SPK, SPKL=SPKL, TIMER=TIMER, TWIN=TWIN, MORSE=MORSE)
     consts = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in D_.items())
-    consts += f"const ENDCARD = {ENDCARD};\nconst ENDHOLD = {ENDHOLD};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\nconst COVER_T = {COVER_T};\n"
+    consts += f"const ENDCARD = {ENDCARD};\nconst ENDHOLD = {ENDHOLD};\nconst HUDIN = {HUDIN};\nconst CUT1 = {CUT1};\nconst SEL = {SEL};\nconst DUR = {DUR};\nconst COVER = {'true' if COVER else 'false'};\nconst COVER_T = {COVER_T};\n"
     return f"""<template>
   <style>
   @font-face{{font-family:"Montserrat";font-weight:100 900;src:url("assets/fonts/Montserrat.ttf") format("truetype")}}

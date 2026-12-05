@@ -1,6 +1,6 @@
 # Folge 28 – „100 Tage im Bunker“ Teil 2, Ende B (du bleibst unten)
 
-**Zum Hochladen:** `out/28_bunker_b_final.mp4` (69 s, 9:16, 1080×1920, −14 LUFS)
+**Zum Hochladen:** `out/28_bunker_b_final.mp4` (69,7 s, 9:16, 1080×1920, −14 LUFS)
 **Cover:** `out/28_bunker_b_cover.png`, zugleich das erste Bild im Video. Im Profil-Set liegt es als `branding/cover/17_bunker_teil2b.png`.
 
 **Gleich wie Teil 1** (`videos/26_bunker_v3`):
@@ -12,29 +12,33 @@
 
 Teil 1 endete mit „Tür A oder Tür B?“. Diese Folge erzählt nur **Ende B: Du bleibst unten, so wie das Radio gesagt hat.** Sie greift Teil 1 mehrfach auf: Tag 100, die offene Tür, das Wasser für genau 100 Tage, die Durchsage „Bleiben Sie unten“, Kevin.
 
+**Übergang (v2, auf Wunsch des Nutzers):** Teil 2 beginnt mit genau dem Schlussbild von Teil 1. Darüber steht die Plakette „ENDE VON TEIL 1“. Bei „Tür B!“ leuchtet B auf und die Plakette wechselt auf „JETZT BEGINNT TEIL 2“. Dann fährt die Kamera in Tür B hinein. Wer Teil 1 gesehen hat, erkennt den Anschluss sofort. Wer neu ist, versteht trotzdem, worum es geht.
+
 | Zeit | Szene |
 |---|---|
-| 0–3 s | **Hook, Vorblende auf Tag 104:** Eine Bodenluke springt im Taschenlampen-Licht, drei Schläge, Stempel „TAG 104“, „ES KLOPFT.“ |
-| 3–6,5 s | „Aber nicht an der Tür. Sondern **unter dir**.“ Nahaufnahme, „VON UNTEN?!“ (offene Schleife) |
-| 6,5–10 s | VHS-Rücklauf auf **Tag 100**: Die Tür geht auf, du ziehst sie wieder zu. Rückblende Tag 3: „Bleiben Sie unten.“ |
-| 10–18 s | Das Wasser reichte für 100 Tage, heute ist Tag 101. Faustregel: etwa drei Tage ohne Wasser. Ein Countdown **72:00:00** startet oben in der Infoleiste. |
-| 18–23 s | **Tag 102:** rissige Lippen. Gag: Kevin geht's prächtig, mit Sonnenbrille. |
-| 23–31 s | Kevin verschwindet hinter dem Regal. Du schiebst es weg: eine Luke im Boden. Staub weg, darauf steht **NOTBRUNNEN**. |
-| 31–35 s | Fakt mit Karte: Notbrunnen gibt es wirklich, über 5.000 in Deutschland (Zähler läuft auf ≈ 5.200, Quelle BBK). |
-| 35–42 s | Ventil: erst nichts, dann **Wasser!** Der Countdown stoppt („WASSER ✓ GERETTET“), der Wasserbalken füllt sich. Kevin trinkt natürlich mit. |
-| 42–49 s | **Tag 104, nachts:** Es klopft aus dem Schacht. Drei kurz, drei lang, drei kurz: SOS (Punkte und Striche erscheinen im Bild). |
-| 49–53 s | Eine Stimme aus dem Schacht: „Wir hören dich pumpen. Mach die Luke auf.“ Licht dringt durch die Lüftungslöcher. |
-| 53–55 s | Rückblende Radio: „Egal, was Sie hören.“ |
-| 55–60,5 s | Kevin krabbelt zur Luke und klopft zurück. Stille. **Es antwortet.** (Höhepunkt) |
-| 60,5–69 s | Abstimmung **A: Luke auf / B: Regal davor**, die Mehrheit entscheidet Tag 105. |
+| 0–2 s | **Anschluss an Teil 1:** Schlussbild von Teil 1 (Tür A / Tür B, „A ODER B?“, Plakette „ENDE VON TEIL 1“). Auf „Tür B!“: B leuchtet mit Haken, A wird dunkel, „JETZT BEGINNT TEIL 2“. Die Kamera taucht in Tür B ein. |
+| 2–5 s | Du ziehst die Stahltür zu. Rückblende Radio Tag 3: „Bleiben Sie unten.“ Die Tür knallt zu, Stempel **TEIL 2**, die Infoleiste erscheint (Tag 100). |
+| 5–9,5 s | „Gute Wahl?“ (zufriedenes Grinsen), dann **Vorblende Tag 104:** Die Bodenluke springt, drei Schläge, „ES KLOPFT.“ |
+| 9,5–12 s | „Aber nicht an der Tür. Sondern **unter dir**.“ Nahaufnahme, „VON UNTEN?!“ (offene Schleife) |
+| 12–18,5 s | VHS-Rücklauf auf **Tag 101**: Das Wasser ist leer (0 Liter). Faustregel: etwa drei Tage ohne Wasser. Ein Countdown **72:00:00** startet oben in der Infoleiste. |
+| 18,5–23,5 s | **Tag 102:** rissige Lippen. Gag: Kevin geht's prächtig, mit Sonnenbrille. |
+| 23,5–31,5 s | Kevin verschwindet hinter dem Regal. Du schiebst es weg: eine Luke im Boden. Staub weg, darauf steht **NOTBRUNNEN**. |
+| 31,5–35,5 s | Fakt mit Karte: Notbrunnen gibt es wirklich, über 5.000 in Deutschland (Zähler läuft auf ≈ 5.200, Quelle BBK). |
+| 35,5–42,5 s | Ventil: erst nichts, dann **Wasser!** Der Countdown stoppt („WASSER ✓ GERETTET“), der Wasserbalken füllt sich. Kevin trinkt natürlich mit. |
+| 42,5–49,5 s | **Tag 104, nachts:** Es klopft aus dem Schacht. Drei kurz, drei lang, drei kurz: SOS (Punkte und Striche erscheinen im Bild). |
+| 49,5–53 s | Eine Stimme aus dem Schacht: „Wir hören dich pumpen. Mach die Luke auf.“ Licht dringt durch die Lüftungslöcher. |
+| 53–55,5 s | Rückblende Radio: „Egal, was Sie hören.“ |
+| 55,5–61 s | Kevin krabbelt zur Luke und klopft zurück. Stille. **Es antwortet.** (Höhepunkt) |
+| 61–69,7 s | Abstimmung **A: Luke auf / B: Regal davor**, die Mehrheit entscheidet Tag 105. |
 
 **Dopamin-Kurve:**
 - etwa alle 1,5–2,5 s ein neuer Reiz: Schnitt, Zoom-Stoß, Stempel, Lichtwechsel oder ein großes Wort
-- große Wörter: „ES KLOPFT.“, „VON UNTEN?!“, „KEVIN: 100 %“, „EINE LUKE?!“, „WASSER!“, „SCHLÜRF.“, „SOS“, „ES ANTWORTET.“
-- sichtbarer Fortschritt: Tag-Zähler 104 → 100 → 101 → 102 → 104, Countdown „OHNE WASSER“, Wasserbalken leer und wieder voll
-- Stempel bei jedem Zeitsprung (TAG 104, TAG 100, TAG 102, TAG 104)
+- große Wörter: „TÜR B!“, „ES KLOPFT.“, „VON UNTEN?!“, „KEVIN: 100 %“, „EINE LUKE?!“, „WASSER!“, „SCHLÜRF.“, „SOS“, „ES ANTWORTET.“
+- sichtbarer Fortschritt: Tag-Zähler 100 → 104 → 101 → 102 → 104, Countdown „OHNE WASSER“, Wasserbalken leer und wieder voll
+- Stempel bei jedem Zeitsprung (TEIL 2, TAG 104, TAG 101, TAG 102, TAG 104)
 - bewusste Stille bei „Erst nichts“ und vor der Antwort aus dem Schacht
-- Die Frage aus dem Hook („unter dir?“) wird erst im letzten Drittel aufgelöst (49–60 s).
+- Die Frage aus dem Hook („unter dir?“) wird erst im letzten Drittel aufgelöst (49,5–61 s).
+- Anfang und Ende sind dasselbe Bild (Tür A / Tür B): Teil 2 beginnt mit dem Schlussbild von Teil 1 und endet mit seiner eigenen A/B-Frage.
 
 ## Neu gezeichnet
 
@@ -46,6 +50,7 @@ Teil 1 endete mit „Tür A oder Tür B?“. Diese Folge erzählt nur **Ende B: 
 - **Ventil mit Rohr**, Hände am Rad, Flasche füllt sich
 - **Morse-Zeile** · · · — — — · · · im Takt der Schläge
 - **Endkarte A/B:** offene Luke mit Licht und Handschuh / Regal mit Kevin und Radio
+- **Anfangskarte aus Teil 1** (`fP1End`): Tür B wird ausgewählt (Rahmen, Haken, A dunkel), Plakette „ENDE VON TEIL 1“ → „JETZT BEGINNT TEIL 2“, Kamerafahrt in Tür B mit Zoom-Unschärfe
 
 ## Fakten und Quellen
 
@@ -62,7 +67,7 @@ Teil 1 endete mit „Tür A oder Tür B?“. Diese Folge erzählt nur **Ende B: 
 ## Markt-Notizen (Teil 2 einer Serie)
 
 - Teil 2 muss sofort eine Belohnung aus Teil 1 liefern (hier: Ende B wird gezeigt) und gleich eine neue Frage öffnen (hier: wer klopft von unten?).
-- Wichtigste Kennzahl einer Serie: Wie viele, die Teil 1 bis zum Ende gesehen haben, schauen Teil 2? Darum den Rückbezug in den ersten Sekunden („Tag 100. Die Tür geht auf. Aber du bleibst unten.“).
+- Wichtigste Kennzahl einer Serie: Wie viele, die Teil 1 bis zum Ende gesehen haben, schauen Teil 2? Darum beginnt Teil 2 mit dem letzten Bild von Teil 1 und dem Satz, mit dem Teil 1 aufgehört hat („Tür B: Du bleibst unten. So wie das Radio gesagt hat.“).
 - Serien mit 2–5 Teilen und einem Cliffhanger plus Abstimmung am Ende halten Zuschauer über mehrere Videos. Playlists auf dem Profil helfen beim Nachholen.
 - Kurze Serien und Mikro-Dramen wachsen auf TikTok, auch für Marken.
 - Quellen (überwiegend Marketing-Blogs, also eher Erfahrungswerte als harte Daten):

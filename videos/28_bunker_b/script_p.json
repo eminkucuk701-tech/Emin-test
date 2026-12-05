@@ -2,20 +2,37 @@
  "title": "100 Tage im Bunker – Teil 2 (Ende B)",
  "lines": [
   {
-   "id": "p0",
-   "text": "Tag hundertvier. Es klopft wieder.",
+   "id": "pA",
+   "text": "Tür B! Du bleibst unten. So wie das Radio gesagt hat.",
    "keys": [
-    "hundertvier.",
-    "klopft"
+    "B!",
+    "unten.",
+    "Radio"
    ],
-   "gap": 0.25,
+   "gap": 0.75,
    "members": [
-    "l00"
+    "n00",
+    "n01"
    ],
    "voice": "A",
-   "el_text": "[whispers] Tag hundertvier. Es klopft wieder.",
-   "check": "Tag hundertvier. Es klopft wieder.",
+   "el_text": "[excited] Tür B! Du bleibst unten. [whispers] So wie das Radio gesagt hat.",
+   "check": "Tür B! Du bleibst unten. So wie das Radio gesagt hat.",
    "pre": 0.242
+  },
+  {
+   "id": "pB",
+   "text": "Gute Wahl? Vier Tage später klopft es.",
+   "keys": [
+    "später",
+    "klopft"
+   ],
+   "gap": 0.75,
+   "members": [
+    "n02"
+   ],
+   "voice": "A",
+   "el_text": "[sarcastic] Gute Wahl? [whispers] Vier Tage später klopft es.",
+   "check": "Gute Wahl? Vier Tage später klopft es."
   },
   {
    "id": "p1",
@@ -24,7 +41,7 @@
     "unter",
     "dir."
    ],
-   "gap": 0.9,
+   "gap": 0.7,
    "members": [
     "l01"
    ],
@@ -33,30 +50,12 @@
    "check": "Aber nicht an der Tür. Sondern unter dir."
   },
   {
-   "id": "p2",
-   "text": "Tag hundert. Die Tür geht auf. Aber du bleibst unten.",
-   "keys": [
-    "hundert.",
-    "bleibst",
-    "unten."
-   ],
-   "gap": 0.3,
-   "members": [
-    "l02"
-   ],
-   "voice": "A",
-   "el_text": "[excited] Tag hundert. Die Tür geht auf. Aber du bleibst unten.",
-   "check": "Tag hundert. Die Tür geht auf. Aber du bleibst unten."
-  },
-  {
    "id": "p3",
-   "text": "Nur: Dein Wasser reichte für hundert Tage. Heute ist Tag hunderteins. Ohne Wasser hältst du etwa drei Tage durch.",
+   "text": "Zurück zu Tag hunderteins. Dein Wasser ist leer. Ohne Wasser hältst du etwa drei Tage durch.",
    "keys": [
-    "Wasser",
-    "hundert",
     "hunderteins.",
-    "drei",
-    "Tage"
+    "leer.",
+    "drei"
    ],
    "gap": 0.3,
    "members": [
@@ -65,8 +64,8 @@
     "l05"
    ],
    "voice": "A",
-   "el_text": "Nur: Dein Wasser reichte für hundert Tage. Heute ist Tag hunderteins. [whispers] Ohne Wasser hältst du etwa drei Tage durch.",
-   "check": "Nur: Dein Wasser reichte für hundert Tage. Heute ist Tag hunderteins. Ohne Wasser hältst du etwa drei Tage durch."
+   "el_text": "Zurück zu Tag hunderteins. Dein Wasser ist leer. [whispers] Ohne Wasser hältst du etwa drei Tage durch.",
+   "check": "Zurück zu Tag hunderteins. Dein Wasser ist leer. Ohne Wasser hältst du etwa drei Tage durch."
   },
   {
    "id": "p4",
@@ -189,7 +188,7 @@
    "keys": [
     "zurück."
    ],
-   "gap": 1.4,
+   "gap": 1.25,
    "members": [
     "l20"
    ],

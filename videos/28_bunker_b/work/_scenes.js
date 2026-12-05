@@ -121,7 +121,7 @@ function fGlare(t, lt, S) {   // the light hits your face
   glare(1250, 330, 160, fl); ashFall(t, 30, 0.7, true);
 }
 function fPull(t, lt, S) {   // you pull the steel door shut again – like the radio said
-  const u = eio(clamp((t - S.close) / 0.85)), op = 0.9 * (1 - u), w0 = S.slam;
+  const u = eio(clamp((t - S.close) / (S.cd ?? 0.85))), op = 0.9 * (1 - u), w0 = S.slam;
   const R = { ...S, light: "red", open: () => op, wheel: () => (t > w0 ? -eio(clamp((t - w0 - 0.1) / 0.7)) * Math.PI * 2 : 0), lockTxt: () => (op > 0.04 ? "OFFEN" : "ZU"),
     who: () => ({ x: 1380 + 60 * u, y: 900, s: 1.0, arm: "reach", mood: u > 0.97 ? "scared" : "wide", lean: 16 * (1 - u), t }) };
   bunker(t, R);
@@ -147,8 +147,8 @@ function fMath(t, lt, S) {   // water for 100 days – and today is day 101
   for (let i = 0; i < 100; i++) { const due = B + 0.1 + i * 0.012; if (t < due) continue; const cx = x0 + (i % 20) * 38 + 19, cy = y0 + 72 + Math.floor(i / 20) * 42, u = backOut((t - due) / 0.2), drained = gone && t > S.x + (99 - i) * 0.004;
     ctx.save(); ctx.translate(cx, cy); ctx.scale(u * 0.56, u * 0.56); ctx.beginPath(); ctx.moveTo(0, -26); ctx.bezierCurveTo(22, 0, 22, 24, 0, 24); ctx.bezierCurveTo(-22, 24, -22, 0, 0, -26);
     if (drained) { ctx.setLineDash([7, 5]); ctx.strokeStyle = "rgba(160,170,185,.7)"; ctx.lineWidth = 4; ctx.stroke(); ctx.setLineDash([]); } else { ctx.fillStyle = "#6FB7F0"; ctx.fill(); } ctx.restore(); }
-  if (gone) { const u = backOut((t - S.x) / 0.3); ctx.save(); ctx.translate(960, 640); ctx.rotate(-0.04); ctx.scale(u, u); rbox(-300, -110, 600, 220, 26, "#E5483B", 7); ctx.fillStyle = "#FFF"; ctx.font = MS(110, 900); ctx.textAlign = "center"; ctx.fillText("TAG 101", 0, 4);
-    ctx.font = MS(40, 900); ctx.fillStyle = "#FFE1DA"; ctx.fillText("0 LITER", 0, 80); ctx.restore(); }
+  if (gone) { const u = backOut((t - S.x) / 0.3); ctx.save(); ctx.translate(960, 640); ctx.rotate(-0.04); ctx.scale(u, u); rbox(-300, -110, 600, 220, 26, "#E5483B", 7); ctx.fillStyle = "#FFF"; ctx.font = MS(110, 900); ctx.textAlign = "center"; ctx.fillText(S.box ?? "TAG 101", 0, 4);
+    ctx.font = MS(40, 900); ctx.fillStyle = "#FFE1DA"; ctx.fillText(S.sub ?? "0 LITER", 0, 80); ctx.restore(); }
 }
 function fExit(t, lt, S) {   // through the open door, into the night – Kevin rides along
   ctx.fillStyle = CON; ctx.fillRect(-420, -560, 2760, 2200); ctx.fillStyle = FLOOR; ctx.fillRect(-420, 980, 2760, 700);

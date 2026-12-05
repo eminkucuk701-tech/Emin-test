@@ -214,3 +214,15 @@ function fNight(t, lt, S) {   // night, Tag 104: you sit up in your bunk, flashl
   R.torchFn = () => (R.__o && R.__o.tip ? [R.__o.tip[0], R.__o.tip[1], R.__o.aim, 1300, 0.25] : null);
   bunker(t, R);
 }
+
+function fP1End(t, lt, S) {   // Teil 1's end card (A or B?) – then door B is picked: A goes dark, B glows with a check mark
+  fChoice(t, lt, S);
+  const k = clamp((t - S.sel) / 0.25); if (k <= 0) return;
+  ctx.fillStyle = `rgba(3,6,12,${0.66 * k})`; ctx.fillRect(735 - 232, -40, 464, 920);
+  kid(960, 1130, { s: 0.85, back: true }); roach(1040, 1120, 0.9, Math.PI, t * 3);
+  const x = 1185, pulse = 0.85 + 0.15 * Math.sin(t * 8), u = backOut(clamp((t - S.sel) / 0.3));
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; glow(x, 540, 720, 0.5 * k * pulse, "255,214,90"); ctx.restore();
+  ctx.save(); ctx.globalAlpha = k; ctx.strokeStyle = "#FFD23F"; ctx.lineWidth = 16; rr(x - 230, 184, 460, 704, 20); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(x + 205, 212); ctx.scale(u, u); ctx.fillStyle = "#FFD23F"; ctx.strokeStyle = OUT; ctx.lineWidth = 8; circle(0, 0, 60); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#16181D"; ctx.lineWidth = 16; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(-28, 2); ctx.lineTo(-7, 25); ctx.lineTo(30, -22); ctx.stroke(); ctx.restore();
+}

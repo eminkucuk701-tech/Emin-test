@@ -103,6 +103,12 @@
   - `fMap()`: Deutschland-Umriss mit Punkten und Zähler
   - `fValve()`: Rohr, Handrad, Flasche füllt sich
   - Kevin mit Sonnenbrille: `roach(..., { shades: true })`
+- **Übergang in den nächsten Teil (Wunsch des Nutzers):** Teil 2 beginnt mit dem Schlussbild von Teil 1 und mit dem Satz, mit dem Teil 1 aufgehört hat.
+  - Darüber steht die Plakette „ENDE VON TEIL 1“. Bei der Wahl wechselt sie auf „JETZT BEGINNT TEIL 2“ (`p1chip()`).
+  - Die gewählte Tür leuchtet mit Haken, die andere wird dunkel (`fP1End()`).
+  - Die Kamera taucht in die Tür ein: `moves` in der Szene, mit Zoom-Unschärfe um `CUT1`.
+  - Danach Tür-Knall, Stempel „TEIL 2“, und erst dann blendet die Infoleiste ein (`HUDIN`).
+  - Die Vorblende auf den Höhepunkt kommt direkt danach („Vier Tage später klopft es.“).
 - **Morse-Zeile** · · · — — — · · · im Takt der Schläge: `morse()` in `_render.js`.
 - **Stimme aus einem Rohr oder Schacht:** `pipe_voice()` in `build_hf.py` (Bandpass, Kamm-Resonanz, kurze Echos).
 
