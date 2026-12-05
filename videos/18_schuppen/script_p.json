@@ -1,0 +1,145 @@
+{
+ "title": "Why do you get dandruff?",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Why do white flakes keep falling out of your hair? And why do they always come back?",
+   "keys": [
+    "flakes",
+    "hair?",
+    "always",
+    "back?"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l00",
+    "l01"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "You'd think it's just dry skin. Well, not exactly. And here's the weird part. Something is living on your head. Right now. So what is it?",
+   "keys": [
+    "dry",
+    "skin.",
+    "exactly.",
+    "weird",
+    "living",
+    "head.",
+    "now.",
+    "what"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l02",
+    "l03",
+    "l04",
+    "l05"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Your scalp is skin, hair, and oil. And in that oil lives a tiny yeast called Malassezia.",
+   "keys": [
+    "skin,",
+    "hair,",
+    "oil.",
+    "yeast",
+    "Malassezia."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l06",
+    "l07"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "It lives on almost everyone. It eats your oil all day, and leaves behind an acid. In about half of all people, that acid irritates the skin. So your scalp panics and sheds up to twice as fast.",
+   "keys": [
+    "everyone.",
+    "eats",
+    "acid.",
+    "half",
+    "irritates",
+    "panics",
+    "twice"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l08",
+    "l09",
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "The cells clump together into flakes big enough to see. But then, why does it come and go? Because the yeast feeds on oil. Skip a wash, and you've set the table.",
+   "keys": [
+    "clump",
+    "flakes",
+    "see.",
+    "come",
+    "go?",
+    "oil.",
+    "wash,",
+    "table."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l12",
+    "l13",
+    "l14"
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "Cold air and stress make it worse. That's why dandruff shampoo works. It fights the yeast. But only if you leave it on for five minutes.",
+   "keys": [
+    "Cold",
+    "stress",
+    "worse.",
+    "shampoo",
+    "yeast.",
+    "only",
+    "five",
+    "minutes."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l15",
+    "l16",
+    "l17"
+   ]
+  },
+  {
+   "id": "p6",
+   "text": "So those flakes aren't dry skin. They're skin that left too early.",
+   "keys": [
+    "aren't",
+    "early."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l18"
+   ]
+  },
+  {
+   "id": "p7",
+   "text": "Send this to someone who still thinks dandruff means a dry scalp. You may never see this account again, so follow for more.",
+   "keys": [
+    "Send",
+    "dry",
+    "scalp.",
+    "never",
+    "follow"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l19",
+    "l20"
+   ]
+  }
+ ]
+}

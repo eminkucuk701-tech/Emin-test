@@ -1,0 +1,2007 @@
+{
+ "duration": 86.225,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Stell dir vor: Auf der ganzen Welt geht gleichzeitig der Strom aus.",
+   "t0": 0.35,
+   "t1": 4.116
+  },
+  {
+   "id": "l02",
+   "text": "Acht Milliarden Menschen. Und alles wird dunkel.",
+   "t0": 4.256,
+   "t1": 6.953
+  },
+  {
+   "id": "l03",
+   "text": "Sekunde eins: Ampeln fallen aus. Züge bleiben stehen.",
+   "t0": 7.253,
+   "t1": 10.51
+  },
+  {
+   "id": "l04",
+   "text": "In Aufzügen stecken plötzlich tausende Menschen fest.",
+   "t0": 10.65,
+   "t1": 13.065
+  },
+  {
+   "id": "l05",
+   "text": "Minute zehn: Dein Handy hat noch Akku. Aber das Netz wird schwächer.",
+   "t0": 13.315,
+   "t1": 17.366
+  },
+  {
+   "id": "l06",
+   "text": "Viele Handymasten haben nur Batterien für Minuten bis wenige Stunden.",
+   "t0": 17.506,
+   "t1": 21.222
+  },
+  {
+   "id": "l07",
+   "text": "Stunde zwei: Kein Geldautomat. Keine Kartenzahlung. Und keine Tankstelle, denn auch die Zapfsäulen brauchen Strom.",
+   "t0": 21.472,
+   "t1": 27.647
+  },
+  {
+   "id": "l08",
+   "text": "Stunde sechs: In vielen Hochhäusern kommt kein Wasser mehr. Die Pumpen stehen still.",
+   "t0": 27.897,
+   "t1": 31.999
+  },
+  {
+   "id": "l09",
+   "text": "Und dann wird es Nacht.",
+   "t0": 32.299,
+   "t1": 33.707
+  },
+  {
+   "id": "l10",
+   "text": "Die Städte sind so dunkel wie seit über hundert Jahren nicht mehr.",
+   "t0": 33.957,
+   "t1": 36.796
+  },
+  {
+   "id": "l11",
+   "text": "Und über dir erscheint etwas, das viele noch nie gesehen haben: die Milchstraße.",
+   "t0": 36.936,
+   "t1": 41.463
+  },
+  {
+   "id": "l13",
+   "text": "Tag zwei: Im Kühlschrank verdirbt das Essen. Krankenhäuser laufen mit Notstrom, solange der Diesel reicht.",
+   "t0": 41.603,
+   "t1": 47.006
+  },
+  {
+   "id": "l14",
+   "text": "Tag drei: Eine Studie für den Bundestag warnt, schon nach wenigen Tagen wird die Versorgung knapp.",
+   "t0": 47.146,
+   "t1": 52.135
+  },
+  {
+   "id": "l15",
+   "text": "Und jetzt das Verrückteste: Kraftwerke brauchen selbst Strom, um wieder anzulaufen.",
+   "t0": 52.435,
+   "t1": 56.714
+  },
+  {
+   "id": "l16",
+   "text": "Nur wenige Spezialkraftwerke starten ohne Strom und bauen das Netz Stück für Stück wieder auf.",
+   "t0": 56.854,
+   "t1": 61.807
+  },
+  {
+   "id": "l17",
+   "text": "Klingt nach Science-Fiction? Im April 2025 ist genau das in Spanien und Portugal passiert.",
+   "t0": 62.107,
+   "t1": 68.238
+  },
+  {
+   "id": "l18",
+   "text": "Rund sechzig Millionen Menschen ohne Strom. In den meisten Gegenden etwa zehn Stunden lang.",
+   "t0": 68.378,
+   "t1": 73.753
+  },
+  {
+   "id": "l19",
+   "text": "Darum rät der Katastrophenschutz: Vorräte für zehn Tage. Und zwei Liter Wasser pro Person und Tag.",
+   "t0": 74.053,
+   "t1": 79.999
+  },
+  {
+   "id": "l20",
+   "text": "Schick das jemandem, der keine Taschenlampe zu Hause hat.",
+   "t0": 80.139,
+   "t1": 82.636
+  },
+  {
+   "id": "l21",
+   "text": "Und jetzt stell dir vor, das Licht geht genau jetzt aus.",
+   "t0": 82.776,
+   "t1": 85.485
+  }
+ ],
+ "words": [
+  {
+   "w": "Stell",
+   "src": "Stell",
+   "t0": 0.35,
+   "t1": 0.625,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 0.666,
+   "t1": 0.804,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "vor:",
+   "src": "vor:",
+   "t0": 0.867,
+   "t1": 1.247,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Auf",
+   "src": "Auf",
+   "t0": 1.416,
+   "t1": 1.575,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 1.637,
+   "t1": 1.744,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "ganzen",
+   "src": "ganzen",
+   "t0": 1.796,
+   "t1": 2.113,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Welt",
+   "src": "Welt",
+   "t0": 2.165,
+   "t1": 2.345,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "geht",
+   "src": "geht",
+   "t0": 2.387,
+   "t1": 2.525,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "gleichzeitig",
+   "src": "gleichzeitig",
+   "t0": 2.566,
+   "t1": 3.105,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 3.136,
+   "t1": 3.221,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Strom",
+   "src": "Strom",
+   "t0": 3.263,
+   "t1": 3.505,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 3.569,
+   "t1": 4.107,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "8",
+   "src": "Acht",
+   "t0": 4.256,
+   "t1": 4.509,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Milliarden",
+   "src": "Milliarden",
+   "t0": 4.562,
+   "t1": 4.973,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Menschen.",
+   "src": "Menschen.",
+   "t0": 5.005,
+   "t1": 5.396,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 5.586,
+   "t1": 5.765,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "alles",
+   "src": "alles",
+   "t0": 5.902,
+   "t1": 6.145,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 6.198,
+   "t1": 6.325,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "dunkel.",
+   "src": "dunkel.",
+   "t0": 6.356,
+   "t1": 6.958,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Sekunde",
+   "src": "Sekunde",
+   "t0": 7.253,
+   "t1": 7.57,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "1:",
+   "src": "eins:",
+   "t0": 7.612,
+   "t1": 7.97,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Ampeln",
+   "src": "Ampeln",
+   "t0": 8.14,
+   "t1": 8.467,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "fallen",
+   "src": "fallen",
+   "t0": 8.52,
+   "t1": 8.73,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 8.773,
+   "t1": 9.142,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Züge",
+   "src": "Züge",
+   "t0": 9.185,
+   "t1": 9.48,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "bleiben",
+   "src": "bleiben",
+   "t0": 9.512,
+   "t1": 9.723,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "stehen.",
+   "src": "stehen.",
+   "t0": 9.755,
+   "t1": 10.504,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 10.65,
+   "t1": 10.798,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Aufzügen",
+   "src": "Aufzügen",
+   "t0": 10.861,
+   "t1": 11.284,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "stecken",
+   "src": "stecken",
+   "t0": 11.315,
+   "t1": 11.547,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "plötzlich",
+   "src": "plötzlich",
+   "t0": 11.589,
+   "t1": 11.875,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "tausende",
+   "src": "tausende",
+   "t0": 11.927,
+   "t1": 12.255,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 12.286,
+   "t1": 12.507,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "fest.",
+   "src": "fest.",
+   "t0": 12.539,
+   "t1": 13.056,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Minute",
+   "src": "Minute",
+   "t0": 13.315,
+   "t1": 13.61,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "10:",
+   "src": "zehn:",
+   "t0": 13.653,
+   "t1": 14.011,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 14.201,
+   "t1": 14.359,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Handy",
+   "src": "Handy",
+   "t0": 14.412,
+   "t1": 14.613,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 14.655,
+   "t1": 14.761,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 14.803,
+   "t1": 14.919,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Akku.",
+   "src": "Akku.",
+   "t0": 14.961,
+   "t1": 15.288,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 15.595,
+   "t1": 15.837,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 15.869,
+   "t1": 15.985,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Netz",
+   "src": "Netz",
+   "t0": 16.08,
+   "t1": 16.312,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 16.449,
+   "t1": 16.586,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "schwächer.",
+   "src": "schwächer.",
+   "t0": 16.618,
+   "t1": 17.367,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Viele",
+   "src": "Viele",
+   "t0": 17.506,
+   "t1": 17.781,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Handymasten",
+   "src": "Handymasten",
+   "t0": 17.822,
+   "t1": 18.361,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "haben",
+   "src": "haben",
+   "t0": 18.392,
+   "t1": 18.582,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 18.614,
+   "t1": 18.741,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Batterien",
+   "src": "Batterien",
+   "t0": 18.772,
+   "t1": 19.142,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 19.195,
+   "t1": 19.29,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Minuten",
+   "src": "Minuten",
+   "t0": 19.322,
+   "t1": 19.765,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 19.828,
+   "t1": 20.029,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "wenige",
+   "src": "wenige",
+   "t0": 20.123,
+   "t1": 20.398,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Stunden.",
+   "src": "Stunden.",
+   "t0": 20.43,
+   "t1": 21.222,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Stunde",
+   "src": "Stunde",
+   "t0": 21.472,
+   "t1": 21.757,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "2:",
+   "src": "zwei:",
+   "t0": 21.821,
+   "t1": 22.274,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 22.411,
+   "t1": 22.612,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Geldautomat.",
+   "src": "Geldautomat.",
+   "t0": 22.654,
+   "t1": 23.182,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Keine",
+   "src": "Keine",
+   "t0": 23.214,
+   "t1": 23.382,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Kartenzahlung.",
+   "src": "Kartenzahlung.",
+   "t0": 23.414,
+   "t1": 24.037,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 24.206,
+   "t1": 24.343,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 24.417,
+   "t1": 24.691,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Tankstelle,",
+   "src": "Tankstelle,",
+   "t0": 24.744,
+   "t1": 25.335,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "denn",
+   "src": "denn",
+   "t0": 25.451,
+   "t1": 25.568,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "auch",
+   "src": "auch",
+   "t0": 25.6,
+   "t1": 25.705,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 25.736,
+   "t1": 25.811,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Zapfsäulen",
+   "src": "Zapfsäulen",
+   "t0": 25.863,
+   "t1": 26.411,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "brauchen",
+   "src": "brauchen",
+   "t0": 26.486,
+   "t1": 26.75,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Strom.",
+   "src": "Strom.",
+   "t0": 26.781,
+   "t1": 27.636,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Stunde",
+   "src": "Stunde",
+   "t0": 27.897,
+   "t1": 28.193,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "6:",
+   "src": "sechs:",
+   "t0": 28.235,
+   "t1": 28.614,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 28.646,
+   "t1": 28.774,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "vielen",
+   "src": "vielen",
+   "t0": 28.826,
+   "t1": 29.069,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Hochhäusern",
+   "src": "Hochhäusern",
+   "t0": 29.101,
+   "t1": 29.554,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 29.607,
+   "t1": 29.807,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "kein",
+   "src": "kein",
+   "t0": 29.839,
+   "t1": 29.997,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 30.04,
+   "t1": 30.272,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "mehr.",
+   "src": "mehr.",
+   "t0": 30.304,
+   "t1": 30.61,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 30.747,
+   "t1": 30.863,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Pumpen",
+   "src": "Pumpen",
+   "t0": 30.894,
+   "t1": 31.148,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "stehen",
+   "src": "stehen",
+   "t0": 31.18,
+   "t1": 31.391,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "still.",
+   "src": "still.",
+   "t0": 31.454,
+   "t1": 31.993,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 32.299,
+   "t1": 32.5,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "dann",
+   "src": "dann",
+   "t0": 32.574,
+   "t1": 32.711,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 32.743,
+   "t1": 32.858,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 32.901,
+   "t1": 32.964,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Nacht.",
+   "src": "Nacht.",
+   "t0": 33.059,
+   "t1": 33.693,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 33.957,
+   "t1": 34.126,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Städte",
+   "src": "Städte",
+   "t0": 34.179,
+   "t1": 34.432,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "sind",
+   "src": "sind",
+   "t0": 34.464,
+   "t1": 34.58,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 34.612,
+   "t1": 34.738,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "dunkel",
+   "src": "dunkel",
+   "t0": 34.791,
+   "t1": 35.013,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 35.045,
+   "t1": 35.129,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "seit",
+   "src": "seit",
+   "t0": 35.161,
+   "t1": 35.276,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 35.329,
+   "t1": 35.487,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "100",
+   "src": "hundert",
+   "t0": 35.519,
+   "t1": 35.72,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Jahren",
+   "src": "Jahren",
+   "t0": 35.752,
+   "t1": 36.005,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 36.026,
+   "t1": 36.185,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "mehr.",
+   "src": "mehr.",
+   "t0": 36.226,
+   "t1": 36.785,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 36.936,
+   "t1": 37.158,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 37.275,
+   "t1": 37.443,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 37.475,
+   "t1": 37.612,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "erscheint",
+   "src": "erscheint",
+   "t0": 37.633,
+   "t1": 37.95,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "etwas,",
+   "src": "etwas,",
+   "t0": 37.981,
+   "t1": 38.246,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 38.266,
+   "t1": 38.488,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "viele",
+   "src": "viele",
+   "t0": 38.626,
+   "t1": 38.889,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 38.921,
+   "t1": 39.047,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "nie",
+   "src": "nie",
+   "t0": 39.089,
+   "t1": 39.174,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "gesehen",
+   "src": "gesehen",
+   "t0": 39.206,
+   "t1": 39.501,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "haben:",
+   "src": "haben:",
+   "t0": 39.554,
+   "t1": 39.86,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 40.082,
+   "t1": 40.176,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Milchstraße.",
+   "src": "Milchstraße.",
+   "t0": 40.219,
+   "t1": 41.454,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 41.603,
+   "t1": 41.835,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "2:",
+   "src": "zwei:",
+   "t0": 41.887,
+   "t1": 42.257,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 42.352,
+   "t1": 42.457,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Kühlschrank",
+   "src": "Kühlschrank",
+   "t0": 42.51,
+   "t1": 42.859,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "verdirbt",
+   "src": "verdirbt",
+   "t0": 42.901,
+   "t1": 43.249,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 43.27,
+   "t1": 43.397,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Essen.",
+   "src": "Essen.",
+   "t0": 43.46,
+   "t1": 43.714,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Krankenhäuser",
+   "src": "Krankenhäuser",
+   "t0": 43.777,
+   "t1": 44.336,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "laufen",
+   "src": "laufen",
+   "t0": 44.368,
+   "t1": 44.568,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 44.59,
+   "t1": 44.695,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Notstrom,",
+   "src": "Notstrom,",
+   "t0": 44.748,
+   "t1": 45.244,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "solange",
+   "src": "solange",
+   "t0": 45.318,
+   "t1": 45.635,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 45.666,
+   "t1": 45.751,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Diesel",
+   "src": "Diesel",
+   "t0": 45.783,
+   "t1": 46.004,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "reicht.",
+   "src": "reicht.",
+   "t0": 46.056,
+   "t1": 47.006,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 47.146,
+   "t1": 47.41,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "3:",
+   "src": "drei:",
+   "t0": 47.453,
+   "t1": 47.896,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Eine",
+   "src": "Eine",
+   "t0": 48.065,
+   "t1": 48.234,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Studie",
+   "src": "Studie",
+   "t0": 48.286,
+   "t1": 48.561,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 48.593,
+   "t1": 48.698,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 48.719,
+   "t1": 48.793,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Bundestag",
+   "src": "Bundestag",
+   "t0": 48.825,
+   "t1": 49.246,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "warnt,",
+   "src": "warnt,",
+   "t0": 49.278,
+   "t1": 49.542,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 49.574,
+   "t1": 49.743,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 49.764,
+   "t1": 49.891,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "wenigen",
+   "src": "wenigen",
+   "t0": 49.933,
+   "t1": 50.239,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Tagen",
+   "src": "Tagen",
+   "t0": 50.271,
+   "t1": 50.566,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 50.661,
+   "t1": 50.798,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 50.83,
+   "t1": 50.915,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Versorgung",
+   "src": "Versorgung",
+   "t0": 50.956,
+   "t1": 51.368,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "knapp.",
+   "src": "knapp.",
+   "t0": 51.41,
+   "t1": 52.128,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 52.435,
+   "t1": 52.593,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 52.657,
+   "t1": 52.815,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 52.836,
+   "t1": 52.952,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Verrückteste:",
+   "src": "Verrückteste:",
+   "t0": 52.994,
+   "t1": 53.585,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Kraftwerke",
+   "src": "Kraftwerke",
+   "t0": 53.807,
+   "t1": 54.377,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "brauchen",
+   "src": "brauchen",
+   "t0": 54.409,
+   "t1": 54.683,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "selbst",
+   "src": "selbst",
+   "t0": 54.736,
+   "t1": 54.999,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Strom,",
+   "src": "Strom,",
+   "t0": 55.063,
+   "t1": 55.453,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "um",
+   "src": "um",
+   "t0": 55.485,
+   "t1": 55.559,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 55.59,
+   "t1": 55.77,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "anzulaufen.",
+   "src": "anzulaufen.",
+   "t0": 55.802,
+   "t1": 56.699,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Nur",
+   "src": "Nur",
+   "t0": 56.854,
+   "t1": 57.107,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "wenige",
+   "src": "wenige",
+   "t0": 57.16,
+   "t1": 57.456,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Spezialkraftwerke",
+   "src": "Spezialkraftwerke",
+   "t0": 57.487,
+   "t1": 58.363,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "starten",
+   "src": "starten",
+   "t0": 58.395,
+   "t1": 58.786,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "ohne",
+   "src": "ohne",
+   "t0": 58.859,
+   "t1": 59.038,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Strom",
+   "src": "Strom",
+   "t0": 59.07,
+   "t1": 59.334,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 59.429,
+   "t1": 59.524,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "bauen",
+   "src": "bauen",
+   "t0": 59.598,
+   "t1": 59.788,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 59.819,
+   "t1": 59.947,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Netz",
+   "src": "Netz",
+   "t0": 60.009,
+   "t1": 60.21,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Stück",
+   "src": "Stück",
+   "t0": 60.274,
+   "t1": 60.495,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 60.537,
+   "t1": 60.632,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Stück",
+   "src": "Stück",
+   "t0": 60.654,
+   "t1": 60.833,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 60.865,
+   "t1": 61.044,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "auf.",
+   "src": "auf.",
+   "t0": 61.076,
+   "t1": 61.793,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Klingt",
+   "src": "Klingt",
+   "t0": 62.107,
+   "t1": 62.391,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 62.434,
+   "t1": 62.592,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Science-Fiction?",
+   "src": "Science-Fiction?",
+   "t0": 62.634,
+   "t1": 63.384,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 63.785,
+   "t1": 63.901,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "April",
+   "src": "April",
+   "t0": 63.954,
+   "t1": 64.217,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "2025",
+   "src": "zweitausendfünfundzwanzig",
+   "t0": 64.312,
+   "t1": 65.399,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 65.474,
+   "t1": 65.589,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "genau",
+   "src": "genau",
+   "t0": 65.632,
+   "t1": 65.948,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 65.99,
+   "t1": 66.127,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 66.202,
+   "t1": 66.265,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Spanien",
+   "src": "Spanien",
+   "t0": 66.317,
+   "t1": 66.719,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 66.793,
+   "t1": 66.919,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Portugal",
+   "src": "Portugal",
+   "t0": 66.993,
+   "t1": 67.384,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "passiert.",
+   "src": "passiert.",
+   "t0": 67.426,
+   "t1": 68.228,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Rund",
+   "src": "Rund",
+   "t0": 68.378,
+   "t1": 68.589,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "60",
+   "src": "sechzig",
+   "t0": 68.653,
+   "t1": 69.054,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Millionen",
+   "src": "Millionen",
+   "t0": 69.095,
+   "t1": 69.465,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 69.497,
+   "t1": 69.772,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "ohne",
+   "src": "ohne",
+   "t0": 69.866,
+   "t1": 70.077,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Strom.",
+   "src": "Strom.",
+   "t0": 70.109,
+   "t1": 70.574,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 70.88,
+   "t1": 71.006,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 71.048,
+   "t1": 71.165,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "meisten",
+   "src": "meisten",
+   "t0": 71.206,
+   "t1": 71.545,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Gegenden",
+   "src": "Gegenden",
+   "t0": 71.586,
+   "t1": 71.935,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "etwa",
+   "src": "etwa",
+   "t0": 71.998,
+   "t1": 72.357,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 72.474,
+   "t1": 72.726,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 72.769,
+   "t1": 73.085,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "lang.",
+   "src": "lang.",
+   "t0": 73.117,
+   "t1": 73.74,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Darum",
+   "src": "Darum",
+   "t0": 74.053,
+   "t1": 74.413,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "rät",
+   "src": "rät",
+   "t0": 74.507,
+   "t1": 74.697,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 74.771,
+   "t1": 74.887,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Katastrophenschutz:",
+   "src": "Katastrophenschutz:",
+   "t0": 74.94,
+   "t1": 75.869,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Vorräte",
+   "src": "Vorräte",
+   "t0": 76.091,
+   "t1": 76.513,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 76.544,
+   "t1": 76.639,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 76.682,
+   "t1": 76.829,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "Tage.",
+   "src": "Tage.",
+   "t0": 76.861,
+   "t1": 77.188,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 77.252,
+   "t1": 77.41,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 77.504,
+   "t1": 77.726,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "Liter",
+   "src": "Liter",
+   "t0": 77.769,
+   "t1": 77.959,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 77.991,
+   "t1": 78.191,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "pro",
+   "src": "pro",
+   "t0": 78.223,
+   "t1": 78.339,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Person",
+   "src": "Person",
+   "t0": 78.37,
+   "t1": 78.761,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 78.856,
+   "t1": 79.003,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Tag.",
+   "src": "Tag.",
+   "t0": 79.12,
+   "t1": 80.006,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Schick",
+   "src": "Schick",
+   "t0": 80.139,
+   "t1": 80.381,
+   "key": true,
+   "line": "l20"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 80.434,
+   "t1": 80.603,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "jemandem,",
+   "src": "jemandem,",
+   "t0": 80.698,
+   "t1": 81.046,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 81.078,
+   "t1": 81.173,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 81.226,
+   "t1": 81.416,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Taschenlampe",
+   "src": "Taschenlampe",
+   "t0": 81.448,
+   "t1": 81.87,
+   "key": true,
+   "line": "l20"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 81.901,
+   "t1": 81.975,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Hause",
+   "src": "Hause",
+   "t0": 82.028,
+   "t1": 82.229,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "hat.",
+   "src": "hat.",
+   "t0": 82.26,
+   "t1": 82.63,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 82.776,
+   "t1": 82.913,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 82.945,
+   "t1": 83.06,
+   "key": true,
+   "line": "l21"
+  },
+  {
+   "w": "stell",
+   "src": "stell",
+   "t0": 83.092,
+   "t1": 83.22,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 83.25,
+   "t1": 83.335,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "vor,",
+   "src": "vor,",
+   "t0": 83.367,
+   "t1": 83.63,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 83.673,
+   "t1": 83.81,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Licht",
+   "src": "Licht",
+   "t0": 83.884,
+   "t1": 84.053,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "geht",
+   "src": "geht",
+   "t0": 84.095,
+   "t1": 84.232,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "genau",
+   "src": "genau",
+   "t0": 84.275,
+   "t1": 84.591,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 84.665,
+   "t1": 84.908,
+   "key": true,
+   "line": "l21"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 84.971,
+   "t1": 85.478,
+   "key": true,
+   "line": "l21"
+  }
+ ]
+}

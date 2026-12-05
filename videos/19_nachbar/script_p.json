@@ -1,0 +1,166 @@
+{
+ "title": "Um 3:12 klingelt dein Nachbar",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Um drei Uhr zwölf klingelt dein Nachbar Sturm. Du schaust durch den Türspion. Er flüstert: Mach auf. Sonst findet er dich zuerst.",
+   "keys": [
+    "drei",
+    "zwölf",
+    "Nachbar",
+    "Türspion.",
+    "flüstert:",
+    "zuerst."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l00",
+    "l01",
+    "l02"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Herr Brandt wohnt seit zwanzig Jahren gegenüber. Seit Montag liegt seine Zeitung vor der Tür. Jetzt steht er da. Barfuß. Im Bademantel.",
+   "keys": [
+    "Brandt",
+    "Montag",
+    "Zeitung",
+    "Barfuß.",
+    "Bademantel."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Herr Brandt, es ist mitten in der Nacht. Er klopft. Dreimal. Ganz leise. Mach kein Licht. Sonst sieht er, dass du wach bist. Dein Atem beschlägt den Türspion.",
+   "keys": [
+    "Nacht.",
+    "klopft.",
+    "leise.",
+    "Licht.",
+    "wach",
+    "Atem"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l06",
+    "l07",
+    "l08",
+    "l09"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Deine Kamera-App zeigt: eine Person in der Wohnung. Folg uns. Dann bist du wenigstens nicht allein.",
+   "keys": [
+    "eine",
+    "Person",
+    "Folg",
+    "allein."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "Dann vibriert dein Handy. Herr Brandt schreibt: Mach nicht auf. Ich bin seit Montag auf Mallorca. Wer klingelt da bei dir?",
+   "keys": [
+    "Handy.",
+    "nicht",
+    "auf.",
+    "Mallorca.",
+    "klingelt"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l12",
+    "l13",
+    "l14",
+    "l15"
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "Du schaust wieder raus. Gleiche Brille. Gleicher Bademantel. Wem schreibst du da? Er weiß, dass du schreibst.",
+   "keys": [
+    "Brille.",
+    "Bademantel.",
+    "schreibst",
+    "weiß,"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l16",
+    "l17",
+    "l18"
+   ]
+  },
+  {
+   "id": "p6",
+   "text": "Neue Nachricht: Ich sehe deine Tür auf meiner Kamera. Da steht niemand. Es klopft wieder.",
+   "keys": [
+    "Kamera.",
+    "niemand.",
+    "klopft"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l19",
+    "l20"
+   ]
+  },
+  {
+   "id": "p7",
+   "text": "Mein Handy wurde geklaut, flüstert er. Wer dir schreibt, ist in meiner Wohnung. Er drückt beide Hände an die Tür. Trotzdem vibriert dein Handy. Geh weg von der Tür. Jetzt.",
+   "keys": [
+    "geklaut,",
+    "Wohnung.",
+    "Hände",
+    "Trotzdem",
+    "Jetzt."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l21",
+    "l22",
+    "l23"
+   ]
+  },
+  {
+   "id": "p8",
+   "text": "Dein Türschloss klickt. Von selbst. Die App zeigt jetzt: zwei.",
+   "keys": [
+    "klickt.",
+    "selbst.",
+    "zwei."
+   ],
+   "gap": 1.8,
+   "members": [
+    "l24",
+    "l25"
+   ]
+  },
+  {
+   "id": "p9",
+   "text": "Herr Brandt sagt: Mach auf. Dein Handy sagt: Bleib weg. Wem vertraust du?",
+   "keys": [
+    "auf.",
+    "weg.",
+    "vertraust"
+   ],
+   "gap": 0.35,
+   "members": [
+    "l26"
+   ]
+  }
+ ]
+}

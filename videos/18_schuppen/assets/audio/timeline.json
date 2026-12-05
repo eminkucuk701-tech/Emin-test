@@ -1,0 +1,1583 @@
+{
+ "duration": 57.4,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Why do white flakes keep falling out of your hair? And why do they always come back?",
+   "t0": 0.25,
+   "t1": 4.245
+  },
+  {
+   "id": "p1",
+   "text": "You'd think it's just dry skin. Well, not exactly. And here's the weird part. Something is living on your head. Right now. So what is it?",
+   "t0": 4.445,
+   "t1": 12.689
+  },
+  {
+   "id": "p2",
+   "text": "Your scalp is skin, hair, and oil. And in that oil lives a tiny yeast called Malassezia.",
+   "t0": 12.889,
+   "t1": 18.724
+  },
+  {
+   "id": "p3",
+   "text": "It lives on almost everyone. It eats your oil all day, and leaves behind an acid. In about half of all people, that acid irritates the skin. So your scalp panics and sheds up to twice as fast.",
+   "t0": 18.924,
+   "t1": 29.798
+  },
+  {
+   "id": "p4",
+   "text": "The cells clump together into flakes big enough to see. But then, why does it come and go? Because the yeast feeds on oil. Skip a wash, and you've set the table.",
+   "t0": 29.998,
+   "t1": 38.815
+  },
+  {
+   "id": "p5",
+   "text": "Cold air and stress make it worse. That's why dandruff shampoo works. It fights the yeast. But only if you leave it on for five minutes.",
+   "t0": 39.015,
+   "t1": 46.073
+  },
+  {
+   "id": "p6",
+   "text": "So those flakes aren't dry skin. They're skin that left too early.",
+   "t0": 46.273,
+   "t1": 50.04
+  },
+  {
+   "id": "p7",
+   "text": "Send this to someone who still thinks dandruff means a dry scalp. You may never see this account again, so follow for more.",
+   "t0": 50.24,
+   "t1": 56.6
+  }
+ ],
+ "words": [
+  {
+   "w": "Why",
+   "src": "Why",
+   "t0": 0.25,
+   "t1": 0.469,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "do",
+   "src": "do",
+   "t0": 0.524,
+   "t1": 0.611,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "white",
+   "src": "white",
+   "t0": 0.656,
+   "t1": 0.853,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "flakes",
+   "src": "flakes",
+   "t0": 0.875,
+   "t1": 1.105,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "keep",
+   "src": "keep",
+   "t0": 1.148,
+   "t1": 1.302,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "falling",
+   "src": "falling",
+   "t0": 1.345,
+   "t1": 1.608,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "out",
+   "src": "out",
+   "t0": 1.652,
+   "t1": 1.728,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 1.761,
+   "t1": 1.806,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "your",
+   "src": "your",
+   "t0": 1.849,
+   "t1": 1.958,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "hair?",
+   "src": "hair?",
+   "t0": 2.003,
+   "t1": 2.32,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 2.594,
+   "t1": 2.714,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "why",
+   "src": "why",
+   "t0": 2.758,
+   "t1": 2.89,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "do",
+   "src": "do",
+   "t0": 2.933,
+   "t1": 2.988,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "they",
+   "src": "they",
+   "t0": 3.032,
+   "t1": 3.13,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "always",
+   "src": "always",
+   "t0": 3.153,
+   "t1": 3.372,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "come",
+   "src": "come",
+   "t0": 3.415,
+   "t1": 3.569,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "back?",
+   "src": "back?",
+   "t0": 3.602,
+   "t1": 4.237,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "You'd",
+   "src": "You'd",
+   "t0": 4.445,
+   "t1": 4.663,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "think",
+   "src": "think",
+   "t0": 4.696,
+   "t1": 4.839,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "it's",
+   "src": "it's",
+   "t0": 4.872,
+   "t1": 4.97,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "just",
+   "src": "just",
+   "t0": 5.003,
+   "t1": 5.157,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "dry",
+   "src": "dry",
+   "t0": 5.189,
+   "t1": 5.397,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "skin.",
+   "src": "skin.",
+   "t0": 5.452,
+   "t1": 5.923,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Well,",
+   "src": "Well,",
+   "t0": 6.296,
+   "t1": 6.69,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "not",
+   "src": "not",
+   "t0": 6.832,
+   "t1": 7.008,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "exactly.",
+   "src": "exactly.",
+   "t0": 7.051,
+   "t1": 7.632,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 7.906,
+   "t1": 8.037,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "here's",
+   "src": "here's",
+   "t0": 8.081,
+   "t1": 8.278,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 8.311,
+   "t1": 8.377,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "weird",
+   "src": "weird",
+   "t0": 8.42,
+   "t1": 8.617,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "part.",
+   "src": "part.",
+   "t0": 8.662,
+   "t1": 9.012,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Something",
+   "src": "Something",
+   "t0": 9.33,
+   "t1": 9.79,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 9.845,
+   "t1": 9.943,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "living",
+   "src": "living",
+   "t0": 9.997,
+   "t1": 10.228,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 10.272,
+   "t1": 10.337,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "your",
+   "src": "your",
+   "t0": 10.381,
+   "t1": 10.491,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "head.",
+   "src": "head.",
+   "t0": 10.534,
+   "t1": 10.863,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Right",
+   "src": "Right",
+   "t0": 11.235,
+   "t1": 11.444,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "now.",
+   "src": "now.",
+   "t0": 11.487,
+   "t1": 11.717,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 11.75,
+   "t1": 11.86,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "what",
+   "src": "what",
+   "t0": 11.903,
+   "t1": 12.046,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 12.09,
+   "t1": 12.178,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "it?",
+   "src": "it?",
+   "t0": 12.221,
+   "t1": 12.681,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Your",
+   "src": "Your",
+   "t0": 12.889,
+   "t1": 13.074,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "scalp",
+   "src": "scalp",
+   "t0": 13.119,
+   "t1": 13.404,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 13.469,
+   "t1": 13.557,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "skin,",
+   "src": "skin,",
+   "t0": 13.601,
+   "t1": 14.072,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "hair,",
+   "src": "hair,",
+   "t0": 14.17,
+   "t1": 14.608,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 14.641,
+   "t1": 14.773,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "oil.",
+   "src": "oil.",
+   "t0": 14.827,
+   "t1": 15.156,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 15.386,
+   "t1": 15.528,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 15.572,
+   "t1": 15.638,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "that",
+   "src": "that",
+   "t0": 15.682,
+   "t1": 15.857,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "oil",
+   "src": "oil",
+   "t0": 15.956,
+   "t1": 16.24,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "lives",
+   "src": "lives",
+   "t0": 16.317,
+   "t1": 16.503,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 16.547,
+   "t1": 16.569,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "tiny",
+   "src": "tiny",
+   "t0": 16.623,
+   "t1": 16.887,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "yeast",
+   "src": "yeast",
+   "t0": 16.93,
+   "t1": 17.215,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "called",
+   "src": "called",
+   "t0": 17.357,
+   "t1": 17.588,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Malassezia.",
+   "src": "Malassezia.",
+   "t0": 17.631,
+   "t1": 18.716,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "It",
+   "src": "It",
+   "t0": 18.924,
+   "t1": 19.044,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "lives",
+   "src": "lives",
+   "t0": 19.088,
+   "t1": 19.252,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 19.296,
+   "t1": 19.361,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "almost",
+   "src": "almost",
+   "t0": 19.406,
+   "t1": 19.625,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "everyone.",
+   "src": "everyone.",
+   "t0": 19.668,
+   "t1": 20.128,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "It",
+   "src": "It",
+   "t0": 20.501,
+   "t1": 20.622,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "eats",
+   "src": "eats",
+   "t0": 20.687,
+   "t1": 20.884,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "your",
+   "src": "your",
+   "t0": 20.917,
+   "t1": 21.048,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "oil",
+   "src": "oil",
+   "t0": 21.092,
+   "t1": 21.235,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "all",
+   "src": "all",
+   "t0": 21.278,
+   "t1": 21.399,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "day,",
+   "src": "day,",
+   "t0": 21.442,
+   "t1": 21.826,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 21.87,
+   "t1": 22.024,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "leaves",
+   "src": "leaves",
+   "t0": 22.067,
+   "t1": 22.253,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "behind",
+   "src": "behind",
+   "t0": 22.297,
+   "t1": 22.538,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 22.582,
+   "t1": 22.637,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "acid.",
+   "src": "acid.",
+   "t0": 22.692,
+   "t1": 23.064,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 23.381,
+   "t1": 23.502,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "about",
+   "src": "about",
+   "t0": 23.545,
+   "t1": 23.765,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "half",
+   "src": "half",
+   "t0": 23.83,
+   "t1": 24.039,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 24.082,
+   "t1": 24.137,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "all",
+   "src": "all",
+   "t0": 24.181,
+   "t1": 24.312,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "people,",
+   "src": "people,",
+   "t0": 24.367,
+   "t1": 24.773,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "that",
+   "src": "that",
+   "t0": 24.947,
+   "t1": 25.134,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "acid",
+   "src": "acid",
+   "t0": 25.189,
+   "t1": 25.55,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "irritates",
+   "src": "irritates",
+   "t0": 25.616,
+   "t1": 26.021,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 26.042,
+   "t1": 26.109,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "skin.",
+   "src": "skin.",
+   "t0": 26.153,
+   "t1": 26.547,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 26.864,
+   "t1": 26.974,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "your",
+   "src": "your",
+   "t0": 27.028,
+   "t1": 27.149,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "scalp",
+   "src": "scalp",
+   "t0": 27.182,
+   "t1": 27.434,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "panics",
+   "src": "panics",
+   "t0": 27.5,
+   "t1": 27.894,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 27.949,
+   "t1": 28.08,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "sheds",
+   "src": "sheds",
+   "t0": 28.124,
+   "t1": 28.365,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "up",
+   "src": "up",
+   "t0": 28.409,
+   "t1": 28.496,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 28.541,
+   "t1": 28.584,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "twice",
+   "src": "twice",
+   "t0": 28.627,
+   "t1": 28.858,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "as",
+   "src": "as",
+   "t0": 28.891,
+   "t1": 28.957,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "fast.",
+   "src": "fast.",
+   "t0": 29.0,
+   "t1": 29.789,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 29.998,
+   "t1": 30.129,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "cells",
+   "src": "cells",
+   "t0": 30.174,
+   "t1": 30.425,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "clump",
+   "src": "clump",
+   "t0": 30.48,
+   "t1": 30.699,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "together",
+   "src": "together",
+   "t0": 30.754,
+   "t1": 31.05,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "into",
+   "src": "into",
+   "t0": 31.093,
+   "t1": 31.225,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "flakes",
+   "src": "flakes",
+   "t0": 31.279,
+   "t1": 31.521,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "big",
+   "src": "big",
+   "t0": 31.554,
+   "t1": 31.674,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "enough",
+   "src": "enough",
+   "t0": 31.718,
+   "t1": 31.882,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 31.904,
+   "t1": 31.948,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "see.",
+   "src": "see.",
+   "t0": 32.003,
+   "t1": 32.364,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "But",
+   "src": "But",
+   "t0": 32.736,
+   "t1": 32.868,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "then,",
+   "src": "then,",
+   "t0": 32.901,
+   "t1": 33.284,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "why",
+   "src": "why",
+   "t0": 33.558,
+   "t1": 33.69,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "does",
+   "src": "does",
+   "t0": 33.733,
+   "t1": 33.842,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 33.887,
+   "t1": 33.952,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "come",
+   "src": "come",
+   "t0": 33.996,
+   "t1": 34.16,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 34.193,
+   "t1": 34.258,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "go?",
+   "src": "go?",
+   "t0": 34.313,
+   "t1": 34.708,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Because",
+   "src": "Because",
+   "t0": 34.85,
+   "t1": 35.124,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 35.157,
+   "t1": 35.223,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "yeast",
+   "src": "yeast",
+   "t0": 35.289,
+   "t1": 35.529,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "feeds",
+   "src": "feeds",
+   "t0": 35.584,
+   "t1": 35.781,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 35.825,
+   "t1": 35.902,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "oil.",
+   "src": "oil.",
+   "t0": 35.945,
+   "t1": 36.329,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Skip",
+   "src": "Skip",
+   "t0": 36.646,
+   "t1": 36.865,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 36.909,
+   "t1": 36.931,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "wash,",
+   "src": "wash,",
+   "t0": 36.986,
+   "t1": 37.425,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 37.446,
+   "t1": 37.556,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "you've",
+   "src": "you've",
+   "t0": 37.599,
+   "t1": 37.753,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "set",
+   "src": "set",
+   "t0": 37.786,
+   "t1": 37.972,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 38.016,
+   "t1": 38.081,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "table.",
+   "src": "table.",
+   "t0": 38.125,
+   "t1": 38.804,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Cold",
+   "src": "Cold",
+   "t0": 39.015,
+   "t1": 39.31,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "air",
+   "src": "air",
+   "t0": 39.355,
+   "t1": 39.497,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 39.54,
+   "t1": 39.618,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "stress",
+   "src": "stress",
+   "t0": 39.661,
+   "t1": 39.968,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "make",
+   "src": "make",
+   "t0": 40.012,
+   "t1": 40.154,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 40.187,
+   "t1": 40.241,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "worse.",
+   "src": "worse.",
+   "t0": 40.286,
+   "t1": 40.647,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "That's",
+   "src": "That's",
+   "t0": 40.965,
+   "t1": 41.162,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "why",
+   "src": "why",
+   "t0": 41.194,
+   "t1": 41.293,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "dandruff",
+   "src": "dandruff",
+   "t0": 41.337,
+   "t1": 41.655,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "shampoo",
+   "src": "shampoo",
+   "t0": 41.698,
+   "t1": 42.104,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "works.",
+   "src": "works.",
+   "t0": 42.158,
+   "t1": 42.564,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "It",
+   "src": "It",
+   "t0": 42.739,
+   "t1": 42.859,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "fights",
+   "src": "fights",
+   "t0": 42.904,
+   "t1": 43.122,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 43.166,
+   "t1": 43.242,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "yeast.",
+   "src": "yeast.",
+   "t0": 43.287,
+   "t1": 43.615,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "But",
+   "src": "But",
+   "t0": 43.988,
+   "t1": 44.13,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "only",
+   "src": "only",
+   "t0": 44.163,
+   "t1": 44.327,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "if",
+   "src": "if",
+   "t0": 44.371,
+   "t1": 44.425,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "you",
+   "src": "you",
+   "t0": 44.458,
+   "t1": 44.524,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "leave",
+   "src": "leave",
+   "t0": 44.579,
+   "t1": 44.722,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 44.743,
+   "t1": 44.787,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 44.831,
+   "t1": 44.929,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "for",
+   "src": "for",
+   "t0": 44.973,
+   "t1": 45.072,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "five",
+   "src": "five",
+   "t0": 45.116,
+   "t1": 45.346,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "minutes.",
+   "src": "minutes.",
+   "t0": 45.389,
+   "t1": 46.069,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 46.273,
+   "t1": 46.382,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "those",
+   "src": "those",
+   "t0": 46.427,
+   "t1": 46.601,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "flakes",
+   "src": "flakes",
+   "t0": 46.645,
+   "t1": 46.897,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "aren't",
+   "src": "aren't",
+   "t0": 46.93,
+   "t1": 47.116,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "dry",
+   "src": "dry",
+   "t0": 47.149,
+   "t1": 47.357,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "skin.",
+   "src": "skin.",
+   "t0": 47.423,
+   "t1": 47.894,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "They're",
+   "src": "They're",
+   "t0": 48.212,
+   "t1": 48.43,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "skin",
+   "src": "skin",
+   "t0": 48.485,
+   "t1": 48.759,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "that",
+   "src": "that",
+   "t0": 48.814,
+   "t1": 48.924,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "left",
+   "src": "left",
+   "t0": 48.979,
+   "t1": 49.153,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "too",
+   "src": "too",
+   "t0": 49.197,
+   "t1": 49.329,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "early.",
+   "src": "early.",
+   "t0": 49.383,
+   "t1": 50.041,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Send",
+   "src": "Send",
+   "t0": 50.24,
+   "t1": 50.492,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "this",
+   "src": "this",
+   "t0": 50.525,
+   "t1": 50.646,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 50.689,
+   "t1": 50.755,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "someone",
+   "src": "someone",
+   "t0": 50.82,
+   "t1": 51.182,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "who",
+   "src": "who",
+   "t0": 51.215,
+   "t1": 51.335,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "still",
+   "src": "still",
+   "t0": 51.379,
+   "t1": 51.576,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "thinks",
+   "src": "thinks",
+   "t0": 51.62,
+   "t1": 51.828,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "dandruff",
+   "src": "dandruff",
+   "t0": 51.872,
+   "t1": 52.266,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "means",
+   "src": "means",
+   "t0": 52.321,
+   "t1": 52.507,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 52.54,
+   "t1": 52.573,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "dry",
+   "src": "dry",
+   "t0": 52.616,
+   "t1": 52.792,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "scalp.",
+   "src": "scalp.",
+   "t0": 52.836,
+   "t1": 53.274,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "You",
+   "src": "You",
+   "t0": 53.701,
+   "t1": 53.811,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "may",
+   "src": "may",
+   "t0": 53.854,
+   "t1": 53.964,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "never",
+   "src": "never",
+   "t0": 54.063,
+   "t1": 54.26,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "see",
+   "src": "see",
+   "t0": 54.303,
+   "t1": 54.435,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "this",
+   "src": "this",
+   "t0": 54.457,
+   "t1": 54.578,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "account",
+   "src": "account",
+   "t0": 54.621,
+   "t1": 54.873,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "again,",
+   "src": "again,",
+   "t0": 54.906,
+   "t1": 55.256,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 55.432,
+   "t1": 55.552,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "follow",
+   "src": "follow",
+   "t0": 55.629,
+   "t1": 55.87,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "for",
+   "src": "for",
+   "t0": 55.914,
+   "t1": 56.012,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "more.",
+   "src": "more.",
+   "t0": 56.056,
+   "t1": 56.593,
+   "key": false,
+   "line": "p7"
+  }
+ ]
+}

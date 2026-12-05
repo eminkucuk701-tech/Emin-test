@@ -1,0 +1,141 @@
+{
+ "title": "Jeder Hund pinkelt an deinen Zaun",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Jeder Hund pinkelt an deinen Gartenzaun. Jeden Tag.",
+   "keys": [
+    "Hund",
+    "pinkelt",
+    "Gartenzaun."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l01",
+   "text": "Also stellst du ein Schild auf. Kein Hundeklo.",
+   "keys": [
+    "Schild",
+    "Hundeklo."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l02",
+   "text": "Aber jetzt pinkeln sie an dein Auto.",
+   "keys": [
+    "Auto."
+   ],
+   "red": [
+    "Auto."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l03",
+   "text": "Also pflanzt du vierzig Kakteen vor den Zaun.",
+   "keys": [
+    "vierzig",
+    "Kakteen"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l04",
+   "text": "Aber dann kommt eine Dogge. Achtzig Kilo.",
+   "keys": [
+    "Dogge.",
+    "Achtzig",
+    "Kilo."
+   ],
+   "red": [
+    "Dogge."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l05",
+   "text": "Also baust du eine Hundetoilette auf den Gehweg.",
+   "keys": [
+    "Hundetoilette"
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l06",
+   "text": "Aber jetzt kommen alle Hunde der Stadt.",
+   "keys": [
+    "alle",
+    "Stadt."
+   ],
+   "gap": 0.15
+  },
+  {
+   "id": "l07",
+   "text": "Die Schlange reicht bis Bielefeld.",
+   "keys": [
+    "Schlange",
+    "Bielefeld."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l08",
+   "text": "Also baust du einen Hundepark. Drei Hektar. Mit Springbrunnen.",
+   "keys": [
+    "Hundepark.",
+    "Drei",
+    "Hektar.",
+    "Springbrunnen."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l09",
+   "text": "Aber dein Haus steht im Weg.",
+   "keys": [
+    "Haus",
+    "Weg."
+   ],
+   "gap": 0.2
+  },
+  {
+   "id": "l10",
+   "text": "Also kommt dein Haus mit in den Park.",
+   "keys": [
+    "Haus",
+    "Park."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l11",
+   "text": "Endlich pinkelt kein Hund mehr an deinen Zaun.",
+   "keys": [
+    "Endlich",
+    "kein",
+    "Zaun."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l12",
+   "text": "Sie pinkeln jetzt an dein Haus.",
+   "keys": [
+    "Haus."
+   ],
+   "red": [
+    "Haus."
+   ],
+   "gap": 0.6
+  },
+  {
+   "id": "l13",
+   "text": "War die einfachste Lösung.",
+   "keys": [
+    "einfachste",
+    "Lösung."
+   ]
+  }
+ ]
+}

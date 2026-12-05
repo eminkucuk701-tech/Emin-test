@@ -1,0 +1,180 @@
+{
+ "title": "Was passiert, wenn auf der ganzen Welt der Strom ausfällt?",
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Stell dir vor: Auf der ganzen Welt geht gleichzeitig der Strom aus.",
+   "keys": [
+    "ganzen",
+    "Welt",
+    "Strom",
+    "aus."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Acht Milliarden Menschen. Und alles wird dunkel.",
+   "keys": [
+    "Acht",
+    "Milliarden",
+    "dunkel."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l03",
+   "text": "Sekunde eins: Ampeln fallen aus. Züge bleiben stehen.",
+   "keys": [
+    "Ampeln",
+    "Züge"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "In Aufzügen stecken plötzlich tausende Menschen fest.",
+   "keys": [
+    "Aufzügen",
+    "fest."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l05",
+   "text": "Minute zehn: Dein Handy hat noch Akku. Aber das Netz wird schwächer.",
+   "keys": [
+    "Akku.",
+    "Netz"
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Viele Handymasten haben nur Batterien für Minuten bis wenige Stunden.",
+   "keys": [
+    "Handymasten",
+    "Minuten"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l07",
+   "text": "Stunde zwei: Kein Geldautomat. Keine Kartenzahlung. Und keine Tankstelle, denn auch die Zapfsäulen brauchen Strom.",
+   "keys": [
+    "Geldautomat.",
+    "Kartenzahlung.",
+    "Tankstelle,"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l08",
+   "text": "Stunde sechs: In vielen Hochhäusern kommt kein Wasser mehr. Die Pumpen stehen still.",
+   "keys": [
+    "Wasser",
+    "Pumpen"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l09",
+   "text": "Und dann wird es Nacht.",
+   "keys": [
+    "Nacht."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l10",
+   "text": "Die Städte sind so dunkel wie seit über hundert Jahren nicht mehr.",
+   "keys": [
+    "dunkel",
+    "hundert"
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Und über dir erscheint etwas, das viele noch nie gesehen haben: die Milchstraße.",
+   "keys": [
+    "Milchstraße."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Tag zwei: Im Kühlschrank verdirbt das Essen. Krankenhäuser laufen mit Notstrom, solange der Diesel reicht.",
+   "keys": [
+    "Kühlschrank",
+    "Notstrom,",
+    "Diesel"
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Tag drei: Eine Studie für den Bundestag warnt, schon nach wenigen Tagen wird die Versorgung knapp.",
+   "keys": [
+    "Bundestag",
+    "knapp."
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l15",
+   "text": "Und jetzt das Verrückteste: Kraftwerke brauchen selbst Strom, um wieder anzulaufen.",
+   "keys": [
+    "Kraftwerke",
+    "Strom,"
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Nur wenige Spezialkraftwerke starten ohne Strom und bauen das Netz Stück für Stück wieder auf.",
+   "keys": [
+    "ohne",
+    "Stück"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l17",
+   "text": "Klingt nach Science-Fiction? Im April zweitausendfünfundzwanzig ist genau das in Spanien und Portugal passiert.",
+   "show": "Klingt nach Science-Fiction? Im April 2025 ist genau das in Spanien und Portugal passiert.",
+   "keys": [
+    "Spanien",
+    "Portugal"
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Rund sechzig Millionen Menschen ohne Strom. In den meisten Gegenden etwa zehn Stunden lang.",
+   "keys": [
+    "sechzig",
+    "Millionen",
+    "zehn"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l19",
+   "text": "Darum rät der Katastrophenschutz: Vorräte für zehn Tage. Und zwei Liter Wasser pro Person und Tag.",
+   "keys": [
+    "zehn",
+    "zwei",
+    "Liter"
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Schick das jemandem, der keine Taschenlampe zu Hause hat.",
+   "keys": [
+    "Schick",
+    "Taschenlampe"
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Und jetzt stell dir vor, das Licht geht genau jetzt aus.",
+   "keys": [
+    "jetzt",
+    "aus."
+   ]
+  }
+ ]
+}

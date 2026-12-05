@@ -1,0 +1,1607 @@
+{
+ "duration": 59.992,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Stell dir vor, du kannst ab heute nie wieder schlafen.",
+   "t0": 0.35,
+   "t1": 2.806
+  },
+  {
+   "id": "l00x",
+   "text": "Und warte, bis du siehst, was am dritten Tag passiert.",
+   "t0": 2.906,
+   "t1": 5.541
+  },
+  {
+   "id": "l01",
+   "text": "Klingt erstmal praktisch, oder? Acht Stunden mehr am Tag. Vier Monate mehr im Jahr.",
+   "t0": 5.791,
+   "t1": 10.485
+  },
+  {
+   "id": "l03",
+   "text": "Na gut, einen Haken gibt es doch.",
+   "t0": 10.625,
+   "t1": 12.284
+  },
+  {
+   "id": "l04",
+   "text": "Nach siebzehn Stunden reagierst du wie mit einem halben Promille.",
+   "t0": 12.584,
+   "t1": 15.592
+  },
+  {
+   "id": "l05",
+   "text": "Nach vierundzwanzig: wie mit einem ganzen. Ohne einen einzigen Schluck.",
+   "t0": 15.732,
+   "t1": 19.284
+  },
+  {
+   "id": "l06",
+   "text": "Dann kommt der Sekundenschlaf. Dein Gehirn schaltet einfach ab, ohne dich zu fragen.",
+   "t0": 19.424,
+   "t1": 24.129
+  },
+  {
+   "id": "l07",
+   "text": "Bei Tempo hundert fährst du so in zwei Sekunden über fünfzig Meter blind.",
+   "t0": 24.269,
+   "t1": 28.039
+  },
+  {
+   "id": "l08",
+   "text": "Nach zwei Tagen bleibt in deinem Kopf der Müll liegen. Den spült dein Gehirn nämlich vor allem im Schlaf raus.",
+   "t0": 28.179,
+   "t1": 33.682
+  },
+  {
+   "id": "l08b",
+   "text": "Dazu hast du ständig Heißhunger, denn dein Körper schüttet mehr Hungerhormone aus.",
+   "t0": 33.822,
+   "t1": 37.705
+  },
+  {
+   "id": "l08c",
+   "text": "Deine Katze schläft derweil bis zu sechzehn Stunden am Tag. Sie hat das bessere Leben.",
+   "t0": 37.845,
+   "t1": 41.942
+  },
+  {
+   "id": "l09",
+   "text": "Nach drei Tagen siehst du Dinge, die gar nicht da sind. Schatten werden zu Gestalten.",
+   "t0": 42.082,
+   "t1": 46.225
+  },
+  {
+   "id": "l10",
+   "text": "Der Rekord: Ein Schüler namens Randy Gardner blieb elf Tage wach.",
+   "t0": 46.365,
+   "t1": 50.299
+  },
+  {
+   "id": "l11",
+   "text": "Er wurde gereizt, vergaß ständig Dinge, und schlief danach vierzehn Stunden am Stück.",
+   "t0": 50.439,
+   "t1": 54.582
+  },
+  {
+   "id": "l12",
+   "text": "Aber was passiert, wenn der Schlaf nie wieder zurückkommt?",
+   "t0": 54.722,
+   "t1": 57.558
+  },
+  {
+   "id": "l13",
+   "text": "Das siehst du in Teil zwei.",
+   "t0": 57.808,
+   "t1": 59.252
+  }
+ ],
+ "words": [
+  {
+   "w": "Stell",
+   "src": "Stell",
+   "t0": 0.35,
+   "t1": 0.572,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 0.604,
+   "t1": 0.688,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "vor,",
+   "src": "vor,",
+   "t0": 0.719,
+   "t1": 0.994,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 1.025,
+   "t1": 1.099,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "kannst",
+   "src": "kannst",
+   "t0": 1.142,
+   "t1": 1.342,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "ab",
+   "src": "ab",
+   "t0": 1.385,
+   "t1": 1.447,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "heute",
+   "src": "heute",
+   "t0": 1.511,
+   "t1": 1.744,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "nie",
+   "src": "nie",
+   "t0": 1.817,
+   "t1": 1.933,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 1.965,
+   "t1": 2.145,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "schlafen.",
+   "src": "schlafen.",
+   "t0": 2.165,
+   "t1": 2.799,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 2.906,
+   "t1": 3.043,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "warte,",
+   "src": "warte,",
+   "t0": 3.085,
+   "t1": 3.465,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 3.529,
+   "t1": 3.645,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 3.677,
+   "t1": 3.74,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "siehst,",
+   "src": "siehst,",
+   "t0": 3.782,
+   "t1": 3.993,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "was",
+   "src": "was",
+   "t0": 4.014,
+   "t1": 4.141,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 4.204,
+   "t1": 4.278,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "dritten",
+   "src": "dritten",
+   "t0": 4.321,
+   "t1": 4.542,
+   "key": true,
+   "line": "l00x"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 4.573,
+   "t1": 4.732,
+   "key": false,
+   "line": "l00x"
+  },
+  {
+   "w": "passiert.",
+   "src": "passiert.",
+   "t0": 4.763,
+   "t1": 5.523,
+   "key": true,
+   "line": "l00x"
+  },
+  {
+   "w": "Klingt",
+   "src": "Klingt",
+   "t0": 5.791,
+   "t1": 6.013,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "erstmal",
+   "src": "erstmal",
+   "t0": 6.045,
+   "t1": 6.298,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "praktisch,",
+   "src": "praktisch,",
+   "t0": 6.33,
+   "t1": 6.699,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "oder?",
+   "src": "oder?",
+   "t0": 6.731,
+   "t1": 7.079,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "8",
+   "src": "Acht",
+   "t0": 7.628,
+   "t1": 7.839,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 7.891,
+   "t1": 8.251,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 8.303,
+   "t1": 8.451,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 8.483,
+   "t1": 8.567,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Tag.",
+   "src": "Tag.",
+   "t0": 8.62,
+   "t1": 8.926,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "4",
+   "src": "Vier",
+   "t0": 8.958,
+   "t1": 9.169,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Monate",
+   "src": "Monate",
+   "t0": 9.201,
+   "t1": 9.475,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 9.517,
+   "t1": 9.654,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 9.686,
+   "t1": 9.739,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Jahr.",
+   "src": "Jahr.",
+   "t0": 9.791,
+   "t1": 10.478,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Na",
+   "src": "Na",
+   "t0": 10.625,
+   "t1": 10.742,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "gut,",
+   "src": "gut,",
+   "t0": 10.774,
+   "t1": 10.974,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 11.069,
+   "t1": 11.248,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Haken",
+   "src": "Haken",
+   "t0": 11.29,
+   "t1": 11.544,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "gibt",
+   "src": "gibt",
+   "t0": 11.586,
+   "t1": 11.745,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 11.775,
+   "t1": 11.829,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "doch.",
+   "src": "doch.",
+   "t0": 11.86,
+   "t1": 12.272,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 12.584,
+   "t1": 12.859,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "17",
+   "src": "siebzehn",
+   "t0": 12.933,
+   "t1": 13.292,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 13.344,
+   "t1": 13.672,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "reagierst",
+   "src": "reagierst",
+   "t0": 13.724,
+   "t1": 14.136,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 14.157,
+   "t1": 14.221,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 14.263,
+   "t1": 14.368,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 14.4,
+   "t1": 14.494,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 14.526,
+   "t1": 14.695,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "halben",
+   "src": "halben",
+   "t0": 14.748,
+   "t1": 14.991,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Promille.",
+   "src": "Promille.",
+   "t0": 15.034,
+   "t1": 15.582,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 15.732,
+   "t1": 15.901,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "24:",
+   "src": "vierundzwanzig:",
+   "t0": 15.943,
+   "t1": 16.682,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 16.872,
+   "t1": 16.998,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 17.03,
+   "t1": 17.126,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 17.157,
+   "t1": 17.315,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "ganzen.",
+   "src": "ganzen.",
+   "t0": 17.368,
+   "t1": 17.811,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 17.948,
+   "t1": 18.127,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 18.159,
+   "t1": 18.317,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "einzigen",
+   "src": "einzigen",
+   "t0": 18.37,
+   "t1": 18.719,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Schluck.",
+   "src": "Schluck.",
+   "t0": 18.75,
+   "t1": 19.278,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 19.424,
+   "t1": 19.688,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 19.763,
+   "t1": 19.984,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 20.005,
+   "t1": 20.111,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Sekundenschlaf.",
+   "src": "Sekundenschlaf.",
+   "t0": 20.164,
+   "t1": 21.114,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 21.366,
+   "t1": 21.524,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Gehirn",
+   "src": "Gehirn",
+   "t0": 21.556,
+   "t1": 21.852,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "schaltet",
+   "src": "schaltet",
+   "t0": 21.894,
+   "t1": 22.211,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "einfach",
+   "src": "einfach",
+   "t0": 22.274,
+   "t1": 22.559,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "ab,",
+   "src": "ab,",
+   "t0": 22.623,
+   "t1": 22.792,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "ohne",
+   "src": "ohne",
+   "t0": 22.813,
+   "t1": 22.992,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "dich",
+   "src": "dich",
+   "t0": 23.024,
+   "t1": 23.129,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 23.172,
+   "t1": 23.245,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "fragen.",
+   "src": "fragen.",
+   "t0": 23.298,
+   "t1": 24.111,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Bei",
+   "src": "Bei",
+   "t0": 24.269,
+   "t1": 24.427,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Tempo",
+   "src": "Tempo",
+   "t0": 24.49,
+   "t1": 24.807,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "100",
+   "src": "hundert",
+   "t0": 24.849,
+   "t1": 25.123,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "fährst",
+   "src": "fährst",
+   "t0": 25.155,
+   "t1": 25.345,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 25.366,
+   "t1": 25.44,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 25.493,
+   "t1": 25.63,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 25.683,
+   "t1": 25.746,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 25.799,
+   "t1": 25.989,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Sekunden",
+   "src": "Sekunden",
+   "t0": 26.031,
+   "t1": 26.517,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 26.654,
+   "t1": 26.844,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "50",
+   "src": "fünfzig",
+   "t0": 26.876,
+   "t1": 27.181,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Meter",
+   "src": "Meter",
+   "t0": 27.224,
+   "t1": 27.403,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "blind.",
+   "src": "blind.",
+   "t0": 27.435,
+   "t1": 28.026,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 28.179,
+   "t1": 28.4,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 28.453,
+   "t1": 28.632,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Tagen",
+   "src": "Tagen",
+   "t0": 28.675,
+   "t1": 29.002,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "bleibt",
+   "src": "bleibt",
+   "t0": 29.118,
+   "t1": 29.36,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 29.403,
+   "t1": 29.477,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 29.54,
+   "t1": 29.751,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Kopf",
+   "src": "Kopf",
+   "t0": 29.804,
+   "t1": 29.962,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 30.005,
+   "t1": 30.079,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Müll",
+   "src": "Müll",
+   "t0": 30.11,
+   "t1": 30.258,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "liegen.",
+   "src": "liegen.",
+   "t0": 30.289,
+   "t1": 30.617,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Den",
+   "src": "Den",
+   "t0": 30.87,
+   "t1": 31.039,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "spült",
+   "src": "spült",
+   "t0": 31.091,
+   "t1": 31.377,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 31.398,
+   "t1": 31.514,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Gehirn",
+   "src": "Gehirn",
+   "t0": 31.556,
+   "t1": 31.819,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "nämlich",
+   "src": "nämlich",
+   "t0": 31.883,
+   "t1": 32.137,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "vor",
+   "src": "vor",
+   "t0": 32.169,
+   "t1": 32.274,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "allem",
+   "src": "allem",
+   "t0": 32.327,
+   "t1": 32.495,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 32.549,
+   "t1": 32.611,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Schlaf",
+   "src": "Schlaf",
+   "t0": 32.643,
+   "t1": 32.918,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "raus.",
+   "src": "raus.",
+   "t0": 32.981,
+   "t1": 33.667,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Dazu",
+   "src": "Dazu",
+   "t0": 33.822,
+   "t1": 34.085,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 34.149,
+   "t1": 34.275,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 34.296,
+   "t1": 34.371,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "ständig",
+   "src": "ständig",
+   "t0": 34.423,
+   "t1": 34.719,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "Heißhunger,",
+   "src": "Heißhunger,",
+   "t0": 34.751,
+   "t1": 35.173,
+   "key": true,
+   "line": "l08b"
+  },
+  {
+   "w": "denn",
+   "src": "denn",
+   "t0": 35.225,
+   "t1": 35.342,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 35.373,
+   "t1": 35.489,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "Körper",
+   "src": "Körper",
+   "t0": 35.532,
+   "t1": 35.784,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "schüttet",
+   "src": "schüttet",
+   "t0": 35.816,
+   "t1": 36.07,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 36.133,
+   "t1": 36.281,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "Hungerhormone",
+   "src": "Hungerhormone",
+   "t0": 36.333,
+   "t1": 36.956,
+   "key": true,
+   "line": "l08b"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 36.999,
+   "t1": 37.705,
+   "key": false,
+   "line": "l08b"
+  },
+  {
+   "w": "Deine",
+   "src": "Deine",
+   "t0": 37.845,
+   "t1": 38.088,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "Katze",
+   "src": "Katze",
+   "t0": 38.13,
+   "t1": 38.362,
+   "key": true,
+   "line": "l08c"
+  },
+  {
+   "w": "schläft",
+   "src": "schläft",
+   "t0": 38.394,
+   "t1": 38.669,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "derweil",
+   "src": "derweil",
+   "t0": 38.69,
+   "t1": 38.942,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 38.985,
+   "t1": 39.122,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 39.185,
+   "t1": 39.281,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "16",
+   "src": "sechzehn",
+   "t0": 39.354,
+   "t1": 39.682,
+   "key": true,
+   "line": "l08c"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 39.724,
+   "t1": 40.03,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 40.072,
+   "t1": 40.125,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "Tag.",
+   "src": "Tag.",
+   "t0": 40.178,
+   "t1": 40.515,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 40.822,
+   "t1": 40.948,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 40.98,
+   "t1": 41.075,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 41.096,
+   "t1": 41.202,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "bessere",
+   "src": "bessere",
+   "t0": 41.265,
+   "t1": 41.539,
+   "key": true,
+   "line": "l08c"
+  },
+  {
+   "w": "Leben.",
+   "src": "Leben.",
+   "t0": 41.571,
+   "t1": 41.941,
+   "key": false,
+   "line": "l08c"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 42.082,
+   "t1": 42.272,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 42.304,
+   "t1": 42.483,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Tagen",
+   "src": "Tagen",
+   "t0": 42.547,
+   "t1": 42.821,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "siehst",
+   "src": "siehst",
+   "t0": 42.863,
+   "t1": 43.032,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 43.053,
+   "t1": 43.127,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Dinge,",
+   "src": "Dinge,",
+   "t0": 43.191,
+   "t1": 43.401,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 43.433,
+   "t1": 43.518,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "gar",
+   "src": "gar",
+   "t0": 43.55,
+   "t1": 43.665,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 43.697,
+   "t1": 43.845,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "da",
+   "src": "da",
+   "t0": 43.866,
+   "t1": 43.971,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "sind.",
+   "src": "sind.",
+   "t0": 44.024,
+   "t1": 44.351,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Schatten",
+   "src": "Schatten",
+   "t0": 44.573,
+   "t1": 44.921,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "werden",
+   "src": "werden",
+   "t0": 44.964,
+   "t1": 45.207,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 45.27,
+   "t1": 45.354,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Gestalten.",
+   "src": "Gestalten.",
+   "t0": 45.407,
+   "t1": 46.22,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 46.365,
+   "t1": 46.491,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Rekord:",
+   "src": "Rekord:",
+   "t0": 46.523,
+   "t1": 46.935,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Ein",
+   "src": "Ein",
+   "t0": 47.104,
+   "t1": 47.241,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Schüler",
+   "src": "Schüler",
+   "t0": 47.283,
+   "t1": 47.579,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "namens",
+   "src": "namens",
+   "t0": 47.611,
+   "t1": 47.948,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Randy",
+   "src": "Randy",
+   "t0": 48.064,
+   "t1": 48.339,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Gardner",
+   "src": "Gardner",
+   "t0": 48.402,
+   "t1": 48.835,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "blieb",
+   "src": "blieb",
+   "t0": 48.972,
+   "t1": 49.193,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "11",
+   "src": "elf",
+   "t0": 49.289,
+   "t1": 49.458,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Tage",
+   "src": "Tage",
+   "t0": 49.521,
+   "t1": 49.753,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "wach.",
+   "src": "wach.",
+   "t0": 49.785,
+   "t1": 50.291,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 50.439,
+   "t1": 50.534,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "wurde",
+   "src": "wurde",
+   "t0": 50.555,
+   "t1": 50.714,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "gereizt,",
+   "src": "gereizt,",
+   "t0": 50.745,
+   "t1": 51.188,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "vergaß",
+   "src": "vergaß",
+   "t0": 51.263,
+   "t1": 51.547,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "ständig",
+   "src": "ständig",
+   "t0": 51.589,
+   "t1": 51.948,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Dinge,",
+   "src": "Dinge,",
+   "t0": 51.98,
+   "t1": 52.265,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 52.36,
+   "t1": 52.465,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "schlief",
+   "src": "schlief",
+   "t0": 52.497,
+   "t1": 52.698,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "danach",
+   "src": "danach",
+   "t0": 52.751,
+   "t1": 53.004,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "14",
+   "src": "vierzehn",
+   "t0": 53.046,
+   "t1": 53.342,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Stunden",
+   "src": "Stunden",
+   "t0": 53.384,
+   "t1": 53.669,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 53.7,
+   "t1": 53.774,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Stück.",
+   "src": "Stück.",
+   "t0": 53.816,
+   "t1": 54.576,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 54.722,
+   "t1": 54.933,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "was",
+   "src": "was",
+   "t0": 54.965,
+   "t1": 55.082,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "passiert,",
+   "src": "passiert,",
+   "t0": 55.123,
+   "t1": 55.599,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "wenn",
+   "src": "wenn",
+   "t0": 55.672,
+   "t1": 55.789,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 55.81,
+   "t1": 55.883,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Schlaf",
+   "src": "Schlaf",
+   "t0": 55.915,
+   "t1": 56.147,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "nie",
+   "src": "nie",
+   "t0": 56.242,
+   "t1": 56.348,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 56.38,
+   "t1": 56.549,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "zurückkommt?",
+   "src": "zurückkommt?",
+   "t0": 56.602,
+   "t1": 57.551,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 57.808,
+   "t1": 57.987,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "siehst",
+   "src": "siehst",
+   "t0": 58.019,
+   "t1": 58.188,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 58.209,
+   "t1": 58.283,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 58.346,
+   "t1": 58.399,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Teil",
+   "src": "Teil",
+   "t0": 58.442,
+   "t1": 58.621,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "2.",
+   "src": "zwei.",
+   "t0": 58.685,
+   "t1": 59.244,
+   "key": true,
+   "line": "l13"
+  }
+ ]
+}

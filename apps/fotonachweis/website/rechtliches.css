@@ -1,0 +1,56 @@
+/* FotoNachweis – Impressum und Datenschutz */
+@font-face { font-family: "Archivo"; font-weight: 600 800; font-display: swap; src: url(fonts/archivo.woff2) format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url(fonts/plex-sans.woff2) format("woff2"); }
+
+:root {
+  --grund: #F3F5F8; --blatt: #FFFFFF; --tinte: #17222C; --tinte-2: #55626E; --linie: #D7DEE5;
+  --akzent: #2346A8; --auf-akzent: #FFFFFF;
+  --platzhalter: #FFF1A8; --platzhalter-rand: #B89500; --platzhalter-text: #3D3200;
+  --hinweis: #FFF8D6; --hinweis-rand: #E3C200;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grund: #0D1216; --blatt: #161F26; --tinte: #E6EDF2; --tinte-2: #9DAAB6; --linie: #2A3742;
+    --akzent: #8FA8FF; --auf-akzent: #0D1216;
+    --platzhalter: #4A3E00; --platzhalter-rand: #E3C200; --platzhalter-text: #FFF3BF;
+    --hinweis: #2B2508; --hinweis-rand: #8A7400;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --grund: #0D1216; --blatt: #161F26; --tinte: #E6EDF2; --tinte-2: #9DAAB6; --linie: #2A3742;
+  --akzent: #8FA8FF; --auf-akzent: #0D1216;
+  --platzhalter: #4A3E00; --platzhalter-rand: #E3C200; --platzhalter-text: #FFF3BF;
+  --hinweis: #2B2508; --hinweis-rand: #8A7400;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--tinte); font: 17px/1.65 "IBM Plex Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--blatt); z-index: 30; }
+a { color: var(--akzent); text-underline-offset: .18em; }
+h1, h2 { overflow-wrap: break-word; hyphens: manual; font-family: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; line-height: 1.15; letter-spacing: -.01em; }
+h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); font-weight: 800; margin: 0 0 8px; }
+h2 { font-size: 1.25rem; font-weight: 700; margin: 36px 0 8px; }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: 6px; }
+:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+.wrap { width: 100%; max-width: 780px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.kopf { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--blatt); border-bottom: 1px solid var(--linie); }
+.kopf-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 62px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; color: var(--tinte); text-decoration: none; font: 800 1.15rem/1 "Archivo", "Arial Narrow", Arial, sans-serif; }
+.logo-zeichen { width: 34px; height: 34px; border-radius: 10px; background: var(--akzent); color: var(--auf-akzent); display: grid; place-items: center; }
+.logo-zeichen svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.zurueck { font-weight: 600; font-size: .95rem; }
+main { padding-block: 40px 64px; }
+.unter { color: var(--tinte-2); }
+.karte { background: var(--blatt); border: 1px solid var(--linie); border-radius: 14px; padding: 20px 22px; margin-bottom: 12px; }
+.karte p:last-child { margin-bottom: 0; }
+.vorlage { background: var(--hinweis); border: 1.5px dashed var(--hinweis-rand); border-radius: 12px; padding: 14px 18px; margin-bottom: 28px; font-size: .95rem; }
+.platzhalter { background: var(--platzhalter); color: var(--platzhalter-text); outline: 1.5px dashed var(--platzhalter-rand); outline-offset: 1px; border-radius: 4px; padding: 0 .3em; }
+.fuss { padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linie); color: var(--tinte-2); font-size: .92rem; }
+.fuss .wrap { display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; }
+.fuss a { color: var(--tinte-2); }
+.fuss nav { display: flex; gap: 18px; }

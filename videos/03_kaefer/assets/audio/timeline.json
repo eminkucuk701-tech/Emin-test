@@ -1,0 +1,1897 @@
+{
+ "duration": 78.396,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "Dieser Marienkäfer wächst ab jetzt jede Sekunde um einen Zentimeter.",
+   "t0": 0.35,
+   "t1": 3.767
+  },
+  {
+   "id": "l02",
+   "text": "Nach einem Tag ist er höher als das höchste Gebäude der Welt.",
+   "t0": 3.907,
+   "t1": 6.962
+  },
+  {
+   "id": "l03",
+   "text": "Gerade sitzt er noch auf deinem Finger.",
+   "t0": 7.312,
+   "t1": 9.187
+  },
+  {
+   "id": "l04",
+   "text": "Nach fünfzehn Sekunden ist er so groß wie dein Handy.",
+   "t0": 9.327,
+   "t1": 11.937
+  },
+  {
+   "id": "l05",
+   "text": "Und schon hier wird es kritisch.",
+   "t0": 12.077,
+   "t1": 13.51
+  },
+  {
+   "id": "l06",
+   "text": "Käfer haben keine Lunge. Sie atmen durch winzige Röhren im Körper.",
+   "t0": 13.71,
+   "t1": 17.522
+  },
+  {
+   "id": "l07",
+   "text": "Je größer der Käfer, desto schwerer kommt Sauerstoff nach innen.",
+   "t0": 17.662,
+   "t1": 20.902
+  },
+  {
+   "id": "l08",
+   "text": "Der größte Käfer der Welt wird nur etwa siebzehn Zentimeter lang.",
+   "t0": 21.042,
+   "t1": 24.363
+  },
+  {
+   "id": "l09",
+   "text": "Aber unser Käfer wächst einfach weiter.",
+   "t0": 24.613,
+   "t1": 26.608
+  },
+  {
+   "id": "l10",
+   "text": "Nach einer Minute: sechzig Zentimeter. So groß wie ein Schäferhund.",
+   "t0": 26.808,
+   "t1": 30.706
+  },
+  {
+   "id": "l11",
+   "text": "Nach drei Minuten schaut er dir direkt in die Augen.",
+   "t0": 30.846,
+   "t1": 33.239
+  },
+  {
+   "id": "l12",
+   "text": "Nach zehn Minuten: sechs Meter. Länger als ein Auto.",
+   "t0": 33.379,
+   "t1": 36.344
+  },
+  {
+   "id": "l13",
+   "text": "Jetzt kommt sein größtes Problem.",
+   "t0": 36.594,
+   "t1": 38.414
+  },
+  {
+   "id": "l14",
+   "text": "Doppelt so groß heißt: achtmal so schwer. Aber die Beine nur viermal so stark.",
+   "t0": 38.554,
+   "t1": 43.601
+  },
+  {
+   "id": "l15",
+   "text": "Nach einer Stunde: sechsunddreißig Meter. Länger als ein Blauwal.",
+   "t0": 43.851,
+   "t1": 47.702
+  },
+  {
+   "id": "l16",
+   "text": "Nach einem Tag: achthundertvierundsechzig Meter. Höher als der Burj Khalifa.",
+   "t0": 47.842,
+   "t1": 52.934
+  },
+  {
+   "id": "l17",
+   "text": "Nach zehn Tagen steckt sein Kopf über den Wolken.",
+   "t0": 53.074,
+   "t1": 55.378
+  },
+  {
+   "id": "l18",
+   "text": "Nach knapp vier Monaten stößt er an die Grenze zum Weltall.",
+   "t0": 55.518,
+   "t1": 58.88
+  },
+  {
+   "id": "l19",
+   "text": "Und bis zum Mond? Dafür bräuchte er über zwölfhundert Jahre.",
+   "t0": 59.02,
+   "t1": 62.785
+  },
+  {
+   "id": "l20",
+   "text": "Das Verrückte: Riesen-Insekten gab es wirklich. Vor dreihundert Millionen Jahren.",
+   "t0": 63.085,
+   "t1": 67.926
+  },
+  {
+   "id": "l21",
+   "text": "Libellen mit siebzig Zentimetern Flügelspannweite. Damals war viel mehr Sauerstoff in der Luft.",
+   "t0": 68.066,
+   "t1": 73.015
+  },
+  {
+   "id": "l22",
+   "text": "Schick das jemandem, der Angst vor Käfern hat.",
+   "t0": 73.265,
+   "t1": 75.522
+  },
+  {
+   "id": "l23",
+   "text": "Und schau genau hin. Er wächst schon wieder.",
+   "t0": 75.662,
+   "t1": 77.656
+  }
+ ],
+ "words": [
+  {
+   "w": "Dieser",
+   "src": "Dieser",
+   "t0": 0.35,
+   "t1": 0.626,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Marienkäfer",
+   "src": "Marienkäfer",
+   "t0": 0.66,
+   "t1": 1.279,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "wächst",
+   "src": "wächst",
+   "t0": 1.323,
+   "t1": 1.533,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "ab",
+   "src": "ab",
+   "t0": 1.578,
+   "t1": 1.666,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 1.721,
+   "t1": 1.92,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "jede",
+   "src": "jede",
+   "t0": 1.986,
+   "t1": 2.141,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Sekunde",
+   "src": "Sekunde",
+   "t0": 2.185,
+   "t1": 2.506,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "um",
+   "src": "um",
+   "t0": 2.55,
+   "t1": 2.628,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "einen",
+   "src": "einen",
+   "t0": 2.694,
+   "t1": 2.893,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Zentimeter.",
+   "src": "Zentimeter.",
+   "t0": 2.926,
+   "t1": 3.756,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 3.907,
+   "t1": 4.095,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 4.161,
+   "t1": 4.382,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 4.438,
+   "t1": 4.67,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 4.737,
+   "t1": 4.88,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 4.936,
+   "t1": 5.001,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "höher",
+   "src": "höher",
+   "t0": 5.046,
+   "t1": 5.289,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 5.334,
+   "t1": 5.433,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 5.478,
+   "t1": 5.598,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "höchste",
+   "src": "höchste",
+   "t0": 5.654,
+   "t1": 5.886,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Gebäude",
+   "src": "Gebäude",
+   "t0": 5.919,
+   "t1": 6.196,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 6.229,
+   "t1": 6.318,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Welt.",
+   "src": "Welt.",
+   "t0": 6.351,
+   "t1": 6.958,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Gerade",
+   "src": "Gerade",
+   "t0": 7.312,
+   "t1": 7.655,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "sitzt",
+   "src": "sitzt",
+   "t0": 7.688,
+   "t1": 7.876,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 7.921,
+   "t1": 7.964,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 7.998,
+   "t1": 8.142,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 8.175,
+   "t1": 8.263,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 8.319,
+   "t1": 8.517,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Finger.",
+   "src": "Finger.",
+   "t0": 8.573,
+   "t1": 9.169,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 9.327,
+   "t1": 9.493,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "15",
+   "src": "fünfzehn",
+   "t0": 9.526,
+   "t1": 9.891,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Sekunden",
+   "src": "Sekunden",
+   "t0": 9.924,
+   "t1": 10.322,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 10.366,
+   "t1": 10.488,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 10.555,
+   "t1": 10.61,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 10.643,
+   "t1": 10.731,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "groß",
+   "src": "groß",
+   "t0": 10.787,
+   "t1": 10.996,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 11.041,
+   "t1": 11.129,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 11.162,
+   "t1": 11.296,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Handy.",
+   "src": "Handy.",
+   "t0": 11.351,
+   "t1": 11.936,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 12.077,
+   "t1": 12.209,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 12.243,
+   "t1": 12.42,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "hier",
+   "src": "hier",
+   "t0": 12.475,
+   "t1": 12.607,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 12.641,
+   "t1": 12.763,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 12.806,
+   "t1": 12.862,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "kritisch.",
+   "src": "kritisch.",
+   "t0": 12.895,
+   "t1": 13.492,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Käfer",
+   "src": "Käfer",
+   "t0": 13.71,
+   "t1": 14.13,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "haben",
+   "src": "haben",
+   "t0": 14.23,
+   "t1": 14.484,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 14.55,
+   "t1": 14.749,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Lunge.",
+   "src": "Lunge.",
+   "t0": 14.782,
+   "t1": 15.081,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 15.257,
+   "t1": 15.424,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "atmen",
+   "src": "atmen",
+   "t0": 15.501,
+   "t1": 15.833,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "durch",
+   "src": "durch",
+   "t0": 15.877,
+   "t1": 16.053,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "winzige",
+   "src": "winzige",
+   "t0": 16.109,
+   "t1": 16.452,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Röhren",
+   "src": "Röhren",
+   "t0": 16.496,
+   "t1": 16.739,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 16.773,
+   "t1": 16.839,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Körper.",
+   "src": "Körper.",
+   "t0": 16.894,
+   "t1": 17.513,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Je",
+   "src": "Je",
+   "t0": 17.662,
+   "t1": 17.784,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "größer",
+   "src": "größer",
+   "t0": 17.818,
+   "t1": 18.072,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 18.104,
+   "t1": 18.193,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Käfer,",
+   "src": "Käfer,",
+   "t0": 18.248,
+   "t1": 18.569,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "desto",
+   "src": "desto",
+   "t0": 18.602,
+   "t1": 18.801,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "schwerer",
+   "src": "schwerer",
+   "t0": 18.845,
+   "t1": 19.166,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 19.221,
+   "t1": 19.42,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Sauerstoff",
+   "src": "Sauerstoff",
+   "t0": 19.442,
+   "t1": 19.929,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 19.984,
+   "t1": 20.117,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "innen.",
+   "src": "innen.",
+   "t0": 20.172,
+   "t1": 20.891,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 21.042,
+   "t1": 21.253,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "größte",
+   "src": "größte",
+   "t0": 21.297,
+   "t1": 21.573,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Käfer",
+   "src": "Käfer",
+   "t0": 21.628,
+   "t1": 21.882,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 21.916,
+   "t1": 21.993,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Welt",
+   "src": "Welt",
+   "t0": 22.026,
+   "t1": 22.192,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 22.225,
+   "t1": 22.369,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 22.414,
+   "t1": 22.513,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "etwa",
+   "src": "etwa",
+   "t0": 22.558,
+   "t1": 22.812,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "17",
+   "src": "siebzehn",
+   "t0": 22.878,
+   "t1": 23.276,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Zentimeter",
+   "src": "Zentimeter",
+   "t0": 23.353,
+   "t1": 23.884,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "lang.",
+   "src": "lang.",
+   "t0": 23.918,
+   "t1": 24.359,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 24.613,
+   "t1": 24.911,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "unser",
+   "src": "unser",
+   "t0": 25.011,
+   "t1": 25.21,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Käfer",
+   "src": "Käfer",
+   "t0": 25.254,
+   "t1": 25.519,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "wächst",
+   "src": "wächst",
+   "t0": 25.563,
+   "t1": 25.74,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "einfach",
+   "src": "einfach",
+   "t0": 25.785,
+   "t1": 26.028,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "weiter.",
+   "src": "weiter.",
+   "t0": 26.073,
+   "t1": 26.603,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 26.808,
+   "t1": 26.996,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "einer",
+   "src": "einer",
+   "t0": 27.041,
+   "t1": 27.218,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Minute:",
+   "src": "Minute:",
+   "t0": 27.25,
+   "t1": 27.66,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "60",
+   "src": "sechzig",
+   "t0": 27.77,
+   "t1": 28.224,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Zentimeter.",
+   "src": "Zentimeter.",
+   "t0": 28.268,
+   "t1": 28.976,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 29.152,
+   "t1": 29.296,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "groß",
+   "src": "groß",
+   "t0": 29.341,
+   "t1": 29.562,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 29.595,
+   "t1": 29.672,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 29.705,
+   "t1": 29.794,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Schäferhund.",
+   "src": "Schäferhund.",
+   "t0": 29.849,
+   "t1": 30.701,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 30.846,
+   "t1": 31.023,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 31.057,
+   "t1": 31.2,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Minuten",
+   "src": "Minuten",
+   "t0": 31.244,
+   "t1": 31.598,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "schaut",
+   "src": "schaut",
+   "t0": 31.642,
+   "t1": 31.841,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 31.885,
+   "t1": 31.94,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 31.974,
+   "t1": 32.074,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "direkt",
+   "src": "direkt",
+   "t0": 32.107,
+   "t1": 32.383,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 32.417,
+   "t1": 32.482,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 32.516,
+   "t1": 32.604,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Augen.",
+   "src": "Augen.",
+   "t0": 32.66,
+   "t1": 33.235,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 33.379,
+   "t1": 33.556,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 33.6,
+   "t1": 33.756,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Minuten:",
+   "src": "Minuten:",
+   "t0": 33.789,
+   "t1": 34.264,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "6",
+   "src": "sechs",
+   "t0": 34.408,
+   "t1": 34.662,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Meter.",
+   "src": "Meter.",
+   "t0": 34.706,
+   "t1": 35.06,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Länger",
+   "src": "Länger",
+   "t0": 35.204,
+   "t1": 35.436,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 35.469,
+   "t1": 35.569,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 35.602,
+   "t1": 35.668,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Auto.",
+   "src": "Auto.",
+   "t0": 35.723,
+   "t1": 36.342,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "Jetzt",
+   "src": "Jetzt",
+   "t0": 36.594,
+   "t1": 36.882,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 36.937,
+   "t1": 37.114,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "sein",
+   "src": "sein",
+   "t0": 37.136,
+   "t1": 37.28,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "größtes",
+   "src": "größtes",
+   "t0": 37.324,
+   "t1": 37.645,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "Problem.",
+   "src": "Problem.",
+   "t0": 37.689,
+   "t1": 38.408,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Doppelt",
+   "src": "Doppelt",
+   "t0": 38.554,
+   "t1": 38.863,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 38.897,
+   "t1": 38.963,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "groß",
+   "src": "groß",
+   "t0": 39.007,
+   "t1": 39.184,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "heißt:",
+   "src": "heißt:",
+   "t0": 39.24,
+   "t1": 39.582,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "8-mal",
+   "src": "achtmal",
+   "t0": 39.681,
+   "t1": 40.223,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 40.301,
+   "t1": 40.478,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "schwer.",
+   "src": "schwer.",
+   "t0": 40.522,
+   "t1": 40.986,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 41.163,
+   "t1": 41.362,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 41.384,
+   "t1": 41.461,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Beine",
+   "src": "Beine",
+   "t0": 41.495,
+   "t1": 41.716,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 41.749,
+   "t1": 41.981,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "4-mal",
+   "src": "viermal",
+   "t0": 42.103,
+   "t1": 42.535,
+   "key": true,
+   "line": "l14"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 42.579,
+   "t1": 42.667,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "stark.",
+   "src": "stark.",
+   "t0": 42.711,
+   "t1": 43.596,
+   "key": false,
+   "line": "l14"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 43.851,
+   "t1": 44.039,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "einer",
+   "src": "einer",
+   "t0": 44.084,
+   "t1": 44.261,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Stunde:",
+   "src": "Stunde:",
+   "t0": 44.305,
+   "t1": 44.725,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "36",
+   "src": "sechsunddreißig",
+   "t0": 44.869,
+   "t1": 45.653,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Meter.",
+   "src": "Meter.",
+   "t0": 45.698,
+   "t1": 46.096,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Länger",
+   "src": "Länger",
+   "t0": 46.273,
+   "t1": 46.538,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 46.571,
+   "t1": 46.693,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 46.749,
+   "t1": 46.848,
+   "key": false,
+   "line": "l15"
+  },
+  {
+   "w": "Blauwal.",
+   "src": "Blauwal.",
+   "t0": 46.881,
+   "t1": 47.699,
+   "key": true,
+   "line": "l15"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 47.842,
+   "t1": 47.986,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 48.019,
+   "t1": 48.185,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Tag:",
+   "src": "Tag:",
+   "t0": 48.24,
+   "t1": 48.605,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "864",
+   "src": "achthundertvierundsechzig",
+   "t0": 48.871,
+   "t1": 50.164,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Meter.",
+   "src": "Meter.",
+   "t0": 50.197,
+   "t1": 50.606,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Höher",
+   "src": "Höher",
+   "t0": 50.872,
+   "t1": 51.203,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 51.281,
+   "t1": 51.469,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 51.502,
+   "t1": 51.624,
+   "key": false,
+   "line": "l16"
+  },
+  {
+   "w": "Burj",
+   "src": "Burj",
+   "t0": 51.668,
+   "t1": 51.934,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Khalifa.",
+   "src": "Khalifa.",
+   "t0": 51.989,
+   "t1": 52.929,
+   "key": true,
+   "line": "l16"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 53.074,
+   "t1": 53.284,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 53.339,
+   "t1": 53.505,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Tagen",
+   "src": "Tagen",
+   "t0": 53.549,
+   "t1": 53.793,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "steckt",
+   "src": "steckt",
+   "t0": 53.825,
+   "t1": 54.014,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "sein",
+   "src": "sein",
+   "t0": 54.047,
+   "t1": 54.179,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Kopf",
+   "src": "Kopf",
+   "t0": 54.246,
+   "t1": 54.445,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 54.544,
+   "t1": 54.677,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 54.699,
+   "t1": 54.788,
+   "key": false,
+   "line": "l17"
+  },
+  {
+   "w": "Wolken.",
+   "src": "Wolken.",
+   "t0": 54.82,
+   "t1": 55.374,
+   "key": true,
+   "line": "l17"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 55.518,
+   "t1": 55.75,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "knapp",
+   "src": "knapp",
+   "t0": 55.784,
+   "t1": 56.015,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "4",
+   "src": "vier",
+   "t0": 56.082,
+   "t1": 56.292,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Monaten",
+   "src": "Monaten",
+   "t0": 56.326,
+   "t1": 56.69,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "stößt",
+   "src": "stößt",
+   "t0": 56.734,
+   "t1": 57.044,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 57.11,
+   "t1": 57.166,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 57.209,
+   "t1": 57.287,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 57.32,
+   "t1": 57.42,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Grenze",
+   "src": "Grenze",
+   "t0": 57.464,
+   "t1": 57.751,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "zum",
+   "src": "zum",
+   "t0": 57.806,
+   "t1": 57.928,
+   "key": false,
+   "line": "l18"
+  },
+  {
+   "w": "Weltall.",
+   "src": "Weltall.",
+   "t0": 57.984,
+   "t1": 58.879,
+   "key": true,
+   "line": "l18"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 59.02,
+   "t1": 59.275,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 59.352,
+   "t1": 59.507,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "zum",
+   "src": "zum",
+   "t0": 59.573,
+   "t1": 59.728,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Mond?",
+   "src": "Mond?",
+   "t0": 59.761,
+   "t1": 60.193,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "Dafür",
+   "src": "Dafür",
+   "t0": 60.513,
+   "t1": 60.757,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "bräuchte",
+   "src": "bräuchte",
+   "t0": 60.79,
+   "t1": 61.066,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "er",
+   "src": "er",
+   "t0": 61.11,
+   "t1": 61.177,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 61.232,
+   "t1": 61.409,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "1.200",
+   "src": "zwölfhundert",
+   "t0": 61.475,
+   "t1": 62.028,
+   "key": true,
+   "line": "l19"
+  },
+  {
+   "w": "Jahre.",
+   "src": "Jahre.",
+   "t0": 62.072,
+   "t1": 62.779,
+   "key": false,
+   "line": "l19"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 63.085,
+   "t1": 63.284,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Verrückte:",
+   "src": "Verrückte:",
+   "t0": 63.339,
+   "t1": 63.892,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Riesen-Insekten",
+   "src": "Riesen-Insekten",
+   "t0": 64.068,
+   "t1": 64.887,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "gab",
+   "src": "gab",
+   "t0": 64.942,
+   "t1": 65.108,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 65.152,
+   "t1": 65.219,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "wirklich.",
+   "src": "wirklich.",
+   "t0": 65.285,
+   "t1": 65.793,
+   "key": true,
+   "line": "l20"
+  },
+  {
+   "w": "Vor",
+   "src": "Vor",
+   "t0": 65.97,
+   "t1": 66.126,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "300",
+   "src": "dreihundert",
+   "t0": 66.169,
+   "t1": 66.645,
+   "key": true,
+   "line": "l20"
+  },
+  {
+   "w": "Millionen",
+   "src": "Millionen",
+   "t0": 66.7,
+   "t1": 67.021,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Jahren.",
+   "src": "Jahren.",
+   "t0": 67.066,
+   "t1": 67.906,
+   "key": false,
+   "line": "l20"
+  },
+  {
+   "w": "Libellen",
+   "src": "Libellen",
+   "t0": 68.066,
+   "t1": 68.497,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 68.541,
+   "t1": 68.652,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "70",
+   "src": "siebzig",
+   "t0": 68.696,
+   "t1": 69.016,
+   "key": true,
+   "line": "l21"
+  },
+  {
+   "w": "Zentimetern",
+   "src": "Zentimetern",
+   "t0": 69.05,
+   "t1": 69.548,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Flügelspannweite.",
+   "src": "Flügelspannweite.",
+   "t0": 69.613,
+   "t1": 70.553,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Damals",
+   "src": "Damals",
+   "t0": 70.598,
+   "t1": 70.973,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "war",
+   "src": "war",
+   "t0": 71.018,
+   "t1": 71.184,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "viel",
+   "src": "viel",
+   "t0": 71.251,
+   "t1": 71.46,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 71.515,
+   "t1": 71.659,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Sauerstoff",
+   "src": "Sauerstoff",
+   "t0": 71.714,
+   "t1": 72.146,
+   "key": true,
+   "line": "l21"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 72.191,
+   "t1": 72.246,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 72.278,
+   "t1": 72.367,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Luft.",
+   "src": "Luft.",
+   "t0": 72.4,
+   "t1": 73.019,
+   "key": false,
+   "line": "l21"
+  },
+  {
+   "w": "Schick",
+   "src": "Schick",
+   "t0": 73.265,
+   "t1": 73.486,
+   "key": true,
+   "line": "l22"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 73.531,
+   "t1": 73.641,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "jemandem,",
+   "src": "jemandem,",
+   "t0": 73.707,
+   "t1": 74.05,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 74.073,
+   "t1": 74.194,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "Angst",
+   "src": "Angst",
+   "t0": 74.249,
+   "t1": 74.481,
+   "key": true,
+   "line": "l22"
+  },
+  {
+   "w": "vor",
+   "src": "vor",
+   "t0": 74.515,
+   "t1": 74.625,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "Käfern",
+   "src": "Käfern",
+   "t0": 74.68,
+   "t1": 75.001,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "hat.",
+   "src": "hat.",
+   "t0": 75.045,
+   "t1": 75.52,
+   "key": false,
+   "line": "l22"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 75.662,
+   "t1": 75.784,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "schau",
+   "src": "schau",
+   "t0": 75.818,
+   "t1": 76.005,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "genau",
+   "src": "genau",
+   "t0": 76.039,
+   "t1": 76.226,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "hin.",
+   "src": "hin.",
+   "t0": 76.271,
+   "t1": 76.47,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 76.613,
+   "t1": 76.702,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "wächst",
+   "src": "wächst",
+   "t0": 76.735,
+   "t1": 76.934,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 76.956,
+   "t1": 77.1,
+   "key": false,
+   "line": "l23"
+  },
+  {
+   "w": "wieder.",
+   "src": "wieder.",
+   "t0": 77.133,
+   "t1": 77.653,
+   "key": true,
+   "line": "l23"
+  }
+ ]
+}

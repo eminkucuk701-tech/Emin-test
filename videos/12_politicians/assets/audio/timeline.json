@@ -1,0 +1,1347 @@
+{
+ "duration": 63.116,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "What if tomorrow, every politician on Earth just vanished?",
+   "t0": 0.35,
+   "t1": 3.25
+  },
+  {
+   "id": "l01",
+   "text": "No presidents. No chancellors. No parliaments. Gone. Overnight.",
+   "t0": 3.35,
+   "t1": 8.878
+  },
+  {
+   "id": "l02",
+   "text": "Day 1. Millions celebrate in the streets.",
+   "t0": 9.078,
+   "t1": 11.411
+  },
+  {
+   "id": "l03",
+   "text": "But here's the twist: your alarm still rings. Trains still run. Hospitals still open.",
+   "t0": 11.551,
+   "t1": 17.612
+  },
+  {
+   "id": "l04",
+   "text": "Because countries are mostly run by millions of civil servants, not by politicians.",
+   "t0": 17.752,
+   "t1": 22.16
+  },
+  {
+   "id": "l05",
+   "text": "Belgium once went 541 days without a new government, and the country kept running.",
+   "t0": 22.3,
+   "t1": 26.932
+  },
+  {
+   "id": "l06",
+   "text": "Week 3. The money stops. Without a parliament, nobody can pass a budget.",
+   "t0": 27.072,
+   "t1": 31.647
+  },
+  {
+   "id": "l07",
+   "text": "In 2018, a budget fight shut down the US government for 35 days. 800,000 workers went unpaid.",
+   "t0": 31.787,
+   "t1": 38.545
+  },
+  {
+   "id": "l08",
+   "text": "Month 2. A flood hits. Who sends the army? Who borrows billions? Nobody is allowed to decide.",
+   "t0": 38.685,
+   "t1": 45.455
+  },
+  {
+   "id": "l09",
+   "text": "So someone steps into the empty seat. Generals. Billionaires. Influencers.",
+   "t0": 45.595,
+   "t1": 50.163
+  },
+  {
+   "id": "l10",
+   "text": "Power never stays empty for long.",
+   "t0": 50.303,
+   "t1": 52.224
+  },
+  {
+   "id": "l11",
+   "text": "And then people do what humans have always done. They meet, they argue, they vote.",
+   "t0": 52.474,
+   "t1": 56.921
+  },
+  {
+   "id": "l12",
+   "text": "Congratulations. You just invented politicians again.",
+   "t0": 57.061,
+   "t1": 60.012
+  },
+  {
+   "id": "l13",
+   "text": "Better or worse? Tell me in the comments.",
+   "t0": 60.212,
+   "t1": 62.376
+  }
+ ],
+ "words": [
+  {
+   "w": "What",
+   "src": "What",
+   "t0": 0.35,
+   "t1": 0.526,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "if",
+   "src": "if",
+   "t0": 0.557,
+   "t1": 0.62,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "tomorrow,",
+   "src": "tomorrow,",
+   "t0": 0.682,
+   "t1": 1.107,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "every",
+   "src": "every",
+   "t0": 1.128,
+   "t1": 1.314,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "politician",
+   "src": "politician",
+   "t0": 1.366,
+   "t1": 1.843,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "on",
+   "src": "on",
+   "t0": 1.884,
+   "t1": 1.957,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Earth",
+   "src": "Earth",
+   "t0": 1.998,
+   "t1": 2.164,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "just",
+   "src": "just",
+   "t0": 2.216,
+   "t1": 2.392,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "vanished?",
+   "src": "vanished?",
+   "t0": 2.434,
+   "t1": 3.253,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 3.35,
+   "t1": 3.496,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "presidents.",
+   "src": "presidents.",
+   "t0": 3.557,
+   "t1": 4.117,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 4.49,
+   "t1": 4.615,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "chancellors.",
+   "src": "chancellors.",
+   "t0": 4.677,
+   "t1": 5.382,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "No",
+   "src": "No",
+   "t0": 5.756,
+   "t1": 5.88,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "parliaments.",
+   "src": "parliaments.",
+   "t0": 5.952,
+   "t1": 6.471,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Gone.",
+   "src": "Gone.",
+   "t0": 6.844,
+   "t1": 7.341,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Overnight.",
+   "src": "Overnight.",
+   "t0": 7.715,
+   "t1": 8.865,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 9.078,
+   "t1": 9.264,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "1.",
+   "src": "1.",
+   "t0": 9.316,
+   "t1": 9.617,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "Millions",
+   "src": "Millions",
+   "t0": 9.721,
+   "t1": 10.083,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "celebrate",
+   "src": "celebrate",
+   "t0": 10.125,
+   "t1": 10.539,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 10.56,
+   "t1": 10.602,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 10.632,
+   "t1": 10.695,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "streets.",
+   "src": "streets.",
+   "t0": 10.715,
+   "t1": 11.4,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "But",
+   "src": "But",
+   "t0": 11.551,
+   "t1": 11.727,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "here's",
+   "src": "here's",
+   "t0": 11.769,
+   "t1": 11.956,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 11.987,
+   "t1": 12.049,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "twist:",
+   "src": "twist:",
+   "t0": 12.091,
+   "t1": 12.525,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "your",
+   "src": "your",
+   "t0": 12.899,
+   "t1": 13.044,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "alarm",
+   "src": "alarm",
+   "t0": 13.085,
+   "t1": 13.375,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "still",
+   "src": "still",
+   "t0": 13.438,
+   "t1": 13.635,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "rings.",
+   "src": "rings.",
+   "t0": 13.708,
+   "t1": 14.133,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Trains",
+   "src": "Trains",
+   "t0": 14.506,
+   "t1": 14.9,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "still",
+   "src": "still",
+   "t0": 14.951,
+   "t1": 15.19,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "run.",
+   "src": "run.",
+   "t0": 15.262,
+   "t1": 15.657,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Hospitals",
+   "src": "Hospitals",
+   "t0": 16.03,
+   "t1": 16.558,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "still",
+   "src": "still",
+   "t0": 16.6,
+   "t1": 16.807,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "open.",
+   "src": "open.",
+   "t0": 16.858,
+   "t1": 17.605,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Because",
+   "src": "Because",
+   "t0": 17.752,
+   "t1": 18.042,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "countries",
+   "src": "countries",
+   "t0": 18.084,
+   "t1": 18.415,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "are",
+   "src": "are",
+   "t0": 18.446,
+   "t1": 18.55,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "mostly",
+   "src": "mostly",
+   "t0": 18.602,
+   "t1": 18.913,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "run",
+   "src": "run",
+   "t0": 18.975,
+   "t1": 19.13,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "by",
+   "src": "by",
+   "t0": 19.182,
+   "t1": 19.276,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "millions",
+   "src": "millions",
+   "t0": 19.369,
+   "t1": 19.732,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 19.763,
+   "t1": 19.814,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "civil",
+   "src": "civil",
+   "t0": 19.866,
+   "t1": 20.105,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "servants,",
+   "src": "servants,",
+   "t0": 20.157,
+   "t1": 20.613,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "not",
+   "src": "not",
+   "t0": 20.706,
+   "t1": 20.851,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "by",
+   "src": "by",
+   "t0": 20.893,
+   "t1": 20.965,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "politicians.",
+   "src": "politicians.",
+   "t0": 21.017,
+   "t1": 22.147,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Belgium",
+   "src": "Belgium",
+   "t0": 22.3,
+   "t1": 22.684,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "once",
+   "src": "once",
+   "t0": 22.757,
+   "t1": 22.933,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "went",
+   "src": "went",
+   "t0": 22.964,
+   "t1": 23.119,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "541",
+   "src": "541",
+   "t0": 23.182,
+   "t1": 24.218,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "days",
+   "src": "days",
+   "t0": 24.291,
+   "t1": 24.488,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "without",
+   "src": "without",
+   "t0": 24.519,
+   "t1": 24.736,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 24.767,
+   "t1": 24.788,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "new",
+   "src": "new",
+   "t0": 24.83,
+   "t1": 24.923,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "government,",
+   "src": "government,",
+   "t0": 24.965,
+   "t1": 25.358,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 25.628,
+   "t1": 25.773,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 25.815,
+   "t1": 25.876,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "country",
+   "src": "country",
+   "t0": 25.928,
+   "t1": 26.208,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "kept",
+   "src": "kept",
+   "t0": 26.26,
+   "t1": 26.447,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "running.",
+   "src": "running.",
+   "t0": 26.499,
+   "t1": 26.944,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "Week",
+   "src": "Week",
+   "t0": 27.072,
+   "t1": 27.311,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "3.",
+   "src": "3.",
+   "t0": 27.383,
+   "t1": 27.767,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 28.037,
+   "t1": 28.14,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "money",
+   "src": "money",
+   "t0": 28.192,
+   "t1": 28.368,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "stops.",
+   "src": "stops.",
+   "t0": 28.399,
+   "t1": 28.887,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Without",
+   "src": "Without",
+   "t0": 29.156,
+   "t1": 29.447,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 29.478,
+   "t1": 29.498,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "parliament,",
+   "src": "parliament,",
+   "t0": 29.571,
+   "t1": 30.068,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "nobody",
+   "src": "nobody",
+   "t0": 30.214,
+   "t1": 30.524,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "can",
+   "src": "can",
+   "t0": 30.566,
+   "t1": 30.659,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "pass",
+   "src": "pass",
+   "t0": 30.7,
+   "t1": 30.887,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 30.918,
+   "t1": 30.939,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "budget.",
+   "src": "budget.",
+   "t0": 30.991,
+   "t1": 31.633,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 31.787,
+   "t1": 31.963,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "2018,",
+   "src": "2018,",
+   "t0": 32.026,
+   "t1": 32.99,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 33.011,
+   "t1": 33.042,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "budget",
+   "src": "budget",
+   "t0": 33.114,
+   "t1": 33.404,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "fight",
+   "src": "fight",
+   "t0": 33.446,
+   "t1": 33.633,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "shut",
+   "src": "shut",
+   "t0": 33.674,
+   "t1": 33.85,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "down",
+   "src": "down",
+   "t0": 33.892,
+   "t1": 34.058,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 34.079,
+   "t1": 34.14,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "US",
+   "src": "US",
+   "t0": 34.193,
+   "t1": 34.379,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "government",
+   "src": "government",
+   "t0": 34.441,
+   "t1": 34.783,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "for",
+   "src": "for",
+   "t0": 34.825,
+   "t1": 34.929,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "35",
+   "src": "35",
+   "t0": 34.98,
+   "t1": 35.343,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "days.",
+   "src": "days.",
+   "t0": 35.395,
+   "t1": 35.82,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "800,000",
+   "src": "800,000",
+   "t0": 36.255,
+   "t1": 37.126,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "workers",
+   "src": "workers",
+   "t0": 37.168,
+   "t1": 37.458,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "went",
+   "src": "went",
+   "t0": 37.499,
+   "t1": 37.623,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "unpaid.",
+   "src": "unpaid.",
+   "t0": 37.665,
+   "t1": 38.546,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Month",
+   "src": "Month",
+   "t0": 38.685,
+   "t1": 38.923,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "2.",
+   "src": "2.",
+   "t0": 38.985,
+   "t1": 39.369,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "A",
+   "src": "A",
+   "t0": 39.638,
+   "t1": 39.71,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "flood",
+   "src": "flood",
+   "t0": 39.814,
+   "t1": 40.135,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "hits.",
+   "src": "hits.",
+   "t0": 40.198,
+   "t1": 40.654,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Who",
+   "src": "Who",
+   "t0": 40.976,
+   "t1": 41.142,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "sends",
+   "src": "sends",
+   "t0": 41.214,
+   "t1": 41.462,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 41.515,
+   "t1": 41.597,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "army?",
+   "src": "army?",
+   "t0": 41.66,
+   "t1": 42.064,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Who",
+   "src": "Who",
+   "t0": 42.302,
+   "t1": 42.458,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "borrows",
+   "src": "borrows",
+   "t0": 42.52,
+   "t1": 42.82,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "billions?",
+   "src": "billions?",
+   "t0": 42.883,
+   "t1": 43.463,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "Nobody",
+   "src": "Nobody",
+   "t0": 43.785,
+   "t1": 44.147,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 44.169,
+   "t1": 44.22,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "allowed",
+   "src": "allowed",
+   "t0": 44.261,
+   "t1": 44.49,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "to",
+   "src": "to",
+   "t0": 44.51,
+   "t1": 44.552,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "decide.",
+   "src": "decide.",
+   "t0": 44.594,
+   "t1": 45.444,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 45.595,
+   "t1": 45.782,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "someone",
+   "src": "someone",
+   "t0": 45.854,
+   "t1": 46.207,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "steps",
+   "src": "steps",
+   "t0": 46.238,
+   "t1": 46.497,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "into",
+   "src": "into",
+   "t0": 46.528,
+   "t1": 46.663,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 46.724,
+   "t1": 46.787,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "empty",
+   "src": "empty",
+   "t0": 46.829,
+   "t1": 47.036,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "seat.",
+   "src": "seat.",
+   "t0": 47.088,
+   "t1": 47.43,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "Generals.",
+   "src": "Generals.",
+   "t0": 47.751,
+   "t1": 48.208,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Billionaires.",
+   "src": "Billionaires.",
+   "t0": 48.269,
+   "t1": 48.912,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Influencers.",
+   "src": "Influencers.",
+   "t0": 48.974,
+   "t1": 50.156,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Power",
+   "src": "Power",
+   "t0": 50.303,
+   "t1": 50.604,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "never",
+   "src": "never",
+   "t0": 50.656,
+   "t1": 50.821,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "stays",
+   "src": "stays",
+   "t0": 50.852,
+   "t1": 51.081,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "empty",
+   "src": "empty",
+   "t0": 51.122,
+   "t1": 51.319,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "for",
+   "src": "for",
+   "t0": 51.371,
+   "t1": 51.464,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "long.",
+   "src": "long.",
+   "t0": 51.506,
+   "t1": 52.21,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 52.474,
+   "t1": 52.629,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "then",
+   "src": "then",
+   "t0": 52.671,
+   "t1": 52.795,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "people",
+   "src": "people",
+   "t0": 52.858,
+   "t1": 53.137,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "do",
+   "src": "do",
+   "t0": 53.189,
+   "t1": 53.303,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "what",
+   "src": "what",
+   "t0": 53.355,
+   "t1": 53.479,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "humans",
+   "src": "humans",
+   "t0": 53.521,
+   "t1": 53.801,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "have",
+   "src": "have",
+   "t0": 53.832,
+   "t1": 53.946,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "always",
+   "src": "always",
+   "t0": 53.977,
+   "t1": 54.205,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "done.",
+   "src": "done.",
+   "t0": 54.246,
+   "t1": 54.558,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "They",
+   "src": "They",
+   "t0": 54.931,
+   "t1": 55.086,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "meet,",
+   "src": "meet,",
+   "t0": 55.169,
+   "t1": 55.408,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "they",
+   "src": "they",
+   "t0": 55.428,
+   "t1": 55.573,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "argue,",
+   "src": "argue,",
+   "t0": 55.625,
+   "t1": 56.019,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "they",
+   "src": "they",
+   "t0": 56.061,
+   "t1": 56.195,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "vote.",
+   "src": "vote.",
+   "t0": 56.247,
+   "t1": 56.911,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Congratulations.",
+   "src": "Congratulations.",
+   "t0": 57.061,
+   "t1": 57.952,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "You",
+   "src": "You",
+   "t0": 58.388,
+   "t1": 58.491,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "just",
+   "src": "just",
+   "t0": 58.554,
+   "t1": 58.688,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "invented",
+   "src": "invented",
+   "t0": 58.72,
+   "t1": 59.02,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "politicians",
+   "src": "politicians",
+   "t0": 59.041,
+   "t1": 59.518,
+   "key": true,
+   "line": "l12"
+  },
+  {
+   "w": "again.",
+   "src": "again.",
+   "t0": 59.548,
+   "t1": 60.005,
+   "key": false,
+   "line": "l12"
+  },
+  {
+   "w": "Better",
+   "src": "Better",
+   "t0": 60.212,
+   "t1": 60.502,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "or",
+   "src": "or",
+   "t0": 60.554,
+   "t1": 60.616,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "worse?",
+   "src": "worse?",
+   "t0": 60.657,
+   "t1": 61.051,
+   "key": true,
+   "line": "l13"
+  },
+  {
+   "w": "Tell",
+   "src": "Tell",
+   "t0": 61.321,
+   "t1": 61.466,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "me",
+   "src": "me",
+   "t0": 61.507,
+   "t1": 61.549,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 61.581,
+   "t1": 61.622,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 61.642,
+   "t1": 61.705,
+   "key": false,
+   "line": "l13"
+  },
+  {
+   "w": "comments.",
+   "src": "comments.",
+   "t0": 61.736,
+   "t1": 62.368,
+   "key": false,
+   "line": "l13"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "title": "p3_cafe",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "POV: Sieben Uhr vierzig. Deine Bahn kommt in zwölf Minuten. Und du brauchst Kaffee. Jetzt.",
+   "el_text": "[excited] POV: Sieben Uhr vierzig. Deine Bahn kommt in zwölf Minuten. Und du brauchst Kaffee. Jetzt.",
+   "check": "POV: Sieben Uhr vierzig. Deine Bahn kommt in zwölf Minuten. Und du brauchst Kaffee. Jetzt.",
+   "keys": [
+    "POV:",
+    "zwölf",
+    "Kaffee.",
+    "Jetzt."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l00",
+    "l01"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Café Morgenrot, direkt am Bahnhof. Du bestellst in der App, und wenn du reinkommst, steht dein Cappuccino schon da. Dazu ein Croissant. Noch warm.",
+   "el_text": "Café Morgenrot, direkt am Bahnhof. Du bestellst in der App, und wenn du reinkommst, steht dein Cappuccino schon da. Dazu ein Croissant. Noch warm.",
+   "check": "Café Morgenrot, direkt am Bahnhof. Du bestellst in der App, und wenn du reinkommst, steht dein Cappuccino schon da. Dazu ein Croissant. Noch warm.",
+   "keys": [
+    "Morgenrot,",
+    "App,",
+    "Cappuccino",
+    "Croissant.",
+    "warm."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l02",
+    "l03",
+    "l04"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Und jeder zehnte Kaffee? Geht auf uns. Du erwischst die Bahn. Mit Kaffee. Läuft.",
+   "el_text": "Und jeder zehnte Kaffee? Geht auf uns. Du erwischst die Bahn. Mit Kaffee. [laughs] Läuft.",
+   "check": "Und jeder zehnte Kaffee? Geht auf uns. Du erwischst die Bahn. Mit Kaffee. Läuft.",
+   "keys": [
+    "zehnte",
+    "uns.",
+    "Bahn.",
+    "Läuft."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l05",
+    "l06"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Café Morgenrot. Wir sehen uns morgen früh.",
+   "el_text": "Café Morgenrot. Wir sehen uns morgen früh.",
+   "check": "Café Morgenrot. Wir sehen uns morgen früh.",
+   "keys": [
+    "Morgenrot.",
+    "morgen"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l07"
+   ]
+  }
+ ]
+}

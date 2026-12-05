@@ -1,0 +1,2943 @@
+{
+ "duration": 133.7,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Sieben Uhr zwei. Dein Wecker klingelt. Und zum ersten Mal in deinem Leben ist es draußen komplett still. Kein Verkehr. Keine Stimmen. Nicht mal ein Vogel.",
+   "t0": 2.4,
+   "t1": 11.191
+  },
+  {
+   "id": "p1",
+   "text": "Auf deinem Handy: keine einzige neue Nachricht. Die letzte in deiner Familiengruppe ist von drei Uhr zwölf. Von Mama. Mitten im Satz abgebrochen.",
+   "t0": 11.541,
+   "t1": 19.904
+  },
+  {
+   "id": "p2",
+   "text": "Du gehst ans Fenster. Unten auf der Kreuzung stehen Autos. Türen offen, Motoren laufen noch. Aber in keinem einzigen sitzt ein Mensch.",
+   "t0": 20.254,
+   "t1": 28.283
+  },
+  {
+   "id": "p3",
+   "text": "Im Bus gegenüber leuchtet die Anzeige: Linie zwölf, Hauptbahnhof. Auf einem Sitz liegt ein Kopfhörer. Und aus ihm kommt noch Musik.",
+   "t0": 28.633,
+   "t1": 36.995
+  },
+  {
+   "id": "p4",
+   "text": "Du rufst Mama an. Es klingelt. Und klingelt. Dann eine Computerstimme: Der Teilnehmer ist nicht erreichbar.",
+   "t0": 37.345,
+   "t1": 44.065
+  },
+  {
+   "id": "p5",
+   "text": "Du rennst auf die Straße und schreist so laut du kannst: Hallo? Nur dein Echo antwortet. Von allen Hauswänden gleichzeitig.",
+   "t0": 44.365,
+   "t1": 50.918
+  },
+  {
+   "id": "p6",
+   "text": "Im Supermarkt an der Ecke piepen noch die Kassen. Irgendwo läuft das Radio. Aber zwischen den Regalen: niemand.",
+   "t0": 51.268,
+   "t1": 57.563
+  },
+  {
+   "id": "p7",
+   "text": "Und jetzt kommt der Teil, an den keiner denkt. Ohne Menschen, die sie steuern, schalten sich die Kraftwerke nach und nach ab. Viele Experten schätzen: Nach ein bis zwei Tagen ist in den meisten Städten der Strom weg.",
+   "t0": 57.913,
+   "t1": 69.658
+  },
+  {
+   "id": "p8",
+   "text": "Ohne Strom stehen die Pumpen still. Dann kommt kein Wasser mehr aus dem Hahn. Und dein Handy wird zu einer Taschenlampe mit Ablaufdatum. Du hast vielleicht achtundvierzig Stunden.",
+   "t0": 70.008,
+   "t1": 79.569
+  },
+  {
+   "id": "p9",
+   "text": "Also füllst du jede Flasche, die du findest. Du holst Powerbanks aus dem Elektroladen. Und eine Kurbel-Taschenlampe, die ohne Strom funktioniert.",
+   "t0": 79.919,
+   "t1": 88.34
+  },
+  {
+   "id": "p10",
+   "text": "Am Abend sitzt du auf dem Dach. Die Stadt leuchtet noch. Ohne ein einziges Auto. Ohne ein einziges Geräusch.",
+   "t0": 88.69,
+   "t1": 94.91
+  },
+  {
+   "id": "p11",
+   "text": "Um einundzwanzig Uhr zwölf flackert alles. Dann geht das Licht aus. Block für Block. Bis die ganze Stadt schwarz ist.",
+   "t0": 95.26,
+   "t1": 102.271
+  },
+  {
+   "id": "p12",
+   "text": "Totale Dunkelheit. Bis auf zwei Dinge. Ganz oben auf dem Fernsehturm blinkt ein Licht. Dreimal kurz. Dreimal lang. Dreimal kurz. Das ist kein Zufall. Das ist ein Notruf.",
+   "t0": 102.771,
+   "t1": 114.134
+  },
+  {
+   "id": "p13",
+   "text": "Und unten im Keller deines Hauses steht eine Tür offen, die immer verschlossen war. Dahinter brennt Licht. Und jemand summt das Lied, das Mama dir früher vorgesungen hat.",
+   "t0": 114.584,
+   "t1": 122.821
+  },
+  {
+   "id": "p14",
+   "text": "Tür A: Du gehst zum Fernsehturm. Tür B: Du gehst in den Keller.",
+   "t0": 123.421,
+   "t1": 127.683
+  },
+  {
+   "id": "p15",
+   "text": "Du entscheidest. Schreib A oder B in die Kommentare. Die Mehrheit bestimmt Tag zwei.",
+   "t0": 128.183,
+   "t1": 132.75
+  }
+ ],
+ "words": [
+  {
+   "w": "7",
+   "src": "Sieben",
+   "t0": 2.4,
+   "t1": 2.738,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Uhr",
+   "src": "Uhr",
+   "t0": 2.791,
+   "t1": 2.927,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "2.",
+   "src": "zwei.",
+   "t0": 2.991,
+   "t1": 3.435,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 3.604,
+   "t1": 3.772,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Wecker",
+   "src": "Wecker",
+   "t0": 3.825,
+   "t1": 4.025,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "klingelt.",
+   "src": "klingelt.",
+   "t0": 4.067,
+   "t1": 4.511,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 4.605,
+   "t1": 4.712,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "zum",
+   "src": "zum",
+   "t0": 4.743,
+   "t1": 4.849,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "ersten",
+   "src": "ersten",
+   "t0": 4.912,
+   "t1": 5.165,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Mal",
+   "src": "Mal",
+   "t0": 5.186,
+   "t1": 5.324,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 5.376,
+   "t1": 5.418,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 5.461,
+   "t1": 5.672,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Leben",
+   "src": "Leben",
+   "t0": 5.715,
+   "t1": 5.978,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 6.125,
+   "t1": 6.284,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 6.315,
+   "t1": 6.4,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "draußen",
+   "src": "draußen",
+   "t0": 6.443,
+   "t1": 6.791,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "komplett",
+   "src": "komplett",
+   "t0": 6.844,
+   "t1": 7.35,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "still.",
+   "src": "still.",
+   "t0": 7.403,
+   "t1": 7.762,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Kein",
+   "src": "Kein",
+   "t0": 7.962,
+   "t1": 8.131,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Verkehr.",
+   "src": "Verkehr.",
+   "t0": 8.184,
+   "t1": 8.648,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Keine",
+   "src": "Keine",
+   "t0": 8.912,
+   "t1": 9.165,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Stimmen.",
+   "src": "Stimmen.",
+   "t0": 9.207,
+   "t1": 9.587,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Nicht",
+   "src": "Nicht",
+   "t0": 9.756,
+   "t1": 9.946,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "mal",
+   "src": "mal",
+   "t0": 9.978,
+   "t1": 10.073,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 10.105,
+   "t1": 10.168,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Vogel.",
+   "src": "Vogel.",
+   "t0": 10.221,
+   "t1": 11.181,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Auf",
+   "src": "Auf",
+   "t0": 11.541,
+   "t1": 11.784,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "deinem",
+   "src": "deinem",
+   "t0": 11.848,
+   "t1": 12.1,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Handy:",
+   "src": "Handy:",
+   "t0": 12.153,
+   "t1": 12.639,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 12.808,
+   "t1": 13.167,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "einzige",
+   "src": "einzige",
+   "t0": 13.293,
+   "t1": 13.758,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "neue",
+   "src": "neue",
+   "t0": 13.81,
+   "t1": 14.0,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Nachricht.",
+   "src": "Nachricht.",
+   "t0": 14.043,
+   "t1": 14.518,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 14.644,
+   "t1": 14.76,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "letzte",
+   "src": "letzte",
+   "t0": 14.813,
+   "t1": 15.077,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 15.109,
+   "t1": 15.161,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 15.204,
+   "t1": 15.415,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Familiengruppe",
+   "src": "Familiengruppe",
+   "t0": 15.457,
+   "t1": 16.059,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 16.101,
+   "t1": 16.217,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 16.259,
+   "t1": 16.375,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 16.418,
+   "t1": 16.608,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Uhr",
+   "src": "Uhr",
+   "t0": 16.67,
+   "t1": 16.777,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "12.",
+   "src": "zwölf.",
+   "t0": 16.829,
+   "t1": 17.293,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 17.494,
+   "t1": 17.673,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Mama.",
+   "src": "Mama.",
+   "t0": 17.726,
+   "t1": 18.159,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Mitten",
+   "src": "Mitten",
+   "t0": 18.359,
+   "t1": 18.623,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 18.655,
+   "t1": 18.719,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Satz",
+   "src": "Satz",
+   "t0": 18.771,
+   "t1": 18.961,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "abgebrochen.",
+   "src": "abgebrochen.",
+   "t0": 19.014,
+   "t1": 19.9,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 20.254,
+   "t1": 20.371,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "gehst",
+   "src": "gehst",
+   "t0": 20.423,
+   "t1": 20.602,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "ans",
+   "src": "ans",
+   "t0": 20.645,
+   "t1": 20.761,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Fenster.",
+   "src": "Fenster.",
+   "t0": 20.803,
+   "t1": 21.278,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Unten",
+   "src": "Unten",
+   "t0": 21.511,
+   "t1": 21.837,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 21.891,
+   "t1": 21.996,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 22.049,
+   "t1": 22.143,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Kreuzung",
+   "src": "Kreuzung",
+   "t0": 22.196,
+   "t1": 22.566,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "stehen",
+   "src": "stehen",
+   "t0": 22.608,
+   "t1": 22.851,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Autos.",
+   "src": "Autos.",
+   "t0": 22.914,
+   "t1": 23.432,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Türen",
+   "src": "Türen",
+   "t0": 23.695,
+   "t1": 23.991,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "offen,",
+   "src": "offen,",
+   "t0": 24.043,
+   "t1": 24.392,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Motoren",
+   "src": "Motoren",
+   "t0": 24.518,
+   "t1": 24.951,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "laufen",
+   "src": "laufen",
+   "t0": 24.993,
+   "t1": 25.257,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "noch.",
+   "src": "noch.",
+   "t0": 25.289,
+   "t1": 25.563,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 25.985,
+   "t1": 26.271,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 26.323,
+   "t1": 26.418,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "keinem",
+   "src": "keinem",
+   "t0": 26.492,
+   "t1": 26.756,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "einzigen",
+   "src": "einzigen",
+   "t0": 26.819,
+   "t1": 27.189,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "sitzt",
+   "src": "sitzt",
+   "t0": 27.231,
+   "t1": 27.421,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 27.473,
+   "t1": 27.569,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Mensch.",
+   "src": "Mensch.",
+   "t0": 27.611,
+   "t1": 28.276,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 28.633,
+   "t1": 28.781,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Bus",
+   "src": "Bus",
+   "t0": 28.834,
+   "t1": 29.002,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "gegenüber",
+   "src": "gegenüber",
+   "t0": 29.066,
+   "t1": 29.519,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "leuchtet",
+   "src": "leuchtet",
+   "t0": 29.572,
+   "t1": 29.889,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 29.91,
+   "t1": 29.995,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Anzeige:",
+   "src": "Anzeige:",
+   "t0": 30.048,
+   "t1": 30.639,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Linie",
+   "src": "Linie",
+   "t0": 30.786,
+   "t1": 31.092,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "12,",
+   "src": "zwölf,",
+   "t0": 31.188,
+   "t1": 31.758,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Hauptbahnhof.",
+   "src": "Hauptbahnhof.",
+   "t0": 31.831,
+   "t1": 32.676,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Auf",
+   "src": "Auf",
+   "t0": 32.992,
+   "t1": 33.171,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 33.267,
+   "t1": 33.489,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Sitz",
+   "src": "Sitz",
+   "t0": 33.541,
+   "t1": 33.752,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "liegt",
+   "src": "liegt",
+   "t0": 33.826,
+   "t1": 34.037,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 34.089,
+   "t1": 34.206,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Kopfhörer.",
+   "src": "Kopfhörer.",
+   "t0": 34.269,
+   "t1": 34.934,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 35.198,
+   "t1": 35.409,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 35.483,
+   "t1": 35.652,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "ihm",
+   "src": "ihm",
+   "t0": 35.726,
+   "t1": 35.873,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 35.937,
+   "t1": 36.106,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 36.138,
+   "t1": 36.275,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Musik.",
+   "src": "Musik.",
+   "t0": 36.317,
+   "t1": 36.992,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 37.345,
+   "t1": 37.471,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "rufst",
+   "src": "rufst",
+   "t0": 37.503,
+   "t1": 37.704,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Mama",
+   "src": "Mama",
+   "t0": 37.757,
+   "t1": 37.968,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "an.",
+   "src": "an.",
+   "t0": 38.01,
+   "t1": 38.263,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Es",
+   "src": "Es",
+   "t0": 38.39,
+   "t1": 38.527,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "klingelt.",
+   "src": "klingelt.",
+   "t0": 38.58,
+   "t1": 39.076,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 39.308,
+   "t1": 39.53,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "klingelt.",
+   "src": "klingelt.",
+   "t0": 39.678,
+   "t1": 40.227,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 40.49,
+   "t1": 40.701,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 40.775,
+   "t1": 40.955,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Computerstimme:",
+   "src": "Computerstimme:",
+   "t0": 41.008,
+   "t1": 41.915,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 42.063,
+   "t1": 42.2,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Teilnehmer",
+   "src": "Teilnehmer",
+   "t0": 42.263,
+   "t1": 42.76,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 42.812,
+   "t1": 42.95,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 43.013,
+   "t1": 43.203,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "erreichbar.",
+   "src": "erreichbar.",
+   "t0": 43.266,
+   "t1": 44.058,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 44.365,
+   "t1": 44.471,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "rennst",
+   "src": "rennst",
+   "t0": 44.523,
+   "t1": 44.745,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 44.798,
+   "t1": 44.903,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 44.956,
+   "t1": 45.041,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Straße",
+   "src": "Straße",
+   "t0": 45.072,
+   "t1": 45.462,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 45.515,
+   "t1": 45.6,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "schreist",
+   "src": "schreist",
+   "t0": 45.622,
+   "t1": 45.938,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "so",
+   "src": "so",
+   "t0": 45.991,
+   "t1": 46.075,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "laut",
+   "src": "laut",
+   "t0": 46.138,
+   "t1": 46.307,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 46.328,
+   "t1": 46.412,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "kannst:",
+   "src": "kannst:",
+   "t0": 46.465,
+   "t1": 46.941,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Hallo?",
+   "src": "Hallo?",
+   "t0": 47.014,
+   "t1": 47.426,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "Nur",
+   "src": "Nur",
+   "t0": 47.69,
+   "t1": 47.838,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 47.859,
+   "t1": 47.964,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Echo",
+   "src": "Echo",
+   "t0": 48.017,
+   "t1": 48.207,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "antwortet.",
+   "src": "antwortet.",
+   "t0": 48.26,
+   "t1": 48.841,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 49.009,
+   "t1": 49.168,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "allen",
+   "src": "allen",
+   "t0": 49.231,
+   "t1": 49.442,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Hauswänden",
+   "src": "Hauswänden",
+   "t0": 49.494,
+   "t1": 49.991,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "gleichzeitig.",
+   "src": "gleichzeitig.",
+   "t0": 50.033,
+   "t1": 50.909,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 51.268,
+   "t1": 51.427,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Supermarkt",
+   "src": "Supermarkt",
+   "t0": 51.479,
+   "t1": 51.955,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 51.997,
+   "t1": 52.06,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 52.092,
+   "t1": 52.166,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Ecke",
+   "src": "Ecke",
+   "t0": 52.218,
+   "t1": 52.397,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "piepen",
+   "src": "piepen",
+   "t0": 52.44,
+   "t1": 52.704,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 52.725,
+   "t1": 52.862,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 52.894,
+   "t1": 52.967,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Kassen.",
+   "src": "Kassen.",
+   "t0": 53.02,
+   "t1": 53.411,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Irgendwo",
+   "src": "Irgendwo",
+   "t0": 53.537,
+   "t1": 53.907,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "läuft",
+   "src": "läuft",
+   "t0": 53.96,
+   "t1": 54.128,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 54.15,
+   "t1": 54.256,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Radio.",
+   "src": "Radio.",
+   "t0": 54.318,
+   "t1": 54.709,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 54.973,
+   "t1": 55.289,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "zwischen",
+   "src": "zwischen",
+   "t0": 55.458,
+   "t1": 55.817,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 55.859,
+   "t1": 55.987,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Regalen:",
+   "src": "Regalen:",
+   "t0": 56.06,
+   "t1": 56.672,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "niemand.",
+   "src": "niemand.",
+   "t0": 56.989,
+   "t1": 57.559,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 57.913,
+   "t1": 58.082,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 58.176,
+   "t1": 58.366,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 58.419,
+   "t1": 58.588,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 58.609,
+   "t1": 58.684,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Teil,",
+   "src": "Teil,",
+   "t0": 58.746,
+   "t1": 59.021,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 59.042,
+   "t1": 59.116,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 59.169,
+   "t1": 59.285,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "keiner",
+   "src": "keiner",
+   "t0": 59.337,
+   "t1": 59.644,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "denkt.",
+   "src": "denkt.",
+   "t0": 59.696,
+   "t1": 60.097,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 60.415,
+   "t1": 60.635,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Menschen,",
+   "src": "Menschen,",
+   "t0": 60.688,
+   "t1": 61.005,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 61.026,
+   "t1": 61.111,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "sie",
+   "src": "sie",
+   "t0": 61.153,
+   "t1": 61.258,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "steuern,",
+   "src": "steuern,",
+   "t0": 61.311,
+   "t1": 61.839,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "schalten",
+   "src": "schalten",
+   "t0": 61.945,
+   "t1": 62.283,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 62.325,
+   "t1": 62.462,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 62.515,
+   "t1": 62.599,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Kraftwerke",
+   "src": "Kraftwerke",
+   "t0": 62.652,
+   "t1": 63.148,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 63.201,
+   "t1": 63.433,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 63.506,
+   "t1": 63.717,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 63.845,
+   "t1": 64.087,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "ab.",
+   "src": "ab.",
+   "t0": 64.15,
+   "t1": 64.467,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Viele",
+   "src": "Viele",
+   "t0": 64.731,
+   "t1": 64.995,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Experten",
+   "src": "Experten",
+   "t0": 65.026,
+   "t1": 65.459,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "schätzen:",
+   "src": "schätzen:",
+   "t0": 65.502,
+   "t1": 65.987,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Nach",
+   "src": "Nach",
+   "t0": 66.093,
+   "t1": 66.325,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 66.398,
+   "t1": 66.588,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 66.641,
+   "t1": 66.789,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 66.842,
+   "t1": 67.043,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Tagen",
+   "src": "Tagen",
+   "t0": 67.095,
+   "t1": 67.391,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 67.444,
+   "t1": 67.57,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 67.623,
+   "t1": 67.665,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 67.686,
+   "t1": 67.77,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "meisten",
+   "src": "meisten",
+   "t0": 67.802,
+   "t1": 68.118,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Städten",
+   "src": "Städten",
+   "t0": 68.161,
+   "t1": 68.435,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 68.477,
+   "t1": 68.583,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Strom",
+   "src": "Strom",
+   "t0": 68.635,
+   "t1": 68.91,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "weg.",
+   "src": "weg.",
+   "t0": 68.963,
+   "t1": 69.649,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 70.008,
+   "t1": 70.261,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Strom",
+   "src": "Strom",
+   "t0": 70.303,
+   "t1": 70.578,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "stehen",
+   "src": "stehen",
+   "t0": 70.63,
+   "t1": 70.862,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 70.905,
+   "t1": 70.989,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Pumpen",
+   "src": "Pumpen",
+   "t0": 71.042,
+   "t1": 71.379,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "still.",
+   "src": "still.",
+   "t0": 71.411,
+   "t1": 71.791,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 71.887,
+   "t1": 72.087,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 72.182,
+   "t1": 72.403,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "kein",
+   "src": "kein",
+   "t0": 72.457,
+   "t1": 72.615,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 72.668,
+   "t1": 72.899,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 72.931,
+   "t1": 73.058,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 73.079,
+   "t1": 73.195,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 73.248,
+   "t1": 73.353,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Hahn.",
+   "src": "Hahn.",
+   "t0": 73.406,
+   "t1": 73.723,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 74.145,
+   "t1": 74.356,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 74.43,
+   "t1": 74.578,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Handy",
+   "src": "Handy",
+   "t0": 74.63,
+   "t1": 74.863,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "wird",
+   "src": "wird",
+   "t0": 74.905,
+   "t1": 75.063,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 75.095,
+   "t1": 75.179,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "einer",
+   "src": "einer",
+   "t0": 75.232,
+   "t1": 75.401,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Taschenlampe",
+   "src": "Taschenlampe",
+   "t0": 75.454,
+   "t1": 75.992,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 76.024,
+   "t1": 76.139,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Ablaufdatum.",
+   "src": "Ablaufdatum.",
+   "t0": 76.203,
+   "t1": 77.048,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 77.217,
+   "t1": 77.3,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 77.354,
+   "t1": 77.522,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "vielleicht",
+   "src": "vielleicht",
+   "t0": 77.575,
+   "t1": 77.945,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "48",
+   "src": "achtundvierzig",
+   "t0": 78.039,
+   "t1": 78.736,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "Stunden.",
+   "src": "Stunden.",
+   "t0": 78.758,
+   "t1": 79.549,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 79.919,
+   "t1": 80.193,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "füllst",
+   "src": "füllst",
+   "t0": 80.257,
+   "t1": 80.51,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 80.531,
+   "t1": 80.626,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "jede",
+   "src": "jede",
+   "t0": 80.721,
+   "t1": 80.974,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Flasche,",
+   "src": "Flasche,",
+   "t0": 81.027,
+   "t1": 81.354,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 81.386,
+   "t1": 81.471,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 81.502,
+   "t1": 81.576,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "findest.",
+   "src": "findest.",
+   "t0": 81.629,
+   "t1": 82.103,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 82.272,
+   "t1": 82.368,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "holst",
+   "src": "holst",
+   "t0": 82.431,
+   "t1": 82.705,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Powerbanks",
+   "src": "Powerbanks",
+   "t0": 82.853,
+   "t1": 83.486,
+   "key": true,
+   "line": "p9"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 83.582,
+   "t1": 83.75,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 83.802,
+   "t1": 83.909,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Elektroladen.",
+   "src": "Elektroladen.",
+   "t0": 83.962,
+   "t1": 84.711,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 84.88,
+   "t1": 85.08,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 85.175,
+   "t1": 85.386,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Kurbel-Taschenlampe,",
+   "src": "Kurbel-Taschenlampe,",
+   "t0": 85.46,
+   "t1": 86.536,
+   "key": true,
+   "line": "p9"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 86.6,
+   "t1": 86.737,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "ohne",
+   "src": "ohne",
+   "t0": 86.801,
+   "t1": 87.032,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Strom",
+   "src": "Strom",
+   "t0": 87.064,
+   "t1": 87.349,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "funktioniert.",
+   "src": "funktioniert.",
+   "t0": 87.402,
+   "t1": 88.321,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Am",
+   "src": "Am",
+   "t0": 88.69,
+   "t1": 88.848,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Abend",
+   "src": "Abend",
+   "t0": 88.922,
+   "t1": 89.197,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "sitzt",
+   "src": "sitzt",
+   "t0": 89.249,
+   "t1": 89.45,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 89.471,
+   "t1": 89.556,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 89.629,
+   "t1": 89.746,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 89.798,
+   "t1": 89.894,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Dach.",
+   "src": "Dach.",
+   "t0": 89.947,
+   "t1": 90.273,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 90.474,
+   "t1": 90.611,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Stadt",
+   "src": "Stadt",
+   "t0": 90.664,
+   "t1": 90.907,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "leuchtet",
+   "src": "leuchtet",
+   "t0": 90.97,
+   "t1": 91.266,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "noch.",
+   "src": "noch.",
+   "t0": 91.318,
+   "t1": 91.593,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 91.74,
+   "t1": 91.962,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 92.005,
+   "t1": 92.088,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "einziges",
+   "src": "einziges",
+   "t0": 92.163,
+   "t1": 92.574,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Auto.",
+   "src": "Auto.",
+   "t0": 92.637,
+   "t1": 92.997,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 93.144,
+   "t1": 93.387,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 93.429,
+   "t1": 93.567,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "einziges",
+   "src": "einziges",
+   "t0": 93.64,
+   "t1": 94.073,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Geräusch.",
+   "src": "Geräusch.",
+   "t0": 94.126,
+   "t1": 94.897,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "Um",
+   "src": "Um",
+   "t0": 95.26,
+   "t1": 95.45,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "21",
+   "src": "einundzwanzig",
+   "t0": 95.544,
+   "t1": 96.21,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "Uhr",
+   "src": "Uhr",
+   "t0": 96.263,
+   "t1": 96.368,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "12",
+   "src": "zwölf",
+   "t0": 96.421,
+   "t1": 96.706,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "flackert",
+   "src": "flackert",
+   "t0": 96.874,
+   "t1": 97.276,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "alles.",
+   "src": "alles.",
+   "t0": 97.339,
+   "t1": 97.762,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 97.856,
+   "t1": 98.099,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "geht",
+   "src": "geht",
+   "t0": 98.194,
+   "t1": 98.353,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 98.373,
+   "t1": 98.479,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Licht",
+   "src": "Licht",
+   "t0": 98.543,
+   "t1": 98.722,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "aus.",
+   "src": "aus.",
+   "t0": 98.774,
+   "t1": 99.133,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Block",
+   "src": "Block",
+   "t0": 99.333,
+   "t1": 99.587,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 99.756,
+   "t1": 99.914,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Block.",
+   "src": "Block.",
+   "t0": 99.935,
+   "t1": 100.294,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Bis",
+   "src": "Bis",
+   "t0": 100.611,
+   "t1": 100.791,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 100.833,
+   "t1": 100.928,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "ganze",
+   "src": "ganze",
+   "t0": 100.981,
+   "t1": 101.254,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Stadt",
+   "src": "Stadt",
+   "t0": 101.308,
+   "t1": 101.529,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "schwarz",
+   "src": "schwarz",
+   "t0": 101.572,
+   "t1": 101.909,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "ist.",
+   "src": "ist.",
+   "t0": 101.962,
+   "t1": 102.268,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Totale",
+   "src": "Totale",
+   "t0": 102.771,
+   "t1": 103.341,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Dunkelheit.",
+   "src": "Dunkelheit.",
+   "t0": 103.394,
+   "t1": 104.028,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "Bis",
+   "src": "Bis",
+   "t0": 104.228,
+   "t1": 104.45,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 104.544,
+   "t1": 104.703,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 104.777,
+   "t1": 105.02,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "Dinge.",
+   "src": "Dinge.",
+   "t0": 105.061,
+   "t1": 105.41,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Ganz",
+   "src": "Ganz",
+   "t0": 105.579,
+   "t1": 105.843,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "oben",
+   "src": "oben",
+   "t0": 105.938,
+   "t1": 106.181,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 106.212,
+   "t1": 106.307,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 106.36,
+   "t1": 106.465,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Fernsehturm",
+   "src": "Fernsehturm",
+   "t0": 106.519,
+   "t1": 107.099,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "blinkt",
+   "src": "blinkt",
+   "t0": 107.141,
+   "t1": 107.373,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 107.426,
+   "t1": 107.511,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Licht.",
+   "src": "Licht.",
+   "t0": 107.563,
+   "t1": 107.891,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "3-mal",
+   "src": "Dreimal",
+   "t0": 108.06,
+   "t1": 108.429,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "kurz.",
+   "src": "kurz.",
+   "t0": 108.481,
+   "t1": 108.978,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "3-mal",
+   "src": "Dreimal",
+   "t0": 109.125,
+   "t1": 109.484,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "lang.",
+   "src": "lang.",
+   "t0": 109.526,
+   "t1": 109.906,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "3-mal",
+   "src": "Dreimal",
+   "t0": 110.139,
+   "t1": 110.529,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "kurz.",
+   "src": "kurz.",
+   "t0": 110.581,
+   "t1": 111.089,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 111.352,
+   "t1": 111.5,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 111.552,
+   "t1": 111.659,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "kein",
+   "src": "kein",
+   "t0": 111.721,
+   "t1": 111.859,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Zufall.",
+   "src": "Zufall.",
+   "t0": 111.911,
+   "t1": 112.481,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 112.63,
+   "t1": 112.767,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 112.82,
+   "t1": 112.957,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 113.02,
+   "t1": 113.115,
+   "key": false,
+   "line": "p12"
+  },
+  {
+   "w": "Notruf.",
+   "src": "Notruf.",
+   "t0": 113.168,
+   "t1": 114.128,
+   "key": true,
+   "line": "p12"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 114.584,
+   "t1": 114.722,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "unten",
+   "src": "unten",
+   "t0": 114.816,
+   "t1": 115.102,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 115.154,
+   "t1": 115.228,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Keller",
+   "src": "Keller",
+   "t0": 115.281,
+   "t1": 115.503,
+   "key": true,
+   "line": "p13"
+  },
+  {
+   "w": "deines",
+   "src": "deines",
+   "t0": 115.534,
+   "t1": 115.745,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Hauses",
+   "src": "Hauses",
+   "t0": 115.798,
+   "t1": 116.073,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "steht",
+   "src": "steht",
+   "t0": 116.094,
+   "t1": 116.263,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 116.304,
+   "t1": 116.442,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Tür",
+   "src": "Tür",
+   "t0": 116.484,
+   "t1": 116.674,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "offen,",
+   "src": "offen,",
+   "t0": 116.706,
+   "t1": 117.012,
+   "key": true,
+   "line": "p13"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 117.117,
+   "t1": 117.234,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "immer",
+   "src": "immer",
+   "t0": 117.286,
+   "t1": 117.455,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "verschlossen",
+   "src": "verschlossen",
+   "t0": 117.497,
+   "t1": 117.93,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "war.",
+   "src": "war.",
+   "t0": 117.962,
+   "t1": 118.278,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Dahinter",
+   "src": "Dahinter",
+   "t0": 118.374,
+   "t1": 118.764,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "brennt",
+   "src": "brennt",
+   "t0": 118.817,
+   "t1": 119.07,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Licht.",
+   "src": "Licht.",
+   "t0": 119.134,
+   "t1": 119.503,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 119.766,
+   "t1": 119.925,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "jemand",
+   "src": "jemand",
+   "t0": 119.999,
+   "t1": 120.294,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "summt",
+   "src": "summt",
+   "t0": 120.347,
+   "t1": 120.569,
+   "key": true,
+   "line": "p13"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 120.59,
+   "t1": 120.727,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Lied,",
+   "src": "Lied,",
+   "t0": 120.791,
+   "t1": 120.959,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 120.991,
+   "t1": 121.107,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Mama",
+   "src": "Mama",
+   "t0": 121.171,
+   "t1": 121.35,
+   "key": true,
+   "line": "p13"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 121.392,
+   "t1": 121.508,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "früher",
+   "src": "früher",
+   "t0": 121.551,
+   "t1": 121.794,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "vorgesungen",
+   "src": "vorgesungen",
+   "t0": 121.846,
+   "t1": 122.321,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "hat.",
+   "src": "hat.",
+   "t0": 122.364,
+   "t1": 122.817,
+   "key": false,
+   "line": "p13"
+  },
+  {
+   "w": "Tür",
+   "src": "Tür",
+   "t0": 123.421,
+   "t1": 123.622,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "A:",
+   "src": "A:",
+   "t0": 123.653,
+   "t1": 123.927,
+   "key": true,
+   "line": "p14"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 124.075,
+   "t1": 124.202,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "gehst",
+   "src": "gehst",
+   "t0": 124.254,
+   "t1": 124.444,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "zum",
+   "src": "zum",
+   "t0": 124.497,
+   "t1": 124.613,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "Fernsehturm.",
+   "src": "Fernsehturm.",
+   "t0": 124.666,
+   "t1": 125.342,
+   "key": true,
+   "line": "p14"
+  },
+  {
+   "w": "Tür",
+   "src": "Tür",
+   "t0": 125.605,
+   "t1": 125.806,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "B:",
+   "src": "B:",
+   "t0": 125.838,
+   "t1": 126.165,
+   "key": true,
+   "line": "p14"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 126.365,
+   "t1": 126.493,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "gehst",
+   "src": "gehst",
+   "t0": 126.545,
+   "t1": 126.735,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 126.788,
+   "t1": 126.83,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 126.862,
+   "t1": 126.956,
+   "key": false,
+   "line": "p14"
+  },
+  {
+   "w": "Keller.",
+   "src": "Keller.",
+   "t0": 127.009,
+   "t1": 127.684,
+   "key": true,
+   "line": "p14"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 128.183,
+   "t1": 128.331,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "entscheidest.",
+   "src": "entscheidest.",
+   "t0": 128.384,
+   "t1": 128.954,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "Schreib",
+   "src": "Schreib",
+   "t0": 129.048,
+   "t1": 129.333,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "A",
+   "src": "A",
+   "t0": 129.428,
+   "t1": 129.46,
+   "key": true,
+   "line": "p15"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 129.534,
+   "t1": 129.692,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "B",
+   "src": "B",
+   "t0": 129.745,
+   "t1": 129.808,
+   "key": true,
+   "line": "p15"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 129.935,
+   "t1": 129.988,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 130.03,
+   "t1": 130.104,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "Kommentare.",
+   "src": "Kommentare.",
+   "t0": 130.146,
+   "t1": 130.727,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 130.768,
+   "t1": 130.906,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "Mehrheit",
+   "src": "Mehrheit",
+   "t0": 130.958,
+   "t1": 131.286,
+   "key": true,
+   "line": "p15"
+  },
+  {
+   "w": "bestimmt",
+   "src": "bestimmt",
+   "t0": 131.338,
+   "t1": 131.729,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 131.75,
+   "t1": 132.004,
+   "key": false,
+   "line": "p15"
+  },
+  {
+   "w": "2.",
+   "src": "zwei.",
+   "t0": 132.098,
+   "t1": 132.743,
+   "key": false,
+   "line": "p15"
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "title": "100 Tage im Bunker – Teil 2 (Ende B)",
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Tür B! Du bleibst unten. So wie das Radio gesagt hat.",
+   "keys": [
+    "B!",
+    "unten.",
+    "Radio"
+   ],
+   "gap": 0.75,
+   "members": [
+    "n00",
+    "n01"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Tür B! Du bleibst unten. [whispers] So wie das Radio gesagt hat.",
+   "check": "Tür B! Du bleibst unten. So wie das Radio gesagt hat.",
+   "pre": 0.242
+  },
+  {
+   "id": "pB",
+   "text": "Gute Wahl? Vier Tage später klopft es.",
+   "keys": [
+    "später",
+    "klopft"
+   ],
+   "gap": 0.75,
+   "members": [
+    "n02"
+   ],
+   "voice": "A",
+   "el_text": "[sarcastic] Gute Wahl? [whispers] Vier Tage später klopft es.",
+   "check": "Gute Wahl? Vier Tage später klopft es."
+  },
+  {
+   "id": "p1",
+   "text": "Aber nicht an der Tür. Sondern unter dir.",
+   "keys": [
+    "unter",
+    "dir."
+   ],
+   "gap": 0.7,
+   "members": [
+    "l01"
+   ],
+   "voice": "A",
+   "el_text": "Aber nicht an der Tür. [shouts] Sondern unter dir.",
+   "check": "Aber nicht an der Tür. Sondern unter dir."
+  },
+  {
+   "id": "p3",
+   "text": "Zurück zu Tag hunderteins. Dein Wasser ist leer. Ohne Wasser hältst du etwa drei Tage durch.",
+   "keys": [
+    "hunderteins.",
+    "leer.",
+    "drei"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ],
+   "voice": "A",
+   "el_text": "Zurück zu Tag hunderteins. Dein Wasser ist leer. [whispers] Ohne Wasser hältst du etwa drei Tage durch.",
+   "check": "Zurück zu Tag hunderteins. Dein Wasser ist leer. Ohne Wasser hältst du etwa drei Tage durch."
+  },
+  {
+   "id": "p4",
+   "text": "Tag hundertzwei. Deine Lippen reißen auf. Kevin geht's prächtig.",
+   "keys": [
+    "hundertzwei.",
+    "reißen",
+    "prächtig."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l06",
+    "l07"
+   ],
+   "voice": "A",
+   "el_text": "Tag hundertzwei. Deine Lippen reißen auf. [sarcastic] Kevin geht's prächtig.",
+   "check": "Tag hundertzwei. Deine Lippen reißen auf. Kevin geht's prächtig."
+  },
+  {
+   "id": "p5",
+   "text": "Dann verschwindet Kevin hinter dem Regal. Du schiebst es weg. Im Boden: eine Luke. Darauf steht: Notbrunnen.",
+   "keys": [
+    "verschwindet",
+    "Luke.",
+    "Notbrunnen."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l08",
+    "l09",
+    "l10"
+   ],
+   "voice": "A",
+   "el_text": "Dann verschwindet Kevin hinter dem Regal. Du schiebst es weg. Im Boden: eine Luke. [whispers] Darauf steht: Notbrunnen.",
+   "check": "Dann verschwindet Kevin hinter dem Regal. Du schiebst es weg. Im Boden: eine Luke. Darauf steht: Notbrunnen."
+  },
+  {
+   "id": "p6",
+   "text": "Die gibt es wirklich. Über fünftausend in Deutschland.",
+   "keys": [
+    "wirklich.",
+    "fünftausend"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l11"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Die gibt es wirklich. Über fünftausend in Deutschland.",
+   "check": "Die gibt es wirklich. Über fünftausend in Deutschland."
+  },
+  {
+   "id": "p7",
+   "text": "Du drehst das Ventil. Erst nichts. Dann: Wasser! Kevin trinkt natürlich mit.",
+   "keys": [
+    "Ventil.",
+    "Wasser!",
+    "mit."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l12",
+    "l13"
+   ],
+   "voice": "A",
+   "el_text": "Du drehst das Ventil. Erst nichts. [excited] Dann: Wasser! [laughs] Kevin trinkt natürlich mit.",
+   "check": "Du drehst das Ventil. Erst nichts. Dann: Wasser! Kevin trinkt natürlich mit."
+  },
+  {
+   "id": "p8",
+   "text": "Tag hundertvier. Nachts klopft es. Aus dem Schacht. Drei kurz. Drei lang. Drei kurz.",
+   "keys": [
+    "hundertvier.",
+    "Schacht.",
+    "kurz.",
+    "lang."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l14",
+    "l15"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Tag hundertvier. Nachts klopft es. Aus dem Schacht. Drei kurz. Drei lang. Drei kurz.",
+   "check": "Tag hundertvier. Nachts klopft es. Aus dem Schacht. Drei kurz. Drei lang. Drei kurz.",
+   "pre": 0.242
+  },
+  {
+   "id": "p10",
+   "text": "Wir hören dich pumpen. Mach die Luke auf.",
+   "keys": [],
+   "gap": 0.4,
+   "members": [
+    "l17"
+   ],
+   "voice": "C",
+   "el_text": "Wir hören dich pumpen. Mach die Luke auf.",
+   "check": "Wir hören dich pumpen. Mach die Luke auf."
+  },
+  {
+   "id": "p11",
+   "text": "Das Radio sagte: Egal, was Sie hören. Aber Kevin krabbelt zur Luke.",
+   "keys": [
+    "Egal,",
+    "Luke."
+   ],
+   "gap": 0.55,
+   "members": [
+    "l18",
+    "l19"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Das Radio sagte: Egal, was Sie hören. Aber Kevin krabbelt zur Luke.",
+   "check": "Das Radio sagte: Egal, was Sie hören. Aber Kevin krabbelt zur Luke.",
+   "pre": 0.242
+  },
+  {
+   "id": "p12",
+   "text": "Und klopft zurück.",
+   "keys": [
+    "zurück."
+   ],
+   "gap": 1.25,
+   "members": [
+    "l20"
+   ],
+   "voice": "A",
+   "el_text": "[whispers] Und klopft zurück.",
+   "check": "Und klopft zurück.",
+   "pre": 0.242
+  },
+  {
+   "id": "p13",
+   "text": "A: Luke auf. B: Regal davor. Schreib A oder B. Die Mehrheit entscheidet Tag hundertfünf.",
+   "keys": [
+    "A:",
+    "B:",
+    "Mehrheit",
+    "hundertfünf."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l21",
+    "l22"
+   ],
+   "voice": "A",
+   "el_text": "[excited] A: Luke auf. B: Regal davor. Schreib A oder B. Die Mehrheit entscheidet Tag hundertfünf.",
+   "check": "A: Luke auf. B: Regal davor. Schreib A oder B. Die Mehrheit entscheidet Tag hundertfünf."
+  }
+ ]
+}

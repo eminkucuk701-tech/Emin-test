@@ -1,0 +1,1431 @@
+{
+ "duration": 59.796,
+ "lines": [
+  {
+   "id": "l00",
+   "text": "In one year, Earth will have rings. And the Moon will be gone.",
+   "t0": 0.35,
+   "t1": 4.102
+  },
+  {
+   "id": "l01",
+   "text": "This is what happens if the Moon comes 1,000 kilometers closer. Every single day.",
+   "t0": 4.202,
+   "t1": 8.931
+  },
+  {
+   "id": "l02",
+   "text": "Day 1. The Moon is 384,000 kilometers away. A normal night.",
+   "t0": 9.181,
+   "t1": 13.952
+  },
+  {
+   "id": "l03",
+   "text": "Day 100. The Moon looks a third bigger, and the tides are two and a half times higher.",
+   "t0": 14.092,
+   "t1": 18.559
+  },
+  {
+   "id": "l04",
+   "text": "Day 200. The Moon is twice as wide. The tides are nine times stronger, and the harbor floods every day.",
+   "t0": 18.699,
+   "t1": 25.456
+  },
+  {
+   "id": "l05",
+   "text": "Even the solid ground now rises and falls by three meters, twice a day.",
+   "t0": 25.596,
+   "t1": 30.016
+  },
+  {
+   "id": "l06",
+   "text": "Day 300. The tides are almost a hundred times higher. Every night, the ocean marches through the streets.",
+   "t0": 30.156,
+   "t1": 36.747
+  },
+  {
+   "id": "l07",
+   "text": "Day 366. The Moon is twenty times wider than today. And then, it cracks.",
+   "t0": 36.887,
+   "t1": 42.103
+  },
+  {
+   "id": "l08",
+   "text": "Earth's gravity is ripping it apart. Scientists call this the Roche limit.",
+   "t0": 42.303,
+   "t1": 46.872
+  },
+  {
+   "id": "l09",
+   "text": "Day 375. Billions of rocks spread into a glowing ring around our planet.",
+   "t0": 47.012,
+   "t1": 51.192
+  },
+  {
+   "id": "l10",
+   "text": "For years, meteors rain down. But the nights are never dark again.",
+   "t0": 51.332,
+   "t1": 55.64
+  },
+  {
+   "id": "l11",
+   "text": "Earth has rings, like Saturn. Would you still live here?",
+   "t0": 55.78,
+   "t1": 59.056
+  }
+ ],
+ "words": [
+  {
+   "w": "In",
+   "src": "In",
+   "t0": 0.35,
+   "t1": 0.511,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "one",
+   "src": "one",
+   "t0": 0.608,
+   "t1": 0.812,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "year,",
+   "src": "year,",
+   "t0": 0.844,
+   "t1": 1.092,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Earth",
+   "src": "Earth",
+   "t0": 1.135,
+   "t1": 1.318,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "will",
+   "src": "will",
+   "t0": 1.35,
+   "t1": 1.49,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "have",
+   "src": "have",
+   "t0": 1.544,
+   "t1": 1.683,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "rings.",
+   "src": "rings.",
+   "t0": 1.747,
+   "t1": 2.21,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 2.489,
+   "t1": 2.629,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 2.682,
+   "t1": 2.747,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 2.801,
+   "t1": 2.973,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "will",
+   "src": "will",
+   "t0": 3.016,
+   "t1": 3.145,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "be",
+   "src": "be",
+   "t0": 3.177,
+   "t1": 3.242,
+   "key": false,
+   "line": "l00"
+  },
+  {
+   "w": "gone.",
+   "src": "gone.",
+   "t0": 3.274,
+   "t1": 4.091,
+   "key": true,
+   "line": "l00"
+  },
+  {
+   "w": "This",
+   "src": "This",
+   "t0": 4.202,
+   "t1": 4.428,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 4.481,
+   "t1": 4.556,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "what",
+   "src": "what",
+   "t0": 4.6,
+   "t1": 4.739,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "happens",
+   "src": "happens",
+   "t0": 4.804,
+   "t1": 5.158,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "if",
+   "src": "if",
+   "t0": 5.202,
+   "t1": 5.266,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 5.309,
+   "t1": 5.373,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 5.417,
+   "t1": 5.578,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "comes",
+   "src": "comes",
+   "t0": 5.642,
+   "t1": 5.846,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "1,000",
+   "src": "1,000",
+   "t0": 5.932,
+   "t1": 6.427,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "kilometers",
+   "src": "kilometers",
+   "t0": 6.47,
+   "t1": 6.857,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "closer.",
+   "src": "closer.",
+   "t0": 6.9,
+   "t1": 7.352,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Every",
+   "src": "Every",
+   "t0": 7.879,
+   "t1": 8.136,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "single",
+   "src": "single",
+   "t0": 8.19,
+   "t1": 8.459,
+   "key": false,
+   "line": "l01"
+  },
+  {
+   "w": "day.",
+   "src": "day.",
+   "t0": 8.491,
+   "t1": 8.931,
+   "key": true,
+   "line": "l01"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 9.181,
+   "t1": 9.45,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "1.",
+   "src": "1.",
+   "t0": 9.514,
+   "t1": 9.815,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 9.837,
+   "t1": 9.901,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 9.955,
+   "t1": 10.105,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 10.149,
+   "t1": 10.202,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "384,000",
+   "src": "384,000",
+   "t0": 10.256,
+   "t1": 11.578,
+   "key": true,
+   "line": "l02"
+  },
+  {
+   "w": "kilometers",
+   "src": "kilometers",
+   "t0": 11.632,
+   "t1": 12.105,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "away.",
+   "src": "away.",
+   "t0": 12.148,
+   "t1": 12.557,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "A",
+   "src": "A",
+   "t0": 12.772,
+   "t1": 12.836,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "normal",
+   "src": "normal",
+   "t0": 12.912,
+   "t1": 13.191,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "night.",
+   "src": "night.",
+   "t0": 13.245,
+   "t1": 13.954,
+   "key": false,
+   "line": "l02"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 14.092,
+   "t1": 14.286,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "100.",
+   "src": "100.",
+   "t0": 14.328,
+   "t1": 14.748,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 14.769,
+   "t1": 14.834,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 14.877,
+   "t1": 15.016,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "looks",
+   "src": "looks",
+   "t0": 15.06,
+   "t1": 15.242,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 15.274,
+   "t1": 15.296,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "third",
+   "src": "third",
+   "t0": 15.361,
+   "t1": 15.587,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "bigger,",
+   "src": "bigger,",
+   "t0": 15.64,
+   "t1": 16.027,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 16.081,
+   "t1": 16.21,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 16.253,
+   "t1": 16.317,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "tides",
+   "src": "tides",
+   "t0": 16.361,
+   "t1": 16.65,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "are",
+   "src": "are",
+   "t0": 16.683,
+   "t1": 16.769,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "two",
+   "src": "two",
+   "t0": 16.79,
+   "t1": 16.909,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 16.962,
+   "t1": 17.027,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 17.049,
+   "t1": 17.081,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "half",
+   "src": "half",
+   "t0": 17.112,
+   "t1": 17.242,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "times",
+   "src": "times",
+   "t0": 17.285,
+   "t1": 17.499,
+   "key": false,
+   "line": "l03"
+  },
+  {
+   "w": "higher.",
+   "src": "higher.",
+   "t0": 17.543,
+   "t1": 18.564,
+   "key": true,
+   "line": "l03"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 18.699,
+   "t1": 18.882,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "200.",
+   "src": "200.",
+   "t0": 18.947,
+   "t1": 19.592,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 19.774,
+   "t1": 19.871,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 19.925,
+   "t1": 20.064,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 20.108,
+   "t1": 20.173,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "twice",
+   "src": "twice",
+   "t0": 20.226,
+   "t1": 20.527,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "as",
+   "src": "as",
+   "t0": 20.56,
+   "t1": 20.623,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "wide.",
+   "src": "wide.",
+   "t0": 20.698,
+   "t1": 21.129,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 21.409,
+   "t1": 21.526,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "tides",
+   "src": "tides",
+   "t0": 21.58,
+   "t1": 21.935,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "are",
+   "src": "are",
+   "t0": 21.967,
+   "t1": 22.075,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "nine",
+   "src": "nine",
+   "t0": 22.129,
+   "t1": 22.354,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "times",
+   "src": "times",
+   "t0": 22.386,
+   "t1": 22.666,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "stronger,",
+   "src": "stronger,",
+   "t0": 22.71,
+   "t1": 23.258,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 23.344,
+   "t1": 23.494,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 23.536,
+   "t1": 23.601,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "harbor",
+   "src": "harbor",
+   "t0": 23.666,
+   "t1": 23.956,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "floods",
+   "src": "floods",
+   "t0": 24.021,
+   "t1": 24.322,
+   "key": true,
+   "line": "l04"
+  },
+  {
+   "w": "every",
+   "src": "every",
+   "t0": 24.375,
+   "t1": 24.548,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "day.",
+   "src": "day.",
+   "t0": 24.601,
+   "t1": 25.45,
+   "key": false,
+   "line": "l04"
+  },
+  {
+   "w": "Even",
+   "src": "Even",
+   "t0": 25.596,
+   "t1": 25.865,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 25.897,
+   "t1": 25.962,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "solid",
+   "src": "solid",
+   "t0": 26.037,
+   "t1": 26.37,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "ground",
+   "src": "ground",
+   "t0": 26.403,
+   "t1": 26.639,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "now",
+   "src": "now",
+   "t0": 26.693,
+   "t1": 26.833,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "rises",
+   "src": "rises",
+   "t0": 26.919,
+   "t1": 27.359,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "and",
+   "src": "and",
+   "t0": 27.413,
+   "t1": 27.499,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "falls",
+   "src": "falls",
+   "t0": 27.564,
+   "t1": 27.865,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "by",
+   "src": "by",
+   "t0": 27.908,
+   "t1": 28.005,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "three",
+   "src": "three",
+   "t0": 28.058,
+   "t1": 28.252,
+   "key": true,
+   "line": "l05"
+  },
+  {
+   "w": "meters,",
+   "src": "meters,",
+   "t0": 28.295,
+   "t1": 28.768,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "twice",
+   "src": "twice",
+   "t0": 28.95,
+   "t1": 29.251,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 29.283,
+   "t1": 29.305,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "day.",
+   "src": "day.",
+   "t0": 29.358,
+   "t1": 30.025,
+   "key": false,
+   "line": "l05"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 30.156,
+   "t1": 30.392,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "300.",
+   "src": "300.",
+   "t0": 30.468,
+   "t1": 31.049,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 31.327,
+   "t1": 31.446,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "tides",
+   "src": "tides",
+   "t0": 31.5,
+   "t1": 31.823,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "are",
+   "src": "are",
+   "t0": 31.854,
+   "t1": 31.973,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "almost",
+   "src": "almost",
+   "t0": 32.027,
+   "t1": 32.36,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 32.402,
+   "t1": 32.446,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "hundred",
+   "src": "hundred",
+   "t0": 32.553,
+   "t1": 32.854,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "times",
+   "src": "times",
+   "t0": 32.898,
+   "t1": 33.177,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "higher.",
+   "src": "higher.",
+   "t0": 33.23,
+   "t1": 33.617,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Every",
+   "src": "Every",
+   "t0": 34.004,
+   "t1": 34.316,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "night,",
+   "src": "night,",
+   "t0": 34.381,
+   "t1": 34.617,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 34.639,
+   "t1": 34.714,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "ocean",
+   "src": "ocean",
+   "t0": 34.789,
+   "t1": 35.069,
+   "key": true,
+   "line": "l06"
+  },
+  {
+   "w": "marches",
+   "src": "marches",
+   "t0": 35.133,
+   "t1": 35.477,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "through",
+   "src": "through",
+   "t0": 35.51,
+   "t1": 35.692,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 35.714,
+   "t1": 35.778,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "streets.",
+   "src": "streets.",
+   "t0": 35.8,
+   "t1": 36.735,
+   "key": false,
+   "line": "l06"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 36.887,
+   "t1": 37.08,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "366.",
+   "src": "366.",
+   "t0": 37.155,
+   "t1": 38.23,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "The",
+   "src": "The",
+   "t0": 38.617,
+   "t1": 38.725,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "Moon",
+   "src": "Moon",
+   "t0": 38.778,
+   "t1": 38.929,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 38.972,
+   "t1": 39.048,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "twenty",
+   "src": "twenty",
+   "t0": 39.112,
+   "t1": 39.403,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "times",
+   "src": "times",
+   "t0": 39.445,
+   "t1": 39.682,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "wider",
+   "src": "wider",
+   "t0": 39.746,
+   "t1": 39.983,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "than",
+   "src": "than",
+   "t0": 40.016,
+   "t1": 40.133,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "today.",
+   "src": "today.",
+   "t0": 40.166,
+   "t1": 40.574,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "And",
+   "src": "And",
+   "t0": 40.703,
+   "t1": 40.832,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "then,",
+   "src": "then,",
+   "t0": 40.886,
+   "t1": 41.026,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 41.047,
+   "t1": 41.112,
+   "key": false,
+   "line": "l07"
+  },
+  {
+   "w": "cracks.",
+   "src": "cracks.",
+   "t0": 41.166,
+   "t1": 42.09,
+   "key": true,
+   "line": "l07"
+  },
+  {
+   "w": "Earth's",
+   "src": "Earth's",
+   "t0": 42.303,
+   "t1": 42.571,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "gravity",
+   "src": "gravity",
+   "t0": 42.615,
+   "t1": 43.045,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "is",
+   "src": "is",
+   "t0": 43.109,
+   "t1": 43.196,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "ripping",
+   "src": "ripping",
+   "t0": 43.324,
+   "t1": 43.614,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "it",
+   "src": "it",
+   "t0": 43.658,
+   "t1": 43.711,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "apart.",
+   "src": "apart.",
+   "t0": 43.744,
+   "t1": 44.173,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Scientists",
+   "src": "Scientists",
+   "t0": 44.625,
+   "t1": 45.173,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "call",
+   "src": "call",
+   "t0": 45.216,
+   "t1": 45.367,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "this",
+   "src": "this",
+   "t0": 45.432,
+   "t1": 45.56,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 45.614,
+   "t1": 45.689,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Roche",
+   "src": "Roche",
+   "t0": 45.764,
+   "t1": 46.022,
+   "key": true,
+   "line": "l08"
+  },
+  {
+   "w": "limit.",
+   "src": "limit.",
+   "t0": 46.087,
+   "t1": 46.861,
+   "key": false,
+   "line": "l08"
+  },
+  {
+   "w": "Day",
+   "src": "Day",
+   "t0": 47.012,
+   "t1": 47.205,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "375.",
+   "src": "375.",
+   "t0": 47.259,
+   "t1": 48.183,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "Billions",
+   "src": "Billions",
+   "t0": 48.334,
+   "t1": 48.71,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "of",
+   "src": "of",
+   "t0": 48.754,
+   "t1": 48.807,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "rocks",
+   "src": "rocks",
+   "t0": 48.872,
+   "t1": 49.097,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "spread",
+   "src": "spread",
+   "t0": 49.119,
+   "t1": 49.344,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "into",
+   "src": "into",
+   "t0": 49.377,
+   "t1": 49.517,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "a",
+   "src": "a",
+   "t0": 49.581,
+   "t1": 49.603,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "glowing",
+   "src": "glowing",
+   "t0": 49.645,
+   "t1": 49.915,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "ring",
+   "src": "ring",
+   "t0": 49.968,
+   "t1": 50.086,
+   "key": true,
+   "line": "l09"
+  },
+  {
+   "w": "around",
+   "src": "around",
+   "t0": 50.13,
+   "t1": 50.312,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "our",
+   "src": "our",
+   "t0": 50.344,
+   "t1": 50.419,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "planet.",
+   "src": "planet.",
+   "t0": 50.463,
+   "t1": 51.183,
+   "key": false,
+   "line": "l09"
+  },
+  {
+   "w": "For",
+   "src": "For",
+   "t0": 51.332,
+   "t1": 51.525,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "years,",
+   "src": "years,",
+   "t0": 51.6,
+   "t1": 51.934,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "meteors",
+   "src": "meteors",
+   "t0": 51.987,
+   "t1": 52.407,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "rain",
+   "src": "rain",
+   "t0": 52.482,
+   "t1": 52.675,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "down.",
+   "src": "down.",
+   "t0": 52.74,
+   "t1": 53.17,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "But",
+   "src": "But",
+   "t0": 53.45,
+   "t1": 53.611,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "the",
+   "src": "the",
+   "t0": 53.643,
+   "t1": 53.708,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "nights",
+   "src": "nights",
+   "t0": 53.783,
+   "t1": 54.009,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "are",
+   "src": "are",
+   "t0": 54.041,
+   "t1": 54.149,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "never",
+   "src": "never",
+   "t0": 54.212,
+   "t1": 54.417,
+   "key": true,
+   "line": "l10"
+  },
+  {
+   "w": "dark",
+   "src": "dark",
+   "t0": 54.482,
+   "t1": 54.686,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "again.",
+   "src": "again.",
+   "t0": 54.739,
+   "t1": 55.632,
+   "key": false,
+   "line": "l10"
+  },
+  {
+   "w": "Earth",
+   "src": "Earth",
+   "t0": 55.78,
+   "t1": 56.059,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "has",
+   "src": "has",
+   "t0": 56.102,
+   "t1": 56.263,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "rings,",
+   "src": "rings,",
+   "t0": 56.36,
+   "t1": 56.672,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "like",
+   "src": "like",
+   "t0": 56.704,
+   "t1": 56.855,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "Saturn.",
+   "src": "Saturn.",
+   "t0": 56.887,
+   "t1": 57.338,
+   "key": true,
+   "line": "l11"
+  },
+  {
+   "w": "Would",
+   "src": "Would",
+   "t0": 57.79,
+   "t1": 57.962,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "you",
+   "src": "you",
+   "t0": 57.995,
+   "t1": 58.07,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "still",
+   "src": "still",
+   "t0": 58.123,
+   "t1": 58.328,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "live",
+   "src": "live",
+   "t0": 58.382,
+   "t1": 58.543,
+   "key": false,
+   "line": "l11"
+  },
+  {
+   "w": "here?",
+   "src": "here?",
+   "t0": 58.575,
+   "t1": 59.047,
+   "key": true,
+   "line": "l11"
+  }
+ ]
+}

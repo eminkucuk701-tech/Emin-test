@@ -1,0 +1,96 @@
+<template>
+  <style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#C9D0D8;font-family:"Poppins",sans-serif}
+  .abs{position:absolute}
+  #b-plate{position:absolute;left:250px;top:450px;width:400px;height:560px;border-radius:40px;background:#B3BBC4;border:8px solid #8E98A3}
+  #b-btn{position:absolute;left:300px;top:520px;width:300px;height:300px;border-radius:50%;background:#E9EDF1;border:16px solid #7D8792;box-sizing:border-box;font:900 140px/268px "Poppins",sans-serif;text-align:center;color:#7D8792}
+  #b-light{position:absolute;left:300px;top:520px;width:300px;height:300px;border-radius:50%;background:#1FA65A;border:16px solid #137A40;box-sizing:border-box;font:900 140px/268px "Poppins",sans-serif;text-align:center;color:#fff;opacity:0}
+  #b-hand{position:absolute;left:560px;top:700px;width:300px;height:300px}
+  #b-hand img{width:300px;height:300px;transform:rotate(-140deg)}
+  #b-count{position:absolute;left:120px;top:300px;width:660px;text-align:center;font:900 120px/1 "Poppins",sans-serif;color:#14213D;opacity:0}
+  #b-reg{position:absolute;left:250px;top:1018px;width:400px;text-align:center;font:800 36px/1.2 "Poppins",sans-serif;color:#3A4250;opacity:0}
+  #b-stamp{position:absolute;left:220px;top:600px;width:460px;padding:18px 0;border-radius:28px;background:#E5372C;border:6px solid #FFFFFF;text-align:center;font:900 78px/1.0 "Poppins",sans-serif;color:#fff;box-shadow:0 10px 0 rgba(0,0,0,.2);opacity:0}
+  #b-cta{position:absolute;inset:0;background:#BFE0F0}
+  #b-share{position:absolute;left:120px;top:330px;width:660px;height:150px;border-radius:75px;background:#FFFFFF;box-shadow:0 10px 0 rgba(0,0,0,.18);display:flex;align-items:center;gap:20px;padding:0 36px;box-sizing:border-box;opacity:0}
+  #b-share img{width:96px;height:96px}
+  #b-share b{font:900 54px/1 "Poppins",sans-serif;color:#14213D;white-space:nowrap}
+  #b-share i{font-style:normal;font:900 70px/1 "Poppins",sans-serif;color:#14213D;margin-left:auto}
+  .cpanel{position:absolute;left:560px;top:640px;width:90px;height:170px;background:#B9C1C9;border:5px solid #8E98A3;border-radius:14px}
+  .cbtn{position:absolute;left:20px;width:50px;height:50px;border-radius:50%;background:#E9EDF1;border:5px solid #7D8792;box-sizing:border-box}
+  .xm{position:absolute;font:900 54px/1 "Poppins",sans-serif;color:#E5372C;opacity:0}
+  </style>
+  <div id="root" data-composition-id="button" data-width="1080" data-height="1920">
+    <div id="b-plate"></div>
+    <div id="b-btn">▲</div><div id="b-light">▲</div>
+    <div id="b-hand"><img src="assets/emoji/backhand.png" alt=""></div>
+    <div id="b-count">1×</div>
+    <div id="b-reg">Ruf ist längst gespeichert</div>
+    <div id="b-stamp">BRINGT<br>NICHTS</div>
+    <div id="b-cta">
+      <div id="b-share"><img src="assets/emoji/phone.png" alt=""><b>Schick's weiter</b><i>➜</i></div>
+      <div class="cpanel"><div class="cbtn" style="top:24px;background:#1FA65A"></div><div class="cbtn" style="top:96px"></div></div>
+      <div id="b-du" class="abs" style="left:330px;top:640px;width:180px;height:360px">
+        <div class="abs" style="left:16px;top:160px;width:144px;height:200px;border-radius:62px;background:#FFD60A"></div>
+        <div id="b-du-arm" class="abs" style="left:130px;top:200px;width:110px;height:34px;border-radius:17px;background:#E8C200;transform-origin:0% 50%"></div>
+        <div class="abs" style="left:26px;top:16px;width:128px;height:128px;border-radius:50%;background:#FFD9B5"></div>
+        <div class="abs" style="left:26px;top:4px;width:128px;height:64px;border-radius:64px 64px 12px 12px;background:#5A3B22"></div>
+        <div class="abs" style="left:58px;top:74px;width:18px;height:18px;border-radius:50%;background:#1B1B1B"></div>
+        <div class="abs" style="left:104px;top:74px;width:18px;height:18px;border-radius:50%;background:#1B1B1B"></div>
+        <div class="abs" style="left:68px;top:110px;width:44px;height:8px;border-radius:4px;background:#1B1B1B"></div>
+      </div>
+      <div id="b-x0" class="xm" style="left:680px;top:760px">1×</div>
+      <div id="b-x1" class="xm" style="left:680px;top:700px">2×</div>
+      <div id="b-x2" class="xm" style="left:680px;top:640px">3×</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#root", {clipPath:"inset(0% 0% 100% 0%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:0.4, ease:"power3.inOut"}, 0);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.340);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 0.390);
+    tl.set("#b-count", {textContent:"1×"}, 0.370);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.470);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 0.520);
+    tl.set("#b-count", {textContent:"2×"}, 0.500);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.600);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 0.650);
+    tl.set("#b-count", {textContent:"3×"}, 0.630);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.730);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 0.780);
+    tl.set("#b-count", {textContent:"4×"}, 0.760);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.860);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 0.910);
+    tl.set("#b-count", {textContent:"5×"}, 0.890);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 0.990);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 1.040);
+    tl.set("#b-count", {textContent:"6×"}, 1.020);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 1.120);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 1.170);
+    tl.set("#b-count", {textContent:"7×"}, 1.150);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 1.250);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 1.300);
+    tl.set("#b-count", {textContent:"8×"}, 1.280);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 1.380);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 1.430);
+    tl.set("#b-count", {textContent:"9×"}, 1.410);
+    tl.to("#b-hand", {x:-34, y:34, duration:0.05, ease:"power2.in"}, 1.510);
+    tl.to("#b-hand", {x:0, y:0, duration:0.07, ease:"power2.out"}, 1.560);
+    tl.set("#b-count", {textContent:"10×"}, 1.540);
+    tl.set("#b-light", {opacity:1}, 0.370);
+    tl.fromTo("#b-count", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.2, ease:"back.out(1.6)"}, 0.340);
+    tl.fromTo("#b-reg", {opacity:0, y:-10}, {opacity:1, y:0, duration:0.3, ease:"power2.out"}, 0.470);
+    tl.fromTo("#b-stamp", {opacity:0, scale:2.2, rotation:-6}, {opacity:1, scale:1, rotation:-6, duration:0.3, ease:"back.out(1.4)"}, 2.418);
+    tl.fromTo("#b-cta", {clipPath:"inset(100% 0% 0% 0%)"}, {clipPath:"inset(0% 0% 0% 0%)", duration:0.45, ease:"power3.inOut"}, 3.076);
+    tl.fromTo("#b-share", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 3.426);
+    tl.to("#b-du-arm", {rotation:-38, duration:0.08, ease:"power2.in"}, 5.118);
+    tl.to("#b-du-arm", {rotation:0, duration:0.12, ease:"power2.out"}, 5.198);
+    tl.fromTo("#b-x0", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.2, ease:"back.out(1.6)"}, 5.168);
+    tl.to("#b-du-arm", {rotation:-38, duration:0.08, ease:"power2.in"}, 5.398);
+    tl.to("#b-du-arm", {rotation:0, duration:0.12, ease:"power2.out"}, 5.478);
+    tl.fromTo("#b-x1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.2, ease:"back.out(1.6)"}, 5.448);
+    tl.to("#b-du-arm", {rotation:-38, duration:0.08, ease:"power2.in"}, 5.678);
+    tl.to("#b-du-arm", {rotation:0, duration:0.12, ease:"power2.out"}, 5.758);
+    tl.fromTo("#b-x2", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.2, ease:"back.out(1.6)"}, 5.728);
+    window.__timelines["button"] = tl;
+  </script>
+</template>

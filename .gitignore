@@ -1,0 +1,86 @@
+__pycache__/
+*.pyc
+videos/*/.hyperframes/
+videos/*/renders/
+node_modules/
+# Local secrets written by `elevenlabs onboard`
+/.env
+.env
+.env.*
+# Folge 5+: intermediate cut-outs and raw downloads (prepared images live in assets/img, credits in assets/raw/credits.json)
+videos/*/work/
+videos/*/assets/raw/*.jpg
+
+# portfolio spots (one level deeper)
+videos/portfolio/*/.hyperframes/
+videos/portfolio/*/renders/
+videos/portfolio/*/work/voice/
+videos/portfolio/*/work/*.log
+!videos/portfolio/*/work/
+!videos/portfolio/*/work/_scenes.js
+
+# Folge 24+: scene source lives in work/ (voice takes and logs stay local)
+!videos/24_allein_tag2/work/
+videos/24_allein_tag2/work/*
+!videos/24_allein_tag2/work/_scenes.js
+videos/24_allein_tag2/assets/audio/voice_eq.wav
+videos/24_allein_tag2/assets/audio/voice_raw.wav
+videos/24_allein_tag2/assets/audio/voice_fx.wav
+videos/24_allein_tag2/assets/audio/mix.wav
+# Trailer (videos/25_trailer): scene source in work/, generated audio stays local
+!videos/25_trailer/work/
+videos/25_trailer/work/*
+!videos/25_trailer/work/_trailer.js
+videos/25_trailer/assets/audio/voice_eq.wav
+videos/25_trailer/assets/audio/voice_raw.wav
+videos/25_trailer/assets/audio/mix.wav
+# Folge 23 v3 (videos/26_bunker_v3): drawing code in work/, audio is reused from videos/23_bunker
+!videos/26_bunker_v3/work/
+videos/26_bunker_v3/work/*
+!videos/26_bunker_v3/work/_prims.js
+!videos/26_bunker_v3/work/_base.js
+!videos/26_bunker_v3/work/_bunker.js
+!videos/26_bunker_v3/work/_render.js
+videos/26_bunker_v3/assets/audio/*.wav
+# Folge 27 (videos/27_bunker_tag101): drawing code in work/, voice takes, logs and generated mixes stay local
+!videos/27_bunker_tag101/work/
+videos/27_bunker_tag101/work/*
+!videos/27_bunker_tag101/work/_prims.js
+!videos/27_bunker_tag101/work/_base.js
+!videos/27_bunker_tag101/work/_bunker.js
+!videos/27_bunker_tag101/work/_scenes.js
+!videos/27_bunker_tag101/work/_render.js
+videos/27_bunker_tag101/assets/audio/voice_eq.wav
+videos/27_bunker_tag101/assets/audio/voice_raw.wav
+videos/27_bunker_tag101/assets/audio/bed.wav
+# Folge 28 (videos/28_bunker_b): drawing code in work/, voice takes, logs and generated mixes stay local
+!videos/28_bunker_b/work/
+videos/28_bunker_b/work/*
+!videos/28_bunker_b/work/_prims.js
+!videos/28_bunker_b/work/_base.js
+!videos/28_bunker_b/work/_bunker.js
+!videos/28_bunker_b/work/_scenes.js
+!videos/28_bunker_b/work/_scenes28.js
+!videos/28_bunker_b/work/_render.js
+videos/28_bunker_b/assets/audio/voice_eq.wav
+videos/28_bunker_b/assets/audio/voice_raw.wav
+videos/28_bunker_b/assets/audio/bed.wav
+# Folge 29 (videos/29_allein_tag3): drawing code in work/; the real voice takes are kept (credits are scarce), placeholders and generated mixes stay local
+!videos/29_allein_tag3/work/
+videos/29_allein_tag3/work/*
+!videos/29_allein_tag3/work/_prims.js
+!videos/29_allein_tag3/work/_base.js
+!videos/29_allein_tag3/work/_bunker.js
+!videos/29_allein_tag3/work/_scenes.js
+!videos/29_allein_tag3/work/_scenes29.js
+!videos/29_allein_tag3/work/_render.js
+!videos/29_allein_tag3/work/voice/
+videos/29_allein_tag3/work/voice/*
+!videos/29_allein_tag3/work/voice/r0.*
+!videos/29_allein_tag3/work/voice/r1.*
+!videos/29_allein_tag3/work/voice/c1.*
+!videos/29_allein_tag3/work/voice/c2.*
+!videos/29_allein_tag3/work/voice/c3.*
+!videos/29_allein_tag3/work/voice/m1.*
+!videos/29_allein_tag3/work/voice/pB.*
+videos/29_allein_tag3/assets/audio/*.wav
