@@ -121,4 +121,4 @@ Zweiter Kommentar: `Teil 1 verpasst? 👀 Er ist in der Playlist „100 Tage im 
 - Als Cover das allererste Bild wählen.
 - **Erst posten, wenn du dieses Video ausdrücklich freigibst.**
 - **Cover (neu, 05.12.):** verängstigtes Gesicht der Figur, von unten durch die Luke angestrahlt, Plakette „TEIL 2 · TÜR B“, Text „ES KLOPFT. VON UNTEN.“ – zugleich das erste Bild im Video.
-- **Freigegeben am 05.12.2026:** in Metricool als TikTok-Post 455454971 für Samstag, 05.12.2026, 18:00 Uhr (Europe/Berlin) geplant. Automatisch veröffentlichen, erster Kommentar = Abstimmung, als KI-Inhalt gekennzeichnet. Playlist „100 Tage im Bunker“ danach in der App zuweisen.
+- **Freigegeben am 05.12.2026:** in Metricool als TikTok-Post 455507444 (nach Cover-Tausch; vorher 455454971) für Samstag, 05.12.2026, 18:00 Uhr (Europe/Berlin) geplant. Automatisch veröffentlichen, erster Kommentar = Abstimmung, als KI-Inhalt gekennzeichnet. Playlist „100 Tage im Bunker“ danach in der App zuweisen.
