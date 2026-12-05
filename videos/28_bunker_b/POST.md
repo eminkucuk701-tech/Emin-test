@@ -120,3 +120,4 @@ Zweiter Kommentar: `Teil 1 verpasst? 👀 Er ist in der Playlist „100 Tage im 
 - Wie bei Teil 1 um 18:00 Uhr posten und in die Playlist „100 Tage im Bunker“ legen.
 - Als Cover das allererste Bild wählen.
 - **Erst posten, wenn du dieses Video ausdrücklich freigibst.**
+- **Freigegeben am 05.12.2026:** in Metricool als TikTok-Post 455454971 für Samstag, 05.12.2026, 18:00 Uhr (Europe/Berlin) geplant. Automatisch veröffentlichen, erster Kommentar = Abstimmung, als KI-Inhalt gekennzeichnet. Playlist „100 Tage im Bunker“ danach in der App zuweisen.
