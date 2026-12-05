@@ -90,6 +90,22 @@
   - Effekte: `glare()` (Lampe in die Kamera), `ashFall()`, `fog()`, `ashBlur()`
   - Figur: Gesicht `squint` (geblendet) und Arm `torch` in `_base.js`
 
+## Gelernt bei Folge 28 (`videos/28_bunker_b`)
+
+- **Held-Objekt sichtbar machen** (z. B. die Bodenluke): erst normal zeichnen, dann `lighting()`, dann dasselbe Objekt noch einmal mit `globalAlpha` ≈ 0,6 in seinem Umriss (`clip`) darüber zeichnen. Es wirkt dann wie von der Taschenlampe angestrahlt und hebt sich vom dunklen Boden ab.
+- **Kleine Figuren (Kevin) immer nach `lighting()` zeichnen**, sonst werden sie zu durchsichtigen Schemen. Muss Kevin hinter etwas verschwinden (Regal), den zweiten Durchgang per `clip` auf den freien Bereich begrenzen.
+- **Dinge auf dem Boden** (Bodenhöhe y ≈ 900–930 im Filmraum) landen bei Zoom 1,0 knapp über den Untertiteln. Deshalb Zoom ≥ 1,1 und `fy` 800–850 nehmen. Erlaubt ist `fy` bis `1600 − 853 / Zoom`.
+- **Großes Wort und Kopf der Figur** liegen beide bei y ≈ 600. Wenn sie sich überdecken, das große Wort auf y 1440 setzen (unter die Untertitel).
+- **Nichts im Hook verraten:** Die Aufschrift der Luke („NOTBRUNNEN“) ist in der Vorblende verstaubt und wird erst in der Enthüllungs-Szene sichtbar (`lit`).
+- **Bausteine** in `work/_scenes28.js`:
+  - `hatchTop()` und `hatchBelow()`: Bodenluke von oben, Licht von unten durch die Lüftungslöcher
+  - `fCount()`: Countdown-Tafel; in der Infoleiste läuft „OHNE WASSER hh:mm:ss“ mit (`TIMER`, `TWIN`)
+  - `fMap()`: Deutschland-Umriss mit Punkten und Zähler
+  - `fValve()`: Rohr, Handrad, Flasche füllt sich
+  - Kevin mit Sonnenbrille: `roach(..., { shades: true })`
+- **Morse-Zeile** · · · — — — · · · im Takt der Schläge: `morse()` in `_render.js`.
+- **Stimme aus einem Rohr oder Schacht:** `pipe_voice()` in `build_hf.py` (Bandpass, Kamm-Resonanz, kurze Echos).
+
 ## Cover
 
 - Erstes Bild im Video = gestaltetes Cover. Beim persönlichen TikTok-Konto ist das erste Bild das Profil-Cover.

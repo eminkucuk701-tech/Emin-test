@@ -53,3 +53,15 @@ videos/27_bunker_tag101/work/*
 videos/27_bunker_tag101/assets/audio/voice_eq.wav
 videos/27_bunker_tag101/assets/audio/voice_raw.wav
 videos/27_bunker_tag101/assets/audio/bed.wav
+# Folge 28 (videos/28_bunker_b): drawing code in work/, voice takes, logs and generated mixes stay local
+!videos/28_bunker_b/work/
+videos/28_bunker_b/work/*
+!videos/28_bunker_b/work/_prims.js
+!videos/28_bunker_b/work/_base.js
+!videos/28_bunker_b/work/_bunker.js
+!videos/28_bunker_b/work/_scenes.js
+!videos/28_bunker_b/work/_scenes28.js
+!videos/28_bunker_b/work/_render.js
+videos/28_bunker_b/assets/audio/voice_eq.wav
+videos/28_bunker_b/assets/audio/voice_raw.wav
+videos/28_bunker_b/assets/audio/bed.wav
