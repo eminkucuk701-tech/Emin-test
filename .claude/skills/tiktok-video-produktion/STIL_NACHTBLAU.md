@@ -120,3 +120,19 @@
   - darunter Plakette und zwei riesige Zeilen
   - alles im 3:4-Ausschnitt y 240–1680
 - **Hintergrund:** ein sauberes Szenenbild ohne Infoleiste und Untertitel (Skript `branding/tools/clean26.js`: lädt `compositions/world.html` und ruft `film(t)` direkt auf).
+
+## Gelernt bei Folge 29 (`videos/29_allein_tag3`)
+
+- **Übergang aus einer Abstimmung mit drei Wegen:** Die Folge beginnt mit der Schlusskarte des Vorgängers (`fT2End`), mit dessen Infoleiste und mit dessen Original-Ton („Wem folgst du? … Drei: Keks.“).
+  - Die gewählte Karte leuchtet mit Haken. Die Plakette wechselt von „ENDE VON TAG 2“ auf „JETZT BEGINNT TAG 3“ (`t2chip()`).
+  - Die Kamera taucht in das Symbol auf der Karte (den kleinen Hund) ein. Harter Schnitt auf dieselbe Figur in Großaufnahme.
+- **Ton aus der Vorfolge wiederverwenden** (`prep_voice.py`): alte Takes kopieren und eine Teil-Ausrichtung schreiben, damit `assemble` nur den gewünschten Satz ausschneidet. Das hält die Stimmen gleich und spart Credits. Dieselbe Mama-Aufnahme wird mit Kassetten-Filter zur Wendung („Es war eine Aufnahme“).
+- **Vorspulen** in die Vorblende (`ffwd()`, „▶▶ FF“) und Rücklauf zurück (`rewind()`). Die Uhr in der Infoleiste rollt dabei sichtbar mit (`CLOCK`-Keyframes in Minuten ab Mitternacht des Vortags, 03:11 = 1631).
+- **Countdown in der Infoleiste:** „BIS 03:12: NOCH 4:01 H“, unter einer Stunde „NOCH 39 MIN“, ab 25 Minuten blinkt er rot, danach „03:12 · ZU SPÄT“.
+- **Hund in Nahaufnahme:** Kopf in die Bildmitte legen (`dog()` bei x ≈ 560, y ≈ 1000, Größe 2.3, Kamera `fx` 1000). Sonst ragt der Kopf rechts aus dem Bild und man sieht nur den Rumpf.
+- **Hinterkopf der Figur:** Locken als kleine Kreise mit Bögen in allen Richtungen. Bögen nur nach unten (wie früher) sehen aus wie geschlossene Augen und ein Lächeln.
+- **Gegenstand umdrehen** (Hundemarke): Für die Rückseite nur die Breite mit `Math.abs(cos)` stauchen, nicht zusätzlich spiegeln. Sonst steht die Schrift spiegelverkehrt.
+- **Dunkel-Szene „Licht aus“:** Die Augen erst nach dem Ausschalten einblenden (`globalAlpha = k`). Sonst liegen kurz zwei Augenpaare übereinander.
+- **Weite Tunnel-Einstellungen:** Zoom 1,12 und `fy` 810–820. Sonst stehen Hund und Figur hinter den Untertiteln.
+- **Letzter Schock in der Abstimmung:** ein kurzer Schnitt (≈ 1,5 s) zurück in die Gefahr („ES KOMMT NÄHER.“), danach wieder die Karten. So bleibt die Kurve bis zum Ende oben.
+- **ElevenLabs-Schlüssel „Emin“** hat ein eigenes Credit-Limit (20.000). Ist es erreicht, kommt `quota_exceeded`, auch wenn das Konto noch Guthaben hat. Das Limit erhöht der Nutzer unter Developers → API Keys.

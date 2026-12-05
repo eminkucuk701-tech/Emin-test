@@ -1,0 +1,296 @@
+{
+ "title": "Allein auf der Welt – Tag 3",
+ "lines": [
+  {
+   "id": "r0",
+   "text": "Wem folgst du?",
+   "keys": [
+    "folgst"
+   ],
+   "gap": 0.25,
+   "members": [
+    "n00"
+   ],
+   "voice": "R",
+   "check": "Wem folgst du?"
+  },
+  {
+   "id": "r1",
+   "text": "Drei: Keks. Du folgst dem Hund.",
+   "keys": [
+    "Keks.",
+    "Hund."
+   ],
+   "gap": 0.45,
+   "members": [
+    "n01",
+    "n02"
+   ],
+   "voice": "R",
+   "check": "Drei: Keks. Du folgst dem Hund."
+  },
+  {
+   "id": "pA",
+   "text": "Drei Uhr elf. Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
+   "keys": [
+    "elf.",
+    "U-Bahn-Tunnel.",
+    "knurrt"
+   ],
+   "gap": 0.15,
+   "members": [
+    "n04",
+    "n05",
+    "n06"
+   ],
+   "voice": "A",
+   "check": "Drei Uhr elf. Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
+   "el_text": "Drei Uhr elf. [whispers] Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle."
+  },
+  {
+   "id": "c1",
+   "text": "Ich sehe dein Licht.",
+   "keys": [],
+   "gap": 0.2,
+   "members": [
+    "c01"
+   ],
+   "voice": "C",
+   "check": "Ich sehe dein Licht."
+  },
+  {
+   "id": "pB",
+   "text": "Aber dein Licht ist aus.",
+   "keys": [
+    "aus."
+   ],
+   "gap": 0.95,
+   "members": [
+    "n07"
+   ],
+   "voice": "A",
+   "check": "Aber dein Licht ist aus.",
+   "el_text": "Aber dein Licht [whispers] ist aus."
+  },
+  {
+   "id": "pC",
+   "text": "Vier Stunden vorher. Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
+   "keys": [
+    "vorher.",
+    "weg",
+    "Spur."
+   ],
+   "gap": 0.25,
+   "members": [
+    "l01",
+    "l02",
+    "l04"
+   ],
+   "voice": "A",
+   "check": "Vier Stunden vorher. Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
+   "el_text": "Vier Stunden vorher. [excited] Keks zieht dich weg vom Bahnhof. Er folgt einer Spur."
+  },
+  {
+   "id": "pD",
+   "text": "Auf seiner Hundemarke: Mamas Schrift. Folge ihm.",
+   "keys": [
+    "Hundemarke:",
+    "Mamas",
+    "Folge",
+    "ihm."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l05",
+    "l06",
+    "l07"
+   ],
+   "voice": "A",
+   "check": "Auf seiner Hundemarke: Mamas Schrift. Folge ihm.",
+   "el_text": "Auf seiner Hundemarke: [gasps] Mamas Schrift. [whispers] Folge ihm."
+  },
+  {
+   "id": "c2",
+   "text": "Falsche Richtung.",
+   "keys": [],
+   "gap": 0.2,
+   "members": [
+    "c02"
+   ],
+   "voice": "C",
+   "check": "Falsche Richtung.",
+   "el_text": "Falsche Richtung."
+  },
+  {
+   "id": "pG",
+   "text": "Er sieht dich. Taschenlampe aus.",
+   "keys": [
+    "sieht",
+    "aus."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l08",
+    "l09"
+   ],
+   "voice": "A",
+   "check": "Er sieht dich. Taschenlampe aus.",
+   "el_text": "[gasps] Er sieht dich. [whispers] Taschenlampe aus."
+  },
+  {
+   "id": "pH",
+   "text": "Halb drei. Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas.",
+   "keys": [
+    "Halb",
+    "drei.",
+    "U-Bahn.",
+    "blinkt"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l10",
+    "l11",
+    "l12"
+   ],
+   "voice": "A",
+   "check": "Halb drei. Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas.",
+   "el_text": "Halb drei. Keks zieht dich in die U-Bahn. [whispers] Im Tunnel blinkt etwas."
+  },
+  {
+   "id": "pI",
+   "text": "Ein Funkgerät. Auf Mamas Kanal. Und ein Kassettenrekorder. Du drückst auf Play.",
+   "keys": [
+    "Mamas",
+    "Kanal.",
+    "Kassettenrekorder.",
+    "Play."
+   ],
+   "gap": 0.25,
+   "members": [
+    "l13",
+    "l15",
+    "l16"
+   ],
+   "voice": "A",
+   "check": "Ein Funkgerät. Auf Mamas Kanal. Und ein Kassettenrekorder. Du drückst auf Play.",
+   "el_text": "Ein Funkgerät. [gasps] Auf Mamas Kanal. Und ein Kassettenrekorder. [whispers] Du drückst auf Play."
+  },
+  {
+   "id": "m1",
+   "text": "Schatz? Glaub ihm nicht.",
+   "keys": [],
+   "gap": 0.3,
+   "members": [
+    "m01"
+   ],
+   "voice": "M",
+   "check": "Schatz? Glaub ihm nicht."
+  },
+  {
+   "id": "pJ",
+   "text": "Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. Sie wusste es. Vorher.",
+   "keys": [
+    "Aufnahme.",
+    "nie",
+    "Tag",
+    "drei.",
+    "wusste",
+    "Vorher."
+   ],
+   "gap": 0.4,
+   "members": [
+    "l17",
+    "l18",
+    "l19",
+    "l20"
+   ],
+   "voice": "A",
+   "check": "Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. Sie wusste es. Vorher.",
+   "el_text": "[gasps] Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. [whispers] Sie wusste es. Vorher."
+  },
+  {
+   "id": "pK",
+   "text": "Drei Uhr elf. Keks knurrt wieder.",
+   "keys": [
+    "elf.",
+    "knurrt"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l21",
+    "l22"
+   ],
+   "voice": "A",
+   "check": "Drei Uhr elf. Keks knurrt wieder.",
+   "el_text": "Drei Uhr elf. [whispers] Keks knurrt wieder."
+  },
+  {
+   "id": "c3",
+   "text": "Ich sehe dein Licht.",
+   "keys": [],
+   "gap": 1.1,
+   "members": [
+    "c03"
+   ],
+   "voice": "C",
+   "check": "Ich sehe dein Licht."
+  },
+  {
+   "id": "pL",
+   "text": "Drei Uhr zwölf. Alle Lampen im Tunnel gehen an. Und ganz hinten steht jemand.",
+   "keys": [
+    "zwölf.",
+    "Lampen",
+    "an.",
+    "jemand."
+   ],
+   "gap": 0.4,
+   "members": [
+    "l23",
+    "l24",
+    "l25"
+   ],
+   "voice": "A",
+   "check": "Drei Uhr zwölf. Alle Lampen im Tunnel gehen an. Und ganz hinten steht jemand.",
+   "el_text": "Drei Uhr zwölf. [shouts] Alle Lampen im Tunnel gehen an! [whispers] Und ganz hinten steht jemand."
+  },
+  {
+   "id": "pN",
+   "text": "Was tust du? Rennen? Rufen? Oder Keks loslassen?",
+   "keys": [
+    "tust",
+    "Rennen?",
+    "Rufen?",
+    "Keks",
+    "loslassen?"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l26",
+    "l27",
+    "l28",
+    "l29"
+   ],
+   "voice": "A",
+   "check": "Was tust du? Rennen? Rufen? Oder Keks loslassen?",
+   "el_text": "[excited] Was tust du? Rennen? Rufen? Oder Keks loslassen?"
+  },
+  {
+   "id": "pO",
+   "text": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier.",
+   "keys": [
+    "Kommentare.",
+    "Tag",
+    "vier."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l30",
+    "l31"
+   ],
+   "voice": "A",
+   "check": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier.",
+   "el_text": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier."
+  }
+ ]
+}
