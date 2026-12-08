@@ -45,7 +45,8 @@
    ],
    "voice": "A",
    "check": "Drei Uhr elf. Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
-   "el_text": "Drei Uhr elf. [whispers] Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle."
+   "el_text": "Drei Uhr elf. [whispers] Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
+   "maxpause": 0.5
   },
   {
    "id": "c1",
@@ -64,13 +65,14 @@
    "keys": [
     "aus."
    ],
-   "gap": 0.95,
+   "gap": 0.7,
    "members": [
     "n07"
    ],
    "voice": "A",
    "check": "Aber dein Licht ist aus.",
-   "el_text": "Aber dein Licht [whispers] ist aus."
+   "el_text": "Aber dein Licht [whispers] ist aus.",
+   "maxpause": 0.6
   },
   {
    "id": "pC",
@@ -88,7 +90,8 @@
    ],
    "voice": "A",
    "check": "Vier Stunden vorher. Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
-   "el_text": "Vier Stunden vorher. [excited] Keks zieht dich weg vom Bahnhof. Er folgt einer Spur."
+   "el_text": "Vier Stunden vorher. [excited] Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
+   "maxpause": 0.45
   },
   {
    "id": "pD",
@@ -107,7 +110,8 @@
    ],
    "voice": "A",
    "check": "Auf seiner Hundemarke: Mamas Schrift. Folge ihm.",
-   "el_text": "Auf seiner Hundemarke: [gasps] Mamas Schrift. [whispers] Folge ihm."
+   "el_text": "Auf seiner Hundemarke: [gasps] Mamas Schrift. [whispers] Folge ihm.",
+   "maxpause": 0.45
   },
   {
    "id": "c2",
@@ -135,7 +139,8 @@
    ],
    "voice": "A",
    "check": "Er sieht dich. Taschenlampe aus.",
-   "el_text": "[gasps] Er sieht dich. [whispers] Taschenlampe aus."
+   "el_text": "[gasps] Er sieht dich. [whispers] Taschenlampe aus.",
+   "maxpause": 0.45
   },
   {
    "id": "pH",
@@ -154,7 +159,8 @@
    ],
    "voice": "A",
    "check": "Halb drei. Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas.",
-   "el_text": "Halb drei. Keks zieht dich in die U-Bahn. [whispers] Im Tunnel blinkt etwas."
+   "el_text": "Halb drei. Keks zieht dich in die U-Bahn. [whispers] Im Tunnel blinkt etwas.",
+   "maxpause": 0.5
   },
   {
    "id": "pI",
@@ -173,7 +179,8 @@
    ],
    "voice": "A",
    "check": "Ein Funkgerät. Auf Mamas Kanal. Und ein Kassettenrekorder. Du drückst auf Play.",
-   "el_text": "Ein Funkgerät. [gasps] Auf Mamas Kanal. Und ein Kassettenrekorder. [whispers] Du drückst auf Play."
+   "el_text": "Ein Funkgerät. [gasps] Auf Mamas Kanal. Und ein Kassettenrekorder. [whispers] Du drückst auf Play.",
+   "maxpause": 0.45
   },
   {
    "id": "m1",
@@ -206,7 +213,8 @@
    ],
    "voice": "A",
    "check": "Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. Sie wusste es. Vorher.",
-   "el_text": "[gasps] Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. [whispers] Sie wusste es. Vorher."
+   "el_text": "[gasps] Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. [whispers] Sie wusste es. Vorher.",
+   "maxpause": 0.5
   },
   {
    "id": "pK",
@@ -222,13 +230,13 @@
    ],
    "voice": "A",
    "check": "Drei Uhr elf. Keks knurrt wieder.",
-   "el_text": "Drei Uhr elf. [whispers] Keks knurrt wieder."
+   "el_text": "Drei Uhr elf. Keks knurrt wieder."
   },
   {
    "id": "c3",
    "text": "Ich sehe dein Licht.",
    "keys": [],
-   "gap": 1.1,
+   "gap": 0.8,
    "members": [
     "c03"
    ],
@@ -252,7 +260,8 @@
    ],
    "voice": "A",
    "check": "Drei Uhr zwölf. Alle Lampen im Tunnel gehen an. Und ganz hinten steht jemand.",
-   "el_text": "Drei Uhr zwölf. [shouts] Alle Lampen im Tunnel gehen an! [whispers] Und ganz hinten steht jemand."
+   "el_text": "Drei Uhr zwölf. [shouts] Alle Lampen im Tunnel gehen an! [whispers] Und ganz hinten steht jemand.",
+   "maxpause": 0.45
   },
   {
    "id": "pN",
@@ -277,20 +286,18 @@
   },
   {
    "id": "pO",
-   "text": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier.",
+   "text": "Die Mehrheit entscheidet Tag vier.",
    "keys": [
-    "Kommentare.",
     "Tag",
     "vier."
    ],
    "gap": 0.2,
    "members": [
-    "l30",
     "l31"
    ],
    "voice": "A",
-   "check": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier.",
-   "el_text": "Schreib es in die Kommentare. Die Mehrheit entscheidet Tag vier."
+   "check": "Die Mehrheit entscheidet Tag vier.",
+   "el_text": "Die Mehrheit entscheidet Tag vier."
   }
  ]
 }

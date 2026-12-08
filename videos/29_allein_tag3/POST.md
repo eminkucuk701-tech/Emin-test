@@ -1,11 +1,10 @@
 # Folge 29 – „Allein auf der Welt – Tag 3“ (Teil 3, Anschluss an Folge 24)
 
-**Stand 05.12.2026: Bild, Schnitt und Ton sind fertig gebaut. Es fehlt noch die Erzählerstimme für 11 Absätze.**
-- Grund: Der ElevenLabs-Schlüssel „Emin“ hat sein Limit von 20.000 Credits erreicht. Es sind nur noch 17 übrig.
-- Nötig sind etwa 830 Credits, mit Wiederholungen bis 1.300.
-- Sobald das Limit erhöht ist: Stimme erzeugen, auf 60–70 s prüfen, rendern, Lautheit auf −14 LUFS, Whisper-Prüfung, Cover.
+**Stand 08.12.2026: fertig.** Länge 69,0 s, Lautheit −14 LUFS, das Cover ist zugleich das erste Bild.
+- Erzählerstimme für alle Absätze erzeugt, nachdem das ElevenLabs-Limit erhöht wurde.
+- Für die 70-s-Grenze: lange Flüster-Pausen innerhalb der Absätze auf höchstens 0,45–0,6 s gekürzt (nur in echter Stille, das Keuchen bleibt), Sprechtempo unverändert. Der gesprochene Satz „Schreib es in die Kommentare.“ ist gestrichen; er steht groß auf der Schlusskarte.
 
-**Zum Hochladen (nach dem Render):** `out/29_allein_tag3_final.mp4` · **Cover:** `out/29_allein_tag3_cover.png` (zugleich erstes Bild)
+**Zum Hochladen:** `out/29_allein_tag3_final.mp4` · **Cover:** `out/29_allein_tag3_cover.png` (zugleich erstes Bild)
 
 **Gleich wie die Folgen 26–28:**
 - Look „Nachtblau“ (`STIL_NACHTBLAU.md`): Taschenlampen-Licht, Figur mit Locken und Hoodie, Infoleiste oben
@@ -16,7 +15,7 @@
 
 Tag 2 endete mit „FUNK, MAMA oder KEKS?“. **Diese Folge nimmt KEKS als Gewinner an.** Das Ergebnis der Abstimmung habe ich nicht gesehen.
 - Die Geschichte nimmt MAMA mit: Keks folgt Mamas Spur, auf seiner Marke steht „Folge ihm.“ in Mamas Schrift.
-- Hat MAMA oder FUNK gewonnen, ändern sich nur die ersten 5 Sekunden (andere Karte leuchtet, anderer Satz).
+- Hat MAMA oder FUNK gewonnen, ändern sich nur die ersten 5 Sekunden (andere Karte leuchtet, anderer Satz). Dann vor dem Posten Bescheid geben.
 
 ## Geschichte
 
@@ -24,21 +23,21 @@ Tag 2 endete mit „FUNK, MAMA oder KEKS?“. **Diese Folge nimmt KEKS als Gewin
 - Auf „Keks“: Die KEKS-Karte leuchtet mit Haken, die anderen werden dunkel, die Plakette springt auf „JETZT BEGINNT TAG 3“.
 - Die Kamera taucht in den kleinen Keks auf der Karte ein. Harter Schnitt auf den echten Keks, der im Tunnel knurrt.
 
-| Zeit (vorläufig) | Szene |
+| Zeit | Szene |
 |---|---|
 | 0–5 s | **Anschluss an Tag 2:** Schlusskarte, KEKS wird gewählt (Keks bellt), Kamerafahrt in den Hund |
 | 5–6 s | Stempel **TAG 3**, **▶▶ Vorspulen**: Die Uhr rast von 18:04 auf 03:11 |
-| 6–12 s | **Vorblende 03:11:** U-Bahn-Tunnel, Keks knurrt ins Dunkle. Funk: „Ich sehe dein Licht.“ |
-| 12–14 s | „Aber dein Licht ist aus.“ Nur noch deine Augen und Keks' leuchtende Augen. „WIE SIEHT ER DICH?!“ (offene Schleife) |
-| 14–20 s | **◀◀ Rücklauf auf 23:11:** Keks zieht dich weg vom Bahnhof (Schild „← Hauptbahnhof“), er folgt einer Spur. Fakt: Hundenase |
-| 20–24 s | Die Hundemarke dreht sich: hinten steht in Mamas Schrift **„Folge ihm. – Mama ♥“** |
-| 24–28 s | Funk: „Falsche Richtung.“ Er sieht dich. Taschenlampe aus, „KLICK.“ |
-| 28–33 s | **02:30:** Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas Rotes. |
-| 33–41 s | Eine Kiste: Funkgerät auf Mamas Kanal, Autobatterie, Kassettenrekorder. **▶ PLAY:** Mamas Stimme aus Tag 2: „Schatz? Glaub ihm nicht.“ |
-| 41–49 s | **Wendung:** Eine Aufnahme. Mama war nie am Funk („NIE?!“, MENSCHEN 2 → 1?). Auf der Kassette steht „Für Tag 3 ♥“. Sie wusste es. „VORHER?!“ |
-| 49–55 s | **03:11:** Keks knurrt wieder. Funk: „Ich sehe dein Licht.“ Eine Sekunde Stille, nur Herzschlag. |
-| 55–61 s | **03:12 (Höhepunkt):** Alle Lampen im Tunnel flackern an. Ganz hinten steht jemand („WER IST DAS?!“, MENSCHEN 2?) |
-| 61–70 s | Abstimmung **RENNEN / RUFEN / KEKS**. Kurz vor Schluss ein letzter Schnitt in den Tunnel: Die Gestalt ist näher („ES KOMMT NÄHER.“). Danach die Karten und „SCHREIB ES IN DIE KOMMENTARE“. |
+| 6–13 s | **Vorblende 03:11:** U-Bahn-Tunnel, Keks knurrt ins Dunkle. Funk: „Ich sehe dein Licht.“ |
+| 13–15 s | „Aber dein Licht ist aus.“ Nur noch deine Augen und Keks' leuchtende Augen. „WIE SIEHT ER DICH?!“ (offene Schleife) |
+| 15–20 s | **◀◀ Rücklauf auf 23:11:** Keks zieht dich weg vom Bahnhof (Schild „← Hauptbahnhof“), er folgt einer Spur. Fakt: Hundenase |
+| 20–25 s | Die Hundemarke dreht sich: hinten steht in Mamas Schrift **„Folge ihm. – Mama ♥“** |
+| 25–29 s | Funk: „Falsche Richtung.“ Er sieht dich. Taschenlampe aus, „KLICK.“ |
+| 29–34 s | **02:30:** Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas Rotes. |
+| 34–42 s | Eine Kiste: Funkgerät auf Mamas Kanal, Autobatterie, Kassettenrekorder. **▶ PLAY:** Mamas Stimme aus Tag 2: „Schatz? Glaub ihm nicht.“ |
+| 43–50 s | **Wendung:** Eine Aufnahme. Mama war nie am Funk („NIE?!“, MENSCHEN 2 → 1?). Auf der Kassette steht „Für Tag 3 ♥“. Sie wusste es. „VORHER?!“ |
+| 50–56 s | **03:11:** Keks knurrt wieder. Funk: „Ich sehe dein Licht.“ Eine Sekunde Stille, nur Herzschlag. |
+| 56–61 s | **03:12 (Höhepunkt):** Alle Lampen im Tunnel flackern an. Ganz hinten steht jemand („WER IST DAS?!“, MENSCHEN 2?) |
+| 61–69 s | Abstimmung **RENNEN / RUFEN / KEKS**. Bei 65,6 s ein letzter Schnitt in den Tunnel: Die Gestalt ist näher („ES KOMMT NÄHER.“). Dann die Karten, „Die Mehrheit entscheidet Tag vier.“ und „SCHREIB ES IN DIE KOMMENTARE“. |
 
 **Dopamin-Kurve:**
 - etwa alle 1,5–2 s ein neuer Reiz: 38 Schnitte, Zoom-Stöße auf Schlüsselwörtern, 6 Stempel, Vorspulen und Rücklauf, Lichtwechsel, 10 große Wörter
@@ -116,4 +115,5 @@ Die Mehrheit wird verfilmt. Tag 1 und 2 sind auf meinem Profil.
 
 - Falls es eine Playlist „Allein auf der Welt“ gibt: dort nach Tag 2 einreihen.
 - Als Cover das allererste Bild wählen.
+- **Cover:** die Gestalt am Tunnelende im Lampenlicht, deine Mütze im Vordergrund, Plakette „TAG 3“, Text „WER STEHT DA HINTEN?“ (auch als `branding/cover/18_allein_tag3.png`).
 - **Erst posten, wenn du dieses Video ausdrücklich freigibst.**

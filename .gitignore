@@ -65,7 +65,7 @@ videos/28_bunker_b/work/*
 videos/28_bunker_b/assets/audio/voice_eq.wav
 videos/28_bunker_b/assets/audio/voice_raw.wav
 videos/28_bunker_b/assets/audio/bed.wav
-# Folge 29 (videos/29_allein_tag3): drawing code in work/; the real voice takes are kept (credits are scarce), placeholders and generated mixes stay local
+# Folge 29 (videos/29_allein_tag3): drawing code in work/, all real voice takes (credits are scarce) and voice.wav are kept; generated mixes stay local
 !videos/29_allein_tag3/work/
 videos/29_allein_tag3/work/*
 !videos/29_allein_tag3/work/_prims.js
@@ -75,12 +75,8 @@ videos/29_allein_tag3/work/*
 !videos/29_allein_tag3/work/_scenes29.js
 !videos/29_allein_tag3/work/_render.js
 !videos/29_allein_tag3/work/voice/
-videos/29_allein_tag3/work/voice/*
-!videos/29_allein_tag3/work/voice/r0.*
-!videos/29_allein_tag3/work/voice/r1.*
-!videos/29_allein_tag3/work/voice/c1.*
-!videos/29_allein_tag3/work/voice/c2.*
-!videos/29_allein_tag3/work/voice/c3.*
-!videos/29_allein_tag3/work/voice/m1.*
-!videos/29_allein_tag3/work/voice/pB.*
+videos/29_allein_tag3/work/voice/*.placeholder
+videos/29_allein_tag3/work/voice/*.take*
 videos/29_allein_tag3/assets/audio/*.wav
+!videos/29_allein_tag3/assets/audio/voice.wav
+videos/29_allein_tag3/renders/

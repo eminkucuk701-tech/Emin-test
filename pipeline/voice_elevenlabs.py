@@ -226,8 +226,22 @@ def cmd_assemble(a):
             for k in range(len(ws) - 1):
                 g0, g1 = ws[k][2] - st, ws[k + 1][1] - st
                 if (g1 - g0) / tempo > maxp:
-                    c0, c1 = g0 + (maxp * tempo) / 2, g1 - (maxp * tempo) / 2
-                    cuts.append((c0, c1 - c0))
+                    # cut only inside the longest truly silent run of the gap (keeps breaths/gasps from audio tags)
+                    o0, o1 = g0 / tempo, g1 / tempo
+                    hop = int(0.01 * SR); seg = w[int(o0 * SR):int(o1 * SR)]
+                    nf = len(seg) // hop
+                    quiet = [float(np.sqrt(np.mean(seg[i * hop:(i + 1) * hop] ** 2))) < 10 ** (-60 / 20) for i in range(nf)]
+                    best, run0 = (0, 0), None
+                    for i, q in enumerate(quiet + [False]):
+                        if q and run0 is None: run0 = i
+                        if not q and run0 is not None:
+                            if i - run0 > best[1] - best[0]: best = (run0, i)
+                            run0 = None
+                    r0, r1 = o0 + best[0] * 0.01, o0 + best[1] * 0.01
+                    cutlen = min((o1 - o0) - maxp, (r1 - r0) - 0.1)
+                    if cutlen > 0.02:
+                        cc = (r0 + r1) / 2
+                        cuts.append(((cc - cutlen / 2) * tempo, cutlen * tempo))
             if cuts:
                 xf = int(0.012 * SR); out, prev = [], 0
                 for c0, cl in cuts:

@@ -40,7 +40,7 @@ def we(lid, sub, nth=0): return round(_hit(lid, sub, nth)["t1"], 3)
 def act(lid): return [[round(LINES[lid]["t0"] - 0.03, 3), round(LINES[lid]["t1"], 3)]]
 
 ENDHOLD = round(L1("l31") + 0.25, 3)
-DUR = round(L1("l31") + 1.3, 2)
+DUR = round(L1("l31") + 1.2, 2)
 # intro: Tag 2's end card -> KEKS is picked -> the camera dives into the little Keks on the card -> fast-forward to 03:11
 SEL = round(wt("n01", "Keks.") - 0.02, 3)
 CUT1 = round(we("n02", "Hund.") + 0.05, 3)
@@ -119,7 +119,7 @@ QUAKES = [[SEL, 0.4, 0.4], [CUT1, 0.5, 0.4], [wt("n06", "knurrt"), 0.35, 0.6], [
 QUAKES.sort()
 PUNCH = [wt("n01", "Keks."), wt("n04", "elf."), wt("n06", "knurrt"), wt("n07", "aus."), wt("l01", "vorher."), wt("l02", "weg"), wt("l04", "Spur."), wt("l06", "Mamas"), wt("l07", "Folge"),
          wt("l08", "sieht"), wt("l10", "Halb"), wt("l11", "U-Bahn."), wt("l12", "blinkt"), wt("l13", "Mamas"), wt("l15", "Kassettenrekorder."), wt("l16", "Play."), wt("l17", "Aufnahme."),
-         wt("l18", "nie"), wt("l19", "drei."), wt("l20", "Vorher."), wt("l22", "knurrt"), wt("l23", "zwölf."), wt("l24", "an."), wt("l25", "jemand."), wt("l30", "Kommentare."), wt("l31", "vier.")] + POPS
+         wt("l18", "nie"), wt("l19", "drei."), wt("l20", "Vorher."), wt("l22", "knurrt"), wt("l23", "zwölf."), wt("l24", "an."), wt("l25", "jemand."), wt("l31", "vier.")] + POPS
 
 KEYW = {}
 for lid, sl in SCRIPT.items():
@@ -128,7 +128,8 @@ def caption_groups():
     ws = [w for w in WORDS if w["w"] and w["line"] not in ("n00", "n01")]; groups, cur = [], []   # "Wem folgst du?" / "KEKS!" are big words on the end card
     for w in ws:
         if cur and (len(cur) >= 3 or cur[-1]["line"] != w["line"] or cur[-1]["w"][-1] in ".?!:,"
-                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 15 or w["t0"] - cur[-1]["t1"] > 0.25):
+                    or sum(len(x["w"]) + 1 for x in cur) + len(w["w"]) > 15 or w["t0"] - cur[-1]["t1"] > 0.25
+                    or (w["w"].lower() == "tag" and cur[-1]["w"].lower() not in ("für", "am", "ab"))):   # keep "TAG 4." together
             groups.append(cur); cur = []
         cur.append(w)
     if cur: groups.append(cur)
