@@ -117,3 +117,4 @@ Die Mehrheit wird verfilmt. Tag 1 und 2 sind auf meinem Profil.
 - Als Cover das allererste Bild wählen.
 - **Cover:** die Gestalt am Tunnelende im Lampenlicht, deine Mütze im Vordergrund, Plakette „TAG 3“, Text „WER STEHT DA HINTEN?“ (auch als `branding/cover/18_allein_tag3.png`).
 - **Erst posten, wenn du dieses Video ausdrücklich freigibst.**
+- **Freigegeben am 08.12.2026:** in Metricool als TikTok-Post 460081723 für Mittwoch, 09.12.2026, 18:00 Uhr (Europe/Berlin) geplant. Automatisch veröffentlichen, Cover-PNG mitgeschickt (es ist zugleich das erste Bild), erster Kommentar = Abstimmung, als KI-Inhalt gekennzeichnet.
