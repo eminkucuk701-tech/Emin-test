@@ -211,7 +211,7 @@ def plan_sfx():
     sfx("hum", P2S, 0.07, CUTA - P2S, 0.3); sfx("impact-bass-1", SELA, 0.55); sfx("ding1", SELA + 0.02, 0.28); sfx("fs_sparkle", SELA + 0.05, 0.22); sfx("pop", SELA, 0.3)
     sfx("revswell", CUTA - 0.95, 0.22); sfx("impact-bass-2", CUTA, 0.45); sfx("fs_sub", CUTA, 0.22)
     # Tag 105: the wheel still screeching, the hatch flies open with a burst of air – below: nobody
-    sfx("fs_ratchet", CUTA, 0.3, POP - CUTA + 0.1, 0.1); sfx("fs_squeal", CUTA + 0.1, 0.4); sfx("fs_vault", POP - 0.5, 0.4)
+    sfx("fs_ratchet", CUTA, 0.3, POP - CUTA + 0.1, 0.1); sfx("fs_squeal", CUTA + 0.1, 0.25); sfx("fs_vault", POP - 0.5, 0.4)
     sfx("fs_gate", POP - 0.05, 0.42); sfx(HB[0], POP, 0.9); sfx("fs_hiss", POP, 0.5, 1.4, 0.6); sfx("impact-bass-2", POP, 0.55); sfx("fs_braam2", POP + 0.02, 0.3); sfx("fs_sub", POP, 0.28)
     sfx("tinnitus", DARK + 0.1, 0.07, 2.0, 0.8); syn(lambda: plink(1.0), wt("n03", "niemand") + 0.55, 0.3)
     # the shaft: drops falling far down, wet hand prints

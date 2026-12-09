@@ -1,5 +1,5 @@
 {
- "duration": 69.307,
+ "duration": 69.297,
  "lines": [
   {
    "id": "pA",
@@ -16,74 +16,74 @@
   {
    "id": "pC",
    "text": "[excited] Tag hundertfünf. Die Luke springt auf. [whispers] Und unten: niemand.",
-   "t0": 8.757,
-   "t1": 13.943
+   "t0": 8.647,
+   "t1": 13.933
   },
   {
    "id": "pD",
    "text": "Nur eine Leiter. [whispers] Und nasse Handabdrücke. Ganz frisch.",
-   "t0": 14.293,
-   "t1": 18.478
+   "t0": 14.283,
+   "t1": 18.468
   },
   {
    "id": "pE",
    "text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
-   "t0": 18.778,
-   "t1": 21.295
+   "t0": 18.768,
+   "t1": 21.285
   },
   {
    "id": "pF",
    "text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. [laughs] Du hast Kevin.",
-   "t0": 21.545,
-   "t1": 27.854
+   "t0": 21.535,
+   "t1": 27.844
   },
   {
    "id": "pG",
    "text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. [whispers] Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
-   "t0": 28.154,
-   "t1": 36.608
+   "t0": 28.144,
+   "t1": 36.598
   },
   {
    "id": "pH",
    "text": "Dann rauscht ein Funkgerät. [whispers] Die Stimme kennst du:",
-   "t0": 36.908,
-   "t1": 39.29
+   "t0": 36.898,
+   "t1": 39.28
   },
   {
    "id": "pR",
    "text": "Bleiben Sie unten. Egal, was Sie hören.",
-   "t0": 39.59,
-   "t1": 42.776
+   "t0": 39.58,
+   "t1": 42.766
   },
   {
    "id": "pI",
    "text": "Die Durchsage kam nie von draußen. [whispers] Sondern von hier unten.",
-   "t0": 43.076,
-   "t1": 46.999
+   "t0": 43.066,
+   "t1": 46.989
   },
   {
    "id": "pJ",
    "text": "[sarcastic] Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
-   "t0": 47.299,
-   "t1": 52.385
+   "t0": 47.289,
+   "t1": 52.375
   },
   {
    "id": "pK",
    "text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. [whispers] Hinter dir flüstert jemand:",
-   "t0": 52.735,
-   "t1": 57.925
+   "t0": 52.725,
+   "t1": 57.915
   },
   {
    "id": "pL",
    "text": "[whispers] Endlich bist du da.",
-   "t0": 58.225,
-   "t1": 60.453
+   "t0": 58.215,
+   "t1": 60.443
   },
   {
    "id": "pM",
    "text": "[excited] A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
-   "t0": 61.003,
-   "t1": 68.407
+   "t0": 60.993,
+   "t1": 68.397
   }
  ],
  "words": [
@@ -266,1048 +266,1048 @@
   {
    "w": "Tag",
    "src": "Tag",
-   "t0": 8.794,
-   "t1": 8.827,
+   "t0": 8.785,
+   "t1": 8.819,
    "key": false,
    "line": "pC"
   },
   {
    "w": "hundertfünf.",
    "src": "hundertfünf.",
-   "t0": 8.901,
-   "t1": 9.568,
+   "t0": 8.893,
+   "t1": 9.56,
    "key": true,
    "line": "pC"
   },
   {
    "w": "Die",
    "src": "Die",
-   "t0": 9.66,
-   "t1": 9.938,
+   "t0": 9.652,
+   "t1": 9.93,
    "key": false,
    "line": "pC"
   },
   {
    "w": "Luke",
    "src": "Luke",
-   "t0": 9.982,
-   "t1": 10.16,
+   "t0": 9.974,
+   "t1": 10.152,
    "key": false,
    "line": "pC"
   },
   {
    "w": "springt",
    "src": "springt",
-   "t0": 10.192,
-   "t1": 10.457,
+   "t0": 10.184,
+   "t1": 10.448,
    "key": false,
    "line": "pC"
   },
   {
    "w": "auf.",
    "src": "auf.",
-   "t0": 10.531,
-   "t1": 11.16,
+   "t0": 10.522,
+   "t1": 11.152,
    "key": false,
    "line": "pC"
   },
   {
    "w": "Und",
    "src": "Und",
-   "t0": 11.628,
-   "t1": 11.642,
+   "t0": 11.62,
+   "t1": 11.634,
    "key": false,
    "line": "pC"
   },
   {
    "w": "unten:",
    "src": "unten:",
-   "t0": 11.728,
-   "t1": 12.494,
+   "t0": 11.72,
+   "t1": 12.485,
    "key": false,
    "line": "pC"
   },
   {
    "w": "niemand.",
    "src": "niemand.",
-   "t0": 12.605,
-   "t1": 13.938,
+   "t0": 12.597,
+   "t1": 13.93,
    "key": true,
    "line": "pC"
   },
   {
    "w": "Nur",
    "src": "Nur",
-   "t0": 14.293,
-   "t1": 14.442,
+   "t0": 14.283,
+   "t1": 14.432,
    "key": false,
    "line": "pD"
   },
   {
    "w": "eine",
    "src": "eine",
-   "t0": 14.486,
-   "t1": 14.664,
+   "t0": 14.476,
+   "t1": 14.654,
    "key": false,
    "line": "pD"
   },
   {
    "w": "Leiter.",
    "src": "Leiter.",
-   "t0": 14.713,
-   "t1": 15.182,
+   "t0": 14.703,
+   "t1": 15.172,
    "key": false,
    "line": "pD"
   },
   {
    "w": "Und",
    "src": "Und",
-   "t0": 15.582,
-   "t1": 15.61,
+   "t0": 15.572,
+   "t1": 15.6,
    "key": false,
    "line": "pD"
   },
   {
    "w": "nasse",
    "src": "nasse",
-   "t0": 15.721,
-   "t1": 16.054,
+   "t0": 15.711,
+   "t1": 16.045,
    "key": false,
    "line": "pD"
   },
   {
    "w": "Handabdrücke.",
    "src": "Handabdrücke.",
-   "t0": 16.129,
-   "t1": 16.943,
+   "t0": 16.119,
+   "t1": 16.933,
    "key": true,
    "line": "pD"
   },
   {
    "w": "Ganz",
    "src": "Ganz",
-   "t0": 17.277,
-   "t1": 17.832,
+   "t0": 17.267,
+   "t1": 17.822,
    "key": false,
    "line": "pD"
   },
   {
    "w": "frisch.",
    "src": "frisch.",
-   "t0": 17.881,
-   "t1": 18.351,
+   "t0": 17.871,
+   "t1": 18.341,
    "key": true,
    "line": "pD"
   },
   {
    "w": "Du",
    "src": "Du",
-   "t0": 18.778,
-   "t1": 18.852,
+   "t0": 18.768,
+   "t1": 18.842,
    "key": false,
    "line": "pE"
   },
   {
    "w": "kletterst",
    "src": "kletterst",
-   "t0": 18.889,
-   "t1": 19.149,
+   "t0": 18.879,
+   "t1": 19.139,
    "key": false,
    "line": "pE"
   },
   {
    "w": "runter.",
    "src": "runter.",
-   "t0": 19.186,
-   "t1": 19.926,
+   "t0": 19.176,
+   "t1": 19.916,
    "key": false,
    "line": "pE"
   },
   {
    "w": "Kevin",
    "src": "Kevin",
-   "t0": 19.994,
-   "t1": 20.334,
+   "t0": 19.984,
+   "t1": 20.324,
    "key": true,
    "line": "pE"
   },
   {
    "w": "sitzt",
    "src": "sitzt",
-   "t0": 20.371,
-   "t1": 20.556,
+   "t0": 20.361,
+   "t1": 20.546,
    "key": false,
    "line": "pE"
   },
   {
    "w": "auf",
    "src": "auf",
-   "t0": 20.593,
-   "t1": 20.704,
+   "t0": 20.583,
+   "t1": 20.694,
    "key": false,
    "line": "pE"
   },
   {
    "w": "deiner",
    "src": "deiner",
-   "t0": 20.729,
-   "t1": 20.852,
+   "t0": 20.719,
+   "t1": 20.842,
    "key": false,
    "line": "pE"
   },
   {
    "w": "Schulter.",
    "src": "Schulter.",
-   "t0": 20.901,
-   "t1": 21.297,
+   "t0": 20.891,
+   "t1": 21.287,
    "key": false,
    "line": "pE"
   },
   {
    "w": "Früher",
    "src": "Früher",
-   "t0": 21.545,
-   "t1": 21.767,
+   "t0": 21.535,
+   "t1": 21.757,
    "key": false,
    "line": "pF"
   },
   {
    "w": "nahmen",
    "src": "nahmen",
-   "t0": 21.823,
-   "t1": 22.064,
+   "t0": 21.813,
+   "t1": 22.054,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Bergleute",
    "src": "Bergleute",
-   "t0": 22.108,
-   "t1": 22.508,
+   "t0": 22.098,
+   "t1": 22.498,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Kanarienvögel",
    "src": "Kanarienvögel",
-   "t0": 22.545,
-   "t1": 23.249,
+   "t0": 22.535,
+   "t1": 23.239,
    "key": true,
    "line": "pF"
   },
   {
    "w": "mit.",
    "src": "mit.",
-   "t0": 23.304,
-   "t1": 23.915,
+   "t0": 23.294,
+   "t1": 23.906,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Fiel",
    "src": "Fiel",
-   "t0": 23.99,
-   "t1": 24.138,
+   "t0": 23.98,
+   "t1": 24.128,
    "key": false,
    "line": "pF"
   },
   {
    "w": "der",
    "src": "der",
-   "t0": 24.175,
-   "t1": 24.286,
+   "t0": 24.165,
+   "t1": 24.276,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Vogel",
    "src": "Vogel",
-   "t0": 24.323,
-   "t1": 24.508,
+   "t0": 24.313,
+   "t1": 24.498,
    "key": false,
    "line": "pF"
   },
   {
    "w": "um,",
    "src": "um,",
-   "t0": 24.582,
-   "t1": 25.101,
+   "t0": 24.572,
+   "t1": 25.091,
    "key": false,
    "line": "pF"
   },
   {
    "w": "war",
    "src": "war",
-   "t0": 25.138,
-   "t1": 25.249,
+   "t0": 25.128,
+   "t1": 25.239,
    "key": false,
    "line": "pF"
   },
   {
    "w": "die",
    "src": "die",
-   "t0": 25.267,
-   "t1": 25.323,
+   "t0": 25.257,
+   "t1": 25.313,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Luft",
    "src": "Luft",
-   "t0": 25.382,
-   "t1": 25.619,
+   "t0": 25.372,
+   "t1": 25.609,
    "key": false,
    "line": "pF"
   },
   {
    "w": "giftig.",
    "src": "giftig.",
-   "t0": 25.678,
-   "t1": 26.804,
+   "t0": 25.669,
+   "t1": 26.794,
    "key": true,
    "line": "pF"
   },
   {
    "w": "Du",
    "src": "Du",
-   "t0": 27.126,
-   "t1": 27.175,
+   "t0": 27.116,
+   "t1": 27.165,
    "key": false,
    "line": "pF"
   },
   {
    "w": "hast",
    "src": "hast",
-   "t0": 27.219,
-   "t1": 27.397,
+   "t0": 27.209,
+   "t1": 27.387,
    "key": false,
    "line": "pF"
   },
   {
    "w": "Kevin.",
    "src": "Kevin.",
-   "t0": 27.459,
-   "t1": 27.841,
+   "t0": 27.449,
+   "t1": 27.832,
    "key": true,
    "line": "pF"
   },
   {
    "w": "20",
    "src": "Zwanzig",
-   "t0": 28.154,
-   "t1": 28.45,
+   "t0": 28.144,
+   "t1": 28.441,
    "key": true,
    "line": "pG"
   },
   {
    "w": "Meter",
    "src": "Meter",
-   "t0": 28.499,
-   "t1": 28.747,
+   "t0": 28.49,
+   "t1": 28.737,
    "key": false,
    "line": "pG"
   },
   {
    "w": "tiefer:",
    "src": "tiefer:",
-   "t0": 28.784,
-   "t1": 29.339,
+   "t0": 28.774,
+   "t1": 29.329,
    "key": false,
    "line": "pG"
   },
   {
    "w": "ein",
    "src": "ein",
-   "t0": 29.376,
-   "t1": 29.487,
+   "t0": 29.366,
+   "t1": 29.478,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Gang.",
    "src": "Gang.",
-   "t0": 29.547,
-   "t1": 29.858,
+   "t0": 29.537,
+   "t1": 29.848,
    "key": false,
    "line": "pG"
   },
   {
    "w": "An",
    "src": "An",
-   "t0": 30.031,
-   "t1": 30.376,
+   "t0": 30.021,
+   "t1": 30.366,
    "key": false,
    "line": "pG"
   },
   {
    "w": "der",
    "src": "der",
-   "t0": 30.395,
-   "t1": 30.45,
+   "t0": 30.385,
+   "t1": 30.441,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Wand:",
    "src": "Wand:",
-   "t0": 30.51,
-   "t1": 30.821,
+   "t0": 30.5,
+   "t1": 30.811,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Striche.",
    "src": "Striche.",
-   "t0": 30.913,
-   "t1": 31.562,
+   "t0": 30.903,
+   "t1": 31.552,
    "key": true,
    "line": "pG"
   },
   {
    "w": "Hundertfünf",
    "src": "Hundertfünf",
-   "t0": 31.962,
-   "t1": 32.376,
+   "t0": 31.952,
+   "t1": 32.366,
    "key": true,
    "line": "pG"
   },
   {
    "w": "Stück.",
    "src": "Stück.",
-   "t0": 32.425,
-   "t1": 32.969,
+   "t0": 32.416,
+   "t1": 32.959,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Jemand",
    "src": "Jemand",
-   "t0": 33.08,
-   "t1": 33.487,
+   "t0": 33.07,
+   "t1": 33.478,
    "key": false,
    "line": "pG"
   },
   {
    "w": "zählt",
    "src": "zählt",
-   "t0": 33.524,
-   "t1": 33.71,
+   "t0": 33.515,
+   "t1": 33.7,
    "key": false,
    "line": "pG"
   },
   {
    "w": "die",
    "src": "die",
-   "t0": 33.728,
-   "t1": 33.784,
+   "t0": 33.718,
+   "t1": 33.774,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Tage.",
    "src": "Tage.",
-   "t0": 33.858,
-   "t1": 34.376,
+   "t0": 33.848,
+   "t1": 34.366,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Genau",
    "src": "Genau",
-   "t0": 34.432,
-   "t1": 34.673,
+   "t0": 34.422,
+   "t1": 34.663,
    "key": false,
    "line": "pG"
   },
   {
    "w": "wie",
    "src": "wie",
-   "t0": 34.71,
-   "t1": 34.821,
+   "t0": 34.7,
+   "t1": 34.811,
    "key": false,
    "line": "pG"
   },
   {
    "w": "du.",
    "src": "du.",
-   "t0": 34.895,
-   "t1": 35.376,
+   "t0": 34.885,
+   "t1": 35.366,
    "key": true,
    "line": "pG"
   },
   {
    "w": "Und",
    "src": "Und",
-   "t0": 35.46,
-   "t1": 35.71,
+   "t0": 35.45,
+   "t1": 35.7,
    "key": false,
    "line": "pG"
   },
   {
    "w": "die",
    "src": "die",
-   "t0": 35.728,
-   "t1": 35.784,
+   "t0": 35.718,
+   "t1": 35.774,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Kreide",
    "src": "Kreide",
-   "t0": 35.839,
-   "t1": 36.08,
+   "t0": 35.829,
+   "t1": 36.07,
    "key": false,
    "line": "pG"
   },
   {
    "w": "rollt",
    "src": "rollt",
-   "t0": 36.124,
-   "t1": 36.376,
+   "t0": 36.115,
+   "t1": 36.366,
    "key": true,
    "line": "pG"
   },
   {
    "w": "noch.",
    "src": "noch.",
-   "t0": 36.406,
-   "t1": 36.599,
+   "t0": 36.396,
+   "t1": 36.589,
    "key": false,
    "line": "pG"
   },
   {
    "w": "Dann",
    "src": "Dann",
-   "t0": 36.908,
-   "t1": 36.982,
+   "t0": 36.898,
+   "t1": 36.972,
    "key": false,
    "line": "pH"
   },
   {
    "w": "rauscht",
    "src": "rauscht",
-   "t0": 37.019,
-   "t1": 37.278,
+   "t0": 37.009,
+   "t1": 37.268,
    "key": false,
    "line": "pH"
   },
   {
    "w": "ein",
    "src": "ein",
-   "t0": 37.297,
-   "t1": 37.352,
+   "t0": 37.287,
+   "t1": 37.342,
    "key": false,
    "line": "pH"
   },
   {
    "w": "Funkgerät.",
    "src": "Funkgerät.",
-   "t0": 37.411,
-   "t1": 38.019,
+   "t0": 37.401,
+   "t1": 38.009,
    "key": true,
    "line": "pH"
   },
   {
    "w": "Die",
    "src": "Die",
-   "t0": 38.419,
-   "t1": 38.474,
+   "t0": 38.409,
+   "t1": 38.464,
    "key": false,
    "line": "pH"
   },
   {
    "w": "Stimme",
    "src": "Stimme",
-   "t0": 38.519,
-   "t1": 38.771,
+   "t0": 38.509,
+   "t1": 38.761,
    "key": false,
    "line": "pH"
   },
   {
    "w": "kennst",
    "src": "kennst",
-   "t0": 38.815,
-   "t1": 39.067,
+   "t0": 38.805,
+   "t1": 39.057,
    "key": true,
    "line": "pH"
   },
   {
    "w": "du:",
    "src": "du:",
-   "t0": 39.116,
-   "t1": 39.289,
+   "t0": 39.106,
+   "t1": 39.279,
    "key": false,
    "line": "pH"
   },
   {
    "w": "Bleiben",
    "src": "Bleiben",
-   "t0": 39.63,
-   "t1": 39.992,
+   "t0": 39.62,
+   "t1": 39.982,
    "key": false,
    "line": "pR"
   },
   {
    "w": "Sie",
    "src": "Sie",
-   "t0": 40.034,
-   "t1": 40.138,
+   "t0": 40.024,
+   "t1": 40.128,
    "key": false,
    "line": "pR"
   },
   {
    "w": "unten.",
    "src": "unten.",
-   "t0": 40.2,
-   "t1": 40.79,
+   "t0": 40.19,
+   "t1": 40.78,
    "key": false,
    "line": "pR"
   },
   {
    "w": "Egal,",
    "src": "Egal,",
-   "t0": 41.039,
-   "t1": 41.464,
+   "t0": 41.029,
+   "t1": 41.454,
    "key": false,
    "line": "pR"
   },
   {
    "w": "was",
    "src": "was",
-   "t0": 41.485,
-   "t1": 41.63,
+   "t0": 41.475,
+   "t1": 41.62,
    "key": false,
    "line": "pR"
   },
   {
    "w": "Sie",
    "src": "Sie",
-   "t0": 41.651,
-   "t1": 41.744,
+   "t0": 41.641,
+   "t1": 41.734,
    "key": false,
    "line": "pR"
   },
   {
    "w": "hören.",
    "src": "hören.",
-   "t0": 41.786,
-   "t1": 42.656,
+   "t0": 41.776,
+   "t1": 42.646,
    "key": false,
    "line": "pR"
   },
   {
    "w": "Die",
    "src": "Die",
-   "t0": 43.076,
-   "t1": 43.15,
+   "t0": 43.066,
+   "t1": 43.14,
    "key": false,
    "line": "pI"
   },
   {
    "w": "Durchsage",
    "src": "Durchsage",
-   "t0": 43.199,
-   "t1": 43.669,
+   "t0": 43.19,
+   "t1": 43.659,
    "key": false,
    "line": "pI"
   },
   {
    "w": "kam",
    "src": "kam",
-   "t0": 43.724,
-   "t1": 43.891,
+   "t0": 43.715,
+   "t1": 43.881,
    "key": false,
    "line": "pI"
   },
   {
    "w": "nie",
    "src": "nie",
-   "t0": 43.928,
-   "t1": 44.039,
+   "t0": 43.918,
+   "t1": 44.029,
    "key": true,
    "line": "pI"
   },
   {
    "w": "von",
    "src": "von",
-   "t0": 44.076,
-   "t1": 44.187,
+   "t0": 44.066,
+   "t1": 44.178,
    "key": false,
    "line": "pI"
   },
   {
    "w": "draußen.",
    "src": "draußen.",
-   "t0": 44.224,
-   "t1": 45.039,
+   "t0": 44.215,
+   "t1": 45.029,
    "key": false,
    "line": "pI"
   },
   {
    "w": "Sondern",
    "src": "Sondern",
-   "t0": 45.509,
-   "t1": 45.891,
+   "t0": 45.499,
+   "t1": 45.881,
    "key": false,
    "line": "pI"
   },
   {
    "w": "von",
    "src": "von",
-   "t0": 45.947,
-   "t1": 46.113,
+   "t0": 45.937,
+   "t1": 46.103,
    "key": false,
    "line": "pI"
   },
   {
    "w": "hier",
    "src": "hier",
-   "t0": 46.173,
-   "t1": 46.41,
+   "t0": 46.163,
+   "t1": 46.4,
    "key": true,
    "line": "pI"
   },
   {
    "w": "unten.",
    "src": "unten.",
-   "t0": 46.496,
-   "t1": 47.002,
+   "t0": 46.486,
+   "t1": 46.992,
    "key": false,
    "line": "pI"
   },
   {
    "w": "Und",
    "src": "Und",
-   "t0": 47.336,
-   "t1": 47.347,
+   "t0": 47.326,
+   "t1": 47.337,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "Kevin?",
    "src": "Kevin?",
-   "t0": 47.409,
-   "t1": 47.866,
+   "t0": 47.399,
+   "t1": 47.856,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "Krabbelt",
    "src": "Krabbelt",
-   "t0": 48.063,
-   "t1": 48.681,
+   "t0": 48.053,
+   "t1": 48.671,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "in",
    "src": "in",
-   "t0": 48.706,
-   "t1": 48.755,
+   "t0": 48.696,
+   "t1": 48.745,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "eine",
    "src": "eine",
-   "t0": 48.784,
-   "t1": 48.903,
+   "t0": 48.774,
+   "t1": 48.893,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "Streichholzschachtel.",
    "src": "Streichholzschachtel.",
-   "t0": 48.947,
-   "t1": 49.792,
+   "t0": 48.937,
+   "t1": 49.782,
    "key": true,
    "line": "pJ"
   },
   {
    "w": "Darauf",
    "src": "Darauf",
-   "t0": 50.088,
-   "t1": 50.607,
+   "t0": 50.078,
+   "t1": 50.597,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "steht:",
    "src": "steht:",
-   "t0": 50.656,
-   "t1": 51.051,
+   "t0": 50.646,
+   "t1": 51.041,
    "key": false,
    "line": "pJ"
   },
   {
    "w": "Kevin.",
    "src": "Kevin.",
-   "t0": 51.187,
-   "t1": 52.384,
+   "t0": 51.177,
+   "t1": 52.374,
    "key": true,
    "line": "pJ"
   },
   {
    "w": "Über",
    "src": "Über",
-   "t0": 52.735,
-   "t1": 52.883,
+   "t0": 52.725,
+   "t1": 52.873,
    "key": false,
    "line": "pK"
   },
   {
    "w": "dir",
    "src": "dir",
-   "t0": 52.92,
-   "t1": 53.031,
+   "t0": 52.91,
+   "t1": 53.021,
    "key": false,
    "line": "pK"
   },
   {
    "w": "knallt",
    "src": "knallt",
-   "t0": 53.08,
-   "t1": 53.402,
+   "t0": 53.07,
+   "t1": 53.392,
    "key": true,
    "line": "pK"
   },
   {
    "w": "die",
    "src": "die",
-   "t0": 53.42,
-   "t1": 53.476,
+   "t0": 53.41,
+   "t1": 53.466,
    "key": false,
    "line": "pK"
   },
   {
    "w": "Luke",
    "src": "Luke",
-   "t0": 53.52,
-   "t1": 53.698,
+   "t0": 53.51,
+   "t1": 53.688,
    "key": false,
    "line": "pK"
   },
   {
    "w": "zu.",
    "src": "zu.",
-   "t0": 53.772,
-   "t1": 54.068,
+   "t0": 53.762,
+   "t1": 54.058,
    "key": false,
    "line": "pK"
   },
   {
    "w": "Das",
    "src": "Das",
-   "t0": 54.179,
-   "t1": 54.513,
+   "t0": 54.169,
+   "t1": 54.503,
    "key": false,
    "line": "pK"
   },
   {
    "w": "Rad",
    "src": "Rad",
-   "t0": 54.568,
-   "t1": 54.735,
+   "t0": 54.558,
+   "t1": 54.725,
    "key": false,
    "line": "pK"
   },
   {
    "w": "dreht",
    "src": "dreht",
-   "t0": 54.772,
-   "t1": 54.957,
+   "t0": 54.762,
+   "t1": 54.947,
    "key": false,
    "line": "pK"
   },
   {
    "w": "sich.",
    "src": "sich.",
-   "t0": 55.016,
-   "t1": 55.328,
+   "t0": 55.007,
+   "t1": 55.318,
    "key": false,
    "line": "pK"
   },
   {
    "w": "Von",
    "src": "Von",
-   "t0": 55.476,
-   "t1": 55.92,
+   "t0": 55.466,
+   "t1": 55.91,
    "key": false,
    "line": "pK"
   },
   {
    "w": "oben.",
    "src": "oben.",
-   "t0": 55.979,
-   "t1": 56.29,
+   "t0": 55.969,
+   "t1": 56.281,
    "key": true,
    "line": "pK"
   },
   {
    "w": "Hinter",
    "src": "Hinter",
-   "t0": 56.69,
-   "t1": 56.735,
+   "t0": 56.681,
+   "t1": 56.725,
    "key": true,
    "line": "pK"
   },
   {
    "w": "dir",
    "src": "dir",
-   "t0": 56.79,
-   "t1": 56.957,
+   "t0": 56.781,
+   "t1": 56.947,
    "key": false,
    "line": "pK"
   },
   {
    "w": "flüstert",
    "src": "flüstert",
-   "t0": 57.006,
-   "t1": 57.402,
+   "t0": 56.996,
+   "t1": 57.392,
    "key": false,
    "line": "pK"
   },
   {
    "w": "jemand:",
    "src": "jemand:",
-   "t0": 57.454,
-   "t1": 57.92,
+   "t0": 57.444,
+   "t1": 57.91,
    "key": false,
    "line": "pK"
   },
   {
    "w": "Endlich",
    "src": "Endlich",
-   "t0": 58.262,
-   "t1": 58.455,
+   "t0": 58.253,
+   "t1": 58.445,
    "key": false,
    "line": "pL"
   },
   {
    "w": "bist",
    "src": "bist",
-   "t0": 58.514,
-   "t1": 58.751,
+   "t0": 58.504,
+   "t1": 58.741,
    "key": false,
    "line": "pL"
   },
   {
    "w": "du",
    "src": "du",
-   "t0": 58.8,
-   "t1": 58.899,
+   "t0": 58.79,
+   "t1": 58.89,
    "key": false,
    "line": "pL"
   },
   {
    "w": "da.",
    "src": "da.",
-   "t0": 59.023,
-   "t1": 60.455,
+   "t0": 59.013,
+   "t1": 60.445,
    "key": false,
    "line": "pL"
   },
   {
    "w": "A:",
    "src": "A:",
-   "t0": 61.04,
-   "t1": 61.136,
+   "t0": 61.03,
+   "t1": 61.126,
    "key": true,
    "line": "pM"
   },
   {
    "w": "Umdrehen.",
    "src": "Umdrehen.",
-   "t0": 61.358,
-   "t1": 62.544,
+   "t0": 61.349,
+   "t1": 62.534,
    "key": false,
    "line": "pM"
   },
   {
    "w": "B:",
    "src": "B:",
-   "t0": 62.766,
-   "t1": 63.284,
+   "t0": 62.756,
+   "t1": 63.274,
    "key": true,
    "line": "pM"
   },
   {
    "w": "Rennen.",
    "src": "Rennen.",
-   "t0": 63.433,
-   "t1": 64.321,
+   "t0": 63.423,
+   "t1": 64.311,
    "key": false,
    "line": "pM"
   },
   {
    "w": "Schreib",
    "src": "Schreib",
-   "t0": 64.414,
-   "t1": 64.84,
+   "t0": 64.404,
+   "t1": 64.83,
    "key": true,
    "line": "pM"
   },
   {
    "w": "A",
    "src": "A",
-   "t0": 64.951,
-   "t1": 65.062,
+   "t0": 64.941,
+   "t1": 65.052,
    "key": false,
    "line": "pM"
   },
   {
    "w": "oder",
    "src": "oder",
-   "t0": 65.107,
-   "t1": 65.284,
+   "t0": 65.097,
+   "t1": 65.274,
    "key": false,
    "line": "pM"
   },
   {
    "w": "B.",
    "src": "B.",
-   "t0": 65.395,
-   "t1": 65.581,
+   "t0": 65.386,
+   "t1": 65.571,
    "key": false,
    "line": "pM"
   },
   {
    "w": "Die",
    "src": "Die",
-   "t0": 65.766,
-   "t1": 66.321,
+   "t0": 65.756,
+   "t1": 66.311,
    "key": false,
    "line": "pM"
   },
   {
    "w": "Mehrheit",
    "src": "Mehrheit",
-   "t0": 66.366,
-   "t1": 66.692,
+   "t0": 66.356,
+   "t1": 66.682,
    "key": false,
    "line": "pM"
   },
   {
    "w": "entscheidet",
    "src": "entscheidet",
-   "t0": 66.721,
-   "t1": 67.136,
+   "t0": 66.711,
+   "t1": 67.126,
    "key": false,
    "line": "pM"
   },
   {
    "w": "Tag",
    "src": "Tag",
-   "t0": 67.229,
-   "t1": 67.507,
+   "t0": 67.219,
+   "t1": 67.497,
    "key": false,
    "line": "pM"
   },
   {
    "w": "hundertsechs.",
    "src": "hundertsechs.",
-   "t0": 67.581,
-   "t1": 68.395,
+   "t0": 67.571,
+   "t1": 68.386,
    "key": true,
    "line": "pM"
   }
