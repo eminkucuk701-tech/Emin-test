@@ -1,6 +1,6 @@
 # Folge 30 – „100 Tage im Bunker“ Teil 3 (A: Luke auf)
 
-**Zum Hochladen:** `out/30_bunker_teil3_final.mp4` (≈ 69,7 s, 9:16, 1080×1920, −14 LUFS)
+**Zum Hochladen:** `out/30_bunker_teil3_final.mp4` (69,8 s, 9:16, 1080×1920, −14 LUFS)
 **Cover:** `out/30_bunker_teil3_cover.png`, zugleich das erste Bild im Video. Im Profil-Set liegt es als `branding/cover/19_bunker_teil3.png`.
 
 **Gleich wie Teil 1 und 2** (`videos/26_bunker_v3`, `videos/28_bunker_b`):
