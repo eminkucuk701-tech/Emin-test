@@ -1,0 +1,1315 @@
+{
+ "duration": 69.307,
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Du greifst nach dem Rad. [gasps] Aber es dreht sich schon. [shouts] Von selbst!",
+   "t0": 0.05,
+   "t1": 4.198
+  },
+  {
+   "id": "pB",
+   "text": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+   "t0": 4.648,
+   "t1": 8.357
+  },
+  {
+   "id": "pC",
+   "text": "[excited] Tag hundertfünf. Die Luke springt auf. [whispers] Und unten: niemand.",
+   "t0": 8.757,
+   "t1": 13.943
+  },
+  {
+   "id": "pD",
+   "text": "Nur eine Leiter. [whispers] Und nasse Handabdrücke. Ganz frisch.",
+   "t0": 14.293,
+   "t1": 18.478
+  },
+  {
+   "id": "pE",
+   "text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+   "t0": 18.778,
+   "t1": 21.295
+  },
+  {
+   "id": "pF",
+   "text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. [laughs] Du hast Kevin.",
+   "t0": 21.545,
+   "t1": 27.854
+  },
+  {
+   "id": "pG",
+   "text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. [whispers] Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
+   "t0": 28.154,
+   "t1": 36.608
+  },
+  {
+   "id": "pH",
+   "text": "Dann rauscht ein Funkgerät. [whispers] Die Stimme kennst du:",
+   "t0": 36.908,
+   "t1": 39.29
+  },
+  {
+   "id": "pR",
+   "text": "Bleiben Sie unten. Egal, was Sie hören.",
+   "t0": 39.59,
+   "t1": 42.776
+  },
+  {
+   "id": "pI",
+   "text": "Die Durchsage kam nie von draußen. [whispers] Sondern von hier unten.",
+   "t0": 43.076,
+   "t1": 46.999
+  },
+  {
+   "id": "pJ",
+   "text": "[sarcastic] Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+   "t0": 47.299,
+   "t1": 52.385
+  },
+  {
+   "id": "pK",
+   "text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. [whispers] Hinter dir flüstert jemand:",
+   "t0": 52.735,
+   "t1": 57.925
+  },
+  {
+   "id": "pL",
+   "text": "[whispers] Endlich bist du da.",
+   "t0": 58.225,
+   "t1": 60.453
+  },
+  {
+   "id": "pM",
+   "text": "[excited] A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+   "t0": 61.003,
+   "t1": 68.407
+  }
+ ],
+ "words": [
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 0.05,
+   "t1": 0.124,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "greifst",
+   "src": "greifst",
+   "t0": 0.161,
+   "t1": 0.494,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "nach",
+   "src": "nach",
+   "t0": 0.509,
+   "t1": 0.569,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 0.606,
+   "t1": 0.717,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Rad.",
+   "src": "Rad.",
+   "t0": 0.791,
+   "t1": 1.198,
+   "key": true,
+   "line": "pA"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 1.606,
+   "t1": 1.902,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 1.976,
+   "t1": 2.124,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "dreht",
+   "src": "dreht",
+   "t0": 2.18,
+   "t1": 2.42,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 2.465,
+   "t1": 2.643,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "schon.",
+   "src": "schon.",
+   "t0": 2.692,
+   "t1": 3.235,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 3.424,
+   "t1": 3.457,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "selbst!",
+   "src": "selbst.",
+   "t0": 3.542,
+   "t1": 4.198,
+   "key": true,
+   "line": "pA"
+  },
+  {
+   "w": "Gestern",
+   "src": "Gestern",
+   "t0": 4.648,
+   "t1": 5.018,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "klopfte",
+   "src": "klopfte",
+   "t0": 5.055,
+   "t1": 5.388,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 5.437,
+   "t1": 5.536,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 5.573,
+   "t1": 5.685,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 5.734,
+   "t1": 6.055,
+   "key": true,
+   "line": "pB"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 6.252,
+   "t1": 6.648,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 6.692,
+   "t1": 6.87,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "gewählt:",
+   "src": "gewählt:",
+   "t0": 6.888,
+   "t1": 7.611,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Luke",
+   "src": "Luke",
+   "t0": 7.67,
+   "t1": 7.907,
+   "key": true,
+   "line": "pB"
+  },
+  {
+   "w": "auf.",
+   "src": "auf.",
+   "t0": 7.999,
+   "t1": 8.351,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 8.794,
+   "t1": 8.827,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "hundertfünf.",
+   "src": "hundertfünf.",
+   "t0": 8.901,
+   "t1": 9.568,
+   "key": true,
+   "line": "pC"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 9.66,
+   "t1": 9.938,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Luke",
+   "src": "Luke",
+   "t0": 9.982,
+   "t1": 10.16,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "springt",
+   "src": "springt",
+   "t0": 10.192,
+   "t1": 10.457,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "auf.",
+   "src": "auf.",
+   "t0": 10.531,
+   "t1": 11.16,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 11.628,
+   "t1": 11.642,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "unten:",
+   "src": "unten:",
+   "t0": 11.728,
+   "t1": 12.494,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "niemand.",
+   "src": "niemand.",
+   "t0": 12.605,
+   "t1": 13.938,
+   "key": true,
+   "line": "pC"
+  },
+  {
+   "w": "Nur",
+   "src": "Nur",
+   "t0": 14.293,
+   "t1": 14.442,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 14.486,
+   "t1": 14.664,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Leiter.",
+   "src": "Leiter.",
+   "t0": 14.713,
+   "t1": 15.182,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 15.582,
+   "t1": 15.61,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "nasse",
+   "src": "nasse",
+   "t0": 15.721,
+   "t1": 16.054,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Handabdrücke.",
+   "src": "Handabdrücke.",
+   "t0": 16.129,
+   "t1": 16.943,
+   "key": true,
+   "line": "pD"
+  },
+  {
+   "w": "Ganz",
+   "src": "Ganz",
+   "t0": 17.277,
+   "t1": 17.832,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "frisch.",
+   "src": "frisch.",
+   "t0": 17.881,
+   "t1": 18.351,
+   "key": true,
+   "line": "pD"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 18.778,
+   "t1": 18.852,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "kletterst",
+   "src": "kletterst",
+   "t0": 18.889,
+   "t1": 19.149,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "runter.",
+   "src": "runter.",
+   "t0": 19.186,
+   "t1": 19.926,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Kevin",
+   "src": "Kevin",
+   "t0": 19.994,
+   "t1": 20.334,
+   "key": true,
+   "line": "pE"
+  },
+  {
+   "w": "sitzt",
+   "src": "sitzt",
+   "t0": 20.371,
+   "t1": 20.556,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 20.593,
+   "t1": 20.704,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 20.729,
+   "t1": 20.852,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Schulter.",
+   "src": "Schulter.",
+   "t0": 20.901,
+   "t1": 21.297,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Früher",
+   "src": "Früher",
+   "t0": 21.545,
+   "t1": 21.767,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "nahmen",
+   "src": "nahmen",
+   "t0": 21.823,
+   "t1": 22.064,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Bergleute",
+   "src": "Bergleute",
+   "t0": 22.108,
+   "t1": 22.508,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Kanarienvögel",
+   "src": "Kanarienvögel",
+   "t0": 22.545,
+   "t1": 23.249,
+   "key": true,
+   "line": "pF"
+  },
+  {
+   "w": "mit.",
+   "src": "mit.",
+   "t0": 23.304,
+   "t1": 23.915,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Fiel",
+   "src": "Fiel",
+   "t0": 23.99,
+   "t1": 24.138,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 24.175,
+   "t1": 24.286,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Vogel",
+   "src": "Vogel",
+   "t0": 24.323,
+   "t1": 24.508,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "um,",
+   "src": "um,",
+   "t0": 24.582,
+   "t1": 25.101,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "war",
+   "src": "war",
+   "t0": 25.138,
+   "t1": 25.249,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 25.267,
+   "t1": 25.323,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Luft",
+   "src": "Luft",
+   "t0": 25.382,
+   "t1": 25.619,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "giftig.",
+   "src": "giftig.",
+   "t0": 25.678,
+   "t1": 26.804,
+   "key": true,
+   "line": "pF"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 27.126,
+   "t1": 27.175,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 27.219,
+   "t1": 27.397,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Kevin.",
+   "src": "Kevin.",
+   "t0": 27.459,
+   "t1": 27.841,
+   "key": true,
+   "line": "pF"
+  },
+  {
+   "w": "20",
+   "src": "Zwanzig",
+   "t0": 28.154,
+   "t1": 28.45,
+   "key": true,
+   "line": "pG"
+  },
+  {
+   "w": "Meter",
+   "src": "Meter",
+   "t0": 28.499,
+   "t1": 28.747,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "tiefer:",
+   "src": "tiefer:",
+   "t0": 28.784,
+   "t1": 29.339,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 29.376,
+   "t1": 29.487,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Gang.",
+   "src": "Gang.",
+   "t0": 29.547,
+   "t1": 29.858,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "An",
+   "src": "An",
+   "t0": 30.031,
+   "t1": 30.376,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 30.395,
+   "t1": 30.45,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Wand:",
+   "src": "Wand:",
+   "t0": 30.51,
+   "t1": 30.821,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Striche.",
+   "src": "Striche.",
+   "t0": 30.913,
+   "t1": 31.562,
+   "key": true,
+   "line": "pG"
+  },
+  {
+   "w": "Hundertfünf",
+   "src": "Hundertfünf",
+   "t0": 31.962,
+   "t1": 32.376,
+   "key": true,
+   "line": "pG"
+  },
+  {
+   "w": "Stück.",
+   "src": "Stück.",
+   "t0": 32.425,
+   "t1": 32.969,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Jemand",
+   "src": "Jemand",
+   "t0": 33.08,
+   "t1": 33.487,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "zählt",
+   "src": "zählt",
+   "t0": 33.524,
+   "t1": 33.71,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 33.728,
+   "t1": 33.784,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Tage.",
+   "src": "Tage.",
+   "t0": 33.858,
+   "t1": 34.376,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Genau",
+   "src": "Genau",
+   "t0": 34.432,
+   "t1": 34.673,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 34.71,
+   "t1": 34.821,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "du.",
+   "src": "du.",
+   "t0": 34.895,
+   "t1": 35.376,
+   "key": true,
+   "line": "pG"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 35.46,
+   "t1": 35.71,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 35.728,
+   "t1": 35.784,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Kreide",
+   "src": "Kreide",
+   "t0": 35.839,
+   "t1": 36.08,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "rollt",
+   "src": "rollt",
+   "t0": 36.124,
+   "t1": 36.376,
+   "key": true,
+   "line": "pG"
+  },
+  {
+   "w": "noch.",
+   "src": "noch.",
+   "t0": 36.406,
+   "t1": 36.599,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 36.908,
+   "t1": 36.982,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "rauscht",
+   "src": "rauscht",
+   "t0": 37.019,
+   "t1": 37.278,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 37.297,
+   "t1": 37.352,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Funkgerät.",
+   "src": "Funkgerät.",
+   "t0": 37.411,
+   "t1": 38.019,
+   "key": true,
+   "line": "pH"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 38.419,
+   "t1": 38.474,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Stimme",
+   "src": "Stimme",
+   "t0": 38.519,
+   "t1": 38.771,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "kennst",
+   "src": "kennst",
+   "t0": 38.815,
+   "t1": 39.067,
+   "key": true,
+   "line": "pH"
+  },
+  {
+   "w": "du:",
+   "src": "du:",
+   "t0": 39.116,
+   "t1": 39.289,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Bleiben",
+   "src": "Bleiben",
+   "t0": 39.63,
+   "t1": 39.992,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 40.034,
+   "t1": 40.138,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 40.2,
+   "t1": 40.79,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "Egal,",
+   "src": "Egal,",
+   "t0": 41.039,
+   "t1": 41.464,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "was",
+   "src": "was",
+   "t0": 41.485,
+   "t1": 41.63,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 41.651,
+   "t1": 41.744,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "hören.",
+   "src": "hören.",
+   "t0": 41.786,
+   "t1": 42.656,
+   "key": false,
+   "line": "pR"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 43.076,
+   "t1": 43.15,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Durchsage",
+   "src": "Durchsage",
+   "t0": 43.199,
+   "t1": 43.669,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "kam",
+   "src": "kam",
+   "t0": 43.724,
+   "t1": 43.891,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "nie",
+   "src": "nie",
+   "t0": 43.928,
+   "t1": 44.039,
+   "key": true,
+   "line": "pI"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 44.076,
+   "t1": 44.187,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "draußen.",
+   "src": "draußen.",
+   "t0": 44.224,
+   "t1": 45.039,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Sondern",
+   "src": "Sondern",
+   "t0": 45.509,
+   "t1": 45.891,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "von",
+   "src": "von",
+   "t0": 45.947,
+   "t1": 46.113,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "hier",
+   "src": "hier",
+   "t0": 46.173,
+   "t1": 46.41,
+   "key": true,
+   "line": "pI"
+  },
+  {
+   "w": "unten.",
+   "src": "unten.",
+   "t0": 46.496,
+   "t1": 47.002,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 47.336,
+   "t1": 47.347,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Kevin?",
+   "src": "Kevin?",
+   "t0": 47.409,
+   "t1": 47.866,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Krabbelt",
+   "src": "Krabbelt",
+   "t0": 48.063,
+   "t1": 48.681,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 48.706,
+   "t1": 48.755,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 48.784,
+   "t1": 48.903,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Streichholzschachtel.",
+   "src": "Streichholzschachtel.",
+   "t0": 48.947,
+   "t1": 49.792,
+   "key": true,
+   "line": "pJ"
+  },
+  {
+   "w": "Darauf",
+   "src": "Darauf",
+   "t0": 50.088,
+   "t1": 50.607,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "steht:",
+   "src": "steht:",
+   "t0": 50.656,
+   "t1": 51.051,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Kevin.",
+   "src": "Kevin.",
+   "t0": 51.187,
+   "t1": 52.384,
+   "key": true,
+   "line": "pJ"
+  },
+  {
+   "w": "Über",
+   "src": "Über",
+   "t0": 52.735,
+   "t1": 52.883,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 52.92,
+   "t1": 53.031,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "knallt",
+   "src": "knallt",
+   "t0": 53.08,
+   "t1": 53.402,
+   "key": true,
+   "line": "pK"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 53.42,
+   "t1": 53.476,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "Luke",
+   "src": "Luke",
+   "t0": 53.52,
+   "t1": 53.698,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "zu.",
+   "src": "zu.",
+   "t0": 53.772,
+   "t1": 54.068,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 54.179,
+   "t1": 54.513,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "Rad",
+   "src": "Rad",
+   "t0": 54.568,
+   "t1": 54.735,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "dreht",
+   "src": "dreht",
+   "t0": 54.772,
+   "t1": 54.957,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "sich.",
+   "src": "sich.",
+   "t0": 55.016,
+   "t1": 55.328,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "Von",
+   "src": "Von",
+   "t0": 55.476,
+   "t1": 55.92,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "oben.",
+   "src": "oben.",
+   "t0": 55.979,
+   "t1": 56.29,
+   "key": true,
+   "line": "pK"
+  },
+  {
+   "w": "Hinter",
+   "src": "Hinter",
+   "t0": 56.69,
+   "t1": 56.735,
+   "key": true,
+   "line": "pK"
+  },
+  {
+   "w": "dir",
+   "src": "dir",
+   "t0": 56.79,
+   "t1": 56.957,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "flüstert",
+   "src": "flüstert",
+   "t0": 57.006,
+   "t1": 57.402,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "jemand:",
+   "src": "jemand:",
+   "t0": 57.454,
+   "t1": 57.92,
+   "key": false,
+   "line": "pK"
+  },
+  {
+   "w": "Endlich",
+   "src": "Endlich",
+   "t0": 58.262,
+   "t1": 58.455,
+   "key": false,
+   "line": "pL"
+  },
+  {
+   "w": "bist",
+   "src": "bist",
+   "t0": 58.514,
+   "t1": 58.751,
+   "key": false,
+   "line": "pL"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 58.8,
+   "t1": 58.899,
+   "key": false,
+   "line": "pL"
+  },
+  {
+   "w": "da.",
+   "src": "da.",
+   "t0": 59.023,
+   "t1": 60.455,
+   "key": false,
+   "line": "pL"
+  },
+  {
+   "w": "A:",
+   "src": "A:",
+   "t0": 61.04,
+   "t1": 61.136,
+   "key": true,
+   "line": "pM"
+  },
+  {
+   "w": "Umdrehen.",
+   "src": "Umdrehen.",
+   "t0": 61.358,
+   "t1": 62.544,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "B:",
+   "src": "B:",
+   "t0": 62.766,
+   "t1": 63.284,
+   "key": true,
+   "line": "pM"
+  },
+  {
+   "w": "Rennen.",
+   "src": "Rennen.",
+   "t0": 63.433,
+   "t1": 64.321,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "Schreib",
+   "src": "Schreib",
+   "t0": 64.414,
+   "t1": 64.84,
+   "key": true,
+   "line": "pM"
+  },
+  {
+   "w": "A",
+   "src": "A",
+   "t0": 64.951,
+   "t1": 65.062,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 65.107,
+   "t1": 65.284,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "B.",
+   "src": "B.",
+   "t0": 65.395,
+   "t1": 65.581,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 65.766,
+   "t1": 66.321,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "Mehrheit",
+   "src": "Mehrheit",
+   "t0": 66.366,
+   "t1": 66.692,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "entscheidet",
+   "src": "entscheidet",
+   "t0": 66.721,
+   "t1": 67.136,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 67.229,
+   "t1": 67.507,
+   "key": false,
+   "line": "pM"
+  },
+  {
+   "w": "hundertsechs.",
+   "src": "hundertsechs.",
+   "t0": 67.581,
+   "t1": 68.395,
+   "key": true,
+   "line": "pM"
+  }
+ ]
+}

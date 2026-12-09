@@ -30,6 +30,7 @@ Alles Wichtige liegt im Bereich, den TikTok im Profil-Raster zeigt (mittlerer 3:
 | `16_bunker_teil2.png` | 100 Tage im Bunker – Teil 2 (Tag 101) | JEMAND HAT GEWARTET. |
 | `17_bunker_teil2b.png` | 100 Tage im Bunker – Teil 2, Tür B (Tag 104) | ES KLOPFT. VON UNTEN. (verängstigtes Gesicht, Licht von unten) |
 | `18_allein_tag3.png` | Allein auf der Welt – Tag 3 | WER STEHT DA HINTEN? (Gestalt im Tunnel, Mütze im Vordergrund) |
+| `19_bunker_teil3.png` | 100 Tage im Bunker – Teil 3 (A) | ES DREHT SICH VON SELBST. (Hand greift nach dem Rad, Funken) |
 
 ## So kommen die Cover ins Profil
 

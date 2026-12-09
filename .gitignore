@@ -80,3 +80,19 @@ videos/29_allein_tag3/work/voice/*.take*
 videos/29_allein_tag3/assets/audio/*.wav
 !videos/29_allein_tag3/assets/audio/voice.wav
 videos/29_allein_tag3/renders/
+# Folge 30 (videos/30_bunker_teil3): drawing code in work/, all voice takes and voice.wav are kept; generated mixes stay local
+!videos/30_bunker_teil3/work/
+videos/30_bunker_teil3/work/*
+!videos/30_bunker_teil3/work/_prims.js
+!videos/30_bunker_teil3/work/_base.js
+!videos/30_bunker_teil3/work/_bunker.js
+!videos/30_bunker_teil3/work/_scenes.js
+!videos/30_bunker_teil3/work/_scenes28.js
+!videos/30_bunker_teil3/work/_scenes30.js
+!videos/30_bunker_teil3/work/_render.js
+!videos/30_bunker_teil3/work/voice/
+videos/30_bunker_teil3/work/voice/*.placeholder
+videos/30_bunker_teil3/work/voice/*.take*
+videos/30_bunker_teil3/assets/audio/*.wav
+!videos/30_bunker_teil3/assets/audio/voice.wav
+videos/30_bunker_teil3/renders/
