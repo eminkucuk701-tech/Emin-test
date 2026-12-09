@@ -115,6 +115,8 @@ Zweiter Kommentar: `Teil 1 und 2 verpasst? 👀 Sie sind in der Playlist „100 
 
 ## Posten
 
-- Wie Teil 1 und 2 um 18:00 Uhr posten und in die Playlist „100 Tage im Bunker“ legen.
-- Als Cover das allererste Bild wählen (Cover „ES DREHT SICH VON SELBST.“).
-- **Erst posten, wenn du dieses Video ausdrücklich freigibst.**
+- Freigegeben vom Nutzer am 09.12.2026 („Poste es auf tiktok“).
+- Metricool-Post **461321833**, TikTok, **09.12.2026, 20:00 Uhr** (Europe/Berlin), automatisch veröffentlicht.
+- Caption, angepinnter Kommentar (Abstimmung Tag 106) und TikTok-Titel „100 Tage im Bunker – Teil 3: Es dreht sich von selbst“ wie oben; als KI-Inhalt gekennzeichnet, öffentlich.
+- Cover-Bild mitgeschickt; beim persönlichen TikTok-Konto ignoriert TikTok es, das Cover ist aber ohnehin das erste Bild im Video.
+- Noch von Hand in der App: in die Playlist „100 Tage im Bunker“ legen, zweiten Kommentar („Teil 1 und 2 verpasst? …“) setzen und den Abstimmungs-Kommentar anpinnen.
