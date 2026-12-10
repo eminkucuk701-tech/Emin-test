@@ -126,3 +126,21 @@ videos/32_keine_politiker/work/voice/*.take*
 videos/32_keine_politiker/assets/audio/voice_eq.wav
 videos/32_keine_politiker/assets/audio/voice_raw.wav
 videos/32_keine_politiker/assets/audio/mix.wav
+# Folge 33 (videos/33_unsterblich): explainer on the spot framework; scene source in work/, voice takes kept, generated mixes stay local
+!videos/33_unsterblich/work/
+videos/33_unsterblich/work/*
+!videos/33_unsterblich/work/_engine.js
+!videos/33_unsterblich/work/_people.js
+!videos/33_unsterblich/work/_world.js
+!videos/33_unsterblich/work/_sets.js
+!videos/33_unsterblich/work/_sets2.js
+!videos/33_unsterblich/work/_sets3.js
+!videos/33_unsterblich/work/_scenes.js
+!videos/33_unsterblich/work/_scenes2.js
+!videos/33_unsterblich/work/_scenes3.js
+!videos/33_unsterblich/work/_text.js
+!videos/33_unsterblich/work/voice/
+videos/33_unsterblich/work/voice/*.take*
+videos/33_unsterblich/assets/audio/voice_eq.wav
+videos/33_unsterblich/assets/audio/voice_raw.wav
+videos/33_unsterblich/assets/audio/mix.wav

@@ -1,0 +1,47 @@
+{
+ "pA": {
+  "text": "[excited] Ab heute stirbt kein Mensch mehr. Weltweit wären heute rund hundertsiebzigtausend Menschen gestorben.",
+  "heard": "Ab heute stirbt kein Mensch mehr. Weltweit wären heute rund 170.000 Menschen gestorben.",
+  "sim": 1.0
+ },
+ "pB": {
+  "text": "[mysterious] Und warte, wer am Ende die Rechnung bezahlt.",
+  "heard": "Und warte, wer am Ende die Rechnung bezahlt.",
+  "sim": 1.0
+ },
+ "pC": {
+  "text": "[excited] Tag eins: Die ganze Welt feiert. [sarcastic] Der Bestatter macht Urlaub. [curious] Klingt perfekt? Dann spul zehn Jahre vor.",
+  "heard": "Tag 1. Die ganze Welt feiert. Der Bestatter macht Urlaub. Klingt perfekt, dann spult 10 Jahre vor.",
+  "sim": 0.995
+ },
+ "pD": {
+  "text": "[serious] Das Problem: Niemand stirbt, aber alle werden älter. Jedes Jahr kommen rund hundertdreißig Millionen Babys dazu. Aber niemand geht. Die Erde hat plötzlich neuneinhalb Milliarden Menschen.",
+  "heard": "Das Problem. Niemand stirbt, aber alle werden älter. Jedes Jahr kommen rund 130 Millionen Babys dazu, aber niemand geht. Die Erde hat plötzlich neuneinhalb Milliarden Menschen.",
+  "sim": 0.958
+ },
+ "pE": {
+  "text": "[serious] Die Krankenhäuser laufen über. Wer schwer krank ist, bleibt es. Jahrzehntelang. [sarcastic] Und deine Traumwohnung? Wird nie wieder frei.",
+  "heard": "Die Krankenhäuser laufen über. Wer schwer krank ist, bleibt es. Jahrzehntelang. Und deine Traumwohnung wird nie wieder frei.",
+  "sim": 1.0
+ },
+ "pF": {
+  "text": "Schon heute bekommen in Deutschland rund einundzwanzig Millionen Menschen Rente. Und jetzt hört keiner mehr damit auf. [amused] Oma feiert ihren hundertfünfzigsten Geburtstag. Seit fünfundachtzig Jahren bekommt sie Rente.",
+  "heard": "Schon heute bekommen in Deutschland rund 21 Millionen Menschen Rente. Und jetzt hört keiner mehr damit auf. Oma feiert ihren 150. Geburtstag. Seit 85 Jahren bekommt sie Rente.",
+  "sim": 1.0
+ },
+ "pG": {
+  "text": "[serious] Und wer bezahlt das? Du. Jeden Monat. Bis in alle Ewigkeit.",
+  "heard": "Und wer bezahlt das? Du! Jeden Monat. Bis in alle Ewigkeit.",
+  "sim": 1.0
+ },
+ "pH": {
+  "text": "[excited] Ein Tier schafft das wirklich: die unsterbliche Qualle. Wird sie alt, wird sie einfach wieder jung.",
+  "heard": "Ein Tier schafft das wirklich. Die unsterbliche Qualle. Wird sie alt, wird sie einfach wieder jung.",
+  "sim": 1.0
+ },
+ "pI": {
+  "text": "[curious] Würdest du für immer leben wollen? Ja oder nein?",
+  "heard": "Würdest du für immer leben wollen? Ja oder nein?",
+  "sim": 1.0
+ }
+}

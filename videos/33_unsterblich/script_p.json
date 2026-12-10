@@ -1,0 +1,117 @@
+{
+ "title": "33_unsterblich",
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Ab heute stirbt kein Mensch mehr. Weltweit wären heute rund hundertsiebzigtausend Menschen gestorben.",
+   "el_text": "[excited] Ab heute stirbt kein Mensch mehr. Weltweit wären heute rund hundertsiebzigtausend Menschen gestorben.",
+   "check": "Ab heute stirbt kein Mensch mehr. Weltweit wären heute rund 170.000 Menschen gestorben.",
+   "members": [
+    "s01",
+    "s02"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.3
+  },
+  {
+   "id": "pB",
+   "text": "Und warte, wer am Ende die Rechnung bezahlt.",
+   "el_text": "[mysterious] Und warte, wer am Ende die Rechnung bezahlt.",
+   "check": "Und warte, wer am Ende die Rechnung bezahlt.",
+   "members": [
+    "s03"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pC",
+   "text": "Tag eins: Die ganze Welt feiert. Der Bestatter macht Urlaub. Klingt perfekt? Dann spul zehn Jahre vor.",
+   "el_text": "[excited] Tag eins: Die ganze Welt feiert. [sarcastic] Der Bestatter macht Urlaub. [curious] Klingt perfekt? Dann spul zehn Jahre vor.",
+   "check": "Tag 1: Die ganze Welt feiert. Der Bestatter macht Urlaub. Klingt perfekt? Dann spul 10 Jahre vor.",
+   "members": [
+    "s04",
+    "s05",
+    "s06"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pD",
+   "text": "Das Problem: Niemand stirbt, aber alle werden älter. Jedes Jahr kommen rund hundertdreißig Millionen Babys dazu. Aber niemand geht. Die Erde hat plötzlich neuneinhalb Milliarden Menschen.",
+   "el_text": "[serious] Das Problem: Niemand stirbt, aber alle werden älter. Jedes Jahr kommen rund hundertdreißig Millionen Babys dazu. Aber niemand geht. Die Erde hat plötzlich neuneinhalb Milliarden Menschen.",
+   "check": "Das Problem: Niemand stirbt, aber alle werden älter. Jedes Jahr kommen rund 130 Millionen Babys dazu. Aber niemand geht. Die Erde hat plötzlich 9,5 Milliarden Menschen.",
+   "members": [
+    "s07",
+    "s08",
+    "s09",
+    "s10"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pE",
+   "text": "Die Krankenhäuser laufen über. Wer schwer krank ist, bleibt es. Jahrzehntelang. Und deine Traumwohnung? Wird nie wieder frei.",
+   "el_text": "[serious] Die Krankenhäuser laufen über. Wer schwer krank ist, bleibt es. Jahrzehntelang. [sarcastic] Und deine Traumwohnung? Wird nie wieder frei.",
+   "check": "Die Krankenhäuser laufen über. Wer schwer krank ist, bleibt es. Jahrzehntelang. Und deine Traumwohnung? Wird nie wieder frei.",
+   "members": [
+    "s11",
+    "s12",
+    "s13"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pF",
+   "text": "Schon heute bekommen in Deutschland rund einundzwanzig Millionen Menschen Rente. Und jetzt hört keiner mehr damit auf. Oma feiert ihren hundertfünfzigsten Geburtstag. Seit fünfundachtzig Jahren bekommt sie Rente.",
+   "el_text": "Schon heute bekommen in Deutschland rund einundzwanzig Millionen Menschen Rente. Und jetzt hört keiner mehr damit auf. [amused] Oma feiert ihren hundertfünfzigsten Geburtstag. Seit fünfundachtzig Jahren bekommt sie Rente.",
+   "check": "Schon heute bekommen in Deutschland rund 21 Millionen Menschen Rente. Und jetzt hört keiner mehr damit auf. Oma feiert ihren 150. Geburtstag. Seit 85 Jahren bekommt sie Rente.",
+   "members": [
+    "s14",
+    "s15",
+    "s16",
+    "s17"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pG",
+   "text": "Und wer bezahlt das? Du. Jeden Monat. Bis in alle Ewigkeit.",
+   "el_text": "[serious] Und wer bezahlt das? Du. Jeden Monat. Bis in alle Ewigkeit.",
+   "check": "Und wer bezahlt das? Du. Jeden Monat. Bis in alle Ewigkeit.",
+   "members": [
+    "s18",
+    "s19"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.35
+  },
+  {
+   "id": "pH",
+   "text": "Ein Tier schafft das wirklich: die unsterbliche Qualle. Wird sie alt, wird sie einfach wieder jung.",
+   "el_text": "[excited] Ein Tier schafft das wirklich: die unsterbliche Qualle. Wird sie alt, wird sie einfach wieder jung.",
+   "check": "Ein Tier schafft das wirklich: die unsterbliche Qualle. Wird sie alt, wird sie einfach wieder jung.",
+   "members": [
+    "s20",
+    "s21"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pI",
+   "text": "Würdest du für immer leben wollen? Ja oder nein?",
+   "el_text": "[curious] Würdest du für immer leben wollen? Ja oder nein?",
+   "check": "Würdest du für immer leben wollen? Ja oder nein?",
+   "members": [
+    "s22"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  }
+ ]
+}
