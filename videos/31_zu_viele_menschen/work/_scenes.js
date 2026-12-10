@@ -1,327 +1,367 @@
-// ---------------------------------------------------------------- Folge 31 "Zu viele Menschen?" – explainer, portrait 1080×1920
-// Rules from the user's prompt: one sentence = one scene with its own animation, something new every 2–3 s,
-// the sentence big at the top with the key word coloured, ONE font (Montserrat), THREE colours (night blue, cream white, signal yellow).
-const BG = "#0D1B3A", WH = "#F5F1E6", YE = "#FFC83D";
-const wa = (a) => `rgba(245,241,230,${a})`, ya = (a) => `rgba(255,200,61,${a})`, ba = (a) => `rgba(13,27,58,${a})`;
-const SENT = SPOTK.sent;
-const CX = 540, CY = 1110;
-const pop = (t, a, d = 0.3) => (t < a ? 0 : backOut((t - a) / d));
-const fade = (t, a, d = 0.25) => clamp((t - a) / d);
+// ---------------------------------------------------------------- Folge 31 v2 "Zu viele Menschen?" – one 3D scene per sentence (rule 1), people in every shot
+// Each scene: shot() moves the camera, env() sets light and haze, skyDraw() paints the sky, the world is built from faces, flush() paints it (inside rolled() for camera roll).
+// Screen-space weather, the sentence block and the HUD are drawn afterwards in _text.js (hudSpot).
+const KEYT = (S) => S.k - S.s;   // local time of the key word
+function scene3d(S, lt, A, E, sky, build) { shot(S, lt, A); env(E); rolled(() => { skyDraw(...sky); build(); flush(); }); }
+const DUSK = { haze: [226, 172, 128], fog: { near: 140, far: 700, max: 0.42 }, amb: 0.72, dif: 0.42, light: [-0.7, 0.5, -0.3], shadowA: 0.12 };
+const DUSKSKY = ["#24304E", "#F0A76C", "#1F4E63", { mid: "#8C6F86", near: "#3E6A78", sun: [-0.8, 0.12, -1], sunR: 520, sunCore: 0.9 }];
+const NIGHT = { haze: [40, 46, 70], fog: { near: 30, far: 170, max: 0.5 }, amb: 0.68, dif: 0.32, light: [0.3, 0.8, 0.6], shadowA: 0.12 };
+const NIGHTSKY = ["#070B16", "#26314F", "#2C313C"];
 
-function T(s, x, y, size, col = WH, o = {}) { txt(s, x, y, MS(size, o.w || 900), col, o); }
-function stage(t) {   // night blue + soft flashlight cone + drifting dust
-  ctx.fillStyle = BG; ctx.fillRect(-400, -400, 1880, 2720);
-  glow(540, 1110, 980, 0.10, "245,241,230");
-  for (let i = 0; i < 44; i++) {
-    const x = ((rnd(i * 3) * 1080 + t * (6 + rnd(i) * 14)) % 1180) - 50, y = ((rnd(i * 5) * 1920 - t * (5 + rnd(i + 9) * 12)) % 1920 + 1920) % 1920;
-    ctx.fillStyle = wa(0.05 + 0.09 * rnd(i * 7)); circle(x, y, 1.5 + rnd(i * 11) * 2.5); ctx.fill();
+// s01 + loop: people rain down onto Corsica, the camera dives from the sky
+function sIsland(t, lt, S) {
+  const vt = lt + (S.vt0 || 0), land = clamp((vt - 0.05) / 1.55);
+  scene3d(S, Math.max(0, vt), { e0: [-30, 240, 150], t0: [0, 0, -2], e1: [22, 46, 66], t1: [-2, 0, -8], fov: 50, hand: 0.4, d: 2.6, roll0: -0.06, roll1: 0.03 }, DUSK, DUSKSKY,
+    () => island(t, { land: vt < 0 ? 0 : land }));
+}
+
+// s02: at eye level inside the crowd, every person on one square metre; then the crane shot out to the coast
+const HERO = [0.5, 0, 2.5];
+const KGRID = (() => { const a = []; for (let x = -40; x < 40; x++) for (let z = -38; z < 3; z++) { if (x === 0 && z === 2) continue; const i = (x + 50) * 97 + (z + 50);
+  a.push({ p: [x + 0.5 + (rnd(i * 31) - 0.5) * 0.22, 0, z + 0.5 + (rnd(i * 17) - 0.5) * 0.22], k: i, ry: (rnd(i * 13) - 0.5) * 0.9 }); } return a; })();
+function sKorsika(t, lt, S) {
+  const kt = S.kopf - S.s, sq = clamp((lt - kt + 0.75) / 0.3), grid = clamp((lt - kt) / 0.8), cr = kt + 0.2;
+  shot(S, lt - cr, { e0: [1.5, 2.45, 7.4], t0: [0.45, 1.2, 1.8], e1: [6, 22, 32], t1: [0, 0, -30], fov: 52, d: Math.max(1, S.k - S.kopf + 0.4), hand: 0.8, roll0: 0.04, roll1: -0.02 });
+  env({ haze: [236, 178, 128], fog: { near: 40, far: 260, max: 0.42 }, amb: 0.74, dif: 0.4, light: [-0.75, 0.45, -0.4], shadowA: 0.16 });
+  rolled(() => {
+    skyDraw("#2A3554", "#F2AC70", "#9A8A5E", { mid: "#9A7A88", near: "#9A8A5E", sun: [-0.85, 0.1, -1], sunR: 560, sunCore: 0.9 });
+    face([[-60, 0, -42], [-60, 0, 30], [60, 0, 30], [60, 0, -42]], "#8E8A5A", { ground: true, flat: true });
+    face([[-300, -0.02, -500], [-300, -0.02, -130], [300, -0.02, -130], [300, -0.02, -500]], "#2C5E73", { ground: true, flat: true, lum: 1.05 });
+    for (let x = -120; x < 120; x += 40) face([[x, -0.01, -130], [x, -0.01, -42], [x + 40, -0.01, -42], [x + 40, -0.01, -130]], "#2E6680", { ground: true, flat: true, lum: 1.05 });
+    face([[-300, 0.0, -46], [-300, 0.0, -42], [300, 0.0, -42], [300, 0.0, -46]], "#E6D3A0", { ground: true, flat: true, bias: 1 });
+    for (const [x, z, r, h] of [[-90, -190, 34, 30], [-30, -230, 44, 40], [50, -200, 36, 26], [110, -170, 28, 20]]) cone([x, 0, z], r, h, "#7A7088", 6);
+    if (grid > 0) { const R = 0.5 + grid * 40, o = { ground: true, flat: true, bias: 4, lum: 1.05 }, c = "#EEE6D0";
+      for (let i = -40; i <= 40; i++) { if (Math.abs(i) > R) continue; const zz = Math.min(R, 41);
+        face([[i - 0.025, 0.012, 3 - zz], [i - 0.025, 0.012, 3], [i + 0.025, 0.012, 3], [i + 0.025, 0.012, 3 - zz]], c, o); }
+      for (let j = -38; j <= 3; j++) { if (3 - j > R) continue; const xx = Math.min(R, 40); face([[-xx, 0.012, j - 0.025], [xx, 0.012, j - 0.025], [xx, 0.012, j + 0.025], [-xx, 0.012, j + 0.025]], c, o); } }
+    const high = CAM.e[1] > 6;
+    for (const P of KGRID) { const d = Math.hypot(P.p[0] - CAM.e[0], P.p[2] - CAM.e[2]);
+      if (!high && d < 13) person3d(P.p, P.ry, t, P.k, { noShadow: true, arms: P.k % 7 === 0 ? "wave" : undefined, smile: P.k % 3 === 0 }); else mini(P.p, P.k, {}); }
+    person3d(HERO, faceTo(HERO, CAM.e) * 0.6, t, 3, { arms: lt > kt - 0.6 ? "wave" : "down", smile: true, shirt: "#E8B23A", noShadow: true });
+    if (sq > 0) { line3d([[0, 0.03, 2], [1, 0.03, 2], [1, 0.03, 3], [0, 0.03, 3], [0, 0.03, 2]], `rgba(255,200,61,${sq})`, 0.07);
+      face([[0, 0.02, 2], [0, 0.02, 3], [1, 0.02, 3], [1, 0.02, 2]], "#FFC83D", { ground: true, flat: true, bias: 5, alpha: 0.35 * sq });
+      if (!high) label3d([0.5, 2.05, 2.5], "1 m²", 0.28, YE, ba(0.85)); }
+    flush();
+  });
+}
+
+// s04: a night square – one person, then two, four, eight … the crowd keeps doubling
+function sMehr(t, lt, S) {
+  const n = Math.min(900, Math.pow(2, Math.floor(lt / 0.2)));
+  scene3d(S, lt, { e0: [0.4, 1.9, 5], t0: [0, 1.2, -2], e1: [0, 16, 26], t1: [0, 0, -8], fov: 55, hand: 1, roll0: -0.05, roll1: 0.02 }, NIGHT, NIGHTSKY, () => {
+    plaza(t); for (let i = 0; i < n; i++) { const P = PLAZAP[i], b = backOut(clamp((lt - Math.log2(i + 1) * 0.2) / 0.18)); if (b <= 0.01) continue;
+      crowdPerson(P.p, (rnd(i * 3) - 0.5) * 2.4, t, P.k, { pop: b, s: b, walk: true, t, near: 8 }); }
+  });
+}
+
+// s05: a scramble crossing seen from above – thousands crossing at once; the HUD counter rolls up to 8.2 billion
+const XWALK = (() => { const a = []; for (let i = 0; i < 300; i++) a.push({ lane: i % 5, s: rnd(i * 3), off: (rnd(i * 5) - 0.5) * 2.6, k: i, sp: 0.8 + rnd(i * 7) * 0.5 }); return a; })();
+const CARCOL = ["#E8B23A", "#3E6FB0", "#C93A33", "#F2F2F2", "#2E3238", "#6FA0C8"];
+function car3d(pos, ry, col) { const L = (x, y, z) => xf([x, y, z], pos, ry); box(pos, 1.9, 0.75, 4.2, col, { ry, y0: 0.3, shadow: false }); box(L(0, 0, -0.2), 1.7, 0.6, 2.2, "#2A3240", { ry, y0: 1.05, shadow: false, cols: { top: col } });
+  shadow(pos, 2.0, 4.3, 0.6, ry);
+  OVER.push(() => { for (const sx of [-0.65, 0.65]) { const q = projW(L(sx, 0.75, 2.12)); if (!q) continue; const r = Math.min(160, 0.9 * q[2]); ctx.save(); ctx.globalCompositeOperation = "lighter"; const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(255,245,220,.85)"); g.addColorStop(1, "rgba(255,240,200,0)"); ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); ctx.restore(); } }); }
+function sAcht(t, lt, S) {
+  scene3d(S, lt, { e0: [14, 38, 26], t0: [0, 0, -1], e1: [-10, 26, 20], t1: [0, 0, -2], fov: 55, hand: 0.6, roll0: 0.08, roll1: 0.02 }, { ...NIGHT, fog: { near: 40, far: 160, max: 0.5 }, amb: 0.62 }, ["#0B1020", "#2E3A5C", "#2B2F38"], () => {
+    face([[-90, 0, -90], [-90, 0, 70], [90, 0, 70], [90, 0, -90]], "#2B2F38", { ground: true, flat: true });
+    for (const [x0, x1, z0, z1] of [[-90, -9, -90, -9], [9, 90, -90, -9], [-90, -9, 9, 70], [9, 90, 9, 70]]) face([[x0, 0.15, z0], [x0, 0.15, z1], [x1, 0.15, z1], [x1, 0.15, z0]], "#4A4E58", { ground: true, flat: true, bias: 1 });
+    const W2 = { ground: true, flat: true, bias: 2, lum: 0.95 };
+    for (let i = -5; i <= 5; i++) for (const s of [-1, 1]) { face([[i * 1.6 - 0.45, 0.02, s * 7 - 1.5], [i * 1.6 - 0.45, 0.02, s * 7 + 1.5], [i * 1.6 + 0.45, 0.02, s * 7 + 1.5], [i * 1.6 + 0.45, 0.02, s * 7 - 1.5]], "#D8D8D2", W2);
+      face([[s * 7 - 1.5, 0.02, i * 1.6 - 0.45], [s * 7 + 1.5, 0.02, i * 1.6 - 0.45], [s * 7 + 1.5, 0.02, i * 1.6 + 0.45], [s * 7 - 1.5, 0.02, i * 1.6 + 0.45]], "#D8D8D2", W2); }
+    for (const P of XWALK) { const u = (P.s + t * 0.05 * P.sp) % 1, x = lerp(-11, 11, u); let p;
+      if (P.lane === 0) p = [x, 0, -7 + P.off * 0.4]; else if (P.lane === 1) p = [-x, 0, 7 + P.off * 0.4]; else if (P.lane === 2) p = [-7 + P.off * 0.4, 0, x]; else if (P.lane === 3) p = [7 + P.off * 0.4, 0, -x];
+      else p = [x * 0.8 + P.off, 0, x * 0.8 - P.off];   // diagonal
+      mini(p, P.k, { walk: true, t, h: 1.7 }); }
+    for (let i = 0; i < 5; i++) { car3d([-3.2, 0, -12 - i * 6], 0, CARCOL[i % CARCOL.length]); car3d([3.2, 0, 12 + i * 6], Math.PI, CARCOL[(i + 3) % CARCOL.length]); car3d([12 + i * 6, 0, 3.2], -Math.PI / 2, CARCOL[(i + 1) % CARCOL.length]); }
+    for (const b of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) for (let j = 0; j < 3; j++) sqBuilding({ x: b[0] * (16 + j * 11), z: b[1] * 18, ry: 0, w: 9, h: 14 + ((j * 7 + b[0] * 3 + 9) % 4) * 6, col: ["#4A4E5E", "#3F4A58", "#5A5466"][j], i: j * 5 + b[0] * 2 + b[1] + 20 }, t);
+  });
+}
+
+// s06: maternity ward – a newborn appears every quarter second, the wall clock ticks
+function sBabys(t, lt, S) {
+  scene3d(S, lt, { e0: [-2.6, 1.45, 0.6], t0: [0.6, 1.0, -2.0], e1: [-1.0, 1.5, 0.4], t1: [2.0, 1.0, -2.1], fov: 54, hand: 0.7, roll0: -0.03, roll1: 0.02 },
+    { haze: [150, 160, 170], fog: { near: 50, far: 200, max: 0 }, amb: 0.64, dif: 0.42, light: [-0.45, 0.9, 0.5], shadow: "#3A4050", shadowA: 0.24 }, ["#5A6470", "#5A6470", "#565F6A"], () => {
+      room(-4.5, 4.5, -6.5, 4.2, 3.0, { floor: "#76828F", ceil: "#7E838B", wall: "#93A3B1", back: "#9AAAB8" });
+      wallRect(-4.4, 0.9, 4.4, 1.0, -6.49, "#B9D4E4", 2);
+      wallClock({ c: [0.6, 1.62, -6.488], ux: [1, 0, 0], uy: [0, 1, 0], n: [0, 0, 1] }, 0.36, 36840 + Math.floor(lt));
+      for (let i = 0; i < 12; i++) { const row = Math.floor(i / 6), c = i % 6, bt = i < 2 ? -1 : 0.1 + (i - 2) * 0.25, born = lt >= bt, p = [-3.0 + c * 1.25, 0, -1.5 - row * 2.3];
+        bassinet(p, 0, t, born ? { baby: { blanket: ["#A9C4E0", "#F2C4D2", "#F4E3A8", "#BFE0C8"][i % 4], hat: "#F4F1EA", ph: i } } : {});
+        if (born && lt - bt < 0.35) { const a = 1 - (lt - bt) / 0.35, q0 = [p[0], 0.8, p[2]]; OVER.push(() => { const q = projW(q0); if (!q) return; ctx.strokeStyle = `rgba(255,200,61,${a})`; ctx.lineWidth = 5; circle(q[0], q[1], (1 - a) * 0.7 * q[2] + 12); ctx.stroke(); }); } }
+      human([3.0, 0, -4.4 + Math.sin(t * 0.6) * 0.2], -Math.PI / 2 - 0.5, t, { shirt: "#7FC2C1", pants: "#7FC2C1", hair: HAIR.black, hairStyle: "bun", arms: ["down", "hold"], skin: SK.b });
+      human([-4.0, 0, -4.2], 0.6, t, { shirt: "#5F7FA6", pants: "#3F4656", hair: HAIR.brown, arms: "hold", smile: true });
+    });
+}
+
+// s07: two candles on a rainy windowsill go out – two people die every second; outside, people with umbrellas
+function sSterben(t, lt, S) {
+  const out1 = S.w - S.s + 0.05, out2 = out1 + 0.45;
+  scene3d(S, lt, { e0: [0.16, 1.16, 1.25], t0: [0, 1.0, -0.6], e1: [-0.04, 1.12, 0.85], t1: [0, 1.0, -0.6], fov: 50, hand: 0.4 },
+    { haze: [20, 24, 36], fog: { near: 6, far: 40, max: 0.4 }, amb: 0.42, dif: 0.28, light: [0.2, 0.6, 0.8], shadowA: 0.1 }, ["#0A0E1A", "#141B2E", "#101420"], () => {
+      face([[-3, 0, -0.9], [3, 0, -0.9], [3, 3, -0.9], [-3, 3, -0.9]], "#20222C", { ground: true, flat: true });
+      const win = [[-0.85, 2.3, -0.89], [0.85, 2.3, -0.89], [0.85, 0.9, -0.89], [-0.85, 0.9, -0.89]];
+      faceFn(win, () => { const a = projW(win[0]), b = projW(win[2]); if (!a || !b) return; const x0 = a[0], y0 = a[1], w = b[0] - a[0], h = b[1] - a[1];
+        ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip(); const g = ctx.createLinearGradient(0, y0, 0, y0 + h); g.addColorStop(0, "#16223A"); g.addColorStop(1, "#2A3450"); ctx.fillStyle = g; ctx.fillRect(x0, y0, w, h);
+        for (let i = 0; i < 26; i++) { const x = x0 + rnd(i * 3) * w, y = y0 + (0.35 + rnd(i * 5) * 0.6) * h, r = 18 + rnd(i * 7) * 60; const gg = ctx.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, `rgba(${rnd(i) < 0.5 ? "255,200,120" : "150,180,255"},.28)`); gg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = gg; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
+        for (let i = 0; i < 4; i++) { const x = x0 + (((rnd(i * 9) + t * (0.05 + 0.03 * i) * (i % 2 ? 1 : -1)) % 1 + 1) % 1) * w, y = y0 + h * (0.95 - (i % 2) * 0.04), s = h * (0.11 + 0.02 * (i % 2));
+          ctx.fillStyle = "rgba(8,10,18,.8)"; ctx.fillRect(x - s * 0.1, y - s * 0.75, s * 0.2, s * 0.75); circle(x, y - s * 0.85, s * 0.09); ctx.fill(); ctx.beginPath(); ctx.ellipse(x, y - s * 1.0, s * 0.32, s * 0.16, 0, Math.PI, 0); ctx.fill(); }
+        for (let i = 0; i < 70; i++) { const x = x0 + rnd(i * 13) * w, y = y0 + ((rnd(i * 17) * 1.2 + t * (0.03 + rnd(i * 19) * 0.25)) % 1.2) * h; ctx.fillStyle = "rgba(210,225,245,.4)"; ctx.beginPath(); ctx.ellipse(x, y, 3 + rnd(i) * 4, 5 + rnd(i * 2) * 7, 0, 0, 7); ctx.fill(); }
+        ctx.restore(); }, 0.01);
+      box([0, 0.82, -0.75], 2.0, 0.08, 0.36, "#4A3E36", { shadow: false });
+      for (const [x, o] of [[-0.18, out1], [0.18, out2]]) { cyl([x, 0.86, -0.72], 0.075, 0.03, "#B89A5A", 12, { shadow: false }); cyl([x, 0.89, -0.72], 0.05, 0.17, "#F2EAD8", 12, { shadow: false, top: "#E6DCC6" });
+        const lit = lt < o, q0 = [x, 1.11, -0.72];
+        OVER.push(() => { const q = projW(q0); if (!q) return; ctx.save();
+          if (lit) { const fl = 1 + 0.08 * Math.sin(t * 23 + x * 9) + 0.05 * Math.sin(t * 37), r = Math.min(240, 0.3 * q[2]) * fl;
+            const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(255,190,110,.42)"); g.addColorStop(1, "rgba(255,170,90,0)"); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+            ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(255,226,150,1)"; ctx.beginPath(); ctx.ellipse(q[0], q[1] - 0.05 * q[2], 0.022 * q[2], 0.06 * q[2] * fl, 0, 0, 7); ctx.fill(); }
+          else { const a = clamp(1 - (lt - o) / 1.4); for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(200,205,215,${a * 0.4})`; ctx.lineWidth = 3; ctx.beginPath();
+            for (let j = 0; j < 14; j++) { const yy = q[1] - j * 0.03 * q[2] * (1 + (lt - o)), xx = q[0] + Math.sin(j * 0.6 + t * 3 + i) * 0.02 * q[2] * j * 0.3; j ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } }
+          ctx.restore(); }); }
+    });
+}
+
+// s08: time-lapse – a city grows out of the ground, day and night race past
+const CITYG = (() => { const a = []; for (let gx = -6; gx <= 6; gx++) for (let gz = -9; gz <= 4; gz++) { const i = (gx + 20) * 41 + gz + 20; if (rnd(i) < 0.2) continue;
+  a.push({ x: gx * 9, z: gz * 9, w: 5 + rnd(i * 3) * 2.5, h: 6 + rnd(i * 5) ** 2 * 28, t0: rnd(i * 7) * 2.4, col: ["#9AA3B5", "#B5A898", "#8C95A8", "#C2B8A6", "#7E8899"][i % 5], i }); } return a; })();
+function sJahr(t, lt, S) {
+  const day = 0.5 + 0.5 * Math.cos(lt * 3.6), sky = mixc("#0B1226", "#7FA8D8", day), hor = mixc("#2A3550", "#F3D2A8", day);
+  scene3d(S, lt, { e0: [70, 95, 105], t0: [0, 0, -22], e1: [28, 78, 112], t1: [0, 4, -26], fov: 52, hand: 0.4, roll0: 0.06, roll1: -0.02 },
+    { haze: [lerp(40, 205, day), lerp(48, 210, day), lerp(70, 220, day)], fog: { near: 60, far: 260, max: 0.55 }, amb: lerp(0.5, 0.8, day), dif: lerp(0.15, 0.32, day), light: [Math.cos(lt * 3.6 + 2), 0.7, 0.4], shadowA: 0.18 * day }, [sky, hor, "#3A4048"], () => {
+      face([[-120, 0, -140], [-120, 0, 80], [120, 0, 80], [120, 0, -140]], mixh("#3A4430", "#6E7A52", day), { ground: true, flat: true });
+      for (let i = -7; i <= 7; i++) { face([[i * 9 + 4.1, 0.02, -100], [i * 9 + 4.1, 0.02, 50], [i * 9 + 4.9, 0.02, 50], [i * 9 + 4.9, 0.02, -100]], "#2E3138", { ground: true, flat: true, bias: 1 });
+        face([[-70, 0.02, i * 9 + 4.1], [70, 0.02, i * 9 + 4.1], [70, 0.02, i * 9 + 4.9], [-70, 0.02, i * 9 + 4.9]], "#2E3138", { ground: true, flat: true, bias: 1 }); }
+      for (const B of CITYG) { const g = clamp((lt - B.t0 * 0.8) / 0.9); if (g <= 0) continue; const h = Math.max(0.5, B.h * eout(g)); box([B.x, 0, B.z], B.w, h, B.w, B.col, { cols: { top: "#5A6070" } });
+        if (g < 1) { cyl([B.x + B.w * 0.6, 0, B.z], 0.15, h + 6, "#E8B23A", 4, { shadow: false }); box([B.x + B.w * 0.6 + 2, h + 6, B.z], 6, 0.3, 0.3, "#E8B23A", { shadow: false }); }
+        else if (day < 0.45) for (let r = 0; r < Math.floor(h / 4); r++) if (rnd(B.i * 7 + r) < 0.7) face([[B.x - B.w / 2 + 0.6, r * 4 + 2, B.z + B.w / 2 + 0.03], [B.x + B.w / 2 - 0.6, r * 4 + 2, B.z + B.w / 2 + 0.03], [B.x + B.w / 2 - 0.6, r * 4 + 3, B.z + B.w / 2 + 0.03], [B.x - B.w / 2 + 0.6, r * 4 + 3, B.z + B.w / 2 + 0.03]], "#F2C46A", { flat: true, lum: 1.1, zs: -0.05 }); }
+      OVER.push(() => { ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+        for (let i = -7; i <= 7; i++) for (const s of [0, 1]) { const ph = (t * 0.9 + rnd(i * 3 + s)) % 1, a = s ? [i * 9 + 4.5, 0.4, lerp(50, -100, ph)] : [lerp(-70, 70, ph), 0.4, i * 9 + 4.5], b = s ? [i * 9 + 4.5, 0.4, lerp(50, -100, ph) + 18] : [lerp(-70, 70, ph) - 18, 0.4, i * 9 + 4.5];
+          const qa = projW(a), qb = projW(b); if (!qa || !qb) continue; ctx.strokeStyle = s ? "rgba(255,90,70,.6)" : "rgba(255,240,200,.6)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(qa[0], qa[1]); ctx.lineTo(qb[0], qb[1]); ctx.stroke(); }
+        ctx.globalCompositeOperation = "source-over"; for (let i = 0; i < 360; i++) { const st = i % 15 - 7, s = i % 2, ph = (rnd(i * 7) + t * 0.12 * (s ? 1 : -1) + 1) % 1, side = i % 4 < 2 ? -0.7 : 0.7;
+          const p = s ? [st * 9 + 4.5 + side, 0.3, lerp(45, -95, ph)] : [lerp(-65, 65, ph), 0.3, st * 9 + 4.5 + side], q = projW(p); if (!q) continue; ctx.fillStyle = CROWDCOL[i % CROWDCOL.length]; ctx.fillRect(q[0] - 1.5, q[1] - 4, 3, 4); }
+        ctx.restore(); });
+    });
+}
+
+// s09: bottleneck 1 – a dry wheat field at sunset, an old farmer holds up thin ears
+const WHEAT = (() => { const a = []; for (let i = 0; i < 1700; i++) a.push({ x: (rnd(i * 3) - 0.5) * 40, z: -rnd(i * 5) * 46 + 6, h: 0.55 + rnd(i * 7) * 0.6, dry: rnd(i * 11) < 0.55 }); return a; })();
+function sEssen(t, lt, S) {
+  scene3d(S, lt, { e0: [2.4, 0.95, 7.2], t0: [0, 1.1, -2], e1: [1.1, 1.35, 3.0], t1: [0, 1.25, -1.5], fov: 50, hand: 1.1, roll0: 0.07, roll1: 0.0 },
+    { haze: [240, 160, 100], fog: { near: 10, far: 70, max: 0.65 }, amb: 0.7, dif: 0.45, light: [-0.6, 0.35, -0.7], shadowA: 0.18 },
+    ["#3A2C48", "#F59A54", "#8A6438", { mid: "#C2665A", sun: [-0.5, 0.06, -1], sunR: 640, sunCore: 1 }], () => {
+      face([[-60, 0, -80], [-60, 0, 20], [60, 0, 20], [60, 0, -80]], "#8E6A3E", { ground: true, flat: true });
+      for (let i = 0; i < 26; i++) { const x = (rnd(i * 3) - 0.5) * 30, z = -rnd(i * 5) * 30 + 4, l = 1 + rnd(i * 7) * 2.5, a = rnd(i * 9) * 3;
+        face([[x, 0.01, z], [x + Math.cos(a) * l, 0.01, z + Math.sin(a) * l], [x + Math.cos(a) * l + 0.05, 0.01, z + Math.sin(a) * l + 0.05], [x + 0.05, 0.01, z + 0.05]], "#5E4428", { ground: true, flat: true, bias: 1, both: true }); }
+      for (const Wt of WHEAT) { const sw = Math.sin(t * 2.2 + Wt.x * 0.3) * 0.08; face([[Wt.x - 0.05, 0, Wt.z], [Wt.x + 0.05, 0, Wt.z], [Wt.x + sw, Wt.h, Wt.z]], Wt.dry ? "#B8955A" : "#D9B562", { both: true }); }
+      human([0.2, 0, -1.4], 0.5, t, { shirt: "#7A8E5A", pants: "#4A4036", hair: HAIR.grey, arms: ["down", "hold"], look: 0.3, old: true, skin: SK.b });
+      for (let i = 0; i < 3; i++) face([[0.62 + i * 0.07, 0.9, -1.05], [0.67 + i * 0.07, 0.9, -1.05], [0.7 + i * 0.09, 1.3, -0.95]], "#B8955A", { both: true });
+      for (const [x, z, k] of [[-6, -14, 2], [5, -18, 5], [-11, -24, 8]]) person3d([x, 0, z], 0.4 + k, t, k, { arms: "hold", noShadow: true });
+    });
+}
+
+// s10: 645 million people go hungry – an endless queue at a food truck in the rain
+function sHunger(t, lt, S) {
+  scene3d(S, lt, { e0: [1.9, 1.65, -9.0], t0: [0.1, 1.25, 6], e1: [2.5, 2.5, -11.2], t1: [0, 1.0, 14], fov: 52, hand: 1, roll0: -0.04, roll1: 0.03 },
+    { haze: [112, 124, 140], fog: { near: 8, far: 55, max: 0.8 }, amb: 0.62, dif: 0.22, light: [0.3, 0.9, -0.3], shadowA: 0.06 }, ["#3E4858", "#8A96A8", "#4A505A"], () => {
+      face([[-40, 0, -40], [-40, 0, 80], [40, 0, 80], [40, 0, -40]], "#3A4049", { ground: true, flat: true });
+      for (let i = 0; i < 14; i++) disc([(rnd(i * 3) - 0.5) * 8, 0, -6 + rnd(i * 5) * 40], 0.5 + rnd(i * 7) * 1.4, "#58627A", 0.01, 12, 1);
+      for (let i = 0; i < 8; i++) box([-9 - rnd(i) * 4, 0, 10 + i * 9], 6, 8 + rnd(i * 3) * 10, 7, "#5A6070", { shadow: false });
+      box([-2.2, 0, -8], 2.6, 2.8, 6, "#E6E2D8", { shadow: false, cols: { top: "#CFCAC0" } }); box([-2.2, 0, -11.6], 2.4, 2.0, 1.4, "#C9473B", { shadow: false });
+      face([[-0.89, 1.3, -6.0], [-0.89, 1.3, -9.6], [-0.89, 2.3, -9.6], [-0.89, 2.3, -6.0]], "#3A2E24", { flat: true, zs: -0.02 });
+      face([[-0.88, 2.35, -5.8], [-0.88, 2.35, -9.8], [-0.88, 2.55, -9.8], [-0.88, 2.55, -5.8]], "#E8B23A", { flat: true, zs: -0.03 });
+      OVER.push(() => { const q = projW([-0.7, 1.8, -7.8]); if (!q) return; const r = Math.min(700, 2.4 * q[2]); const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(255,210,140,.45)"); g.addColorStop(1, "rgba(255,200,130,0)"); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); ctx.restore(); });
+      human([-1.5, 0.15, -7.6], -Math.PI / 2, t, { shirt: "#E8B23A", pants: "#3A3E4A", hair: HAIR.black, arms: "hold", smile: true, noShadow: true, noLegs: true });
+      for (let i = 0; i < 46; i++) { const z = -6.4 + i * 1.0, x = 0.3 + Math.sin(i * 0.7) * 0.25;
+        crowdPerson([x, 0, z], Math.PI + (rnd(i) - 0.5) * 0.5, t, i * 5 + 2, { arms: i % 3 ? "hold" : "down", near: 13, back: false }); }
+    });
+}
+
+// s11: behind a supermarket at night – one of five crates of food goes into the dumpster
+const FOODC = ["#C98A3E", "#C9473B", "#E8C34A", "#6AA84C", "#E07A3A"];
+function crate(pos, ry, k) { const L = (x, y, z) => xf([x, y, z], pos, ry); box(pos, 0.7, 0.32, 0.5, "#8A6A44", { ry, shadow: false });
+  for (let i = 0; i < 6; i++) blob(L(-0.22 + (i % 3) * 0.22, 0.38, -0.1 + Math.floor(i / 3) * 0.2), 0.1, FOODC[(k + i) % 5], 5); }
+function sMuell(t, lt, S) {
+  const kt = KEYT(S), tip = clamp((lt - kt - 0.05) / 0.55), wp = [3.4, 0, -0.7];
+  scene3d(S, lt, { e0: [4.6, 2.3, 6.6], t0: [1.9, 0.85, -1.2], e1: [3.6, 2.0, 5.4], t1: [1.6, 0.9, -1.4], fov: 54, hand: 0.9, roll0: 0.05, roll1: -0.03 },
+    { haze: [60, 46, 40], fog: { near: 10, far: 60, max: 0.5 }, amb: 0.64, dif: 0.45, light: [0.4, 0.8, 0.5], shadowA: 0.2 }, ["#120E14", "#2A1E1E", "#2A2626"], () => {
+      face([[-20, 0, -3.2], [-20, 0, 10], [20, 0, 10], [20, 0, -3.2]], "#34302E", { ground: true, flat: true });
+      face([[-12, 0, -3.2], [12, 0, -3.2], [12, 6, -3.2], [-12, 6, -3.2]], "#5A4A42", { ground: true, both: true });
+      for (let r = 1; r < 14; r++) face([[-12, r * 0.42, -3.19], [12, r * 0.42, -3.19], [12, r * 0.42 + 0.03, -3.19], [-12, r * 0.42 + 0.03, -3.19]], "#4A3C36", { ground: true, both: true, flat: true, bias: 1 });
+      face([[2.2, 0, -3.18], [3.6, 0, -3.18], [3.6, 2.3, -3.18], [2.2, 2.3, -3.18]], "#3A4450", { ground: true, both: true, bias: 2 });
+      lamp(-3.2, -2.9, t);
+      box([-1.1, 0, -2.2], 2.2, 1.3, 1.4, "#2E6A4A", { cols: { top: "#245A3E" } });
+      for (let i = 0; i < 22; i++) blob([-1.95 + rnd(i * 3) * 1.7, 1.33 + rnd(i * 5) * 0.22, -2.75 + rnd(i * 7) * 1.1], 0.1 + rnd(i) * 0.07, FOODC[i % 5], 5);
+      const CR = [[1.0, 0, -1.2], [1.75, 0, -1.2], [2.5, 0, -1.2], [1.375, 0.32, -1.2], [2.125, 0.32, -1.2]];
+      for (let i = 0; i < 5; i++) { if (i === 4 && tip > 0) continue; crate(CR[i], 0, i); }
+      if (tip > 0) { const e = eout(tip), p = v3.add(v3.lerp(CR[4], [-1.1, 1.45, -2.2], e), [0, Math.sin(e * Math.PI) * 1.1, 0]); crate(p, tip * 2.4, 4);
+        if (tip > 0.65) for (let i = 0; i < 6; i++) { const f = clamp((tip - 0.65) / 0.35); blob([-1.4 + i * 0.12, 1.75 - f * 0.3 - i * 0.03, -2.2 + Math.sin(i) * 0.2], 0.1, FOODC[(4 + i) % 5], 5); } }
+      else if (lt > kt - 0.4) OVER.push(() => { const q = projW([2.125, 0.6, -1.2]); if (q) { ctx.strokeStyle = YE; ctx.lineWidth = 5; circle(q[0], q[1], 0.55 * q[2]); ctx.stroke(); } });
+      human(wp, faceTo(wp, [-1.1, 0, -2.2]), t, { shirt: "#3E6FB0", pants: "#2E3238", hair: HAIR.brown, arms: tip > 0 && tip < 0.7 ? "up" : "down", skin: SK.c });
+      human([0.5, 0, -2.75], faceTo([0.5, 0, -2.75], [-1.1, 0, -2.2]), t, { shirt: "#3E6FB0", pants: "#2E3238", hair: HAIR.black, hairStyle: "short", arms: "hold", skin: SK.a });
+      box(xf([0, 0.85, 0.42], [0.5, 0, -2.75], faceTo([0.5, 0, -2.75], [-1.1, 0, -2.2])), 0.6, 0.28, 0.42, "#8A6A44", { ry: faceTo([0.5, 0, -2.75], [-1.1, 0, -2.2]), shadow: false });
+    });
+}
+
+// s12: bottleneck 2 – a drop falls from a tap into the basin, the camera follows it under water
+function sWasser(t, lt, S) {
+  const imp = 0.95;
+  if (lt < imp) scene3d(S, lt, { e0: [0.6, 0.85, 1.25], t0: [0, 0.56, -0.1], e1: [0.4, 0.62, 0.85], t1: [0, 0.42, 0], fov: 46, hand: 0.3, d: imp },
+    { haze: [30, 40, 50], fog: { near: 5, far: 30, max: 0.3 }, amb: 0.6, dif: 0.5, light: [-0.4, 0.8, 0.6], shadowA: 0.1 }, ["#141C26", "#26364A", "#1A222C"], () => {
+      face([[-2, 0, -2], [-2, 0, 2], [2, 0, 2], [2, 0, -2]], "#2A3440", { ground: true, flat: true });
+      face([[-2, 0, -0.45], [2, 0, -0.45], [2, 2, -0.45], [-2, 2, -0.45]], "#3E4A58", { ground: true, both: true, bias: 1 });
+      cyl([0, 0, 0], 0.32, 0.22, "#8A949E", 16, { shadow: false, top: "#2E6F8E" });
+      cyl([0, 0.22, -0.3], 0.03, 0.5, "#B8C2CC", 8, { shadow: false }); box([0, 0.72, -0.14], 0.06, 0.06, 0.32, "#B8C2CC", { shadow: false });
+      const dp = lt < 0.25 ? [0, 0.68 - 0.008 * Math.sin(lt * 30), 0.02] : [0, 0.68 - ((lt - 0.25) / (imp - 0.25)) ** 2 * 0.46, 0.02];
+      OVER.push(() => { const q = projW(dp); if (!q) return; const r = 0.022 * q[2]; ctx.fillStyle = "rgba(190,235,255,.95)"; ctx.beginPath(); ctx.moveTo(q[0], q[1] - r * 2.2); ctx.quadraticCurveTo(q[0] + r * 1.1, q[1] - r * 0.2, q[0], q[1] + r); ctx.quadraticCurveTo(q[0] - r * 1.1, q[1] - r * 0.2, q[0], q[1] - r * 2.2); ctx.fill(); ctx.fillStyle = "rgba(255,255,255,.9)"; circle(q[0] - r * 0.3, q[1] - r * 0.2, r * 0.25); ctx.fill(); });
+      for (let i = 0; i < 3; i++) { const r = ((lt * 0.6 + i * 0.33) % 1) * 0.28; line3d(Array.from({ length: 17 }, (_, j) => [Math.cos(j / 16 * 6.283) * r, 0.225, Math.sin(j / 16 * 6.283) * r]), `rgba(200,235,250,${0.5 * (1 - r / 0.28)})`, 0.004); }
+    });
+  else {   // under water: light shafts, the drop sinks, bubbles rise, a child's hand reaches in from above
+    const u = lt - imp; ctx.save(); const g = ctx.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, "#3FA3B8"); g.addColorStop(0.35, "#1C6E82"); g.addColorStop(1, "#06222E"); ctx.fillStyle = g; ctx.fillRect(-200, -200, 1480, 2320);
+    ctx.globalCompositeOperation = "lighter"; for (let i = 0; i < 7; i++) { const x = 140 + i * 150 + Math.sin(t * 0.7 + i) * 40; const gr = ctx.createLinearGradient(x, 0, x + 120, 1700); gr.addColorStop(0, "rgba(180,240,255,.16)"); gr.addColorStop(1, "rgba(180,240,255,0)"); ctx.fillStyle = gr; ctx.beginPath(); ctx.moveTo(x - 30, -50); ctx.lineTo(x + 60, -50); ctx.lineTo(x + 260, 1800); ctx.lineTo(x + 100, 1800); ctx.fill(); }
+    ctx.globalCompositeOperation = "source-over"; const sy = 820 - u * 260; ctx.fillStyle = "rgba(200,245,255,.35)"; ctx.fillRect(-200, sy - 6, 1480, 12);
+    for (let i = 0; i < 3; i++) { ctx.strokeStyle = `rgba(220,250,255,${Math.max(0, 0.5 - u * 0.3)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(540, sy, 60 + u * 500 + i * 70, 14 + u * 40, 0, 0, 7); ctx.stroke(); }
+        ctx.fillStyle = "rgba(190,240,255,.9)"; ctx.beginPath(); ctx.ellipse(540, sy + 140 + u * 700, 34, 46, 0, 0, 7); ctx.fill(); bubblesFX(t, 46); ctx.restore();
   }
 }
-function wline(x0, y0, x1, y1, w, col) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
-function ring(x, y, r, w, col) { ctx.strokeStyle = col; ctx.lineWidth = w; circle(x, y, r); ctx.stroke(); }
-function scaled(x, y, k, fn) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); fn(); ctx.restore(); }
 
-// ---------------------------------------------------------------- icons
-function person(x, y, h, col, a = 1, outline = false) {   // y = feet
-  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a;
-  circle(x, y - h * 0.84, h * 0.16); if (outline) { ctx.strokeStyle = col; ctx.lineWidth = h * 0.045; ctx.stroke(); } else { ctx.fillStyle = col; ctx.fill(); }
-  ctx.beginPath(); ctx.roundRect(x - h * 0.22, y - h * 0.62, h * 0.44, h * 0.62, [h * 0.2, h * 0.2, h * 0.05, h * 0.05]);
-  if (outline) ctx.stroke(); else ctx.fill(); ctx.restore();
-}
-function baby(x, y, h, col, a = 1) {   // swaddled baby, y = bottom
-  if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col;
-  circle(x, y - h * 0.74, h * 0.21); ctx.fill(); ctx.beginPath(); ctx.ellipse(x, y - h * 0.3, h * 0.24, h * 0.3, 0, 0, 7); ctx.fill();
-  ctx.strokeStyle = ba(0.55); ctx.lineWidth = h * 0.05; ctx.beginPath(); ctx.moveTo(x - h * 0.22, y - h * 0.42); ctx.quadraticCurveTo(x, y - h * 0.3, x + h * 0.22, y - h * 0.42); ctx.stroke();
-  ctx.restore();
-}
-const BLOBS = [[0.2, 0.7, 0.32], [0.9, 0.35, 0.28], [1.4, -0.3, 0.3], [2.3, 0.5, 0.36], [2.9, -0.6, 0.22], [3.6, 0.2, 0.34], [4.3, 0.75, 0.26], [4.9, -0.2, 0.3], [5.6, 0.4, 0.24], [0.6, -0.75, 0.2]];
-function globe(x, y, r, rot, o = {}) {
-  ctx.save(); ctx.globalAlpha *= o.a ?? 1;
-  ctx.fillStyle = BG; circle(x, y, r); ctx.fill(); ctx.fillStyle = wa(0.07); ctx.fill();
-  ctx.save(); circle(x, y, r); ctx.clip();
-  for (const [lon, lat, rad] of BLOBS) { const L = lon + rot, c = Math.cos(L); if (c < -0.05) continue;
-    ctx.fillStyle = wa(0.26 * clamp(c * 3)); ctx.beginPath(); ctx.ellipse(x + r * Math.sin(L) * Math.cos(lat), y - r * Math.sin(lat), rad * r * Math.max(0.12, c), rad * r * 0.75, 0, 0, 7); ctx.fill(); }
-  ctx.strokeStyle = wa(0.22); ctx.lineWidth = Math.max(1.5, r * 0.008);
-  for (let k = 0; k < 6; k++) { const L = (rot + k * Math.PI / 6) % Math.PI; ctx.beginPath(); ctx.ellipse(x, y, Math.abs(Math.cos(L)) * r, r, 0, 0, 7); ctx.stroke(); }
-  for (const lat of [-0.9, -0.45, 0, 0.45, 0.9]) { const yy = y - r * Math.sin(lat), hw = r * Math.cos(lat); ctx.beginPath(); ctx.moveTo(x - hw, yy); ctx.lineTo(x + hw, yy); ctx.stroke(); }
-  if (o.dots) for (let i = 0; i < o.dots; i++) { const lon = rnd(i * 3 + 1) * 6.283 + rot, lat = (rnd(i * 5 + 2) - 0.5) * 2.6, c = Math.cos(lon); if (c < 0) continue;
-    ctx.fillStyle = ya(0.4 + 0.6 * c); circle(x + r * Math.sin(lon) * Math.cos(lat), y - r * Math.sin(lat), Math.max(1.5, r * 0.012)); ctx.fill(); }
-  ctx.restore(); ring(x, y, r, Math.max(3, r * 0.02), o.edge || WH); ctx.restore();
-}
-function badge(n, x, y, r, k) { scaled(x, y, k, () => { ctx.fillStyle = YE; circle(0, 0, r); ctx.fill(); T(String(n), 0, r * 0.06, r * 1.2, BG); }); }
-function engDots(n, t, S) {   // "Engpass 1/2/3" progress, recurring from scene s09 to s16
-  const y = 752; T("ENGPASS", 400, y, 30, wa(0.75), { w: 800 });
-  for (let k = 1; k <= 3; k++) { const x = 520 + (k - 1) * 56, on = k <= n, k2 = k === n ? pop(t, S.s + 0.05) : 1;
-    scaled(x, y, Math.max(0.001, k2), () => { if (on) { ctx.fillStyle = YE; circle(0, 0, 15); ctx.fill(); } else ring(0, 0, 13, 3, wa(0.6)); }); }
-}
-function plate(x, y, r, col = WH, a = 1) { ctx.save(); ctx.globalAlpha *= a; ring(x, y, r, r * 0.06, col); ctx.globalAlpha *= 0.55; ring(x, y, r * 0.68, r * 0.03, col); ctx.restore(); }
-function cutlery(x, y, h, col) {
-  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = "round";
-  wline(x - 210, y - h / 2, x - 210, y + h / 2, 12, col); for (const dx of [-26, 0, 26]) wline(x - 210 + dx, y - h / 2, x - 210 + dx, y - h / 2 + 70, 8, col);
-  ctx.beginPath(); ctx.moveTo(x + 210, y + h / 2); ctx.lineTo(x + 210, y - h / 2); ctx.quadraticCurveTo(x + 250, y - h / 2 + 50, x + 214, y + 10); ctx.lineWidth = 12; ctx.stroke(); ctx.restore();
-}
-function dropPath(x, y, s) { ctx.beginPath(); ctx.moveTo(x, y - s); ctx.bezierCurveTo(x + s * 0.62, y - s * 0.2, x + s * 0.66, y + s * 0.6, x, y + s * 0.64); ctx.bezierCurveTo(x - s * 0.66, y + s * 0.6, x - s * 0.62, y - s * 0.2, x, y - s); }
-function bin(x, y, s, lid = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = WH; ctx.lineWidth = 8; ctx.lineJoin = "round";
-  poly([[-110, -130], [110, -130], [86, 120], [-86, 120]]); ctx.stroke(); for (const dx of [-40, 0, 40]) wline(dx, -90, dx * 0.85, 84, 6, wa(0.5));
-  ctx.save(); ctx.translate(-130, -150); ctx.rotate(-lid); rr(0, -14, 260, 24, 8); ctx.stroke(); rr(104, -38, 52, 22, 8); ctx.stroke(); ctx.restore(); ctx.restore();
-}
-function checkMark(x, y, s, col) { ctx.strokeStyle = col; ctx.lineWidth = s * 0.22; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(x - s * 0.45, y); ctx.lineTo(x - s * 0.1, y + s * 0.35); ctx.lineTo(x + s * 0.5, y - s * 0.4); ctx.stroke(); }
-const fmtDE = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-
-// ---------------------------------------------------------------- the island (Corsica outline) and its 700 people
-const ISL = [[0.62, 0], [0.68, 0.05], [0.7, 0.18], [0.68, 0.28], [0.74, 0.36], [0.8, 0.48], [0.82, 0.62], [0.8, 0.76], [0.74, 0.88], [0.66, 0.98], [0.56, 1.02], [0.46, 0.94], [0.4, 0.86],
-  [0.3, 0.8], [0.26, 0.7], [0.18, 0.62], [0.1, 0.55], [0.14, 0.46], [0.08, 0.4], [0.16, 0.32], [0.24, 0.28], [0.34, 0.24], [0.46, 0.22], [0.54, 0.24], [0.56, 0.14], [0.58, 0.04]];
-const isx = (nx, cx, H) => cx + (nx - 0.45) * H * 0.62, isy = (ny, cy, H) => cy + (ny - 0.51) * H;
-function inIsl(px, py) { let c = false; for (let i = 0, j = ISL.length - 1; i < ISL.length; j = i++) { const [xi, yi] = ISL[i], [xj, yj] = ISL[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) c = !c; } return c; }
-const ISLD = (() => { const r = rng(31), out = []; while (out.length < 700) { const x = 0.05 + r() * 0.8, y = r() * 1.03; if (inIsl(x, y)) out.push([x, y]); } return out; })();
-function islandPath(cx, cy, H) {
-  const P = ISL.map(([x, y]) => [isx(x, cx, H), isy(y, cy, H)]), n = P.length, mid = (i) => [(P[i][0] + P[(i + 1) % n][0]) / 2, (P[i][1] + P[(i + 1) % n][1]) / 2];
-  ctx.beginPath(); const m0 = mid(n - 1); ctx.moveTo(m0[0], m0[1]); for (let i = 0; i < n; i++) { const m = mid(i); ctx.quadraticCurveTo(P[i][0], P[i][1], m[0], m[1]); } ctx.closePath();
-}
-function island(cx, cy, H, o = {}) { ctx.save(); ctx.globalAlpha *= o.a ?? 1; islandPath(cx, cy, H); ctx.fillStyle = wa(o.fillA ?? 0.08); ctx.fill(); ctx.strokeStyle = WH; ctx.lineWidth = o.lw || 5; ctx.lineJoin = "round"; ctx.stroke(); ctx.restore(); }
-function islandDots(cx, cy, H, vt, o = {}) {   // vt = virtual time of the fly-in (0 = video frame 0)
-  const n = o.n ?? ISLD.length, rad = o.r ?? Math.max(1.6, H * 0.0068);
-  for (let i = 0; i < n; i++) {
-    const tx = isx(ISLD[i][0], cx, H), ty = isy(ISLD[i][1], cy, H);
-    let x = tx, y = ty, u = 1;
-    if (vt != null) { const a = rnd(i * 13) * 6.283, d = 950 + rnd(i * 17) * 700, sx = 540 + Math.cos(a) * d, sy = CY + Math.sin(a) * d * 1.25, delay = rnd(i * 19) * 1.7;
-      u = eio(clamp((vt + 0.55 - delay) / 0.95)); x = lerp(sx, tx, u); y = lerp(sy, ty, u);
-      if (u > 0.02 && u < 1) { const u0 = eio(clamp((vt + 0.47 - delay) / 0.95)); wline(lerp(sx, tx, u0), lerp(sy, ty, u0), x, y, rad * 1.3, ya(0.35)); } }
-    ctx.fillStyle = YE; circle(x, y, u < 1 ? rad * 1.25 : rad); ctx.fill();
-  }
+// s13: one in four has no safe drinking water – three at the village pump, the fourth walks to the muddy pond
+function sTrink(t, lt, S) {
+  const kt = KEYT(S), walk = clamp((lt - kt + 0.3) / 2.6), a0 = [1.2, 0, 0.6], a1 = [5.2, 0, -3.0], wp = v3.lerp(a0, a1, walk), ry = faceTo(a0, a1);
+  scene3d(S, lt, { e0: [-3.4, 2.3, 6.6], t0: [1.2, 0.9, -0.6], e1: [-0.6, 2.0, 7.4], t1: [3.0, 0.8, -1.6], fov: 52, hand: 0.8, roll0: 0.03, roll1: -0.03 },
+    { haze: [246, 226, 190], fog: { near: 14, far: 90, max: 0.7 }, amb: 0.8, dif: 0.4, light: [-0.3, 0.95, 0.2], shadowA: 0.22, shadow: "#5A3E24" }, ["#9EC1DA", "#F2E2C2", "#D9B886", { sun: [0.2, 0.9, -0.3], sunR: 300 }], () => {
+      face([[-60, 0, -70], [-60, 0, 30], [60, 0, 30], [60, 0, -70]], "#D2AE76", { ground: true, flat: true });
+      disc([5.8, 0, -3.6], 1.7, "#6E5A3C", 0.01, 18, 1); disc([5.8, 0, -3.6], 1.3, "#7A6A48", 0.02, 16, 2);
+      for (const [x, z, r] of [[-6, -6, 0.2], [-1.5, -9, -0.1], [4, -11, 0.3], [9, -7, -0.4], [-10, -2, 0.5]]) { box([x, 0, z], 3, 2.2, 3, "#C49A6A", { ry: r, cols: { top: "#A87E52" } }); cone([x, 2.2, z], 2.6, 1.6, "#8A6A3E", 6); }
+      cyl([0, 0, -0.5], 0.25, 0.25, "#8A8E94", 8); cyl([0, 0.25, -0.5], 0.08, 1.0, "#5A6068", 6, { shadow: false }); box([0, 1.15, -0.25], 0.08, 0.08, 0.5, "#5A6068", { shadow: false });
+      OVER.push(() => { const a = projW([0, 1.12, 0.0]), b = projW([0, 0.32, 0.0]); if (!a || !b) return; ctx.strokeStyle = "rgba(190,230,250,.75)"; ctx.lineWidth = Math.max(2, 0.03 * a[2]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + Math.sin(t * 20) * 2, b[1]); ctx.stroke(); });
+      person3d([-0.9, 0, 0.1], faceTo([-0.9, 0, 0.1], [0, 0, -0.3]), t, 21, { arms: "hold" }); person3d([0.8, 0, 0.3], faceTo([0.8, 0, 0.3], [0, 0, -0.3]), t, 34, { arms: "hold" });
+      person3d([-0.2, 0, 1.0], Math.PI, t, 47, { arms: ["down", "hold"] }); human([-2.4, 0, -1.6], 0.8, t, { kid: true, shirt: "#C9473B", pants: "#3A4A6A", hair: HAIR.black, skin: SK.c, arms: "wave", smile: true });
+      cyl([-0.2, 0, 0.55], 0.16, 0.32, "#3E6FB0", 8); cyl([-0.9, 0, -0.35], 0.16, 0.32, "#C9473B", 8);
+      human(wp, ry, t, { shirt: "#E07A3A", pants: "#5A3E5A", skin: SK.c, hair: HAIR.black, hairStyle: "long", walk: walk > 0 && walk < 1, arms: "down" });
+      box(v3.add(wp, rotY([0.28, 0.42, 0.0], ry)), 0.26, 0.32, 0.16, "#E8B23A", { ry, shadow: false });
+      if (lt > kt - 0.1) OVER.push(() => { const q = projW([wp[0], 0.03, wp[2]]); if (!q) return; ctx.strokeStyle = YE; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(q[0], q[1], 0.7 * q[2], 0.22 * q[2], 0, 0, 7); ctx.stroke(); });
+    });
 }
 
-// ---------------------------------------------------------------- scenes (lt = time since the scene started, S.k = key word time)
-function fIsland(t, lt, S) {   // s01 hook: every human on earth rushes onto one island
-  stage(t); const vt = lt + (S.vt0 || 0);
-  island(CX, CY, 600); islandDots(CX, CY, 600, vt);
-  if (S.k && t > S.k) { const q = (t - S.k) / 0.7; if (q < 1) { ctx.strokeStyle = ya(0.85 * (1 - q)); ctx.lineWidth = 10 * (1 - q) + 2; ctx.save(); ctx.translate(CX, CY); ctx.scale(1 + q * 0.35, 1 + q * 0.35); ctx.translate(-CX, -CY); islandPath(CX, CY, 600); ctx.stroke(); ctx.restore(); } }
+// s14/s15/s23: the planet from space
+function space(S, lt, A, build) { scene3d(S, lt, A, { haze: [0, 0, 0], fog: { near: 1e4, far: 1e5, max: 0 }, amb: 0.42, dif: 0.75, light: [-0.8, 0.3, 0.6], shadowA: 0 },
+  ["#000004", "#04060E", "#000004", { stars: 1, sun: [-1, 0.25, 0.4], sunR: 700, sunCol: "255,236,200", sunCore: 1 }], build); }
+function sErde(t, lt, S) { space(S, lt, { e0: [0, 2, 19], t0: [0, -1.5, 0], e1: [3, 4, 28], t1: [0, -1.5, 0], fov: 50, hand: 0.3, roll0: -0.12, roll1: -0.04 }, () => globe([0, 0, 0], 5, 40 + t * 9)); }
+function sErden(t, lt, S) {
+  const g = clamp((lt - 0.25) / 0.6);
+  space(S, lt, { e0: [5.75, 3, 34], t0: [5.75, -2.4, 0], e1: [5.75, 2, 39], t1: [5.75, -2.4, 0], fov: 56, hand: 0.3, roll0: -0.05, roll1: 0.02 }, () => {
+    globe([0, 0, 0], 5, 40 + t * 9); if (g > 0) globe([11.5, 0, 0], 5 * eout(g), 40 + t * 9, { part: 0.7, ghost: 0.55 });
+    label3d([0, 0, 5.4], "1 ERDE", 0.8, WH, ba(0.8)); if (g > 0.5) label3d([11.5, 0, 5.4], "+ 0,7", 0.8, YE, ba(0.8));
+  });
 }
-function fKorsika(t, lt, S) {   // s02: 1 m² per person -> zoom out to Corsica
-  stage(t); const z = eio(clamp((t - (S.k - 0.25)) / 0.55));   // 0 = square close-up, 1 = island
-  if (z < 1) { const k = lerp(1, 0.03, z) * pop(t, S.s, 0.35), a = 1 - z;
-    scaled(lerp(CX, isx(0.5, CX, 560), z), lerp(CY - 20, isy(0.55, CY, 560), z), k, () => { ctx.globalAlpha = a;
-      ctx.strokeStyle = WH; ctx.lineWidth = 10; ctx.setLineDash([30, 18]); ctx.strokeRect(-230, -230, 460, 460); ctx.setLineDash([]);
-      person(0, 175, 330, YE); T("1 m²", 0, 290, 74, YE); T("1 m", 0, -262, 40, wa(0.8), { w: 800 }); T("1 m", 300, 0, 40, wa(0.8), { w: 800 }); }); }
-  const a3 = fade(t, S.kopf + 0.1); if (a3 > 0) scaled(CX, 1478, backOut(a3), () => T("8,2 Mrd. × 1 m² = 8.200 km²", 0, 0, 44, YE));
-  if (z > 0) { island(CX, CY - 40, 540, { a: z }); ctx.save(); ctx.globalAlpha = z; islandDots(CX, CY - 40, 540, null); ctx.restore();
-    const a2 = fade(t, S.k + 0.1, 0.2); T("Korsika: 8.680 km²", CX, 1408, 46, wa(a2), { w: 800 }); }
+
+// s16: Earth Overshoot Day – the forest falls tree by tree, the sky turns red on "30. Juli"
+const FOREST = (() => { const a = []; for (let i = 0; i < 42; i++) a.push({ x: (rnd(i * 3) - 0.5) * 34, z: -2 - rnd(i * 5) * 34, k: i, ord: rnd(i * 7), pine: rnd(i * 9) < 0.55 }); return a; })();
+function sJuli(t, lt, S) {
+  const kt = KEYT(S), prog = clamp(lt / (kt + 0.1)), red = clamp((lt - kt) / 0.5);
+  scene3d(S, lt, { e0: [-6, 2.2, 9], t0: [0, 2.2, -8], e1: [5, 4.5, 11], t1: [0, 1.2, -10], fov: 55, hand: 0.8, roll0: 0.04, roll1: -0.05 },
+    { haze: [lerp(200, 230, red), lerp(170, 110, red), lerp(140, 90, red)], fog: { near: 10, far: 80, max: 0.6 }, amb: 0.72, dif: 0.38, light: [-0.7, 0.45, -0.5], shadowA: 0.16 },
+    [mixc("#3A4A6A", "#3A1A22", red), mixc("#F0B482", "#E0563A", red), "#4A5A34", { sun: [-0.6, 0.08, -1], sunR: 520, sunCol: red > 0.5 ? "255,140,90" : "255,210,150", sunCore: 0.8 }], () => {
+      face([[-60, 0, -80], [-60, 0, 30], [60, 0, 30], [60, 0, -80]], mixh("#4E6236", "#5A4A32", prog), { ground: true, flat: true });
+      for (const F of FOREST) { const fall = clamp((prog - F.ord * 0.92) / 0.12); tree([F.x, 0, F.z], t, { k: F.k, pine: F.pine, fall, dir: 0.3 + F.ord * 2, h: 6.5 });
+        if (fall > 0 && fall < 1) OVER.push(() => { const q = projW([F.x, 0.3, F.z]); if (!q) return; const r = (0.8 + fall * 2.4) * q[2], g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, `rgba(200,180,150,${0.45 * (1 - fall)})`); g.addColorStop(1, "rgba(200,180,150,0)"); ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); });
+        if (fall >= 1) cyl([F.x, 0, F.z], 0.22, 0.35, "#A8865A", 6, { shadow: false }); }
+      human([1.5, 0, 2.2], Math.PI * 0.9, t, { shirt: "#C9473B", pants: "#3A3E4A", hair: HAIR.brown, arms: red > 0 ? "up" : "hold", look: -0.3 });
+      human([-2.4, 0, 0.8], Math.PI * 1.1, t, { kid: true, shirt: "#3E6FB0", pants: "#3A4A6A", hair: HAIR.blond, arms: "down" });
+    });
 }
-function fMehr(t, lt, S) {   // s04: one dot keeps doubling
-  stage(t); const g = Math.min(9, Math.floor(lt / 0.2)), n = 1 << g, fr = clamp((lt - g * 0.2) / 0.16);
-  const pos = (i) => { const r = 15.5 * Math.sqrt(i), a = i * 2.39996; return [CX + Math.cos(a) * r, CY + Math.sin(a) * r]; };
-  for (let i = 0; i < n; i++) { let [x, y] = pos(i); if (g > 0 && i >= n / 2) { const [px, py] = pos(i - n / 2), u = eout(fr); x = lerp(px, x, u); y = lerp(py, y, u); }
-    ctx.fillStyle = YE; circle(x, y, 7); ctx.fill(); }
-  const k = 1 + 0.25 * Math.max(0, 1 - fr * 2); T(fmtDE(n), CX, 1480, 64 * k, WH);
-  if (t > S.k) { const q = clamp((t - S.k) / 0.5); ctx.save(); ctx.globalAlpha = 0.9 * q; T("?", CX + 300, CY - 260, 170 * backOut(q), YE); ctx.restore(); }
-}
-function fAcht(t, lt, S) {   // s05: counter up to 8,2 billion + crowd
-  stage(t); const u = eout(clamp((t - S.s - 0.1) / (S.k + 0.5 - S.s - 0.1)));
-  const v = Math.floor(8.2e9 * u / 1e6) * 1e6 + (u < 1 ? Math.floor(rnd(Math.floor(t * 30)) * 999999) : 0);
-  T(fmtDE(v), CX, 930, 92, YE); T("MENSCHEN", CX, 1022, 42, wa(0.85), { w: 800 });
-  for (let i = 0; i < 40; i++) { const c = i % 10, r = Math.floor(i / 10), x = 230 + c * 69, y = 1200 + r * 92, a = pop(t, S.s + 0.15 + i * 0.03, 0.25);
-    scaled(x, y, a, () => person(0, 0, 80, r === 3 && c > 6 ? YE : WH)); }
-}
-function fBabys(t, lt, S) {   // s06: stopwatch, 4 babies per second
-  stage(t); const sx = CX, sy = 960, R = 165; scaled(sx, sy, pop(t, S.s), () => {
-    ring(0, 0, R, 12, WH); ctx.fillStyle = WH; rr(-26, -R - 46, 52, 30, 8); ctx.fill(); wline(0, -R - 16, 0, -R, 12, WH);
-    for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283; wline(Math.sin(a) * (R - 26), -Math.cos(a) * (R - 26), Math.sin(a) * (R - 12), -Math.cos(a) * (R - 12), 6, wa(0.7)); }
-    const a = (lt % 1) * 6.283; ctx.fillStyle = ya(0.25); ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, R - 34, -Math.PI / 2, -Math.PI / 2 + a); ctx.closePath(); ctx.fill();
-    wline(0, 0, Math.sin(a) * (R - 30), -Math.cos(a) * (R - 30), 10, YE); ctx.fillStyle = YE; circle(0, 0, 14); ctx.fill(); });
-  const nb = Math.min(16, Math.max(0, Math.floor((lt - 0.05) / 0.25) + 1));
-  for (let i = 0; i < nb; i++) { const c = i % 8, r = Math.floor(i / 8), x = 268 + c * 78, y = 1310 + r * 120; scaled(x, y, pop(t, S.s + 0.05 + i * 0.25, 0.25), () => baby(0, 0, 100, YE)); }
-  const a2 = fade(t, S.k + 0.3); ctx.save(); ctx.globalAlpha = a2; T("+4 pro Sekunde", CX, 1500, 52, YE); ctx.restore();
-}
-function fSterben(t, lt, S) {   // s07: +4 vs −2
-  stage(t); const L = 320, R = 760;
-  scaled(L, 860, pop(t, S.s), () => T("+4", 0, 0, 110, YE));
-  for (let i = 0; i < 4; i++) scaled(L - 70 + (i % 2) * 140, 1110 + Math.floor(i / 2) * 150, pop(t, S.s + 0.08 + i * 0.06), () => baby(0, 0, 120, YE));
-  scaled(R, 860, pop(t, S.s + 0.3), () => T("−2", 0, 0, 110, WH));
-  const d = fade(t, S.k + 0.05, 0.5);
-  for (let i = 0; i < 2; i++) { const x = R - 75 + i * 150, y = 1290 - d * 40; scaled(x, y, pop(t, S.s + 0.35 + i * 0.08), () => { person(0, 0, 230, WH, 1 - d); person(0, 0, 230, WH, d * 0.6, true); }); }
-  const a = fade(t, S.k + 0.45); ctx.save(); ctx.globalAlpha = a; T("= +2 pro Sekunde", CX, 1440, 56, WH); ctx.restore();
-  wline(CX, 820, CX, 1330, 4, wa(0.25));
-}
-function fJahr(t, lt, S) {   // s08: +69 million per year
-  stage(t); const u = eout(clamp((t - S.s - 0.05) / (S.k + 0.7 - S.s))); const v = Math.floor(69e6 * u);
-  T("+" + fmtDE(v), CX, 900, 104, YE);
-  const cx = CX, cy = 1240, k = pop(t, S.s + 0.1); scaled(cx, cy, k, () => {
-    ctx.strokeStyle = WH; ctx.lineWidth = 10; rr(-150, -130, 300, 280, 26); ctx.stroke(); ctx.fillStyle = WH; rr(-150, -130, 300, 70, [26, 26, 0, 0]); ctx.fill();
-    for (const dx of [-80, 80]) { ctx.fillStyle = BG; rr(dx - 10, -150, 20, 50, 10); ctx.fill(); ctx.strokeStyle = WH; ctx.lineWidth = 6; ctx.stroke(); }
-    const day = Math.max(1, Math.min(365, Math.floor(365 * eout(clamp(lt / 1.6))))); T(String(day), 0, 50, 110, YE); T("TAG", 0, -96, 34, BG); });
-  if (t > S.j) { const q = clamp((t - S.j) / 0.14), kk = lerp(2.4, 1, eout(q)); ctx.save(); ctx.globalAlpha = q; ctx.translate(CX, 1480); ctx.rotate(-0.07); ctx.scale(kk, kk);
-    ctx.strokeStyle = YE; ctx.lineWidth = 8; rr(-210, -54, 420, 104, 18); ctx.stroke(); T("PRO JAHR", 0, 0, 62, YE); ctx.restore(); }
-}
-function fEssen(t, lt, S) {   // s09: bottleneck 1 – food
-  stage(t); engDots(1, t, S); badge(1, CX, 900, 96, pop(t, S.s + 0.05, 0.35));
-  const k = pop(t, S.k - 0.05, 0.4); scaled(CX, 1250, k, () => { plate(0, 0, 175); cutlery(0, 0, 300, WH); });
-  for (let i = 0; i < 3; i++) { const ph = (lt * 0.8 + i / 3) % 1; ctx.strokeStyle = wa(0.4 * (1 - ph) * k); ctx.lineWidth = 6; ctx.beginPath(); const x = CX - 50 + i * 50, y = 1170 - ph * 140; ctx.moveTo(x, y + 60); ctx.bezierCurveTo(x + 20, y + 40, x - 20, y + 20, x, y); ctx.stroke(); }
-}
-function fHunger(t, lt, S) {   // s10: 8 of 100 people go hungry
-  stage(t); engDots(1, t, S); const HU = [13, 27, 34, 48, 52, 66, 79, 91];
-  for (let i = 0; i < 100; i++) { const c = i % 10, r = Math.floor(i / 10), x = 250 + c * 64, y = 870 + r * 58, k = pop(t, S.s + 0.04 + (c + r) * 0.035, 0.25);
-    const hi = HU.indexOf(i), on = hi >= 0 && t > S.k + 0.1 + hi * 0.09; const kk = on ? 1 + 0.4 * Math.max(0, 1 - (t - S.k - 0.1 - hi * 0.09) / 0.2) : 1;
-    scaled(x, y, k * kk, () => person(0, 0, 50, on ? YE : wa(0.75))); }
-  const a = fade(t, S.k + 0.9); ctx.save(); ctx.globalAlpha = a; T("8 von 100", CX, 1500, 60, YE); ctx.restore();
-}
-function fMuell(t, lt, S) {   // s11: one fifth of the food goes into the bin
-  stage(t); engDots(1, t, S); const fly = clamp((t - S.k - 0.15) / 0.65);
-  for (let i = 0; i < 5; i++) { const x = CX + (i - 2) * 150, y = 940, k = pop(t, S.s + i * 0.07);
-    if (i < 4) { scaled(x, y, k, () => plate(0, 0, 60)); continue; }
-    const bx = CX + 130, by = 1250, u = eio(fly), px = lerp(x, bx, u), py = lerp(y, by, u) - Math.sin(u * Math.PI) * 260;
-    if (fly < 1) scaled(px, py, k * (1 - 0.4 * u), () => { ctx.rotate(u * 5); plate(0, 0, 60, t > S.k ? YE : WH); }); }
-  const lid = t > S.k + 0.15 ? (fly < 1 ? 0.5 * Math.sin(fly * Math.PI) : 0.12 * Math.max(0, 1 - (t - S.k - 0.8) / 0.3)) : 0;
-  scaled(CX + 130, 1290, pop(t, S.s + 0.2), () => bin(0, 0, 0.95, lid));
-  const a = fade(t, S.k + 0.25); ctx.save(); ctx.globalAlpha = a; T("1/5", 280, 1260, 120, YE); T("im Müll", 280, 1360, 44, WH, { w: 800 }); ctx.restore();
-}
-function fWasser(t, lt, S) {   // s12: bottleneck 2 – water
-  stage(t); engDots(2, t, S); badge(2, CX, 900, 96, pop(t, S.s + 0.05, 0.35));
-  for (let k = 0; k < 3; k++) { const t0 = S.s + 0.2 + k * 0.55, u = clamp((t - t0) / 0.45); if (t < t0) continue;
-    if (u < 1) { ctx.fillStyle = WH; dropPath(CX, lerp(1010, 1330, u * u), 34); ctx.fill(); }
-    else { const q = clamp((t - t0 - 0.45) / 0.9); if (q < 1) { ctx.strokeStyle = wa(0.8 * (1 - q)); ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(CX, 1370, 40 + q * 260, 12 + q * 60, 0, 0, 7); ctx.stroke(); } } }
-  const k2 = pop(t, S.k - 0.05, 0.4); scaled(CX, 1240, k2, () => { ctx.fillStyle = ya(0.9); dropPath(0, 0, 150); ctx.fill(); ctx.fillStyle = wa(0.5); ctx.beginPath(); ctx.ellipse(-46, 20, 16, 34, 0.3, 0, 7); ctx.fill(); });
-}
-function fTrink(t, lt, S) {   // s13: one in four has no safe drinking water
-  stage(t); engDots(2, t, S); const on = t > S.k;
-  for (let i = 0; i < 4; i++) { const x = CX + (i - 1.5) * 170, k = pop(t, S.s + 0.05 + i * 0.1), last = i === 3 && on;
-    const kk = last ? 1 + 0.25 * Math.max(0, 1 - (t - S.k) / 0.25) : 1;
-    scaled(x, 1360, k * kk, () => person(0, 0, 300, last ? YE : WH));
-    scaled(x, 920, k, () => { ctx.fillStyle = last ? YE : WH; dropPath(0, 0, 58); ctx.fill();
-      if (last) { const q = clamp((t - S.k - 0.1) / 0.2); ctx.strokeStyle = BG; ctx.lineWidth = 12; ctx.lineCap = "round"; wline(-40, -40, -40 + 80 * q, -40 + 80 * q, 12, BG); if (q > 0.5) wline(40, -40, 40 - 80 * (q - 0.5) * 2, -40 + 80 * (q - 0.5) * 2, 12, BG); } }); }
-  const a = fade(t, S.k + 0.35) * (1 - fade(t, S.w + 0.3, 0.2)), a2 = fade(t, S.w + 0.4, 0.25);
-  ctx.save(); ctx.globalAlpha = a; T("1 von 4", CX, 1480, 60, YE); ctx.restore();
-  if (a2 > 0) scaled(CX, 1480, a2 * backOut(a2), () => T("= 2,1 Mrd. Menschen", 0, 0, 54, WH));
-}
-function fErde(t, lt, S) {   // s14: bottleneck 3 – the earth itself
-  stage(t); engDots(3, t, S); badge(3, CX, 880, 90, pop(t, S.s + 0.05, 0.35));
-  scaled(CX, 1255, pop(t, S.k - 0.1, 0.45), () => globe(0, 0, 230, lt * 0.9, { dots: 160 }));
-}
-function fErden(t, lt, S) {   // s15: we use 1.7 earths
-  stage(t); engDots(3, t, S); const x1 = 330, x2 = 730, y = 1080, r = 165;
-  scaled(x1, y, pop(t, S.s + 0.05), () => globe(0, 0, r, lt * 0.8));
-  const w = 0.7 * eout(clamp((t - S.k + 0.05) / 0.6));
-  if (t > S.k - 0.2) { ctx.save(); ctx.setLineDash([16, 14]); ring(x2, y, r, 4, wa(0.45)); ctx.setLineDash([]); ctx.beginPath(); ctx.rect(x2 - r - 4, y - r - 4, 2 * (r + 4) * w, 2 * r + 8); ctx.clip(); globe(x2, y, r, lt * 0.8, { edge: YE }); ctx.restore(); }
-  T("1", x1, 1300, 64, WH); if (w > 0) T("0," + Math.round(w * 10), x2, 1300, 64, YE);
-  const a = fade(t, S.k + 0.5); ctx.save(); ctx.globalAlpha = a; T("= 1,7 Erden", CX, 1450, 72, YE); ctx.restore();
-}
-function fJuli(t, lt, S) {   // s16: the year's nature budget is used up on 30 July
-  stage(t); engDots(3, t, S); const P = 211 / 365, u = P * eio(clamp((t - S.s - 0.1) / (S.k + 0.15 - S.s - 0.1)));
-  // battery = nature budget, drains while the year fills
-  const bw = 300, bh = 130, bx = CX - bw / 2, by = 840; ctx.strokeStyle = WH; ctx.lineWidth = 9; rr(bx, by, bw, bh, 20); ctx.stroke(); ctx.fillStyle = WH; rr(bx + bw + 6, by + 40, 18, 50, 6); ctx.fill();
-  const lvl = 1 - u / P; if (lvl > 0.005) { ctx.fillStyle = lvl < 0.25 ? ya(0.6 + 0.4 * Math.abs(Math.sin(t * 14))) : YE; rr(bx + 12, by + 12, (bw - 24) * lvl, bh - 24, 10); ctx.fill(); }
-  T("NATUR-BUDGET", CX, 1010, 34, wa(0.8), { w: 800 });
-  const X0 = 120, X1 = 900, Y = 1170, BH = 90, MW = (X1 - X0) / 12, M = "JFMAMJJASOND";
-  for (let m = 0; m < 12; m++) { T(M[m], X0 + MW * (m + 0.5), Y - 40, 32, wa(0.75), { w: 800 }); ctx.strokeStyle = wa(0.5); ctx.lineWidth = 3; ctx.strokeRect(X0 + MW * m, Y, MW, BH); }
-  ctx.fillStyle = YE; ctx.fillRect(X0, Y, (X1 - X0) * u, BH);
-  const xe = X0 + (X1 - X0) * u; wline(xe, Y - 14, xe, Y + BH + 14, 6, YE);
-  if (t > S.k + 0.1) { const a = fade(t, S.k + 0.1, 0.2); ctx.save(); ctx.globalAlpha = a; T("30. Juli", xe, Y + BH + 60, 50, YE);
-    ctx.beginPath(); ctx.rect(xe, Y, X1 - xe, BH); ctx.clip(); ctx.strokeStyle = wa(0.55); ctx.lineWidth = 6; for (let k = -10; k < 30; k++) wline(xe + k * 26 - 20, Y + BH + 10, xe + k * 26 + 70, Y - 10, 6, wa(0.55)); ctx.restore();
-    const a2 = fade(t, S.k + 0.6); ctx.save(); ctx.globalAlpha = a2; T("ab hier: auf Pump", (xe + X1) / 2, 1440, 44, WH, { w: 800 }); ctx.restore(); }
-}
-// ---- population chart (UN World Population Prospects 2024, medium variant; rounded)
+
+// s17–s19: night square with a giant screen showing the UN projection; the crowd grows, freezes, thins out
 const POP = [[1950, 2.5], [1960, 3.02], [1970, 3.69], [1980, 4.44], [1990, 5.31], [2000, 6.15], [2010, 6.99], [2020, 7.84], [2024, 8.16], [2030, 8.55], [2040, 9.19], [2050, 9.66],
   [2060, 9.98], [2070, 10.18], [2080, 10.29], [2084, 10.3], [2090, 10.28], [2100, 10.18]];
 function popAt(y) { for (let i = 1; i < POP.length; i++) if (y <= POP[i][0]) { const [a, pa] = POP[i - 1], [b, pb] = POP[i]; return lerp(pa, pb, (y - a) / (b - a)); } return POP[POP.length - 1][1]; }
-function chart(t, o) {   // o: yr0, yr1, p0, p1, upto, a
-  const X0 = 150, X1 = 880, Y0 = 1430, Y1 = 860, X = (y) => X0 + (y - o.yr0) / (o.yr1 - o.yr0) * (X1 - X0), Yp = (p) => Y0 - (p - o.p0) / (o.p1 - o.p0) * (Y0 - Y1);
-  ctx.save(); ctx.globalAlpha *= o.a ?? 1;
-  wline(X0, Y0, X1 + 20, Y0, 4, wa(0.6)); wline(X0, Y0, X0, Y1 - 30, 4, wa(0.6));
-  for (const yr of o.ticks) { const x = X(yr); if (x < X0 - 1 || x > X1 + 1) continue; wline(x, Y0, x, Y0 + 14, 4, wa(0.6)); T(String(yr), x, Y0 + 46, 30, wa(0.8), { w: 800 }); }
-  ctx.save(); ctx.beginPath(); ctx.rect(X0 - 10, Y1 - 120, X1 - X0 + 40, Y0 - Y1 + 130); ctx.clip();
-  const seg = (a, b, dash) => { ctx.beginPath(); let first = true; for (let y = a; y <= b + 0.001; y += 0.5) { const x = X(y), yy = Yp(popAt(y)); if (first) { ctx.moveTo(x, yy); first = false; } else ctx.lineTo(x, yy); }
-    ctx.strokeStyle = YE; ctx.lineWidth = 9; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.setLineDash(dash); ctx.stroke(); ctx.setLineDash([]); };
-  const up = o.upto; seg(Math.max(1950, o.yr0), Math.min(up, 2024), []); if (up > 2024) seg(Math.max(2024, o.yr0), up, [22, 16]);
-  ctx.restore();
-  if (up >= 2024 && X(2024) >= X0) { ctx.fillStyle = WH; circle(X(2024), Yp(8.16), 11); ctx.fill(); if (o.today !== false) T("heute: 8,2 Mrd.", X(2024) + 20, Yp(8.16) + 54, 32, WH, { w: 800, align: "left" }); }
-  if (up >= 2084) { const x = X(2084), y = Yp(10.3); ctx.fillStyle = YE; circle(x, y, 15); ctx.fill(); T("10,3 Mrd.", Math.min(x, 760), y - 56, 52, YE); }
-  if (up >= 2100 && o.end) { const x = X(2100), y = Yp(10.18); ctx.fillStyle = WH; circle(x, y, 12); ctx.fill(); T("10,2 Mrd.", x - 40, y + 60, 42, WH); }
-  ctx.restore(); return { X, Yp };
+function chartDraw(o) {   // drawn into a 1600×900 box on the screen: o.until (year), o.peak (s since the peak), o.down (0..1 zoom on the peak), o.q (question mark 0..1)
+  ctx.fillStyle = "#06090F"; ctx.fillRect(0, 0, 1600, 900); ctx.fillStyle = "rgba(255,255,255,.035)"; for (let y = 0; y < 900; y += 6) ctx.fillRect(0, y, 1600, 2);
+  const y0 = lerp(1950, 2040, o.down), p0 = lerp(2, 9.6, o.down), p1 = lerp(11, 10.45, o.down);
+  const X = (y) => 140 + (y - y0) / (2100 - y0) * 1360, Y = (p) => 790 - (p - p0) / (p1 - p0) * 690;
+  ctx.strokeStyle = "rgba(245,241,230,.35)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(140, 60); ctx.lineTo(140, 790); ctx.lineTo(1520, 790); ctx.stroke();
+  ctx.font = MS(46, 800); ctx.fillStyle = "rgba(245,241,230,.65)"; ctx.textAlign = "center"; for (const y of (o.down > 0.5 ? [2050, 2084, 2100] : [1950, 2024, 2084])) ctx.fillText(String(y), X(y), 858);
+  ctx.lineWidth = 14; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.globalAlpha = 1 - o.q * 0.7;
+  const seg = (a, b, dash) => { ctx.setLineDash(dash ? [28, 24] : []); ctx.strokeStyle = YE; ctx.beginPath(); let f = true; for (let y = Math.max(a, y0); y <= b + 0.01; y += 0.5) { const x = X(y), yy = Y(popAt(y)); f ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); f = false; } ctx.stroke(); ctx.setLineDash([]); };
+  seg(1950, Math.min(o.until, 2024), false); if (o.until > 2024) seg(2024, Math.min(o.until, 2100), true);
+  if (o.until > 2024 && o.down < 0.5) { ctx.fillStyle = WH; circle(X(2024), Y(8.16), 18); ctx.fill(); ctx.font = MS(50, 800); ctx.textAlign = "left"; ctx.fillText("heute: 8,2 Mrd.", X(2024) + 32, Y(8.16) + 54); }
+  if (o.peak > 0) { ctx.strokeStyle = YE; ctx.lineWidth = 9; circle(X(2084), Y(10.3), 26 + 16 * Math.abs(Math.sin(o.peak * 6))); ctx.stroke(); ctx.fillStyle = YE; ctx.font = MS(70, 900); ctx.textAlign = "center"; ctx.fillText("10,3 Mrd.", X(2084) - 40, Y(10.3) - 64); }
+  if (o.down > 0.3) { ctx.fillStyle = YE; ctx.globalAlpha = clamp((o.down - 0.3) / 0.3); const x = X(2095), y = Y(popAt(2095)) + 70; ctx.beginPath(); ctx.moveTo(x - 44, y); ctx.lineTo(x + 44, y); ctx.lineTo(x, y + 76); ctx.fill(); }
+  ctx.globalAlpha = 1; if (o.q > 0) { ctx.fillStyle = `rgba(245,241,230,${o.q})`; ctx.font = MS(560, 900); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 800, 470); ctx.textBaseline = "alphabetic"; }
 }
-function fKurve(t, lt, S) {   // s17: the curve climbs to the peak in the mid 2080s
-  stage(t); const u = eio(clamp((t - S.s) / (S.k + 0.25 - S.s)));
-  const { X, Yp } = chart(t, { yr0: 1950, yr1: 2100, p0: 0, p1: 11, upto: lerp(1950, 2084, u), ticks: [1950, 2024, 2084], today: u > 0.6 });
-  if (t > S.k + 0.25) { const q = ((t - S.k - 0.25) / 0.9) % 1; ring(X(2084), Yp(10.3), 18 + q * 70, 5, ya(0.7 * (1 - q))); }
-  const a = fade(t, S.k + 0.95, 0.3); if (a > 0) { const x = X(2024) - 70, y0 = Yp(8.16), y1 = Yp(10.3); ctx.save(); ctx.globalAlpha = a;
-    wline(x, y0 - 10, x, y1 + 30, 6, WH); poly([[x - 18, y1 + 34], [x + 18, y1 + 34], [x, y1 + 4]]); ctx.fillStyle = WH; ctx.fill(); T("+2,1 Mrd.", x - 16, (y0 + y1) / 2 - 4, 40, WH, { align: "right" }); ctx.restore(); }
+function screenSquare(t, lt, S, A, o) {
+  scene3d(S, lt, A, NIGHT, NIGHTSKY, () => {
+    plaza(t, { lit: o.lit ?? 1 });
+    box([0, 0, -40], 30, 3, 2, "#1E222A", { shadow: false }); box([0, 3, -40.6], 28.8, 16.4, 0.8, "#15181E", { shadow: false });
+    decal([-14, 18.9, -40.18], [14, 18.9, -40.18], [-14, 3.15, -40.18], 1600, 900, () => chartDraw(o.chart), -0.2);
+    OVER.push(() => { const q = projW([0, 11, -39]); if (!q) return; const r = 30 * q[2]; const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(255,210,120,.10)"); g.addColorStop(1, "rgba(255,210,120,0)"); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); ctx.restore(); });
+    const n = o.n ?? 900; for (let i = 0; i < n; i++) { const P = PLAZAP[i], al = o.alpha ? o.alpha(P) : 1; if (al <= 0.02) continue;
+      crowdPerson(P.p, Math.PI + (rnd(i * 5) - 0.5) * 0.6, o.freeze ?? t, P.k, { back: true, walk: false, a: al, near: 8, arms: i % 9 === 0 ? "up" : undefined }); }
+  });
 }
-function fFrage(t, lt, S) {   // s18: "Und dann passiert etwas Überraschendes."
-  stage(t); chart(t, { yr0: 1950, yr1: 2100, p0: 0, p1: 11, upto: 2084, ticks: [1950, 2024, 2084], a: 0.22, today: false });
-  const k = backOut(clamp(lt / 0.35)) * (1 + 0.05 * Math.sin(lt * 9));
-  for (let i = 0; i < 3; i++) { const q = ((lt * 0.9) + i / 3) % 1; ring(CX, 1120, 150 + q * 330, 6, ya(0.5 * (1 - q))); }
-  scaled(CX, 1130, k, () => T("?", 0, 0, 380, YE));
+function sKurve(t, lt, S) {
+  const kt = KEYT(S), yr = lerp(1950, 2100, clamp(lt / (kt + 0.15)) ** 0.9), peak = lt > kt ? lt - kt : 0;
+  screenSquare(t, lt, S, { e0: [0, 1.7, 14], t0: [0, 9.5, -40], e1: [0, 10, 34], t1: [0, 9.5, -40], fov: 50, hand: 0.8, roll0: 0.03, roll1: -0.02 }, { chart: { until: yr, peak, down: 0, q: 0 }, n: Math.floor(lerp(260, 900, clamp(lt / kt))) });
 }
-function fSchrumpf(t, lt, S) {   // s19: zoom into the peak – the curve bends down
-  stage(t); const z = eio(clamp((lt - 0.05) / 0.7)), d = clamp((t - S.k + 0.1) / 0.9);
-  const o = { yr0: lerp(1950, 2040, z), yr1: 2100, p0: lerp(0, 9.4, z), p1: lerp(11, 10.55, z), upto: lerp(2084, 2100, d), ticks: [2050, 2084, 2100], today: false, end: d >= 1 };
-  const { X, Yp } = chart(t, o);
-  if (d > 0.3) { const a = clamp((d - 0.3) / 0.3), x = X(2094), y = Yp(popAt(2094)) + 120 + 16 * Math.sin(t * 8); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = YE;
-    poly([[x - 26, y - 90], [x + 26, y - 90], [x + 26, y], [x + 60, y], [x, y + 70], [x - 60, y], [x - 26, y]]); ctx.fill(); ctx.restore(); }
+function sFrage(t, lt, S) {   // the world freezes: rain, people, everything – only the camera keeps moving
+  screenSquare(S.s, lt, S, { e0: [-6, 3.5, 22], t0: [0, 9.5, -40], e1: [3, 5, 12], t1: [0, 10, -40], fov: 50, hand: 0.2, roll0: -0.04, roll1: 0.04 }, { chart: { until: 2100, peak: 0, down: 0, q: clamp((lt - 0.4) / 0.5) }, freeze: S.s });
 }
-function fKinder(t, lt, S) {   // s20: 2.3 children today vs 3.3 in 1990
-  stage(t);
-  const row = (y, n, col, lab, val, t0) => { const k = pop(t, t0, 0.3); if (k <= 0) return;
-    scaled(190, y - 70, k, () => { T(lab, 0, -40, 40, WH, { w: 800 }); T(val, 0, 40, 96, col); });
-    for (let i = 0; i < 4; i++) { const x = 380 + i * 135, full = i < Math.floor(n), part = n - Math.floor(n), k2 = pop(t, t0 + 0.1 + i * 0.1, 0.3);
-      if (full) scaled(x, y, k2, () => person(0, 0, 190, col));
-      else if (i === Math.floor(n)) scaled(x, y, k2, () => { person(0, 0, 190, col, 0.18); ctx.save(); ctx.beginPath(); ctx.rect(-80, -190 * part, 160, 190 * part + 6); ctx.clip(); person(0, 0, 190, col); ctx.restore(); }); } };
-  row(1080, 2.3, YE, "heute", "2,3", S.s + 0.05);
-  row(1420, 3.3, WH, "1990", "3,3", S.b - 0.1);
-  wline(110, 1180, 920, 1180, 3, wa(0.2 * fade(t, S.b - 0.1)));
+function sSchrumpf(t, lt, S) {
+  const d = clamp((lt - 0.05) / 0.9), gone = clamp((lt - 0.2) / 1.2);
+  screenSquare(t, lt, S, { e0: [3, 5, 12], t0: [0, 10, -40], e1: [0, 4, 18], t1: [0, 9, -40], fov: 50, hand: 0.6 }, { chart: { until: 2100, peak: 0, down: d, q: 0 }, alpha: (P) => (P.d < gone * 0.16 ? 1 - clamp((gone * 0.16 - P.d) / 0.04) : 1) });
 }
-function fZahl(t, lt, S) {   // s21: the number is not the problem
-  stage(t); const st = eio(clamp((t - S.k - 0.05) / 0.3)), k = pop(t, S.s + 0.03, 0.3);
-  scaled(CX, 1080, k, () => { ctx.globalAlpha = 1 - 0.5 * st; T("10.300.000.000", 0, 0, 92, WH); });
-  T("MENSCHEN", CX, 1180, 40, wa(0.7 * k), { w: 800 });
-  if (st > 0) { ctx.save(); ctx.translate(CX, 1080); ctx.rotate(-0.06); wline(-420, 0, -420 + 840 * st, 0, 16, YE); ctx.restore(); }
-  const a = fade(t, S.k + 0.4); if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = WH; ctx.lineWidth = 6; rr(CX - 320, 1330, 640, 110, 55); ctx.stroke(); T("nicht das Hauptproblem", CX, 1386, 44, WH); ctx.restore(); }
-}
-function fTeilen(t, lt, S) {   // s22: how we consume and share
-  stage(t); const n = 8, R = 330, cx = CX, cy = 1120, out = eio(clamp((t - S.k - 0.05) / 0.6)), bite = clamp((t - S.v) / 0.25);
-  for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (i + 0.5) / n * 6.283; scaled(cx + Math.cos(a) * R, cy + Math.sin(a) * R + 80, pop(t, S.s + 0.05 + i * 0.05), () => person(0, 0, 130, WH)); }
-  const kr = 1 - 0.12 * Math.sin(Math.PI * bite);
-  for (let i = 0; i < n; i++) { const a0 = -Math.PI / 2 + i / n * 6.283, a1 = a0 + 6.283 / n, am = (a0 + a1) / 2, d = out * 175;
-    ctx.save(); ctx.translate(cx + Math.cos(am) * d, cy + Math.sin(am) * d); ctx.scale(kr * (1 - 0.35 * out), kr * (1 - 0.35 * out));
-    ctx.fillStyle = YE; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 170, a0, a1); ctx.closePath(); ctx.fill(); ctx.strokeStyle = BG; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
-}
-function fVoll(t, lt, S) {   // s23: share it with someone who thinks the earth is full
-  stage(t); const k = pop(t, S.s + 0.02, 0.35); scaled(CX, 1110, k, () => globe(0, 0, 255, lt * 0.9, { dots: Math.min(320, Math.floor(lt * 220)) }));
-  if (t > S.k + 0.05) { const q = clamp((t - S.k - 0.05) / 0.14), kk = lerp(2.6, 1, eout(q)); ctx.save(); ctx.globalAlpha = q; ctx.translate(CX, 1110); ctx.rotate(-0.16); ctx.scale(kk, kk);
-    ctx.fillStyle = BG; rr(-260, -95, 520, 190, 24); ctx.fill(); ctx.strokeStyle = YE; ctx.lineWidth = 14; rr(-260, -95, 520, 190, 24); ctx.stroke(); T("VOLL?", 0, 6, 150, YE); ctx.restore(); }
-  const a = fade(t, S.k + 0.6); if (a > 0) { const bx = 830 + 18 * Math.sin(t * 7); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = WH;
-    poly([[bx - 120, 1440], [bx - 20, 1440], [bx - 20, 1400], [bx + 60, 1470], [bx - 20, 1540], [bx - 20, 1500], [bx - 120, 1500]]); ctx.fill(); T("teilen", bx - 60, 1380, 36, WH, { w: 800 }); ctx.restore(); }
-}
-const DRAW = { island: fIsland, korsika: fKorsika, mehr: fMehr, acht: fAcht, babys: fBabys, sterben: fSterben, jahr: fJahr, essen: fEssen, hunger: fHunger, muell: fMuell,
-  wasser: fWasser, trink: fTrink, erde: fErde, erden: fErden, juli: fJuli, kurve: fKurve, frage: fFrage, schrumpf: fSchrumpf, kinder: fKinder, zahl: fZahl, teilen: fTeilen, voll: fVoll };
 
-// ---------------------------------------------------------------- the sentence block at the top (rule 3): big, word by word, key word in yellow
-const SB = { top: 250, bot: 650, maxW: 930, lh: 1.12 }, sbCache = {};
-function layoutSent(i) {
-  if (sbCache[i]) return sbCache[i];
-  const S = SENT[i];
-  const lay = (size) => { ctx.font = MS(size, 900); const sp = ctx.measureText(" ").width + size * 0.1, tw = S.toks.map((w) => ctx.measureText(w).width), lines = []; let cur = [], w = 0;
-    for (let k = 0; k < S.toks.length; k++) { if (cur.length && w + sp + tw[k] > SB.maxW) { lines.push({ ks: cur, w }); cur = []; w = 0; } w += (cur.length ? sp : 0) + tw[k]; cur.push(k); }
-    lines.push({ ks: cur, w }); return { size, lines, sp, tw }; };
-  const fits = (L, n) => L.lines.length <= n && L.lines.length * L.size * SB.lh <= SB.bot - SB.top;
-  let L = null; for (let size = 104; size >= 72 && !L; size -= 4) { const c = lay(size); if (fits(c, 3)) L = c; }   // biggest size with <= 3 lines
-  for (let size = 84; size >= 56 && !L; size -= 4) { const c = lay(size); if (fits(c, 4)) L = c; }                  // else 4 lines
-  return (sbCache[i] = L || lay(56));
+// s20: a family in the park – today 2.3 children (the 0.3 is a ghost child), in 1990 3.3 (sepia)
+function family(t, n, mx, o = {}) {
+  human([mx, 0, 0.2], -Math.PI / 2, t, { shirt: o.mom || "#C94F8A", pants: "#3A3E4A", hair: HAIR.brown, hairStyle: "long", walk: true, arms: ["down", "hold"], smile: true });
+  for (let i = 0; i < n; i++) human([mx - 0.85 - i * 0.8, 0, 0.45 + (i % 2) * 0.2], -Math.PI / 2, t, { kid: true, shirt: CROWDCOL[(i * 3 + 2) % CROWDCOL.length], pants: "#3A4A6A", hair: HAIRS[i % 4], walk: true, ph: i * 2, smile: true });
+  GALPHA = 0.32; human([mx - 0.85 - n * 0.8, 0, 0.5], -Math.PI / 2, t, { kid: true, s: 0.9, shirt: "#FFC83D", pants: "#FFC83D", skin: "#FFE6A0", hair: "#FFD460", walk: true, ph: 5, noShadow: true }); GALPHA = 1;
 }
-function coverTitle() {   // thumbnail / frame 0: <= 5 words, same font, same three colours
-  const g = ctx.createLinearGradient(0, 120, 0, 760); g.addColorStop(0, ba(0.92)); g.addColorStop(1, ba(0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 760);
-  T("ALLE MENSCHEN", 540, 320, 100, WH); T("AUF 1 INSEL?", 540, 455, 124, YE);
-  ctx.font = MS(124, 900); const w = ctx.measureText("AUF 1 INSEL?").width; ctx.fillStyle = YE; ctx.fillRect(540 - w / 2, 528, w, 12);
+function sKinder(t, lt, S) {
+  const bt = S.b - S.s, past = lt >= bt - 0.05, lt2 = past ? lt - bt : lt, mx = past ? -0.6 + lt2 * 0.9 : 0.2 + lt * 0.9;
+  const A = past ? { e0: [-1.4, 1.35, 8.0], t0: [-1.9, 0.85, 0], e1: [0.8, 1.45, 8.2], t1: [0.3, 0.85, 0], d: Math.max(0.5, S.e - S.b) } : { e0: [-1.0, 1.3, 7.8], t0: [-1.2, 0.85, 0], e1: [1.8, 1.4, 8.0], t1: [1.7, 0.85, 0], d: Math.max(0.5, bt) };
+  scene3d(S, lt2, { ...A, fov: 56, hand: 0.7 }, { haze: [236, 222, 196], fog: { near: 12, far: 70, max: 0.6 }, amb: 0.8, dif: 0.38, light: [-0.6, 0.6, 0.5], shadowA: 0.2 }, ["#7FAED6", "#F4E2C4", "#7FA05A", { sun: [-0.7, 0.3, -0.6], sunR: 380 }], () => {
+    face([[-60, 0, -60], [-60, 0, 20], [60, 0, 20], [60, 0, -60]], "#7FA05A", { ground: true, flat: true }); face([[-60, 0.01, -0.6], [60, 0.01, -0.6], [60, 0.01, 1.4], [-60, 0.01, 1.4]], "#D8C49A", { ground: true, flat: true, bias: 1 });
+    for (let i = 0; i < 9; i++) tree([-14 + i * 4.2 + rnd(i) * 1.5, 0, -4.5 - rnd(i * 3) * 4], t, { k: i, h: 5.5 }); box([4.5, 0, -1.6], 1.8, 0.45, 0.5, "#8A6A44");
+    for (const [x, z, k] of [[-7, -7, 11], [6, -9, 12], [10, -5, 13]]) person3d([x, 0, z], 0.3, t, k, { noShadow: true });
+    if (!past) family(t, 2, mx); else family(t, 3, mx, { mom: "#3E8A9A" });
+    label3d([mx - (past ? 1.7 : 1.3), 2.15, 0.4], past ? "1990: 3,3" : "heute: 2,3", 0.3, YE, ba(0.85));
+  });
+  if (past) { const a = clamp((lt - bt + 0.05) / 0.2); ctx.save(); ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = `rgba(128,128,128,${0.85 * a})`; ctx.fillRect(-300, -300, 1680, 2520);
+    ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = `rgba(226,196,150,${0.55 * a})`; ctx.fillRect(-300, -300, 1680, 2520); ctx.restore(); }
 }
-function hudSpot(t) {
-  if (SPOTK.cover) { coverTitle(); return; }
-  const si = sceneAt(t), S = SCENES[si], i = S.si, L = layoutSent(i), Z = SENT[i];
-  const u = si === 0 ? 1 : eout(clamp((t - S.s) / 0.22)), dy = 34 * (1 - u), size = L.size, H = L.lines.length * size * SB.lh, y0 = (SB.top + SB.bot) / 2 - H / 2 + size * 0.5 + dy;
-  ctx.save(); ctx.globalAlpha = u; ctx.font = MS(size, 900); ctx.textBaseline = "middle"; ctx.textAlign = "left";
-  L.lines.forEach((ln, r) => { let x = 540 - ln.w / 2; const y = y0 + r * size * SB.lh;
-    for (const k of ln.ks) { const wt = Z.wt[k], said = !S.dim && t >= wt - 0.04, age = t - wt, key = Z.key[k];
-      const pk = said && age < 0.18 ? 1 + Math.min(key ? 0.16 : 0.08, 0.5 * L.sp / L.tw[k]) * (1 - age / 0.18) : 1;   // pop, but never into the neighbours
-      ctx.save(); ctx.translate(x + L.tw[k] / 2, y); ctx.scale(pk, pk); ctx.fillStyle = key ? (said ? YE : ya(0.3)) : (said ? WH : wa(0.3)); ctx.fillText(Z.toks[k], -L.tw[k] / 2, 0);
-      if (key && said) { const q = eout(clamp(age / 0.25)); ctx.fillStyle = YE; ctx.fillRect(-L.tw[k] / 2, size * 0.5, L.tw[k] * q, size * 0.08); }
-      ctx.restore(); x += L.tw[k] + L.sp; } });
-  ctx.restore();
+
+// s21: back over the island – the number itself is not the problem (it gets struck through)
+function sZahl(t, lt, S) {
+  const kt = KEYT(S), st = clamp((lt - kt - 0.05) / 0.3);
+  scene3d(S, lt, { e0: [30, 70, 60], t0: [0, 0, -6], e1: [-24, 60, 66], t1: [0, 0, -6], fov: 50, hand: 0.4, roll0: 0.05, roll1: -0.03 }, DUSK, DUSKSKY, () => {
+    island(t, { land: 1 }); label3d([0, 6, 2], "10.300.000.000", 3.6, WH, ba(0.75));
+    if (st > 0) OVER.push(() => { const q = projW([0, 6, 2]); if (!q) return; const fs = 3.6 * q[2]; ctx.font = "800 " + fs + "px Montserrat"; const w = ctx.measureText("10.300.000.000").width / 2 + fs * 0.1;
+      ctx.strokeStyle = YE; ctx.lineWidth = fs * 0.14; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(q[0] - w, q[1] + fs * 0.3); ctx.lineTo(q[0] - w + 2 * w * eout(st), q[1] + fs * 0.3 - fs * 0.6 * eout(st)); ctx.stroke(); });
+  });
 }
+
+// s22: one long table – how we consume and share: the food is passed along until every plate has something
+const SEATS = (() => { const a = []; for (let i = 0; i < 26; i++) for (const s of [-1, 1]) a.push({ z: -0.8 - i * 0.8, s, k: i * 2 + (s > 0 ? 1 : 0) }); return a; })();
+function sTeilen(t, lt, S) {
+  const vt = S.v - S.s, kt = KEYT(S), share = clamp((lt - kt + 0.15) / 1.2);
+  scene3d(S, lt, { e0: [0, 2.7, 3.6], t0: [0, 0.75, -8], e1: [0, 3.1, -0.6], t1: [0, 0.7, -16], fov: 54, hand: 0.6, roll0: -0.03, roll1: 0.03 },
+    { haze: [60, 50, 70], fog: { near: 10, far: 50, max: 0.7 }, amb: 0.68, dif: 0.3, light: [0.3, 0.9, 0.3], shadowA: 0.16 }, ["#140F22", "#4A3A5A", "#2A2A30"], () => {
+      face([[-40, 0, -60], [-40, 0, 20], [40, 0, 20], [40, 0, -60]], "#3A4A34", { ground: true, flat: true });
+      boxSeg([0, 0, -11], 1.3, 0.05, 22, "#F2ECE2", { y0: 0.72, shadow: false }, 1.6); boxSeg([0, 0, -11], 1.32, 0.3, 22.02, "#E4DCCE", { y0: 0.44, shadow: false }, 1.6);
+      for (const P of SEATS) { const d = Math.abs(P.z - CAM.e[2]), ry = P.s < 0 ? -Math.PI / 2 : Math.PI / 2; chair(P.s * 1.0, P.z, ry, d < 10);
+        if (d < 12) person3d([P.s * 1.0, 0, P.z], ry, t, P.k, { sit: 0.45, arms: "table", noShadow: true, smile: share > 0.3 }); else mini([P.s * 0.95, 0, P.z], P.k, { h: 1.25 });
+        const full = P.z > -2.5 || share > clamp((-P.z - 2.5) / 18); cyl([P.s * 0.42, 0, P.z], 0.16, 0.02, "#FFFFFF", 10, { y0: 0.77, shadow: false });
+        if (full) blob([P.s * 0.42, 0.84, P.z], 0.09, FOODC[P.k % 5], 5); }
+      for (let i = 0; i < 7; i++) blob([(i % 2 ? 0.15 : -0.15), 0.86 + Math.floor(i / 2) * 0.08, -1.2 - (i % 3) * 0.2], 0.11, FOODC[i % 5], 5);
+      if (lt > vt - 0.05 && share < 0.9) OVER.push(() => { const q = projW([0, 0.95, -1.4]); if (!q) return; ctx.strokeStyle = `rgba(255,200,61,${1 - share})`; ctx.lineWidth = 5; circle(q[0], q[1], 0.5 * q[2]); ctx.stroke(); });
+      OVER.push(() => { ctx.save(); ctx.globalCompositeOperation = "lighter"; for (let i = 0; i < 16; i++) { const q = projW([(i % 2 ? 1 : -1) * 2.2, 3.2, -1 - i * 1.6]); if (!q) continue; const r = Math.min(60, 0.22 * q[2]);
+        const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, "rgba(255,236,190,.9)"); g.addColorStop(1, "rgba(255,210,150,0)"); ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); } ctx.restore(); });
+    });
+}
+
+// s23: the planet again – then the dive back down to the island (loop to frame 0)
+function sVoll(t, lt, S) {
+  const kt = KEYT(S), dive = clamp((lt - kt - 0.7) / 1.4);
+  space(S, lt, { e0: [4, 3, 24], t0: [0, 0, 0], e1: [0.6, 1.5, 10.5], t1: [0, 0, 0], fov: 50, fov1: 62, hand: 0.3, roll0: 0.06, roll1: 0.12 }, () => globe([0, 0, 0], 5, 200 + t * 9));
+  if (dive > 0) { ctx.fillStyle = `rgba(240,167,108,${dive ** 2 * 0.85})`; ctx.fillRect(-300, -300, 1680, 2520); }
+}
+const DRAW = { island: sIsland, korsika: sKorsika, mehr: sMehr, acht: sAcht, babys: sBabys, sterben: sSterben, jahr: sJahr, essen: sEssen, hunger: sHunger, muell: sMuell,
+  wasser: sWasser, trink: sTrink, erde: sErde, erden: sErden, juli: sJuli, kurve: sKurve, frage: sFrage, schrumpf: sSchrumpf, kinder: sKinder, zahl: sZahl, teilen: sTeilen, voll: sVoll };

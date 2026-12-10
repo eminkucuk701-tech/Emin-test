@@ -100,6 +100,11 @@ videos/30_bunker_teil3/renders/
 !videos/31_zu_viele_menschen/work/
 videos/31_zu_viele_menschen/work/*
 !videos/31_zu_viele_menschen/work/_scenes.js
+!videos/31_zu_viele_menschen/work/_engine.js
+!videos/31_zu_viele_menschen/work/_people.js
+!videos/31_zu_viele_menschen/work/_sets.js
+!videos/31_zu_viele_menschen/work/_world.js
+!videos/31_zu_viele_menschen/work/_text.js
 !videos/31_zu_viele_menschen/work/voice/
 videos/31_zu_viele_menschen/work/voice/*.take*
 videos/31_zu_viele_menschen/assets/audio/voice_eq.wav

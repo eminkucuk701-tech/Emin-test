@@ -73,10 +73,16 @@ Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlage: `videos/31_zu_
    - Lieber 3 kleinere Zeilen (≥ 72 px) als 4.
    - Wortabstand = Leerzeichen + 0,1 × Schriftgröße. Der Pop des gesprochenen Wortes wächst pro Seite höchstens um ein Viertel davon. Sonst liest sich Montserrat 900 als „dasjemandem“ (Folge 31, beim Standbild-Check gefunden).
    - Untertitel unten entfallen dann.
-5. **Eine Schrift (Montserrat), drei Farben** (Nachtblau, Cremeweiß, Signalgelb). Abstufungen nur über Deckkraft, keine vierte Farbe, auch nicht in Icons, Diagrammen oder auf dem Cover.
+5. **Eine Schrift (Montserrat), drei Farben** (Nachtblau, Cremeweiß, Signalgelb) für Text, Zähler, Markierungen, Diagramme und Cover-Titel. Abstufungen nur über Deckkraft. Die 3D-Welt darunter hat natürliche Farben (Nutzer-Feedback zu Folge 31 v2).
+5a. **Nicht nur Text, sondern eine animierte, realitätsnahe Welt mit Figuren** (Nutzer-Feedback 10.12.2026: „Es soll animiert sein, da sollen Figuren sein, man soll etwas sehen … sehr realitätsnah“). Jede Szene zeigt den Satz als Handlung in Low-Poly-3D: Menschenmenge, Kreuzung, Babystation, Kerzen am Regenfenster, Feld, Warteschlange im Regen, Wald, der fällt, Erde aus dem All.
+   - Kamerafahrten mit Handkamera-Wackeln und leichter Neigung, Wetter und Partikel (Regen, Staub, Blasen), Nebel und Tageslicht pro Szene, Einfrieren mit Entsättigung für die Wendung.
+   - Links ein HUD-Zähler wie in der Referenz (kleines Label, große Zahl, gelbe Statuszeile, weicher dunkler Schatten dahinter).
+   - Unter jeder Szene echte CC0-Atmo (Menge, Stadt, Regen, Zikaden, Wellen, Weltraum) plus ein Geräusch pro sichtbarer Aktion.
+   - Figuren und Gegenstände nicht hinter den Satz oben (y < 650) stellen; Labels nie über den Satz legen.
 6. **Von jeder Szene ein Standbild machen** (nach ihrem Schlüsselwort), selbst auf Lesbarkeit, Überlappung und Abschneiden prüfen und Fehler korrigieren, **bevor** gerendert wird. Die Szene danach erneut ansehen.
 
-Technik: Spot-Gerüst (`videos/portfolio/common/spotlib.py`) mit `captions()` → `[]` und dem Satzblock in `hudSpot` (siehe `videos/31_zu_viele_menschen/work/_scenes.js`). Das Cover entsteht mit `build_hf.py --covermode` (≤ 5 Wörter).
+Technik: Spot-Gerüst (`videos/portfolio/common/spotlib.py`) mit `captions()` → `[]`. In `videos/31_zu_viele_menschen/work/`: `_engine.js` (Canvas-3D), `_people.js` (Figuren), `_sets.js` (Räume, Möbel), `_world.js` (Kamera `shot`, Himmel, Wetter, Insel, Platz, Globus, Menge mit `crowdPerson`), `_scenes.js` (eine Funktion pro Satz), `_text.js` (Satzblock, HUD, Wetter-Overlays); Atmo-Betten mit `bed()` in `build_hf.py`. Das Cover entsteht mit `build_hf.py --covermode` und einem Standbild nach dem Hook (≤ 5 Wörter).
+- Globus: Flächen nach außen gewunden (kein `.reverse()`), Polreihen als Dreiecke. Sonst wird die Kugel von innen gezeichnet (Folge 31: Polkappe als „Teller“ unten).
 
 ## 4. Stimme
 
@@ -143,4 +149,4 @@ Alles muss „Ja“ sein, sonst erst nachbessern.
 - [ ] Ende ist Loop oder Kommentar-Frage, Handlungsaufruf ≤ 6 Wörter?
 - [ ] Länge 60–70 s (höchstens 1:10)? Look nach `STIL_NACHTBLAU.md` (Grading, Taschenlampen, Figur im neuen Stil)?
 - [ ] Fakten geprüft, Quellen und Lizenzen in `POST.md`, nichts Erfundenes als echt dargestellt?
-- [ ] Erklärvideo: ein Satz = eine Szene, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft (Abschnitt 3a)?
+- [ ] Erklärvideo: ein Satz = eine Szene mit animierter 3D-Welt und Figuren, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben für Text/HUD, echte Atmo, Standbild jeder Szene geprüft (Abschnitt 3a)?
