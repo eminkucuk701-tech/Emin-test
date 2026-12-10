@@ -70,7 +70,8 @@ def bed(f, t0, t1, g, off=0.0, fin=0.2, fout=0.3):   # looped ambience, levelled
 for i, s in enumerate(sp.scenes[1:-1]): sp.fx(("whoosh", "whoosh2", "swish")[i % 3], s["s"] - 0.16, 0.24)
 sc = lambda i: S[i]["s"]
 # s01–s03: the full hall vanishes, the empty seats, the empty chair
-bed("amb_crowd", 0.0, 1.5, 0.45, fin=0.12, fout=0.6); sp.fx("disintegrate", 0.15, 0.28);   # nothing before the first word (voice starts at 0.09 s) sp.fx("vanish", 0.7, 0.28); sp.fx("switch", 0.93, 0.45); sp.fx("subdrop", 1.0, 0.4)
+bed("amb_crowd", 0.0, 1.5, 0.45, fin=0.12, fout=0.6); sp.fx("disintegrate", 0.15, 0.28)   # nothing before the first word (voice starts at 0.09 s)
+sp.fx("vanish", 0.7, 0.28); sp.fx("switch", 0.93, 0.45); sp.fx("subdrop", 1.0, 0.4)
 bed("hum", 1.2, sc("phone") + 0.1, 0.55); bed("wind", 1.2, sc("phone") + 0.1, 0.25, off=2.0)
 sp.fx("fs_paper", sc("seats") + 0.3, 0.3); sp.fx("fs_paper", sc("seats") + 1.6, 0.25); sp.fx("impact-bass-1", S["seats"]["k"] + 0.05, 0.4)
 sp.fx("creak", sc("chair") + 0.5, 0.4); sp.fx("heartslow", sc("chair") + 1.0, 0.4); sp.fx("fs_braam", S["chair"]["k"] + 0.35, 0.3)
