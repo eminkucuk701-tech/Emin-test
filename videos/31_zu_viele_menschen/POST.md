@@ -100,13 +100,15 @@ Hinweise zur Darstellung:
   - Beschriftungen „1 ERDE“ / „+ 0,7“ und die Zahl auf der Insel über dem Satz
   - die Weltkugel wurde von innen gezeichnet (Polkappe als „Teller“ unten)
   - der Zähler links war über weißen Flächen schwer lesbar (jetzt mit weichem Schatten)
-- **Ton:** Abstand Stimme zu Hintergrund im Median 19 dB, nie unter 9 dB.
+- **Ton:** −14,1 LUFS, Spitze −1,8 dBFS. Abstand Stimme zu Hintergrund im Median 19 dB, nie unter 9 dB. Whisper (medium) erkennt im fertigen Mix jeden Satz.
+- **Bild:** Der Kontaktbogen mit einem Bild pro Sekunde zeigt in jeder Sekunde etwas Neues. Das erste Bild ist das Cover.
+- **Länge:** 68,3 s.
 
 ## Dateien
 
-- `out/31_zu_viele_menschen_final.mp4`: fertiges Video, −14 LUFS, Cover als erstes Bild
-- `out/31_zu_viele_menschen_cover.png`: Cover „ALLE MENSCHEN AUF 1 INSEL?“
-- Bauen: `python3 make_script.py`, Stimme mit `pipeline/voice_elevenlabs.py`, dann `PYTHONPATH=../../pipeline /home/user/venvs/cb/bin/python build_hf.py`
+- `out/31_zu_viele_menschen_final.mp4`: fertiges Video (v2), −14 LUFS, Cover als erstes Bild
+- `out/31_zu_viele_menschen_cover.png`: Cover „ALLE MENSCHEN AUF 1 INSEL?“ über der Insel voller Menschen
+- Bauen: Stimme wie in v1, dann `PYTHONPATH=../../pipeline /home/user/venvs/cb/bin/python build_hf.py`; Cover mit `--covermode` und Standbild bei 1,65 s
 
 ## Posten
 
