@@ -1,6 +1,6 @@
 # Folge 33 – Was, wenn Menschen nicht mehr sterben?
 
-Erklärvideo, 9:16, LAENGE s, Deutsch. Lautheit LUFS LUFS, Spitze PEAK dBFS; WHISPER. Stimme: ElevenLabs „Chris“ (eleven_v3). Gleiches Format wie Folge 32 („Keine Politiker“): gebaut nach den Erklärvideo-Regeln vom 10.12.2026 (jeder Satz eine eigene Szene, alle 2–3 s etwas Neues, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft) und im Look der Nutzer-Referenz (@simulator_universe, Kreuzfahrtschiff).
+Erklärvideo, 9:16, 64,5 s, Deutsch. Lautheit −14,1 LUFS, Spitze −2,3 dBFS; Whisper (medium) versteht im fertigen Mix jeden Satz, nur „wären“ hört es dort als „werden“ (in der reinen Stimmspur korrekt). Die Stimme beginnt nach 0,05 s, davor ist nichts zu hören. Stimme: ElevenLabs „Chris“ (eleven_v3). Gleiches Format wie Folge 32 („Keine Politiker“): gebaut nach den Erklärvideo-Regeln vom 10.12.2026 (jeder Satz eine eigene Szene, alle 2–3 s etwas Neues, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft) und im Look der Nutzer-Referenz (@simulator_universe, Kreuzfahrtschiff).
 
 ## Aufbau
 
@@ -69,7 +69,7 @@ Und ehrlich: Wer zahlt Omas Rente im Jahr 2150? 👵💸
 
 - **Stimme:** ElevenLabs „Chris“, eleven_v3.
 - **Musik (Freesound, CC0):**
-  - Tag 1 und Qualle: „Uplifting Dramatic Soundtrack – War Around Us“ von MusicByMisterbates (#608811).
+  - Anfang bis Tag 1 sowie Qualle bis Schluss: „Uplifting Dramatic Soundtrack – War Around Us“ von MusicByMisterbates (#608811).
   - Ab „Dann spul 10 Jahre vor“ bis „Du.“: „Suspense“-Loops von awrmacd (#387223, #387221).
 - **Neue Geräusche (Freesound, alle CC0):** Firework Crackle (LukaCafuka, #750682), tinymortar (j1987, #140727), Firework 2 (steffcaffrey, #445237), Letterbox with post (Caitlin_100, #365503), Underwater Beneath Waterfall or Rain (Osiruswaltz, #530167), Large Crowd Unison Surprise Cheering (ShangusBurger, #764054), Cheers and Yays (qubodup, #848423), Paper Rip 3 (omgitsjo, #710162), Rip 9 – Long (NearTheAtmoshphere, #676626), partypopper (Streety, #26349).
 - **Weitere Atmo und Geräusche** aus früheren Folgen (Freesound CC0) und HyperFrames-SFX (Pixabay-Lizenz): Regen, Brummen, Stadt, Vögel, Zikaden, Wind, Tropfen, Menschenmenge, Babyweinen, Sirene, Donner, Hupe, Brunnen, Uhrticken, Umblättern, Papier, Stempel, Klingel, Lichtschalter, Herzschlag, Unterwasser-Blasen, VHS-Rücklauf, Whooshes, Bass-Impacts.
