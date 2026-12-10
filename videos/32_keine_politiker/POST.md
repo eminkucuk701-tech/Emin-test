@@ -1,6 +1,6 @@
 # Folge 32 – Was, wenn es keine Politiker mehr gibt?
 
-Erklärvideo, 9:16, 64,2 s, Deutsch. Lautheit −14,1 LUFS, Spitze −0,8 dBFS; Whisper versteht im fertigen Mix jeden Satz. Stimme: ElevenLabs „Chris“ (eleven_v3). Gebaut nach den Erklärvideo-Regeln vom 10.12.2026 (jeder Satz eine eigene Szene, alle 2–3 s etwas Neues, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft) und im Look der Nutzer-Referenz (@simulator_universe, „What if you fell off a cruise ship?“).
+Erklärvideo, 9:16, 63,9 s (v2 mit flüssigem Anfang), Deutsch. Lautheit −14,1 LUFS, Spitze −1,2 dBFS; Whisper versteht im fertigen Mix jeden Satz. Stimme: ElevenLabs „Chris“ (eleven_v3). Gebaut nach den Erklärvideo-Regeln vom 10.12.2026 (jeder Satz eine eigene Szene, alle 2–3 s etwas Neues, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft) und im Look der Nutzer-Referenz (@simulator_universe, „What if you fell off a cruise ship?“).
 
 ## Aus der Referenz übernommen
 
