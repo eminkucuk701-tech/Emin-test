@@ -54,7 +54,7 @@ function coverSpot() {
   COVERTXT.forEach(([s, y, size, col]) => { ctx.font = MS(size, 900); ctx.lineWidth = size * 0.15; ctx.strokeStyle = "#111"; ctx.strokeText(s, 540, y); ctx.fillStyle = col; ctx.fillText(s, 540, y); });
   ctx.restore();
 }
-Promise.all([document.fonts.load(MS(64, 900)), document.fonts.load(MS(40, 800)), document.fonts.load(MS(30, 700)), document.fonts.load(MONO(40))].concat(typeof HAND === "function" ? [document.fonts.load(HAND(60, 700))] : [])).then(() => {
+Promise.all([document.fonts.load(MS(64, 900)), document.fonts.load(MS(40, 800)), document.fonts.load(MS(30, 700)), document.fonts.load(MONO(40))].concat(typeof HAND === "function" ? [document.fonts.load(HAND(60, 700))] : []).concat(typeof SERIF === "function" ? [document.fonts.load(SERIF(64, 700)), document.fonts.load(SERIF(30, 600))] : [])).then(() => {
   const tl = gsap.timeline({ paused: true }); const st = { t: 0 };
   tl.fromTo(st, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(COVER ? COVER_T : st.t) }, 0);
   render(COVER ? COVER_T : 0); window.__timelines["world"] = tl; markReady();

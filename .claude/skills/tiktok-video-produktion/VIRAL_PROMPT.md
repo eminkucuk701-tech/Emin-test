@@ -64,7 +64,7 @@
 
 ## 3a. Erklärvideos und Wissensfolgen (Regeln des Nutzers, verbindlich seit 10.12.2026)
 
-Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlage: `videos/31_zu_viele_menschen`. Der Ablauf:
+Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlagen: `videos/31_zu_viele_menschen` (Montserrat/Gelb) und `videos/32_keine_politiker` (näher an der Kreuzfahrtschiff-Referenz: Serifenschrift Crimson Pro, Cremeweiß + Signalrot, POV-Szenen, Loop zum ersten Bild). Der Ablauf:
 1. Zuerst ein **60-Sekunden-Skript mit starkem Hook** schreiben und **jede Zahl per Websuche prüfen**. Die Quellen kommen in `POST.md`.
 2. **Jeder Satz bekommt eine eigene Szene mit eigener Animation** (eine Szene pro Satz-ID in `script.json`).
 3. **Alle 2–3 Sekunden passiert etwas Neues.** Bei längeren Sätzen kommen Unter-Takte auf Wortzeiten dazu: Zähler, Pop, Stempel, zweite Beschriftung.
@@ -73,7 +73,7 @@ Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlage: `videos/31_zu_
    - Lieber 3 kleinere Zeilen (≥ 72 px) als 4.
    - Wortabstand = Leerzeichen + 0,1 × Schriftgröße. Der Pop des gesprochenen Wortes wächst pro Seite höchstens um ein Viertel davon. Sonst liest sich Montserrat 900 als „dasjemandem“ (Folge 31, beim Standbild-Check gefunden).
    - Untertitel unten entfallen dann.
-5. **Eine Schrift (Montserrat), drei Farben** (Nachtblau, Cremeweiß, Signalgelb) für Text, Zähler, Markierungen, Diagramme und Cover-Titel. Abstufungen nur über Deckkraft. Die 3D-Welt darunter hat natürliche Farben (Nutzer-Feedback zu Folge 31 v2).
+5. **Eine Schrift, drei Farben** für Text, Zähler, Markierungen, Diagramme und Cover-Titel: Montserrat mit Nachtblau/Cremeweiß/Signalgelb (Folge 31) oder, wie in der Referenz, Crimson Pro mit Nachtblau/Cremeweiß/Signalrot (Folge 32). Abstufungen nur über Deckkraft. Die 3D-Welt darunter hat natürliche Farben (Nutzer-Feedback zu Folge 31 v2); Schilder in der Welt (Handy, Busanzeige) dürfen eine zweite Schrift haben.
 5a. **Nicht nur Text, sondern eine animierte, realitätsnahe Welt mit Figuren** (Nutzer-Feedback 10.12.2026: „Es soll animiert sein, da sollen Figuren sein, man soll etwas sehen … sehr realitätsnah“). Jede Szene zeigt den Satz als Handlung in Low-Poly-3D: Menschenmenge, Kreuzung, Babystation, Kerzen am Regenfenster, Feld, Warteschlange im Regen, Wald, der fällt, Erde aus dem All.
    - Kamerafahrten mit Handkamera-Wackeln und leichter Neigung, Wetter und Partikel (Regen, Staub, Blasen), Nebel und Tageslicht pro Szene, Einfrieren mit Entsättigung für die Wendung.
    - Links ein HUD-Zähler wie in der Referenz (kleines Label, große Zahl, gelbe Statuszeile, weicher dunkler Schatten dahinter).
@@ -83,6 +83,13 @@ Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlage: `videos/31_zu_
 
 Technik: Spot-Gerüst (`videos/portfolio/common/spotlib.py`) mit `captions()` → `[]`. In `videos/31_zu_viele_menschen/work/`: `_engine.js` (Canvas-3D), `_people.js` (Figuren), `_sets.js` (Räume, Möbel), `_world.js` (Kamera `shot`, Himmel, Wetter, Insel, Platz, Globus, Menge mit `crowdPerson`), `_scenes.js` (eine Funktion pro Satz), `_text.js` (Satzblock, HUD, Wetter-Overlays); Atmo-Betten mit `bed()` in `build_hf.py`. Das Cover entsteht mit `build_hf.py --covermode` und einem Standbild nach dem Hook (≤ 5 Wörter).
 - Globus: Flächen nach außen gewunden (kein `.reverse()`), Polreihen als Dreiecke. Sonst wird die Kugel von innen gezeichnet (Folge 31: Polkappe als „Teller“ unten).
+- Folge 32 (gefunden beim Standbild-Check):
+  - Farb-Lookups mit negativem Index (`arr[k % n]` bei negativem k) liefern `undefined`. Danach bricht das Bild ab, und alte Flächen bleiben für alle folgenden Szenen stehen. Darum immer `((k % n) + n) % n` verwenden und in `scene3d` die Listen `GROUND`/`FACES`/`OVER` zurücksetzen.
+  - Große Wände und Fenster eines Saals bekommen `zs: 40`, sonst malt die Schwerpunkt-Sortierung sie über Figuren davor.
+  - Texte auf nahen Flächen (Handy, Akte, Namensschild, Telefon) nicht mit `decal()` zeichnen, das erst ab 2,5 m zeichnet, sondern mit `screenQuad()`.
+  - POV-Hände ums Handy: Bildschirm-Normale zur Kamera berechnen (`phoneRig` in `videos/32_keine_politiker/work/_sets2.js`).
+  - Für eine Nahaufnahme ein seitliches warmes Licht und ein blaues Gegenlicht setzen statt eines frontalen Lichts. Frontal wirkt das Gesicht flach und albern.
+  - Loop: Die letzte Szene ruft die erste Szene mit negativer Zeit auf, damit das letzte Bild dem Bild 0 gleicht (Politiker erscheinen wieder).
 
 ## 4. Stimme
 

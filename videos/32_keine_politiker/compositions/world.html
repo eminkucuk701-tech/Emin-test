@@ -1,0 +1,1443 @@
+<template>
+  <style>
+  @font-face{font-family:"Montserrat";font-weight:100 900;src:url("assets/fonts/Montserrat.ttf") format("truetype")}
+  @font-face{font-family:"Crimson Pro";font-weight:200 900;src:url("assets/fonts/CrimsonPro.ttf") format("truetype")}
+  @font-face{font-family:"JetBrains Mono";font-weight:700;src:url("assets/fonts/JetBrainsMono-Bold.ttf") format("truetype")}
+  #root{position:absolute;inset:0;overflow:hidden;background:#000}
+  #w-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .fp{position:absolute;left:0;top:0;opacity:0;font-size:20px}
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920"></canvas>
+    <div class="fp" style="font-family:Montserrat;font-weight:900">ÄÖÜß STOPP €</div><div class="fp" style="font-family:Montserrat;font-weight:800">Werner Haustechnik</div><div class="fp" style="font-family:Montserrat;font-weight:700">Café Morgenrot</div>
+    <div class="fp" style="font-family:Montserrat;font-weight:600">Warenkorb</div><div class="fp" style="font-family:'JetBrains Mono';font-weight:700">07:40 19,99</div><div class="fp" style="font-family:Caveat;font-weight:700">Geh zum Turm</div><div class="fp" style="font-family:'Crimson Pro';font-weight:700">Über 630 Sitze</div>
+  </div>
+  <script>
+const SCENES = [{"s": 0.0, "id": "vanish", "si": 0, "k": 1.977, "e": 2.781}, {"s": 2.781, "id": "seats", "si": 1, "k": 5.145, "e": 6.339}, {"s": 6.339, "id": "chair", "si": 2, "k": 8.066, "e": 8.91}, {"s": 8.91, "id": "phone", "si": 3, "k": 10.603, "e": 11.449}, {"s": 11.449, "id": "door", "si": 4, "k": 12.656, "e": 13.459}, {"s": 13.459, "id": "bus", "si": 5, "p": 14.828, "k": 14.828, "e": 15.605}, {"s": 15.605, "id": "services", "si": 6, "a": 15.705, "b": 16.526, "c": 17.214, "k": 19.069, "e": 19.454}, {"s": 19.454, "id": "dienst", "si": 7, "k": 20.233, "e": 24.128}, {"s": 24.128, "id": "belgien", "si": 8, "k": 25.19, "e": 28.763}, {"s": 28.763, "id": "jahr", "si": 9, "k": 30.905, "e": 31.53}, {"s": 31.53, "id": "haushalt", "si": 10, "k": 33.492, "e": 34.417}, {"s": 34.417, "id": "noetig", "si": 11, "k": 35.404, "e": 36.403}, {"s": 36.403, "id": "flut", "si": 12, "k": 37.286, "e": 38.035}, {"s": 38.035, "id": "hilfe", "si": 13, "k": 41.38, "e": 43.891}, {"s": 43.891, "id": "niemand", "si": 14, "k": 44.43, "e": 46.577}, {"s": 46.577, "id": "sitzt", "si": 15, "k": 49.21, "e": 50.391}, {"s": 50.391, "id": "gewaehlt", "si": 16, "k": 51.031, "e": 52.283}, {"s": 52.283, "id": "markt", "si": 17, "k": 53.56, "e": 54.274}, {"s": 54.274, "id": "wahl", "si": 18, "a": 55.296, "k": 56.119, "e": 57.001}, {"s": 57.001, "id": "erfunden", "si": 19, "k": 59.14, "e": 60.319}, {"s": 60.319, "id": "cta", "si": 20, "j": 61.725, "n": 62.228, "k": 60.706, "e": 63.155}, {"s": 63.155, "id": "vanish", "si": 0, "dim": 1, "vt0": -0.9449999999999932, "k": 63.455, "e": 64.1}];
+const CAPG = [];
+const OVL = [];
+const QUAKES = [];
+const PUNCH = [1.977, 5.145, 8.066, 10.603, 12.656, 14.828, 19.069, 20.233, 25.19, 30.905, 33.492, 35.404, 37.286, 41.38, 44.43, 49.21, 51.031, 53.56, 56.119, 59.14, 60.706];
+const FLASHES = [];
+const COVERTXT = [];
+const SPOTK = {"sent": [{"id": "s01", "toks": ["Über", "Nacht", "sind", "alle", "Politiker", "verschwunden."], "key": [false, false, false, false, false, true], "wt": [0.388, 0.499, 0.874, 1.175, 1.48, 1.977]}, {"id": "s02", "toks": ["Alle", "630", "Sitze", "im", "Bundestag:", "leer."], "key": [false, false, false, false, false, true], "wt": [2.881, 3.203, 4.04, 4.31, 4.391, 5.145]}, {"id": "s03", "toks": ["Und", "warte,", "wer", "sich", "gleich", "auf", "den", "leeren", "Stuhl", "setzt."], "key": [false, false, false, false, false, false, false, false, true, false], "wt": [6.439, 6.519, 6.877, 6.979, 7.204, 7.5, 7.632, 7.739, 8.066, 8.349]}, {"id": "s04", "toks": ["7", "Uhr.", "Dein", "Handy", "explodiert."], "key": [false, false, false, false, true], "wt": [9.01, 9.278, 9.838, 10.354, 10.603]}, {"id": "s05", "toks": ["Du", "rennst", "raus", "und", "erwartest", "Chaos."], "key": [false, false, false, false, false, true], "wt": [11.549, 11.693, 11.939, 12.146, 12.253, 12.656]}, {"id": "s06", "toks": ["Doch", "der", "Bus", "kommt.", "Sogar", "pünktlich."], "key": [false, false, false, false, false, true], "wt": [13.559, 13.621, 13.791, 14.01, 14.489, 14.828]}, {"id": "s07", "toks": ["Krankenhaus,", "Polizei,", "Müllabfuhr:", "Alles", "läuft", "weiter."], "key": [false, false, false, false, false, true], "wt": [15.705, 16.526, 17.214, 18.296, 18.849, 19.069]}, {"id": "s08", "toks": ["Denn", "5,4 Millionen", "Menschen", "arbeiten", "im", "öffentlichen", "Dienst."], "key": [false, true, false, false, false, false, false], "wt": [19.554, 20.233, 21.281, 21.919, 22.396, 22.535, 22.995]}, {"id": "s09", "toks": ["Belgien", "hatte", "sogar", "541 Tage", "keine", "neue", "Regierung."], "key": [false, false, false, true, false, false, false], "wt": [24.228, 24.631, 24.806, 25.19, 27.008, 27.383, 27.681]}, {"id": "s10", "toks": ["Klingt", "entspannt?", "Dann", "spul", "ein", "Jahr", "vor."], "key": [false, false, false, false, false, true, false], "wt": [28.863, 29.124, 30.06, 30.498, 30.762, 30.905, 31.101]}, {"id": "s11", "toks": ["Ohne", "Parlament", "gibt", "es", "keinen", "neuen", "Haushalt."], "key": [false, false, false, false, false, false, true], "wt": [31.63, 31.812, 32.385, 32.763, 32.957, 33.253, 33.492]}, {"id": "s12", "toks": ["Der", "Staat", "darf", "nur", "noch", "das", "Nötigste", "bezahlen."], "key": [false, false, false, false, false, false, true, false], "wt": [34.517, 34.624, 34.846, 35.046, 35.132, 35.272, 35.404, 35.838]}, {"id": "s13", "toks": ["Und", "dann", "kommt", "die", "Flut."], "key": [false, false, false, false, true], "wt": [36.503, 36.577, 36.821, 37.154, 37.286]}, {"id": "s14", "toks": ["2021", "beschloss", "der", "Bundestag", "bis", "zu", "30 Milliarden", "Euro", "Fluthilfe."], "key": [false, false, false, false, false, false, true, false, false], "wt": [38.135, 39.512, 40.248, 40.35, 40.946, 41.135, 41.38, 42.629, 42.946]}, {"id": "s15", "toks": ["Jetzt", "ist", "niemand", "da,", "der", "das", "beschließen", "kann."], "key": [false, false, true, false, false, false, false, false], "wt": [43.991, 44.324, 44.43, 44.758, 44.946, 45.078, 45.173, 45.694]}, {"id": "s16", "toks": ["Und", "genau", "dann", "setzt", "sich", "jemand", "auf", "den", "leeren", "Stuhl."], "key": [false, false, false, false, false, false, false, false, false, true], "wt": [46.677, 46.795, 47.263, 47.72, 48.124, 48.348, 48.644, 48.776, 48.883, 49.21]}, {"id": "s17", "toks": ["Niemand", "hat", "ihn", "gewählt."], "key": [false, false, false, true], "wt": [50.491, 50.786, 50.88, 51.031]}, {"id": "s18", "toks": ["Also", "treffen", "sich", "alle", "auf", "dem", "Marktplatz."], "key": [false, false, false, false, false, false, true], "wt": [52.383, 52.647, 52.957, 53.168, 53.326, 53.458, 53.56]}, {"id": "s19", "toks": ["Sie", "streiten,", "stimmen", "ab", "und", "wählen", "Vertreter."], "key": [false, false, false, false, false, true, false], "wt": [54.374, 54.617, 55.296, 55.628, 55.855, 56.119, 56.338]}, {"id": "s20", "toks": ["Glückwunsch:", "Du", "hast", "gerade", "Politiker", "neu erfunden."], "key": [false, false, false, false, false, true], "wt": [57.101, 57.826, 58.057, 58.21, 58.48, 59.14]}, {"id": "s21", "toks": ["Würdest", "du", "kandidieren?", "Ja", "oder", "nein?"], "key": [false, false, true, false, false, false], "wt": [60.419, 60.618, 60.706, 61.725, 61.996, 62.228]}], "cover": false};
+const DUR = 64.1;
+const LAST = 62.605;
+const COVER = false;
+const COVER_T = 0.5;
+
+// Folge 17 – What if the Earth started spinning faster? Low-poly 3D city (style of the user's reference), every pixel a function of t.
+// Injected by build_hf.py: SHOTS, CAPS, SPIN, SUNP, FADES, DUR, COVER, EV.
+const W = 1080, H = 1920;
+const cv = document.getElementById("w-canvas");
+const MAIN = cv.getContext("2d");
+const WC = document.createElement("canvas"); WC.width = W; WC.height = H; const WCTX = WC.getContext("2d");
+let ctx = MAIN;
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let markReady; window.__hf.buildReady["world"] = new Promise((r) => { markReady = r; });
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const eout = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const backOut = (u) => { u = clamp(u); const c = 1.8; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const on = (t, a, d = 0.35) => eout((t - a) / d);
+function rnd(i) { let x = (i | 0) ^ 0x9E3779B9; x = Math.imul(x ^ (x >>> 16), 0x85EBCA6B); x = Math.imul(x ^ (x >>> 13), 0xC2B2AE35); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+const hash = (i) => rnd(i) * 2 - 1;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shake(t, t0, d = 0.4, amp = 12) { const u = (t - t0) / d; if (u < 0 || u > 1) return [0, 0]; const f = Math.floor(t * 60), k = (1 - u) * amp; return [hash(f * 3 + 1) * k, hash(f * 5 + 2) * k]; }
+function mixc(a, b, u) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const r = lerp(pa >> 16, pb >> 16, u), g = lerp((pa >> 8) & 255, (pb >> 8) & 255, u), bl = lerp(pa & 255, pb & 255, u); return `rgb(${r | 0},${g | 0},${bl | 0})`; }
+const LG = (s) => `${s}px "League Gothic"`;
+const OS = (s, w = 600) => `${w} ${s}px Oswald`;
+
+// ---------------------------------------------------------------- primitives
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+function vgrad(y0, y1, stops) { const g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function txt(s, x, y, font, color = "#FFFFFF", o = {}) {
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.font = font; ctx.textAlign = o.align || "center"; ctx.textBaseline = "middle";
+  if (o.ls) ctx.letterSpacing = o.ls + "px";
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = o.glowR || 30; }
+  if (o.stroke) { ctx.lineJoin = "round"; ctx.lineWidth = o.stroke; ctx.strokeStyle = o.strokeColor || "#000"; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = color; ctx.fillText(s, x, y);
+  if (o.glow && o.glow2) { ctx.shadowBlur = (o.glowR || 30) * 2; ctx.fillText(s, x, y); }
+  ctx.restore();
+}
+
+
+// ---------------------------------------------------------------- Folge 22 "ALLEIN – Tag 1": flat cartoon film in a 16:9 band (style of the user's reference), drawn in 1920×1080 film space
+const MS = (s, w = 800) => `${w} ${s}px Montserrat`;
+const OUT = "#1F2632";
+const BEANIE = "#E3B23C";
+function line(x0, y0, x1, y1, w = 6, c = OUT) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+function fillStroke(fill, w = 4) { ctx.fillStyle = fill; ctx.fill(); if (w) { ctx.strokeStyle = OUT; ctx.lineWidth = w; ctx.lineJoin = "round"; ctx.stroke(); } }
+function rbox(x, y, w, h, r, fill, sw = 4) { rr(x, y, w, h, r); fillStroke(fill, sw); }
+function glow(x, y, r, a, col = "255,236,190") { if (a <= 0) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function sky(c0, c1, y1 = 1080) { const g = ctx.createLinearGradient(0, 0, 0, y1); g.addColorStop(0, c0); g.addColorStop(1, c1); ctx.fillStyle = g; ctx.fillRect(-420, -560, 2760, y1 + 560); }
+function flickerOn(t, seed) { const r = rnd(Math.floor(t * 18) + seed * 31); return r > 0.08 ? 1 : 0.3; }
+
+// the kid: big round head, yellow beanie, stick body (o: s, pose, mood, back, look, ph, arm)
+function kid(x, y, o = {}) {
+  const s = o.s || 1, lw = 7 * s, ph = o.ph || 0, walk = o.pose === "walk" || o.pose === "run";
+  const hip = [x, y - 150 * s], neck = [x + (o.lean || 0) * s, y - 285 * s], hr = 62 * s, hx = neck[0] + (o.look || 0) * 4 * s, hy = neck[1] - hr + 6 * s;
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
+  if (o.pose === "sit") { line(hip[0], hip[1], hip[0] + 70 * s, hip[1], lw); line(hip[0] + 70 * s, hip[1], hip[0] + 80 * s, y, lw); line(hip[0] - 6 * s, hip[1], hip[0] + 60 * s, hip[1] + 4 * s, lw); line(hip[0] + 60 * s, hip[1] + 4 * s, hip[0] + 64 * s, y + 4 * s, lw); }
+  else if (o.pose === "bed") { }
+  else { const a = walk ? Math.sin(ph) * (o.pose === "run" ? 0.75 : 0.45) : 0.12; for (const k of [-1, 1]) line(hip[0], hip[1], hip[0] + Math.sin(a * k) * 150 * s, y, lw); }
+  if (o.pose !== "bed") line(hip[0], hip[1], neck[0], neck[1], lw);
+  const arms = o.arm || (walk ? "swing" : "down");
+  for (const k of [-1, 1]) { let ex, ey; const sx = neck[0], sy = neck[1] + 22 * s;
+    if (arms === "swing") { const a = Math.sin(ph) * 0.7 * k; ex = sx + Math.sin(a) * 120 * s; ey = sy + Math.cos(a) * 120 * s; }
+    else if (arms === "shout") { ex = sx + k * 105 * s; ey = sy - 95 * s; }
+    else if (arms === "phone") { ex = k < 0 ? sx - 50 * s : sx + 40 * s; ey = k < 0 ? sy + 110 * s : sy + 40 * s; if (k > 0) { line(sx, sy, sx + 70 * s, sy + 70 * s, lw); line(sx + 70 * s, sy + 70 * s, ex, ey - 10 * s, lw); continue; } }
+    else if (arms === "reach") { ex = sx + k * 20 * s + 150 * s; ey = sy + (k < 0 ? 20 : 40) * s; }
+    else if (arms === "knees") { ex = sx + 70 * s; ey = sy + 110 * s; }
+    else if (arms === "crank") { ex = sx + 150 * s + Math.cos(ph * 3) * 34 * s; ey = sy + 60 * s + Math.sin(ph * 3) * 34 * s; }
+    else if (arms === "eat") { ex = k < 0 ? sx - 20 * s : sx + 50 * s; ey = k < 0 ? sy + 100 * s : sy - 10 * s + Math.abs(Math.sin(ph * 2)) * 50 * s; }
+    else if (arms === "head") { ex = sx + k * 40 * s; ey = sy - 60 * s; }
+    else { ex = sx + k * 45 * s; ey = sy + 120 * s; }
+    line(sx, sy, ex, ey, lw); }
+  // head
+  ctx.fillStyle = "#FFFFFF"; circle(hx, hy, hr); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 5 * s; ctx.stroke();
+  ctx.fillStyle = "#6B4A33"; for (const k of [-1, 1]) { ctx.beginPath(); ctx.ellipse(hx + k * hr * 0.78, hy - hr * 0.08, hr * 0.16, hr * 0.32, k * 0.3, 0, 7); ctx.fill(); }
+  ctx.fillStyle = BEANIE; ctx.beginPath(); ctx.arc(hx, hy - hr * 0.12, hr * 1.02, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 4 * s; ctx.stroke();
+  ctx.fillStyle = "#C9962C"; rr(hx - hr * 1.02, hy - hr * 0.42, hr * 2.04, hr * 0.34, hr * 0.12); ctx.fill(); ctx.stroke(); ctx.fillStyle = BEANIE; circle(hx, hy - hr * 1.15, hr * 0.17); ctx.fill(); ctx.stroke();
+  if (!o.back) { const m = o.mood || "calm", lk = (o.look || 0) * 6 * s; ctx.fillStyle = OUT;
+    if (m === "wide" || m === "shout" || m === "scared") { for (const k of [-1, 1]) { ctx.fillStyle = "#FFF"; circle(hx + k * 22 * s + lk, hy + 4 * s, 13 * s); ctx.fill(); ctx.strokeStyle = OUT; ctx.lineWidth = 3 * s; ctx.stroke(); ctx.fillStyle = OUT; circle(hx + k * 22 * s + lk * 1.3, hy + 6 * s, 5 * s); ctx.fill(); } }
+    else for (const k of [-1, 1]) { circle(hx + k * 22 * s + lk, hy + 6 * s, 6 * s); ctx.fill(); }
+    ctx.strokeStyle = OUT; ctx.lineWidth = 4 * s; ctx.beginPath();
+    if (m === "shout") { ctx.fillStyle = OUT; ctx.ellipse(hx + lk, hy + 36 * s, 14 * s, 18 * s, 0, 0, 7); ctx.fill(); }
+    else if (m === "scared") { ctx.ellipse(hx + lk, hy + 36 * s, 8 * s, 10 * s, 0, 0, 7); ctx.stroke(); }
+    else if (m === "happy") { ctx.arc(hx + lk, hy + 26 * s, 16 * s, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); }
+    else if (m === "sad") { ctx.arc(hx + lk, hy + 46 * s, 14 * s, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+    else { ctx.moveTo(hx - 12 * s + lk, hy + 34 * s); ctx.lineTo(hx + 12 * s + lk, hy + 34 * s); ctx.stroke(); }
+    if (m === "scared" || m === "sad") { ctx.lineWidth = 3 * s; for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(hx + k * 10 * s + lk, hy - 16 * s); ctx.lineTo(hx + k * 34 * s + lk, hy - 22 * s + (m === "sad" ? -6 : 0) * k); ctx.stroke(); } } }
+  ctx.restore(); return [hx, hy];
+}
+// ---------------------------------------------------------------- city pieces
+const PAL = { ash: { sky0: "#5B5148", sky1: "#9A8C7A", b0: "#3E3A36", b1: "#4A4540", win: "#2A2724", lit: "#2A2724", street: "#3A3632", haze: 0 }, day: { sky0: "#9FB3C8", sky1: "#DCE4EC", b0: "#7D8DA1", b1: "#95A4B6", win: "#5D6C80", lit: "#F3E3B5", street: "#5E6977", haze: 0.0 },
+  dusk: { sky0: "#3B3F6B", sky1: "#E8956A", b0: "#3E4660", b1: "#535C78", win: "#2C3247", lit: "#FFD98C", street: "#3A3F52", haze: 0 },
+  night: { sky0: "#070A16", sky1: "#1A2140", b0: "#141A2C", b1: "#1C2338", win: "#0F1322", lit: "#FFD27A", street: "#11151F", haze: 0 } };
+function building(x, y, w, h, col, P, o = {}) {   // y = ground line
+  ctx.fillStyle = col; ctx.fillRect(x, y - h, w, h); ctx.strokeStyle = OUT; ctx.lineWidth = 3; ctx.strokeRect(x, y - h, w, h);
+  const cw = o.cw || 46, ch = o.ch || 58, nx = Math.max(1, Math.floor((w - 20) / cw)), ny = Math.max(1, Math.floor((h - 30) / ch)), seed = o.seed || 1;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const wx = x + 14 + i * cw, wy = y - h + 18 + j * ch, id = seed * 1000 + i * 37 + j;
+    const lit = o.lit ? (rnd(id) < o.lit) && (o.off == null || rnd(id + 7) > o.off) : false; ctx.fillStyle = lit ? P.lit : P.win; ctx.fillRect(wx, wy, cw - 18, ch - 22);
+    if (lit && o.glow) glow(wx + (cw - 18) / 2, wy + (ch - 22) / 2, 26, 0.25 * o.glow, "255,214,140"); }
+}
+function skyline(t, P, o = {}) {   // far skyline incl. TV tower at x≈1500
+  const gy = o.gy ?? 760; ctx.fillStyle = P.b0; for (let k = 0; k < 18; k++) { const x = k * 115 - 40, h = 160 + rnd(k * 3) * 260; ctx.fillRect(x, gy - h, 100, h); }
+  const tx = o.tx ?? 1500; ctx.fillStyle = P.b0; ctx.fillRect(tx - 9, gy - 560, 18, 560); ctx.beginPath(); ctx.arc(tx, gy - 430, 42, 0, 7); ctx.fill(); ctx.fillRect(tx - 3, gy - 650, 6, 100);
+  if (o.lit) for (let k = 0; k < 18; k++) { const x = k * 115 - 40, h = 160 + rnd(k * 3) * 260; for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { const id = k * 97 + j * 7 + i; if (rnd(id) < o.lit && (o.off == null || o.offAt(x) < 1 - rnd(id + 3) * 0.1)) { ctx.fillStyle = P.lit; ctx.fillRect(x + 10 + i * 22, gy - h + 16 + j * 30, 10, 14); } } }
+  return [tx, gy - 650];
+}
+function car(x, y, s, col, o = {}) {   // side view; y = ground
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * (o.flip ? -1 : 1), s);
+  ctx.fillStyle = "rgba(0,0,0,.25)"; ctx.beginPath(); ctx.ellipse(0, 4, 150, 14, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-150, -20); ctx.lineTo(-150, -60); ctx.lineTo(-90, -70); ctx.lineTo(-50, -115); ctx.lineTo(60, -115); ctx.lineTo(100, -70); ctx.lineTo(150, -62); ctx.lineTo(150, -20); ctx.closePath(); fillStroke(col, 4);
+  ctx.beginPath(); ctx.moveTo(-40, -106); ctx.lineTo(55, -106); ctx.lineTo(86, -72); ctx.lineTo(-78, -72); ctx.closePath(); fillStroke("#C9D6E3", 3); line(10, -106, 10, -72, 4);
+  if (o.door) { ctx.save(); ctx.translate(-20, -70); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-70, -10); ctx.lineTo(-74, 46); ctx.lineTo(0, 50); ctx.closePath(); fillStroke(col, 4); ctx.restore(); }
+  for (const wx of [-90, 95]) { ctx.fillStyle = "#2A2F38"; circle(wx, -18, 30); ctx.fill(); ctx.fillStyle = "#9AA3AE"; circle(wx, -18, 12); ctx.fill(); }
+  if (o.lights) { ctx.fillStyle = "#FFF3C4"; rr(138, -58, 14, 16, 4); ctx.fill(); glow(170, -50, 90, 0.5 * o.lights); }
+  if (o.exhaust != null) for (let k = 0; k < 4; k++) { const ph = (o.exhaust * 0.7 + k / 4) % 1; ctx.fillStyle = `rgba(230,235,240,${0.45 * (1 - ph)})`; circle(-165 - ph * 70, -28 - ph * 20, 10 + ph * 18); ctx.fill(); }
+  ctx.restore();
+}
+function street(P, gy = 820) { ctx.fillStyle = P.street; ctx.fillRect(-200, gy, 2320, 500); ctx.fillStyle = "#8995A3"; ctx.fillRect(-200, gy, 2320, 26); ctx.strokeStyle = "rgba(240,240,240,.5)"; ctx.lineWidth = 8; ctx.setLineDash([60, 50]); ctx.beginPath(); ctx.moveTo(-200, gy + 150); ctx.lineTo(2120, gy + 150); ctx.stroke(); ctx.setLineDash([]); }
+
+// ---------------------------------------------------------------- scenes (film space)
+function fCity(t, lt, S) {   // empty city panorama with abandoned cars
+  const P = PAL[S.pal || "day"]; sky(P.sky0, P.sky1, 760); skyline(t, P, { gy: 640 });
+  ctx.fillStyle = P.b0; ctx.fillRect(-420, 600, 2760, 740); ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(-420, 600, 2760, 740);
+  const cols = ["#8C9DB2", "#A3B1C2", "#7F90A6", "#99A8BA", "#8A99AD"]; for (let k = 0; k < 6; k++) building(-60 + k * 340, 830, 300, 360 + (k % 3) * 90, cols[k % 5], P, { seed: k + 3 });
+  street(P, 830); const ex = t * 1.4;
+  if (S.cars !== false) { car(330, 1000, 1.1, "#A35D5D", { door: true, lights: 1, exhaust: ex }); car(860, 1040, 1.15, "#6F8F7A", { flip: true, door: true, lights: 1, exhaust: ex + 0.3 }); car(1420, 990, 1.05, "#C9B27A", { door: true, exhaust: ex + 0.6 }); }
+  else { ctx.fillStyle = "rgba(255,255,255,.5)"; for (let k = 0; k < 14; k++) { const ph = (t * 0.06 + rnd(k)) % 1; ctx.fillRect(-100 + ph * 2200, 880 + rnd(k * 3) * 300, 18, 4); } }
+}
+function fFace(t, lt, S) {   // close-up like the reference: big head fills the frame
+  ctx.save(); ctx.filter = "blur(10px)"; if (S.bg === "dark") { sky("#1B2130", "#2A3244"); if (S.sos && sosOn(t, S.sos)) glow(1500, 200, 600, 0.35, "255,240,200"); } else if (S.bg === "warm") { sky("#2A2218", "#4A3A26"); glow(1500, 500, 800, 0.5, "255,210,140"); } else if (S.bg === "street") fCity(t, lt, { pal: "day", cars: false }); else bedroom(t); ctx.restore();
+  ctx.fillStyle = "rgba(16,20,30,.22)"; ctx.fillRect(-420, -200, 2760, 2000);
+  const look = S.dart ? Math.sin(lt * 2.4) * 0.9 : (S.look || 0), push = 1 + 0.02 * Math.sin(lt * 3);
+  kid(960, 2180, { s: 4.4 * push, mood: S.mood || "wide", look });
+}
+
+
+// ---------------------------------------------------------------- tiny flat-shaded 3D engine (canvas 2D): perspective camera, low-poly meshes, painter's sort, ground shadows
+// Folge 32: + coloured point lights (lamps, blue lights, phone screens, moon beams), emissive faces, ground light pools
+let CAM = null, GALPHA = 1;
+let LIGHT = (() => { const v = [-0.45, 0.9, 0.5], l = Math.hypot(...v); return v.map((c) => c / l); })();
+const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  lerp: (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)] };
+function setCam(e, t, fovDeg = 55) { const fwd = v3.norm(v3.sub(t, e)), right = v3.norm(v3.cross(fwd, [0, 1, 0])), up = v3.cross(right, fwd);
+  CAM = { e, fwd, right, up, f: 960 / Math.tan(fovDeg * Math.PI / 360) }; }
+function toView(p) { const d = v3.sub(p, CAM.e); return [v3.dot(d, CAM.right), v3.dot(d, CAM.up), v3.dot(d, CAM.fwd)]; }
+let PCY = 1080; function proj(v) { return [540 + CAM.f * v[0] / v[2], PCY - CAM.f * v[1] / v[2]]; }
+function projW(p) { const v = toView(p); return v[2] > 0.3 ? [...proj(v), CAM.f / v[2]] : null; }
+let GROUND = [], FACES = [], OVER = [];
+let SHADOWCOL = "rgba(40,44,60,.2)", SHADOWA = 0.2;
+let HAZE = [214, 232, 244]; let FOG = { near: 30, far: 240, max: 0.8 }; let AMB = 0.8, DIF = 0.26;
+function shadeRGB(hex, l) { const n = parseInt(hex.slice(1), 16); return [Math.min(255, (n >> 16) * l), Math.min(255, ((n >> 8) & 255) * l), Math.min(255, (n & 255) * l)]; }
+function fogCol(hex, l, f, lc) { const n = parseInt(hex.slice(1), 16), b = [n >> 16, (n >> 8) & 255, n & 255], k = lc || [0, 0, 0];
+  const c = [0, 1, 2].map((i) => Math.min(255, b[i] * (l + k[i]))); return `rgb(${lerp(c[0], HAZE[0], f) | 0},${lerp(c[1], HAZE[1], f) | 0},${lerp(c[2], HAZE[2], f) | 0})`; }
+let PLIGHTS = [];   // {p, c:[r,g,b], i, r}: coloured point lights, reset per frame by env()
+function plight(p, c, i = 1, r = 4) { PLIGHTS.push({ p, c, i, r }); }
+function shadeCol(hex, l) { const n = parseInt(hex.slice(1), 16); return `rgb(${Math.min(255, (n >> 16) * l) | 0},${Math.min(255, ((n >> 8) & 255) * l) | 0},${Math.min(255, (n & 255) * l) | 0})`; }
+const NEAR = 0.35;
+function clipNear(v) { const out = []; for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length], ia = a[2] >= NEAR, ib = b[2] >= NEAR; if (ia) out.push(a);
+  if (ia !== ib) { const k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]), NEAR]); } } return out; }
+function face(pts, col, o = {}) {
+  let v = pts.map(toView); if (v.every((q) => q[2] < NEAR)) return; if (v.some((q) => q[2] < NEAR)) { v = clipNear(v); if (v.length < 3) return; }
+  let n = v3.norm(v3.cross(v3.sub(pts[1], pts[0]), v3.sub(pts[2], pts[0])));
+  const facing = v3.dot(n, v3.sub(CAM.e, pts[0])); if (!o.both && facing <= 0) return; if (o.both && facing < 0) n = v3.mul(n, -1);
+  const l = o.flat || o.emit ? (o.lum || 1) : clamp(AMB + DIF * Math.max(0, v3.dot(n, LIGHT)) - 0.05 * Math.max(0, -v3.dot(n, LIGHT)), 0, 1.12) * (o.lum || 1);
+  let lc = null;
+  if (PLIGHTS.length && !o.emit && (!o.ground || o.lit)) { let cx = 0, cy = 0, cz = 0; for (const q of pts) { cx += q[0]; cy += q[1]; cz += q[2]; } cx /= pts.length; cy /= pts.length; cz /= pts.length; lc = [0, 0, 0];
+    for (const L of PLIGHTS) { const dx = L.p[0] - cx, dy = L.p[1] - cy, dz = L.p[2] - cz, d2 = dx * dx + dy * dy + dz * dz, d = Math.sqrt(d2) || 1, nd = (n[0] * dx + n[1] * dy + n[2] * dz) / d;
+      const w = o.flat ? 0.6 : 0.2 + 0.8 * Math.max(0, nd); if (w <= 0) continue; const att = L.i * w / (1 + d2 / (L.r * L.r)); lc[0] += L.c[0] * att; lc[1] += L.c[1] * att; lc[2] += L.c[2] * att; } }
+  const z = v.reduce((s, q) => s + q[2], 0) / v.length; (o.ground ? GROUND : FACES).push({ s: v.map(proj), col, l, lc, z, a: (o.alpha ?? 1) * GALPHA, bias: o.bias || 0, fog: clamp((z - FOG.near) / FOG.far) * FOG.max * (o.emit ? 0.35 : 1), zs: o.zs || 0, tex: o.tex });
+}
+function flush() {
+  GROUND.sort((a, b) => (a.bias - b.bias) || (b.z - a.z)); FACES.sort((a, b) => (b.z + b.zs) - (a.z + a.zs));
+  for (const L of [GROUND, FACES]) {
+    for (const F of L) { if (F.fn) { ctx.globalAlpha = 1; F.fn(); continue; } ctx.globalAlpha = F.a; ctx.fillStyle = F.a < 1 && !F.lc ? F.col : fogCol(F.col, F.l, F.fog, F.lc); ctx.beginPath(); ctx.moveTo(F.s[0][0], F.s[0][1]); for (let i = 1; i < F.s.length; i++) ctx.lineTo(F.s[i][0], F.s[i][1]); ctx.closePath(); ctx.fill();
+      if (F.a >= 1) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (F.tex) { const T2 = F.tex, vz = [T2.p00, T2.p10, T2.p01].map((q) => toView(q)[2]); if (Math.min(...vz) > 2.5 && Math.min(...vz) > 0.3 * Math.max(...vz)) { ctx.save(); ctx.clip(); ctx.globalAlpha = T2.a * (1 - F.fog); if (affineTo(T2.p00, T2.p10, T2.p01, T2.w, T2.h)) T2.draw(); ctx.restore(); } } } ctx.globalAlpha = 1; }
+  GROUND = []; FACES = [];
+  for (const fn of OVER) fn(); OVER = [];
+}
+function rotY(p, a) { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c]; }
+function xf(local, pos, ry) { return v3.add(rotY(local, ry || 0), pos); }
+function shadow(pos, w, d, h, ry) {   // projected footprint on the ground
+  const ly = Math.max(0.35, LIGHT[1]), k = h / ly, sx = -LIGHT[0] * k, sz = -LIGHT[2] * k, c = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2]].map((p) => xf(p, pos, ry));
+  const hull = [c[0], c[1], [c[1][0] + sx, 0.02, c[1][2] + sz], [c[2][0] + sx, 0.02, c[2][2] + sz], [c[3][0] + sx, 0.02, c[3][2] + sz], c[3]].map((p) => [p[0], 0.02, p[2]]);
+  face([hull[0], hull[5], hull[4], hull[3], hull[2], hull[1]], SHADOWCOL, { ground: true, alpha: SHADOWA, both: true, bias: 9 });
+}
+function boxSeg(pos, w, h, d, col, o = {}, seg = 1) {   // long box split into pieces (correct depth sorting next to small objects)
+  if (w >= d) { const n = Math.max(1, Math.ceil(w / seg)), pw = w / n; for (let i = 0; i < n; i++) box(xf([-w / 2 + pw * (i + 0.5), 0, 0], pos, o.ry || 0), pw + 0.002, h, d, col, { ...o, shadow: false }); }
+  else { const n = Math.max(1, Math.ceil(d / seg)), pd = d / n; for (let i = 0; i < n; i++) box(xf([0, 0, -d / 2 + pd * (i + 0.5)], pos, o.ry || 0), w, h, pd + 0.002, col, { ...o, shadow: false }); }
+  if (o.shadow !== false) shadow(pos, w, d, h + (o.y0 || 0), o.ry || 0);
+}
+function cylX(c, r, len, col, n = 8) {   // cylinder along local x (wheels), c = centre
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283, P = (x, t) => [c[0] + x, c[1] + Math.sin(t) * r, c[2] + Math.cos(t) * r];
+    face([P(-len / 2, a), P(len / 2, a), P(len / 2, b), P(-len / 2, b)], col, { both: true }); }
+  for (const sx of [-1, 1]) { const pts = []; for (let i = 0; i < n; i++) { const a = (sx > 0 ? i : n - i) / n * 6.283; pts.push([c[0] + sx * len / 2, c[1] + Math.sin(a) * r, c[2] + Math.cos(a) * r]); } face(pts, "#9A9EA6", { both: true }); }
+}
+function blob(c, r, col, n = 6) {   // low-poly round crown / bush (two stacked frusta + caps)
+  const ring = (y, rr2, off) => { const p = []; for (let i = 0; i < n; i++) { const a = (i + off) / n * 6.283; p.push([c[0] + Math.cos(a) * rr2, c[1] + y, c[2] + Math.sin(a) * rr2]); } return p; };
+  const r0 = ring(-r * 0.75, r * 0.55, 0), r1 = ring(0, r, 0.5), r2 = ring(r * 0.75, r * 0.55, 0);
+  const B = { both: true }; for (let i = 0; i < n; i++) { const j = (i + 1) % n; face([r0[i], r1[i], r1[j]], col, B); face([r0[i], r1[j], r0[j]], col, B); face([r1[i], r2[i], r2[j]], col, B); face([r1[i], r2[j], r1[j]], col, B); }
+  face(r2.slice().reverse(), col, B);
+}
+function wallGrid(pos, w, h, d, col, ry = 0, cell = 1.3) {   // four walls split into a grid (correct sorting next to windows, doors and dogs)
+  const P = (a, b, c) => xf([a, b, c], pos, ry), x = w / 2, z = d / 2, nx = Math.ceil(w / cell), nz = Math.ceil(d / cell), ny = Math.ceil(h / cell);
+  for (let j = 0; j < ny; j++) { const y0 = h * j / ny, y1 = h * (j + 1) / ny;
+    for (let i = 0; i < nx; i++) { const a = -x + w * i / nx, b = -x + w * (i + 1) / nx; face([P(a, y0, -z), P(a, y1, -z), P(b, y1, -z), P(b, y0, -z)], col); face([P(a, y0, z), P(b, y0, z), P(b, y1, z), P(a, y1, z)], col); }
+    for (let i = 0; i < nz; i++) { const a = -z + d * i / nz, b = -z + d * (i + 1) / nz; face([P(-x, y0, a), P(-x, y0, b), P(-x, y1, b), P(-x, y1, a)], col); face([P(x, y0, a), P(x, y1, a), P(x, y1, b), P(x, y0, b)], col); } }
+}
+function box(pos, w, h, d, col, o = {}) {   // pos = centre of the base
+  const ry = o.ry || 0, x = w / 2, z = d / 2, y0 = o.y0 || 0, P = (a, b, c) => xf([a, b + y0, c], pos, ry), cs = o.cols || {}, fo = o.zs ? { zs: o.zs } : undefined;
+  face([P(-x, h, -z), P(-x, h, z), P(x, h, z), P(x, h, -z)], cs.top || col, fo);
+  face([P(-x, 0, -z), P(-x, h, -z), P(x, h, -z), P(x, 0, -z)], cs.front || col, fo);
+  face([P(-x, 0, z), P(x, 0, z), P(x, h, z), P(-x, h, z)], cs.back || col, fo);
+  face([P(-x, 0, -z), P(-x, 0, z), P(-x, h, z), P(-x, h, -z)], cs.side || col, fo);
+  face([P(x, 0, -z), P(x, h, -z), P(x, h, z), P(x, 0, z)], cs.side || col, fo);
+  if (o.shadow !== false && y0 < 0.5 && pos[1] < 0.5) shadow(pos, w, d, h, ry);
+}
+function roof(pos, w, h0, d, rh, col, o = {}) {   // gable roof, ridge along local x, eaves at height h0
+  const ry = o.ry || 0, x = w / 2, z = d / 2, P = (a, b, c) => xf([a, b, c], pos, ry);
+  face([P(-x, h0, -z), P(-x, h0 + rh, 0), P(x, h0 + rh, 0), P(x, h0, -z)], col); face([P(-x, h0, z), P(x, h0, z), P(x, h0 + rh, 0), P(-x, h0 + rh, 0)], col);
+  const g = o.gable || "#E8E4DC"; face([P(-x + 0.3, h0, -z + 0.3), P(-x + 0.3, h0, z - 0.3), P(-x + 0.3, h0 + rh - 0.2, 0)], g); face([P(x - 0.3, h0, -z + 0.3), P(x - 0.3, h0 + rh - 0.2, 0), P(x - 0.3, h0, z - 0.3)], g);
+}
+function cyl(pos, r, h, col, n = 8, o = {}) { const y0 = o.y0 || 0, P = (a, y) => v3.add(pos, [Math.cos(a) * r, y + y0, Math.sin(a) * r]);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283; face([P(a, 0), P(a, h), P(b, h), P(b, 0)], col); }
+  const top = []; for (let i = n; i > 0; i--) top.push(P(i / n * 6.283, h)); face(top, o.top || col);
+  if (o.shadow !== false && y0 < 0.5) shadow(pos, r * 1.6, r * 1.6, h, 0); }
+function cone(pos, r, h, col, n = 7, y0 = 0) { const P = (a) => v3.add(pos, [Math.cos(a) * r, y0, Math.sin(a) * r]), apex = v3.add(pos, [0, y0 + h, 0]);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283; face([P(a), apex, P(b)], col); } }
+function groundQuad(x0, z0, x1, z1, col, y = 0, bias = 0) { face([[x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0]], col, { ground: true, bias }); }
+function groundTiles(x0, z0, x1, z1, col, step = 10, y = 0, bias = 0) { for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) groundQuad(x, z, Math.min(x + step, x1), Math.min(z + step, z1), col, y, bias); }
+function disc(c, r, col, y = 0.03, n = 28, bias = 0) { const pts = []; for (let i = n; i > 0; i--) { const a = i / n * 6.283; pts.push([c[0] + Math.cos(a) * r, y, c[2] + Math.sin(a) * r]); } face(pts, col, { ground: true, bias }); }
+function label3d(p, s, size, col, bg, o = {}) { OVER.push(() => { const q = projW(p); if (!q) return; const fs = size * q[2]; if (fs < 6) return; ctx.save(); ctx.font = (o.font || "800 ") + fs + "px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (bg) { const w = ctx.measureText(s).width + fs * 0.6; ctx.fillStyle = bg; rr(q[0] - w / 2, q[1] - fs * 0.62, w, fs * 1.24, fs * 0.18); ctx.fill(); if (o.border) { ctx.strokeStyle = o.border; ctx.lineWidth = fs * 0.08; rr(q[0] - w / 2, q[1] - fs * 0.62, w, fs * 1.24, fs * 0.18); ctx.stroke(); } }
+  ctx.fillStyle = col; ctx.fillText(s, q[0], q[1] + fs * 0.04); ctx.restore(); }); }
+function line3d(pts, col, wpx) { OVER.push(() => { const s = pts.map(projW); if (s.some((q) => !q)) return; ctx.save(); ctx.strokeStyle = col; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1.5, wpx * s[0][2]); ctx.beginPath(); s.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.restore(); }); }
+
+function groundFn(p, fn, bias = 8) { const v = toView(p); if (v[2] < NEAR) return; GROUND.push({ fn, z: v[2], bias, l: 1, a: 1 }); }   // 2D drawing in the ground layer (light pools, puddles) – under every object
+function faceFn(pts, fn, zs = -0.05) {   // custom 2D drawing sorted with the faces (decals, screens, text on surfaces)
+  const v = pts.map(toView); if (v.some((q) => q[2] < NEAR)) return; const z = v.reduce((a, q) => a + q[2], 0) / v.length; FACES.push({ fn, z, zs, l: 1, a: 1 }); }
+function affineTo(p00, p10, p01, w, h) { const a = projW(p00), b = projW(p10), c = projW(p01); if (!a || !b || !c) return false;
+  ctx.transform((b[0] - a[0]) / w, (b[1] - a[1]) / w, (c[0] - a[0]) / h, (c[1] - a[1]) / h, a[0], a[1]); return true; }
+function decal(p00, p10, p01, w, h, draw, zs = -0.08) {   // draw(ctx) in a w×h local box mapped onto the 3D parallelogram p00 (top-left), p10 (top-right), p01 (bottom-left)
+  const nn = v3.cross(v3.sub(p10, p00), v3.sub(p01, p00)); if (v3.dot(nn, v3.sub(CAM.e, p00)) > 0) return;   // decals are seen from the side their corners read left-to-right
+  const p11 = v3.add(p10, v3.sub(p01, p00)); const vz = [p00, p10, p01, p11].map((q) => toView(q)[2]), zmin = Math.min(...vz), zmax = Math.max(...vz); if (zmin < 2.5 || zmin < 0.3 * zmax) return; faceFn([p00, p10, p11, p01], () => { ctx.save(); if (affineTo(p00, p10, p01, w, h)) draw(); ctx.restore(); }, zs); }
+
+// ---------------------------------------------------------------- Folge 32 – realistically proportioned low-poly people (user: "viel realistischer")
+// Smooth faceted bodies instead of blocks: lofted torso, tapered limbs, ellipsoid head with hairline, face (eyes, brows, nose, mouth, ears), hands with thumbs, shoes.
+// Outfits: casual, suit, nurse, police, worker (hi-vis), coat (long dark coat), hoodie. Poses: stand, walk, sit, wave, card (vote card up), phone, stamp, point, roof (waving torch).
+const SK = { a: "#E3B08C", b: "#C68D67", c: "#8F5B3C", d: "#F0C9A8", e: "#B47A55", f: "#6E4630" };
+const HAIR = { brown: "#4A3324", black: "#1E1B1A", blond: "#A88A5E", red: "#6E3A26", grey: "#9E9C98", white: "#E6E4DF", dark: "#2E2620" };
+function fwdOf(ry) { return [-Math.sin(ry), 0, Math.cos(ry)]; }
+function obox(c, X, Y, Z, col, o = {}) {
+  const P = (a, b, d) => [c[0] + a * X[0] + b * Y[0] + d * Z[0], c[1] + a * X[1] + b * Y[1] + d * Z[1], c[2] + a * X[2] + b * Y[2] + d * Z[2]];
+  const fo = { zs: o.zs || 0, both: !!o.both, emit: o.emit, lum: o.lum };
+  face([P(-1, 1, -1), P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1)], o.top || col, fo); face([P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1), P(1, -1, -1)], o.back || col, fo);
+  face([P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1)], o.front || col, fo); face([P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1)], col, fo);
+  face([P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), P(1, -1, 1)], col, fo); face([P(-1, -1, -1), P(1, -1, -1), P(1, -1, 1), P(-1, -1, 1)], col, fo);
+}
+function limb(a, b, w, d, col, fwd, o) {   // box from a to b (furniture legs, rails)
+  const Y = v3.mul(v3.sub(b, a), 0.5), yn = v3.norm(Y); let hint = Math.abs(v3.dot(yn, fwd)) > 0.8 ? [0, 1, 0] : fwd;
+  let z = v3.sub(hint, v3.mul(yn, v3.dot(hint, yn))); if (Math.hypot(z[0], z[1], z[2]) < 1e-4) z = [0, 0, 1]; z = v3.norm(z);
+  const x = v3.cross(yn, z); obox(v3.mul(v3.add(a, b), 0.5), v3.mul(x, w / 2), Y, v3.mul(z, d / 2), col, o);
+}
+function frame3(axis) { const n = v3.norm(axis), hint = Math.abs(n[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], u = v3.norm(v3.cross(n, hint)), w = v3.cross(n, u); return [n, u, w]; }
+function tube(a, b, ra, rb, col, o = {}) {   // tapered prism from a to b (limbs, necks, poles); o.n sides, o.capA/o.capB, o.col2 (second half colour)
+  const n = o.n || 6, [, u, w] = frame3(v3.sub(b, a)), R = (c, r, j) => { const th = -j / n * 6.283 + (o.rot || 0); return v3.add(c, v3.add(v3.mul(u, Math.cos(th) * r * (o.sx || 1)), v3.mul(w, Math.sin(th) * r))); };
+  const fo = { zs: o.zs || 0, emit: o.emit, lum: o.lum };
+  for (let j = 0; j < n; j++) face([R(a, ra, j), R(b, rb, j), R(b, rb, j + 1), R(a, ra, j + 1)], col, fo);
+  if (o.capB) { const p = []; for (let j = n; j > 0; j--) p.push(R(b, rb, j)); face(p.reverse(), o.capCol || col, fo); }
+  if (o.capA) { const p = []; for (let j = 0; j < n; j++) p.push(R(a, ra, j)); face(p.reverse(), o.capCol || col, fo); }
+}
+function ellip(c, rx, ry, rz, col, o = {}) {   // low-poly ellipsoid; o.fn(la, lo) -> colour per face (hairline), o.rot yaw
+  const NL = o.nl || 6, NO = o.no || 10, yaw = o.yaw || 0, cs = Math.cos(yaw), sn = Math.sin(yaw), pitch = o.pitch || 0, cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const P = (la, lo, k = 1) => { const a = lo * Math.PI / 180, b = la * Math.PI / 180; let x = rx * k * Math.cos(b) * Math.sin(a), y = ry * k * Math.sin(b), z = rz * k * Math.cos(b) * Math.cos(a);
+    const y2 = y * cp - z * sp, z2 = y * sp + z * cp; return [c[0] + x * cs - z2 * sn, c[1] + y2, c[2] + x * sn + z2 * cs]; };
+  const fo = { zs: o.zs || 0, emit: o.emit, lum: o.lum };
+  for (let i = 0; i < NL; i++) for (let j = 0; j < NO; j++) { const la0 = -90 + 180 * i / NL, la1 = -90 + 180 * (i + 1) / NL, lo0 = -180 + 360 * j / NO, lo1 = -180 + 360 * (j + 1) / NO;
+    const col2 = o.fn ? o.fn((la0 + la1) / 2, (lo0 + lo1) / 2) : col; if (!col2) continue; const k = o.kfn ? o.kfn((la0 + la1) / 2, (lo0 + lo1) / 2) : 1;
+    const q = [P(la0, lo0, k), P(la0, lo1, k), P(la1, lo1, k), P(la1, lo0, k)]; face(la0 <= -90 ? q.slice(1) : la1 >= 90 ? q.slice(0, 3) : q, col2, fo); }
+  return P;
+}
+const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+const OUTFIT = {
+  casual: { top: "#5E7FA8", sleeve: null, legs: "#3E4A62", shoe: "#2E2C2C" },
+  suit: { top: "#262A34", sleeve: "#262A34", legs: "#22252E", shoe: "#141414", shirt: "#ECEEF0", tie: "#7A2A30" },
+  nurse: { top: "#4FA3A0", sleeve: "#4FA3A0", legs: "#4FA3A0", shoe: "#E8E8E8" },
+  police: { top: "#22314F", sleeve: "#22314F", legs: "#1E2638", shoe: "#111", cap: "#1C2842", badge: "#D8C27A" },
+  worker: { top: "#F07A22", sleeve: "#F07A22", legs: "#2E3440", shoe: "#2A2622", stripe: "#E6ECEC" },
+  fire: { top: "#2A2E36", sleeve: "#2A2E36", legs: "#2A2E36", shoe: "#111", stripe: "#E8E070", helmet: "#E4E4E0" },
+  coat: { top: "#16181D", sleeve: "#16181D", legs: "#14161A", shoe: "#0C0C0C", coat: true },
+  hoodie: { top: "#3A3F4A", sleeve: "#3A3F4A", legs: "#2C3240", shoe: "#E8E6E0", hood: true },
+};
+// o: outfit, top/legs/shoe overrides, skin, hair, hairStyle (short|long|bun|bald|none), s scale, pose (stand|walk|sit|wave|card|phone|stamp|point|torch|raise), ph, look (head yaw), nod (head pitch), noShadow, glasses, smile, beard
+function person(pos, ry, t, o = {}) {
+  const s = o.s || 1, f = fwdOf(ry), L = (x, y, z) => xf([x * s, y * s, z * s], pos, ry);
+  const O = { ...OUTFIT[o.outfit || "casual"] }; if (o.top) O.top = o.top; if (o.legs) O.legs = o.legs; if (o.shoe) O.shoe = o.shoe; O.sleeve = o.sleeve || O.sleeve || O.top;
+  const skin = o.skin || SK.a, hair = o.hair || HAIR.brown, pose = o.pose || "stand";
+  const ph = t * 5.4 + (o.ph || 0), walk = pose === "walk" || pose === "run", sw = walk ? Math.sin(ph) * (pose === "run" ? 1.4 : 1) : 0, bob = walk ? Math.abs(Math.cos(ph)) * 0.03 : 0;
+  const sit = pose === "sit", hipY = sit ? (o.seat ?? 0.46) + 0.06 : 0.9 + bob, lean = sit ? 0.04 : walk ? 0.03 : 0;
+  // legs
+  for (const sd of [-1, 1]) {
+    const hip = L(sd * 0.09, hipY, 0);
+    let knee, ank;
+    if (sit) { knee = L(sd * 0.1, hipY + 0.03, 0.44); ank = L(sd * 0.11, 0.09, 0.5); }
+    else { const a = sw * 0.42 * sd, lift = walk ? Math.max(0, Math.sin(ph * sd + 1.2)) * 0.06 : 0; knee = L(sd * 0.095, hipY * 0.52 + lift, Math.sin(a) * 0.22 + 0.03 + lift * 0.5); ank = L(sd * 0.1, 0.09 + lift * 0.6, Math.sin(a) * 0.42); }
+    tube(hip, knee, 0.085 * s, 0.06 * s, O.legs, { n: 6 }); tube(knee, ank, 0.058 * s, 0.042 * s, O.legs, { n: 6 });
+    const toe = v3.add(ank, v3.mul(f, 0.17 * s)); const heel = v3.add(ank, v3.mul(f, -0.06 * s));
+    obox(v3.add(v3.mul(v3.add(toe, heel), 0.5), [0, -0.045 * s, 0]), v3.mul(rotY([1, 0, 0], ry), 0.055 * s), [0, 0.045 * s, 0], v3.mul(f, 0.13 * s), O.shoe, { top: mixh(O.shoe, "#FFFFFF", 0.08) });
+  }
+  // torso: lofted rings (y, rx, rz, z) with colour bands
+  const T = [[hipY - 0.04, 0.165, 0.105, 0], [hipY + 0.1, 0.152, 0.098, 0.005], [hipY + 0.24, 0.165, 0.11, 0.012], [hipY + 0.38, 0.19, 0.118, 0.015], [hipY + 0.5, 0.205, 0.1, 0], [hipY + 0.555, 0.11, 0.07, 0]];
+  if (O.coat && !sit) T.unshift([0.42, 0.21, 0.15, -0.01], [0.66, 0.19, 0.13, 0]);
+  const band = (y0, y1) => { const ym = (y0 + y1) / 2 - hipY; if (O.stripe && (Math.abs(ym - 0.17) < 0.035 || Math.abs(ym - 0.3) < 0.035)) return O.stripe; if (!O.coat && ym < 0.05 && ym > -0.02) return o.belt || mixh(O.legs, "#000000", 0.35); return O.top; };
+  const N = 8;
+  for (let i = 0; i + 1 < T.length; i++) { const [y0, rx0, rz0, z0] = T[i], [y1, rx1, rz1, z1] = T[i + 1], col = i === 0 && !O.coat ? O.legs : band(y0, y1);
+    for (let j = 0; j < N; j++) { const a0 = j / N * 6.283 + 0.39, a1 = (j + 1) / N * 6.283 + 0.39, P = (y, rx, rz, z, a) => L(rx * Math.cos(a) / 1, y + lean * (y - hipY), z + rz * Math.sin(a));
+      const c = col;
+      face([P(y0, rx0, rz0, z0, a0), P(y1, rx1, rz1, z1, a0), P(y1, rx1, rz1, z1, a1), P(y0, rx0, rz0, z0, a1)], c); } }
+  const top = T[T.length - 1]; { const p = []; for (let j = 0; j < N; j++) { const a = -j / N * 6.283 + 0.39; p.push(L(top[1] * Math.cos(a), top[0] + lean * (top[0] - hipY), top[3] + top[2] * Math.sin(a))); } face(p, O.top); }
+  if (O.shirt) { const yc = (y) => y + lean * (y - hipY), zf = 0.122, Ls = L(-0.075, yc(hipY + 0.52), 0.07), Rs = L(0.075, yc(hipY + 0.52), 0.07), B = L(0, yc(hipY + 0.29), zf);
+    face([Ls, B, Rs], O.shirt, { zs: -0.03 }); face([L(-0.014, yc(hipY + 0.49), 0.1), L(-0.022, yc(hipY + 0.31), zf + 0.004), L(0.022, yc(hipY + 0.31), zf + 0.004), L(0.014, yc(hipY + 0.49), 0.1)], O.tie, { zs: -0.04 }); }
+  if (O.badge) face([L(-0.13, hipY + 0.4, 0.118), L(-0.06, hipY + 0.4, 0.122), L(-0.06, hipY + 0.33, 0.124), L(-0.13, hipY + 0.33, 0.12)].reverse(), O.badge, { zs: -0.03, lum: 1.2 });
+  // arms
+  const shY = hipY + 0.47, lp = (y) => lean * (y - hipY);
+  for (const sd of [-1, 1]) {
+    const sh = L(sd * 0.2, shY + lp(shY), 0); let hand, out = 0.06, palmUp = false;
+    const P2 = o.arms ? (o.arms[sd < 0 ? 0 : 1] || pose) : pose;
+    if (P2 === "sit") hand = L(sd * 0.17, hipY + 0.14, 0.34);
+    else if (P2 === "desk") hand = L(sd * 0.2, hipY + 0.3, 0.42);
+    else if (P2 === "wave" && sd > 0) hand = L(0.36, shY + 0.42 + Math.sin(t * 9 + (o.ph || 0)) * 0.05, 0.08 + Math.sin(t * 9) * 0.05);
+    else if ((P2 === "card" || P2 === "raise") && sd > 0) { const up = o.raise ?? 1; hand = L(0.24, shY + lerp(-0.25, 0.55, up), lerp(0.25, 0.12, up)); palmUp = true; }
+    else if (P2 === "phone" && sd > 0) hand = L(0.05, shY - 0.18, 0.32);
+    else if (P2 === "phone") hand = L(-0.04, shY - 0.22, 0.3);
+    else if (P2 === "torch" && sd > 0) hand = L(0.3, shY + 0.38 + Math.sin(t * 7 + (o.ph || 0)) * 0.12, 0.25);
+    else if (P2 === "stamp" && sd > 0) { const k = o.stampK ?? 0; hand = L(0.2, hipY + 0.33 + k * 0.22, 0.45); }
+    else if (P2 === "point" && sd > 0) hand = L(0.3, shY + 0.1, 0.55);
+    else if (P2 === "hold") hand = L(sd * 0.14, hipY + 0.25, 0.36);
+    else { const a = -sw * sd * 0.35; hand = L(sd * 0.23, hipY - 0.04 + Math.abs(a) * 0.05, Math.sin(a) * 0.32); out = 0.03; }
+    const mid = v3.mul(v3.add(sh, hand), 0.5), el = v3.add(mid, v3.add(v3.mul(rotY([sd, 0, 0], ry), out * s), [0, -0.05 * s, 0]), v3.mul(f, -0.04 * s));
+    tube(sh, el, 0.058 * s, 0.047 * s, O.sleeve, { n: 6 }); tube(el, hand, 0.046 * s, 0.036 * s, o.bareArms ? skin : O.sleeve, { n: 6 });
+    const dir = v3.norm(v3.sub(hand, el)), hc = v3.add(hand, v3.mul(dir, 0.055 * s)), side = v3.norm(v3.cross(dir, palmUp ? f : [0, 1, 0]));
+    obox(hc, v3.mul(side, 0.042 * s), v3.mul(dir, 0.06 * s), v3.mul(v3.norm(v3.cross(side, dir)), 0.018 * s), skin);
+    tube(v3.add(hand, v3.mul(side, -0.035 * s * sd)), v3.add(hc, v3.add(v3.mul(side, -0.06 * s * sd), v3.mul(dir, 0.02 * s))), 0.014 * s, 0.012 * s, skin, { n: 4 });
+    if (P2 === "card" && sd > 0) { const c0 = v3.add(hc, v3.mul(dir, 0.1 * s)); obox(c0, v3.mul(side, 0.11 * s), v3.mul(dir, 0.075 * s), v3.mul(f, 0.004 * s), o.cardCol || "#3FA34D", { both: true }); }
+    if (P2 === "torch" && sd > 0) { const tp = v3.add(hc, v3.mul(dir, 0.08 * s)); tube(hc, tp, 0.02 * s, 0.025 * s, "#2A2A2A", { n: 5, capB: true, capCol: "#FFF6D8" }); }
+    if (P2 === "phone" && sd > 0) obox(v3.add(hand, [0.0, 0.06 * s, 0.02 * s]), v3.mul(rotY([1, 0, 0], ry), 0.04 * s), [0, 0.075 * s, 0], v3.mul(f, -0.006 * s), "#121418", { front: "#9FC4FF" });
+  }
+  // neck + head
+  const nb = L(0, shY + 0.06 + lp(shY), 0), nt = L(0, shY + 0.15 + lp(shY), 0.01); tube(nb, nt, 0.052 * s, 0.047 * s, skin, { n: 6 });
+  if (O.hood) tube(L(0, shY + 0.02, -0.03), L(0, shY + 0.12, -0.06), 0.13 * s, 0.11 * s, O.top, { n: 7 });
+  const hc = L(0, shY + 0.27 + lp(shY), 0.02), yaw = ry + (o.look || 0), rx = 0.088 * s, rY = 0.115 * s, rz = 0.105 * s, st = o.hairStyle || "short";
+  const hairAt = (la, lo) => { const al = Math.abs(lo); if (st === "none") return false; if (st === "bald") return al > 70 && la < 18 && la > -38; const hl = 34 - 72 * smooth(25, 160, al); if (st === "long" && al > 70) return la > -75; return la > hl; };
+  ellip(hc, rx, rY, rz, skin, { yaw, pitch: o.nod || 0, nl: 7, no: 12, fn: (la, lo) => hairAt(la, lo) ? hair : skin, kfn: (la, lo) => hairAt(la, lo) ? 1.06 + (st === "long" && Math.abs(lo) > 90 ? 0.05 : 0) : 1 });
+  const HP = (la, lo, k = 1.012) => { const a = lo * Math.PI / 180, b = la * Math.PI / 180, cp = Math.cos(o.nod || 0), spp = Math.sin(o.nod || 0); const x = rx * k * Math.cos(b) * Math.sin(a), y = rY * k * Math.sin(b), z = rz * k * Math.cos(b) * Math.cos(a);
+    const y2 = y * cp - z * spp, z2 = y * spp + z * cp; return [hc[0] + x * Math.cos(yaw) - z2 * Math.sin(yaw), hc[1] + y2, hc[2] + x * Math.sin(yaw) + z2 * Math.cos(yaw)]; };
+  const sq = (la0, la1, lo0, lo1, col, k) => face([HP(la0, lo0, k), HP(la0, lo1, k), HP(la1, lo1, k), HP(la1, lo0, k)], col, { zs: -0.03, flat: true, lum: 1 });
+  if (!o.back) {
+    for (const sd of [-1, 1]) { const e0 = sd * 16, e1 = sd * 34; sq(4, 13, Math.min(e0, e1), Math.max(e0, e1), "#F2EEE8"); sq(5, 12, sd * 22 - 4, sd * 22 + 4, o.eyeCol || "#2A1E18", 1.016);
+      sq(17, 21, sd * 12 - 2 * sd, sd * 38, o.old ? "#BDB8B0" : mixh(hair, "#000000", 0.2), 1.02); }
+    face([HP(-14, -8), HP(-14, 8), HP(6, 0, 1.0)], mixh(skin, "#000000", 0.18), { zs: -0.035 });   // nose shadow wedge
+    face([HP(-12, -6, 1.0), HP(-12, 6, 1.0), HP(2, 0, 1.13)], mixh(skin, "#FFFFFF", 0.06), { zs: -0.04 });
+    sq(-27, -23, o.smile ? -18 : -14, o.smile ? 18 : 14, o.smile ? "#8A3E36" : "#9C5A4E", 1.015);
+    if (o.beard) for (const [la0, la1] of [[-48, -28], [-28, -18]]) for (const sd of [-1, 1]) sq(la0, la1, sd > 0 ? 0 : -48, sd > 0 ? 48 : 0, o.beard, 1.03);
+    if (o.glasses) { for (const sd of [-1, 1]) { sq(13, 15, sd * 12, sd * 38, "#222", 1.04); sq(2, 4, sd * 12, sd * 38, "#222", 1.04); } sq(6, 11, -12, 12, "#222", 1.04); }
+  }
+  for (const sd of [-1, 1]) face([HP(-10, sd * 86), HP(-10, sd * 98), HP(12, sd * 98), HP(12, sd * 86)].map((p, i) => i % 3 ? p : p), mixh(skin, "#000000", 0.1), { both: true, zs: -0.02 });   // ears
+  if (st === "bun") ellip(HP(40, 180, 1.1), 0.05 * s, 0.045 * s, 0.05 * s, hair, { nl: 4, no: 6 });
+  if (O.cap) { const ct = HP(70, 0, 1.0); tube(v3.add(ct, [0, -0.03 * s, 0]), v3.add(ct, [0, 0.045 * s, 0]), 0.112 * s, 0.12 * s, O.cap, { n: 9, capB: true }); obox(HP(42, 0, 1.25), v3.mul(rotY([1, 0, 0], yaw), 0.075 * s), [0, 0.006 * s, 0], v3.mul(fwdOf(yaw), 0.05 * s), "#101522"); }
+  if (O.helmet) ellip(v3.add(hc, [0, 0.035 * s, 0]), 0.11 * s, 0.09 * s, 0.13 * s, O.helmet, { nl: 4, no: 10, fn: (la) => la > 0 ? O.helmet : null });
+  if (!o.noShadow) shadow(pos, 0.5 * s, 0.35 * s, 1.75 * s, ry);
+}
+// far-away people as shaded 2D silhouettes (crowds of hundreds): head, shoulders, arms, legs, side shading, fog
+const CROWDCOL = ["#B5473D", "#3E6FA0", "#D9A63A", "#2E7B57", "#D8CBB2", "#5E4C83", "#D9803C", "#2A2E36", "#C9C9C9", "#7F9CBA", "#9E5A43", "#5E8A44", "#7E3B52", "#46667E", "#E0DDD5", "#30343C"];
+const SKINS = [SK.a, SK.b, SK.c, SK.d, SK.e, SK.f];
+const HAIRS = [HAIR.brown, HAIR.black, HAIR.blond, HAIR.dark, HAIR.brown, HAIR.grey, HAIR.black, HAIR.red];
+const PANTS = ["#3E4A62", "#5A4E44", "#2A3048", "#6A6A70", "#33403A", "#2A2E36"];
+function mini(p, k, o = {}) {   // o: h, walk, t, a, pop, back, cols {top,legs}, arm ("up" raises the right arm: vote card), card, lit (rgb tint add)
+  const v = toView(p); if (v[2] < (o.minZ ?? 1.8)) return;
+  FACES.push({ z: v[2], zs: o.zs || 0, l: 1, a: 1, fn: () => {
+    const q = proj(v), h = (o.h || 1.74) * (o.pop ?? 1), s = CAM.f / v[2] * h; if (s < 1.2) return; const fog = clamp((v[2] - FOG.near) / FOG.far) * FOG.max;
+    const lc = o.lc || null, col = (hex, l = 1) => fogCol(hex, l * AMB * 1.12, fog, lc), top = (o.cols && o.cols.top) || CROWDCOL[k % CROWDCOL.length], legs = (o.cols && o.cols.legs) || PANTS[(k >> 1) % PANTS.length], skin = SKINS[(k >> 2) % SKINS.length], hair = HAIRS[(k >> 3) % HAIRS.length];
+    const bob = o.walk ? Math.abs(Math.sin((o.t || 0) * 5.4 + k)) * 0.025 * s : 0, x = q[0], y = q[1] - bob, w = s * (0.92 + 0.16 * rnd(k * 7));
+    ctx.globalAlpha = o.a ?? 1;
+    if (s < 6) { ctx.fillStyle = col(top); ctx.fillRect(x - w * 0.17, y - s * 0.82, w * 0.34, s * 0.42); ctx.fillStyle = col(legs); ctx.fillRect(x - w * 0.14, y - s * 0.42, w * 0.28, s * 0.42); ctx.fillStyle = col(hair); ctx.fillRect(x - s * 0.07, y - s, s * 0.14, s * 0.15); ctx.globalAlpha = 1; return; }
+    const sw = o.walk ? Math.sin((o.t || 0) * 5.4 + k) * 0.07 * s : 0;
+    ctx.fillStyle = col(legs, 0.9); ctx.beginPath(); ctx.roundRect(x - w * 0.13 + sw * 0.5, y - s * 0.5, w * 0.115, s * 0.5, s * 0.03); ctx.roundRect(x + w * 0.015 - sw * 0.5, y - s * 0.5, w * 0.115, s * 0.5, s * 0.03); ctx.fill();
+    ctx.fillStyle = col("#2A2826"); ctx.fillRect(x - w * 0.14 + sw * 0.5, y - s * 0.03, w * 0.13, s * 0.03); ctx.fillRect(x + w * 0.01 - sw * 0.5, y - s * 0.03, w * 0.13, s * 0.03);
+    ctx.fillStyle = col(top); ctx.beginPath(); ctx.moveTo(x - w * 0.2, y - s * 0.8); ctx.quadraticCurveTo(x, y - s * 0.86, x + w * 0.2, y - s * 0.8); ctx.lineTo(x + w * 0.16, y - s * 0.47); ctx.lineTo(x - w * 0.16, y - s * 0.47); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = col(top, 0.72); ctx.beginPath(); ctx.moveTo(x + w * 0.05, y - s * 0.83); ctx.quadraticCurveTo(x + w * 0.15, y - s * 0.83, x + w * 0.2, y - s * 0.8); ctx.lineTo(x + w * 0.16, y - s * 0.47); ctx.lineTo(x + w * 0.06, y - s * 0.47); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = col(top, 0.85); ctx.beginPath(); ctx.roundRect(x - w * 0.25, y - s * 0.79, w * 0.07, s * 0.36, s * 0.03); ctx.fill();
+    if (o.arm === "up") { ctx.beginPath(); ctx.roundRect(x + w * 0.17, y - s * 1.2, w * 0.07, s * 0.42, s * 0.03); ctx.fill(); if (o.card) { ctx.fillStyle = col(o.card); ctx.fillRect(x + w * 0.1, y - s * 1.36, w * 0.24, s * 0.17); } }
+    else { ctx.beginPath(); ctx.roundRect(x + w * 0.18, y - s * 0.79, w * 0.07, s * 0.36, s * 0.03); ctx.fill(); }
+    ctx.fillStyle = col(skin); ctx.fillRect(x - s * 0.035, y - s * 0.88, s * 0.07, s * 0.06);
+    ctx.beginPath(); ctx.ellipse(x, y - s * 0.94, s * 0.062, s * 0.075, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = col(hair); ctx.beginPath(); if (o.back) ctx.ellipse(x, y - s * 0.95, s * 0.066, s * 0.075, 0, 0, 7); else ctx.ellipse(x, y - s * 0.99, s * 0.066, s * 0.042, 0, Math.PI, 0); ctx.fill();
+    ctx.globalAlpha = 1; } });
+}
+function personK(pos, ry, t, k, o = {}) {   // full figure with varied colours (k = seed)
+  person(pos, ry, t, { top: CROWDCOL[k % CROWDCOL.length], legs: PANTS[(k >> 1) % PANTS.length], skin: SKINS[(k >> 2) % SKINS.length], hair: HAIRS[(k >> 3) % HAIRS.length],
+    hairStyle: ["short", "long", "short", "bun", "short", "long", "bald"][(k * 7) % 7], ph: k * 1.7, glasses: k % 9 === 0, beard: k % 11 === 3 ? HAIRS[(k >> 3) % HAIRS.length] : null, ...o });
+}
+function crowdK(p, ry, t, k, o = {}) {   // 3D figure near the camera, silhouette further away
+  const d = Math.hypot(p[0] - CAM.e[0], p[2] - CAM.e[2]);
+  if (d < (o.near ?? 9)) personK(p, ry, t, k, { noShadow: d > 6, ...o }); else mini(p, k, { walk: o.pose === "walk", t, back: o.back, arm: o.pose === "card" ? "up" : null, card: o.cardCol, cols: o.cols, h: (o.s || 1) * 1.74, lc: o.lc });
+}
+function mixh(a, b, u) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), c = (s) => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, clamp(u))).toString(16).padStart(2, "0"); return "#" + c(16) + c(8) + c(0); }
+
+// ---------------------------------------------------------------- Folge 32: camera, light, sky, weather, light pools, beams, water
+// Realism comes from light (point lights, emissive windows, moon beams, bloom), scale, weather, a handheld POV camera and grading – like the reference.
+let ROLL = 0;
+function shot(S, lt, A) {   // A: e0,t0,e1,t1 (eye/target), fov, fov1, hand (handheld amount), ease, roll0, roll1, d (duration override), lin
+  const d = A.d || Math.max(0.5, S.e - S.s), u0 = clamp(lt / d), u = A.lin ? u0 : lerp(u0, eio(u0), A.ease ?? 0.6);
+  const e0 = v3.lerp(A.e0, A.e1 || A.e0, u), t0 = v3.lerp(A.t0, A.t1 || A.t0, u), dist = Math.hypot(...v3.sub(e0, t0)), hd = (A.hand ?? 1) * Math.min(dist, 12) * 0.006;
+  const n = (k) => Math.sin(lt * (1.3 + k * 0.37) + k * 2.1) * 0.6 + Math.sin(lt * (2.9 + k * 0.53) + k) * 0.4;
+  setCam(v3.add(e0, [n(1) * hd, n(2) * hd * 0.7, n(3) * hd]), v3.add(t0, [n(4) * hd * 1.2, n(5) * hd, 0]), lerp(A.fov || 55, A.fov1 || A.fov || 55, u));
+  ROLL = lerp(A.roll0 || 0, A.roll1 ?? A.roll0 ?? 0, u) + n(6) * 0.004 * (A.hand ?? 1);
+  return u;
+}
+function rolled(fn) { ctx.save(); const k = 1 + Math.abs(ROLL) * 1.25; ctx.translate(540, PCY); ctx.rotate(ROLL); ctx.scale(k, k); ctx.translate(-540, -PCY); fn(); ctx.restore(); }
+function env(o) {   // light + haze for the shot; clears the point lights
+  HAZE = o.haze || [200, 210, 225]; FOG = o.fog || { near: 30, far: 220, max: 0.75 }; AMB = o.amb ?? 0.78; DIF = o.dif ?? 0.3; PLIGHTS = [];
+  const l = o.light || [-0.45, 0.9, 0.5], m = Math.hypot(...l); LIGHT = l.map((c) => c / m); SHADOWCOL = o.shadow || "#10141E"; SHADOWA = o.shadowA ?? 0.2; GALPHA = 1;
+}
+function horizonY() { const hf = v3.norm([CAM.fwd[0], 0, CAM.fwd[2]]), v = toView(v3.add(CAM.e, v3.mul(hf, 1e5))); return v[2] > 1 ? proj(v)[1] : (CAM.fwd[1] > 0 ? 4000 : -2000); }
+function skyDraw(top, hor, below, o = {}) {
+  const hy = horizonY(), y0 = Math.min(hy - 1500, -300);
+  const g = ctx.createLinearGradient(0, y0, 0, hy); g.addColorStop(0, top); if (o.mid) g.addColorStop(0.62, o.mid); g.addColorStop(1, hor);
+  ctx.fillStyle = g; ctx.fillRect(-400, -400, 1880, Math.max(0, hy + 401));
+  if (hy < 2400) { const g2 = ctx.createLinearGradient(0, hy, 0, hy + 900); g2.addColorStop(0, o.near || below); g2.addColorStop(1, below); ctx.fillStyle = g2; ctx.fillRect(-400, Math.max(-400, hy), 1880, 2800); }
+  if (o.stars) stars(o.stars);
+  if (o.moon) moonDraw(o.moon, o.moonR || 46);
+  if (o.sun) sunGlow(o.sun, o.sunCol || "255,214,150", o.sunR || 420, o.sunCore);
+  if (o.clouds) clouds(o.clouds, hy);
+}
+function sunGlow(dir, col, r, core) { const v = toView(v3.add(CAM.e, v3.mul(v3.norm(dir), 1e4))); if (v[2] < 1) return; const q = proj(v);
+  const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); g.addColorStop(0, `rgba(${col},.95)`); g.addColorStop(0.12, `rgba(${col},.5)`); g.addColorStop(1, `rgba(${col},0)`);
+  ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, r * 2, r * 2); if (core) { ctx.fillStyle = `rgba(255,248,230,${core})`; circle(q[0], q[1], r * 0.07); ctx.fill(); } }
+function moonDraw(dir, r) { const v = toView(v3.add(CAM.e, v3.mul(v3.norm(dir), 1e4))); if (v[2] < 1) return; const q = proj(v);
+  const g = ctx.createRadialGradient(q[0], q[1], r * 0.8, q[0], q[1], r * 7); g.addColorStop(0, "rgba(190,210,255,.32)"); g.addColorStop(1, "rgba(190,210,255,0)"); ctx.fillStyle = g; ctx.fillRect(q[0] - r * 7, q[1] - r * 7, r * 14, r * 14);
+  ctx.fillStyle = "#E9EEF7"; circle(q[0], q[1], r); ctx.fill(); ctx.fillStyle = "rgba(160,170,190,.35)"; for (const [a, b, c] of [[-0.3, -0.2, 0.25], [0.25, 0.1, 0.18], [-0.05, 0.38, 0.14]]) { circle(q[0] + a * r, q[1] + b * r, c * r); ctx.fill(); } }
+const STARF = (() => { const a = []; for (let i = 0; i < 420; i++) { const u = rnd(i * 3) * 2 - 1, ph = rnd(i * 5) * 6.283, r = Math.sqrt(1 - u * u); a.push([r * Math.cos(ph), Math.abs(u), r * Math.sin(ph), 0.4 + rnd(i * 7) * 1.6]); } return a; })();
+function stars(a = 1) { for (const s of STARF) { const v = toView(v3.add(CAM.e, v3.mul(s, 1e4))); if (v[2] < 1) continue; const q = proj(v); ctx.fillStyle = `rgba(235,240,255,${a * (0.35 + 0.5 * rnd(s[3] * 99))})`; ctx.fillRect(q[0], q[1], s[3] * 1.6, s[3] * 1.6); } }
+function clouds(o, hy) { ctx.save(); for (let i = 0; i < (o.n || 14); i++) { const x = ((rnd(i * 3) * 1600 + (o.t || 0) * (8 + rnd(i) * 14)) % 1700) - 300, y = hy - 120 - rnd(i * 5) * (o.h || 700), w = 260 + rnd(i * 7) * 420, h = w * 0.22;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, w * 0.6); g.addColorStop(0, o.col || "rgba(40,48,70,.55)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.save(); ctx.translate(x, y); ctx.scale(1, h / w * 2.2); ctx.translate(-x, -y); ctx.fillRect(x - w, y - w, w * 2, w * 2); ctx.restore(); } ctx.restore(); }
+
+// ---- light: a lamp head that lights the scene (point light), glows (halo) and pools on the ground
+function glowAt(p, rW, col, a = 0.7) { OVER.push(() => { const q = projW(p); if (!q) return; const r = Math.min(700, rW * q[2]); if (r < 2) return; const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], r);
+  g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.25, `rgba(${col},${a * 0.32})`); g.addColorStop(1, `rgba(${col},0)`); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r); ctx.restore(); }); }
+function pool(p, rW, col, a = 0.35, sq = 1) { groundFn(p, () => { const q = projW(p), q2 = projW(v3.add(p, [rW, 0, 0])), q3 = projW(v3.add(p, [0, 0, rW])); if (!q || !q2 || !q3) return;
+  const rx = Math.hypot(q2[0] - q[0], q2[1] - q[1]), ry = Math.max(2, Math.abs(q3[1] - q[1]) * sq); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+  g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.5, `rgba(${col},${a * 0.35})`); g.addColorStop(1, `rgba(${col},0)`); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.translate(q[0], q[1]); ctx.scale(1, Math.min(1, ry / rx)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, 7); ctx.fill(); ctx.restore(); }); }
+function streetLamp(x, z, o = {}) {   // modern street light: pole, arm, lamp head; lights everything around it
+  const h = o.h || 5.2, dir = o.dir ?? 1, head = [x + dir * 0.9, h - 0.15, z]; tube([x, 0, z], [x, h, z], 0.07, 0.05, "#2A2D33", { n: 5 }); tube([x, h, z], [x + dir * 1.0, h, z], 0.035, 0.035, "#2A2D33", { n: 4 });
+  box([x + dir * 0.9, h - 0.12, z], 0.55, 0.12, 0.25, "#30333A", { shadow: false, cols: { top: "#30333A" } });
+  if (o.on !== false) { face([[head[0] - 0.24, h - 0.125, z - 0.1], [head[0] + 0.24, h - 0.125, z - 0.1], [head[0] + 0.24, h - 0.125, z + 0.1], [head[0] - 0.24, h - 0.125, z + 0.1]], "#FFF2D0", { both: true, emit: true, lum: 1.2 });
+    const c = o.col || [1.0, 0.78, 0.5]; plight(head, c, o.i ?? 1.5, o.r ?? 5.5); glowAt(head, 1.6, o.glow || "255,214,160", 0.75); pool([head[0], 0.02, z], o.pool ?? 4.2, o.glow || "255,200,140", o.pa ?? 0.3); }
+}
+function beam(apex, base, rB, col = "200,215,255", a = 0.18) {   // volumetric light shaft (moon through the dome, spotlights)
+  OVER.push(() => { const A = projW(apex), B = projW(base); if (!A || !B) return; const r = rB * B[2], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, ra = r * 0.12;
+    ctx.save(); ctx.globalCompositeOperation = "lighter"; const g = ctx.createLinearGradient(A[0], A[1], B[0], B[1]); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(0.7, `rgba(${col},${a * 0.6})`); g.addColorStop(1, `rgba(${col},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(A[0] + nx * ra, A[1] + ny * ra); ctx.lineTo(B[0] + nx * r, B[1] + ny * r); ctx.lineTo(B[0] - nx * r, B[1] - ny * r); ctx.lineTo(A[0] - nx * ra, A[1] - ny * ra); ctx.closePath(); ctx.fill(); ctx.restore(); }); }
+function wetStreaks(p, col, len = 2.5, a = 0.25) {   // wet-asphalt reflection of a light: a vertical streak under the source
+  groundFn([p[0], 0.01, p[2]], () => { const q = projW([p[0], 0.01, p[2]]), q2 = projW([p[0], 0.01, p[2] + len]), q0 = projW([p[0], 0.01, p[2] - len * 0.3]); if (!q || !q2 || !q0) return; const w = Math.max(3, 0.25 * q[2]);
+    const g = ctx.createLinearGradient(0, q0[1], 0, q2[1]); g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.3, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(q[0] - w / 2, Math.min(q0[1], q2[1]), w, Math.abs(q2[1] - q0[1])); ctx.restore(); }, 9); }
+function blueLights(p, t, ph = 0, o = {}) {   // emergency light bar: alternating blue flashes that light the street
+  const on1 = Math.sin(t * 17 + ph) > 0.2, on2 = Math.sin(t * 17 + ph + 3.1) > 0.2, ry = o.ry || 0;
+  for (const [sd, on] of [[-1, on1], [1, on2]]) { const q = v3.add(p, rotY([sd * 0.35, 0, 0], ry)); box(q, 0.32, 0.1, 0.2, on ? "#7FB2FF" : "#24345A", { shadow: false, ry, cols: { top: on ? "#BFD8FF" : "#24345A" } });
+    if (on) { plight(v3.add(q, [0, 0.4, 0]), [0.25, 0.45, 1.25], 2.2, 6); glowAt(v3.add(q, [0, 0.08, 0]), 1.3, "90,140,255", 0.9); } }
+}
+
+// ---- screen-space weather + lens (drawn after the 3D world)
+function rainFX(t, amt, o = {}) {
+  if (amt <= 0) return; const n = Math.floor(amt * 200), ang = o.ang ?? 0.14, col = o.col || "205,218,236", tt = o.freeze != null ? o.freeze : t;
+  ctx.save(); ctx.lineCap = "round";
+  for (let i = 0; i < n; i++) { const sp = 2300 + rnd(i * 7) * 1500, len = (o.freeze != null ? 26 : 46) + rnd(i * 11) * 70, x0 = rnd(i * 3) * 1500 - 210, y = ((rnd(i * 5) * 2300 + tt * sp) % 2300) - 180, x = x0 + y * ang;
+    ctx.strokeStyle = `rgba(${col},${(0.08 + 0.22 * rnd(i * 13)) * (o.a ?? 1)})`; ctx.lineWidth = 1.0 + rnd(i * 17) * 1.8; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - ang * len, y - len); ctx.stroke(); }
+  ctx.restore();
+}
+function lensDrops(t, n = 14, a = 1) {   // rain drops on the lens: blurred bright rims, slow run-down
+  ctx.save(); for (let i = 0; i < n; i++) { const x = rnd(i * 31) * 1080, y0 = rnd(i * 37) * 1900, slide = Math.max(0, (t * (20 + rnd(i) * 60) + rnd(i * 41) * 300) % 900 - 600), y = y0 + slide, r = 12 + rnd(i * 43) * 26;
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, `rgba(255,255,255,${0.1 * a})`); g.addColorStop(0.75, `rgba(200,215,240,${0.05 * a})`); g.addColorStop(0.92, `rgba(235,242,255,${0.28 * a})`); g.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = g; circle(x, y, r); ctx.fill(); } ctx.restore();
+}
+function dustFX(t, n, col = "255,230,190", a = 0.5) { ctx.save(); for (let i = 0; i < n; i++) { const x = (rnd(i * 3) * 1180 + t * (10 + rnd(i) * 30)) % 1180 - 50, y = ((rnd(i * 5) * 1920 - t * (6 + rnd(i * 9) * 16)) % 1920 + 1920) % 1920;
+  ctx.fillStyle = `rgba(${col},${a * (0.2 + 0.6 * rnd(i * 7))})`; circle(x, y, 1.2 + rnd(i * 11) * 2.6); ctx.fill(); } ctx.restore(); }
+function lightning(t, times, a = 1) { let f = 0; for (const s of times) { const d = t - s; if (d >= 0 && d < 0.5) f = Math.max(f, (d < 0.06 ? 1 : d < 0.12 ? 0.3 : d < 0.2 ? 0.8 : Math.max(0, 1 - (d - 0.2) / 0.3) * 0.5)); } return f * a; }
+
+// ---- bloom + grade: bright pixels glow, shadows go teal, highlights warm (like a film grade)
+const BLC = document.createElement("canvas"); BLC.width = 270; BLC.height = 480; const BLX = BLC.getContext("2d");
+const BLC2 = document.createElement("canvas"); BLC2.width = 270; BLC2.height = 480; const BLX2 = BLC2.getContext("2d");
+function bloom(str = 0.55, thr = 0.62) {
+  BLX.globalCompositeOperation = "source-over"; BLX.filter = "none"; BLX.clearRect(0, 0, 270, 480); BLX.drawImage(cv, 0, 0, 270, 480);
+  BLX.globalCompositeOperation = "multiply"; BLX.drawImage(BLC, 0, 0); BLX.drawImage(BLC, 0, 0);   // ^4: only the bright parts survive
+  BLX.globalCompositeOperation = "source-over";
+  BLX2.clearRect(0, 0, 270, 480); BLX2.filter = "blur(7px)"; BLX2.drawImage(BLC, 0, 0); BLX2.filter = "blur(18px)"; BLX2.globalAlpha = 0.8; BLX2.drawImage(BLC, 0, 0); BLX2.globalAlpha = 1; BLX2.filter = "none";
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = str; ctx.drawImage(BLC2, 0, 0, 1080, 1920); ctx.globalAlpha = str * 0.6; ctx.drawImage(BLC2, 0, 0, 1080, 1920); ctx.restore();
+}
+function grade(o = {}) {   // o.teal (shadow tint strength), o.warm (highlight tint), o.sat (desaturation 0..1), o.vig
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (o.teal) { ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = `rgba(20,70,90,${o.teal})`; ctx.fillRect(0, 0, W, H); }
+  if (o.warm) { ctx.globalCompositeOperation = "soft-light"; const g = ctx.createRadialGradient(540, 1100, 100, 540, 1100, 1300); g.addColorStop(0, `rgba(255,170,90,${o.warm})`); g.addColorStop(1, "rgba(255,170,90,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (o.sat) { ctx.globalCompositeOperation = "saturation"; ctx.fillStyle = `rgba(128,128,128,${o.sat})`; ctx.fillRect(0, 0, W, H); }
+  if (o.vig) { ctx.globalCompositeOperation = "source-over"; const g = ctx.createRadialGradient(540, 1050, 420, 540, 1050, 1250); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${o.vig})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- Folge 32 sets: generic plenary hall (630 seats, no real emblem), bedroom, street, vehicles, office, flood water, squares
+const faceTo = (from, to) => Math.atan2(-(to[0] - from[0]), to[2] - from[2]);
+function G(pts, col, bias = 0, o = {}) { face(pts, col, { ground: true, bias, both: true, ...o }); }
+
+// ================================================================ PLENARY HALL
+// Seats in 13 raked arcs around the speaker's well at C; presidium (raised bench + the big chair) at the front (-z); glass dome above.
+const HC = [0, 0, -7.2];
+const HALL = (() => {
+  const rows = [], seats = [], A0 = -1.25, A1 = 1.25, gaps = [-0.62, 0, 0.62];   // three aisles
+  for (let i = 0; i < 13; i++) rows.push({ i, R: 5.2 + i * 1.08, y: i * 0.27 });
+  const tot = rows.reduce((s, r) => s + r.R, 0), per = 630 / tot; let k = 0;
+  rows.forEach((r, ri) => { let n = Math.round(r.R * per); if (ri === rows.length - 1) n = 630 - k;
+    const span = (A1 - A0) - gaps.length * 0.07, segs = []; let prev = A0; for (const g of gaps) { segs.push([prev, g - 0.035]); prev = g + 0.035; } segs.push([prev, A1]);
+    for (let j = 0; j < n; j++) { let a = A1, rem = (j + 0.5) / n * span;   // walk the arc, skipping the aisles
+      for (const [s0, s1] of segs) { if (rem <= s1 - s0) { a = s0 + rem; break; } rem -= s1 - s0; }
+      const p = [HC[0] + Math.sin(a) * r.R, r.y, HC[2] + Math.cos(a) * r.R]; seats.push({ p, a, row: ri, k: k++, ry: faceTo(p, HC) }); } });
+  return { rows, seats };
+})();
+const SEATCOL = "#3A4A92", DESKCOL = "#BBA67F", FLOORCOL = "#5E6372", WALLCOL = "#B9B2A4";
+function hallShell(t, o = {}) {   // floor, steps, walls, windows, presidium, dome; o.lit (0..1 ceiling lights), o.moon
+  const lit = o.lit ?? 0;
+  // speaker's well floor
+  G([[-30, 0, -16], [-30, 0, 20], [30, 0, 20], [30, 0, -16]], "#4A4F5C", 0, { flat: true, lum: 0.9 });
+  const wellR = 4.6, wp = []; for (let i = 0; i <= 24; i++) { const a = -1.4 + i / 24 * 2.8; wp.push([HC[0] + Math.sin(a) * wellR, 0.01, HC[2] + Math.cos(a) * wellR]); } G([HC.map((c, j) => j === 1 ? 0.01 : c), ...wp], "#6C5F52", 1, { flat: true, lum: 0.9 });   // wooden well
+  // raked rows: a floor ring piece per seat slot + riser
+  for (const r of HALL.rows) { const R0 = r.R - 0.62, R1 = r.R + 0.46, y = r.y + 0.002, n = 28;
+    for (let j = 0; j < n; j++) { const a0 = -1.32 + j / n * 2.64, a1 = -1.32 + (j + 1) / n * 2.64, P = (R, a, yy) => [HC[0] + Math.sin(a) * R, yy, HC[2] + Math.cos(a) * R];
+      face([P(R0, a0, y), P(R1, a0, y), P(R1, a1, y), P(R0, a1, y)], FLOORCOL, { ground: true, bias: 2, both: true, lit: true });
+      face([P(R1, a0, y), P(R1, a0, y + 0.27), P(R1, a1, y + 0.27), P(R1, a1, y)], "#3E4250", { ground: true, bias: 2, both: true, lit: true }); } }
+  // back + side walls (a polygon ring), tall windows
+  const WR = 20.5, WH = 13;
+  for (let j = 0; j < 18; j++) { const a0 = -1.55 + j / 18 * 3.1, a1 = -1.55 + (j + 1) / 18 * 3.1, P = (a, y) => [HC[0] + Math.sin(a) * WR, y, HC[2] + Math.cos(a) * WR];
+    face([P(a0, 0), P(a1, 0), P(a1, WH), P(a0, WH)].reverse(), WALLCOL, { lum: 0.8, zs: 40 });
+    const am = (a0 + a1) / 2, d = 0.08, Q = (a, y) => [HC[0] + Math.sin(a) * (WR - d), y, HC[2] + Math.cos(a) * (WR - d)];
+    if (j % 2 === 0) face([Q(am - 0.05, 5.5), Q(am + 0.05, 5.5), Q(am + 0.05, 12), Q(am - 0.05, 12)].reverse(), o.winCol || "#1C2C4E", { emit: true, lum: 1, zs: 39.9 }); }
+  // front wall behind the presidium: plain stone with fins
+  face([[-21, 0, -12.6], [21, 0, -12.6], [21, WH + 4, -12.6], [-21, WH + 4, -12.6]], "#C4BDB0", { lum: 0.85, zs: 40 });
+  for (let x = -18; x <= 18; x += 3) box([x, 0, -12.45], 0.35, WH + 4, 0.3, "#B3AC9F", { shadow: false, zs: 39.9 });
+  // presidium: raised platform, long bench, three chairs (the middle one big)
+  box([0, 0, -11.2], 12, 1.25, 2.6, "#6B5A48", { shadow: false, cols: { top: "#7A6852" } });
+  box([0, 1.25, -10.2], 9, 1.0, 0.7, "#8A7458", { shadow: false, cols: { top: "#A48C6A" } });
+  for (const x of [-2.6, 2.6]) bigChair([x, 1.25, -11.0], 0.85);
+  bigChair([0, 1.25, -11.05], 1.0, o.chairCol);
+  // lectern in the well
+  box([0, 0, -8.1], 1.3, 0.25, 1.0, "#5A4C3E", { shadow: false }); box([0, 0.25, -8.0], 1.1, 1.05, 0.7, "#8A7458", { shadow: false, cols: { top: "#9C8664" } });
+  tube([0.2, 1.3, -7.8], [0.05, 1.55, -7.55], 0.008, 0.008, "#222", { n: 4 });
+  // dome ribs + glass (seen from below as dark sky with ribs)
+  domeDraw(t, o);
+  // ceiling lights (warm), switched by o.lit
+  if (lit > 0) for (const s of [[-8, -2], [0, -2], [8, -2], [-11, 6], [0, 7], [11, 6]]) { const p = [s[0], 11.5, s[1]]; plight(p, [1.0, 0.82, 0.58], 0.38 * lit, 9); glowAt(p, 2.2, "255,220,170", 0.45 * lit); }
+}
+function domeDraw(t, o) {   // ring of the dome opening + ribs converging up
+  const C = [0, 15.5, 0], R = 13, top = [0, 24, 0];
+  for (let j = 0; j < 16; j++) { const a = j / 16 * 6.283, b = (j + 1) / 16 * 6.283, P = (r, aa, y) => [C[0] + Math.cos(aa) * r, y, C[2] + Math.sin(aa) * r];
+    face([P(R, a, 15.5), P(R, b, 15.5), P(R + 3, b, 15.2), P(R + 3, a, 15.2)], "#8E887C", { both: true, lum: 0.7 });
+    face([P(R, a, 15.5), P(R * 0.25, a, 23.4), P(R * 0.25, b, 23.4), P(R, b, 15.5)], o.glass || "#1A2848", { both: true, alpha: o.glassA ?? 0.85 });
+    tube(P(R, a, 15.5), P(R * 0.25, a, 23.4), 0.12, 0.08, "#6E6A62", { n: 4 }); }
+}
+function bigChair(p, s = 1, col) {   // high-backed leather chair, faces +z
+  const c = col || "#2C2420", L = (x, y, z) => [p[0] + x * s, p[1] + y * s, p[2] + z * s];
+  box(L(0, 0, 0), 0.12 * s, 0.42 * s, 0.12 * s, "#1A1A1C", { shadow: false }); box(L(0, 0.42, 0.02), 0.62 * s, 0.14 * s, 0.6 * s, c, { shadow: false, cols: { top: mixh(c, "#FFFFFF", 0.08) } });
+  const bh = (0.95 + 0.25 * (s - 0.85) * 4); box(L(0, 0.5, -0.28), 0.62 * s, bh * s, 0.16 * s, c, { shadow: false, cols: { front: mixh(c, "#FFFFFF", 0.05) } });
+  if (typeof screenQuad === "function") screenQuad(L(-0.27, 0.5 + bh - 0.05, -0.198), L(0.27, 0.5 + bh - 0.05, -0.198), L(-0.27, 0.56, -0.198), 108, Math.round((bh - 0.11) * 200), () => {   // button-tufted leather
+    const hh = Math.round((bh - 0.11) * 200); ctx.fillStyle = mixh(c, "#FFFFFF", 0.07); ctx.fillRect(0, 0, 108, hh); ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 1.5;
+    for (let y = 12; y < hh; y += 22) for (let x = 12 + ((y / 22) % 2) * 11; x < 108; x += 22) { ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(x - 11, y - 11); ctx.lineTo(x, y); ctx.lineTo(x + 11, y - 11); ctx.stroke(); }
+    const g = ctx.createLinearGradient(0, 0, 108, 0); g.addColorStop(0, "rgba(255,255,255,.08)"); g.addColorStop(0.5, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,.2)"); ctx.fillStyle = g; ctx.fillRect(0, 0, 108, hh); }, -0.01);
+  for (const sd of [-1, 1]) box(L(sd * 0.34, 0.56, 0.02), 0.08 * s, 0.22 * s, 0.56 * s, mixh(c, "#000000", 0.2), { shadow: false });
+}
+function seatAt(S, o = {}) {   // chair + desk segment for one seat (faces the well)
+  const L = (x, y, z) => xf([x, y, z], S.p, S.ry), c = o.col || SEATCOL;
+  box(L(0, 0, 0), 0.08, 0.42, 0.08, "#222", { ry: S.ry, shadow: false });
+  box(L(0, 0.42, 0), 0.5, 0.09, 0.48, c, { ry: S.ry, shadow: false, cols: { top: mixh(c, "#FFFFFF", 0.1) } });
+  box(L(0, 0.5, -0.24), 0.5, 0.62, 0.09, c, { ry: S.ry, shadow: false });
+  box(L(0, 0, 0.56), 0.66, 0.74, 0.36, DESKCOL, { ry: S.ry, shadow: false, cols: { top: "#CDB991", front: "#9C8A67", back: "#8F7E5E" } });
+}
+function seatedFigure(S, t, k, o = {}) {   // a politician / delegate in the seat: full 3D near the camera, silhouette far away
+  const d = Math.hypot(S.p[0] - CAM.e[0], S.p[2] - CAM.e[2]), pos = xf([0, 0, 0.05], S.p, S.ry);
+  if (d < (o.near ?? 7)) personK([pos[0], S.p[1], pos[2]], S.ry, t, k, { pose: "sit", seat: 0.47, outfit: o.outfit || (k % 3 ? "suit" : "casual"), noShadow: true, top: o.outfit === "casual" ? undefined : (k % 5 === 1 ? "#5A3A4A" : k % 4 === 0 ? "#3A4256" : undefined), arms: o.arms, look: (rnd(k * 3) - 0.5) * 0.8 });
+  else mini([pos[0], S.p[1] + 0.44, pos[2]], k, { h: 0.95, cols: o.casual ? null : { top: k % 4 ? "#262A34" : "#4A3A48", legs: "#22252E" }, zs: -0.01 });
+}
+function dissolveFX(p, k, u, h = 1.3, col) {   // the vanish: a figure turns into drifting dust (screen-space particles)
+  if (u <= 0 || u >= 1.6) return; OVER.push(() => { const q = projW(p); if (!q) return; const s = q[2] * h; ctx.save();
+    const cs = col || [CROWDCOL[k % CROWDCOL.length], SKINS[(k >> 2) % SKINS.length], "#2A2E36", "#E8E2D6"];
+    for (let i = 0; i < 26; i++) { const r0 = rnd(k * 131 + i), r1 = rnd(k * 71 + i * 3), dly = r0 * 0.5, uu = clamp((u - dly) / 0.9); if (uu <= 0) continue;
+      const x = q[0] + (r1 - 0.5) * s * 0.5 + uu * uu * s * (0.9 + r0) * 1.4, y = q[1] - s * (0.2 + 0.75 * rnd(k * 17 + i)) - uu * s * (0.5 + r1) * 0.8;
+      ctx.globalAlpha = (1 - uu) * 0.9; ctx.fillStyle = cs[i % cs.length]; const z = Math.max(1.5, s * 0.035 * (1 - uu * 0.6)); ctx.fillRect(x, y, z, z); }
+    ctx.restore(); }); }
+
+// ---------------------------------------------------------------- Folge 32 sets, part 2: phone + POV hands, street, vehicles, office, flood water, squares
+const UIF = (s, w = 700) => `${w} ${s}px Montserrat`;   // diegetic UI inside the 3D world (phone, bus display, signs)
+
+// ================================================================ PHONE in POV hands (s04)
+function phoneRig(c, t, o = {}) {   // c = phone centre, the screen turned to the camera; o.notes (0..n), o.shake, o.skin, o.sleeve
+  const sh = o.shake || 0; c = v3.add(c, [Math.sin(t * 97) * sh * 0.004, Math.sin(t * 83 + 1) * sh * 0.003, 0]);
+  const N = v3.norm(v3.sub(CAM.e, c)), Xs = v3.norm(v3.sub(CAM.right, v3.mul(N, v3.dot(CAM.right, N)))), Ys = v3.cross(N, Xs), w = 0.074, h = 0.156, d = 0.009;
+  const skin = o.skin || SK.b, sleeve = o.sleeve || "#3A3F4A";
+  const P = (x, y, z = d / 2 + 0.0005) => v3.add(c, v3.add(v3.mul(Xs, x), v3.add(v3.mul(Ys, y), v3.mul(N, z))));
+  plight(P(0, 0, 0.05), [0.55, 0.65, 0.95], 1.4 + (o.flash || 0) * 1.5, 0.25);
+  obox(c, v3.mul(Xs, w / 2), v3.mul(Ys, h / 2), v3.mul(N, d / 2), "#141519");
+  const p00 = P(-w / 2 + 0.003, h / 2 - 0.003), p10 = P(w / 2 - 0.003, h / 2 - 0.003), p01 = P(-w / 2 + 0.003, -h / 2 + 0.003);
+  FACES.push({ z: toView(c)[2], zs: -0.012, l: 1, a: 1, fn: () => { ctx.save(); if (affineTo(p00, p10, p01, 680, 1450)) phoneUI(t, o); ctx.restore(); } });
+  const back = { n: 6, zs: 0.08 }, front = { n: 6, zs: -0.06 };
+  for (const sd of [-1, 1]) {   // palms behind the phone, fingers round the long edges, thumbs resting on the glass, sleeves running out of frame
+    const palm = P(sd * (w / 2 - 0.012), -0.05, -d / 2 - 0.016); ellip(palm, 0.026, 0.042, 0.014, skin, { nl: 5, no: 8, zs: 0.08 });
+    for (let f = 0; f < 3; f++) { const y = 0.012 - f * 0.025, a = P(sd * (w / 2 - 0.004), y, -d / 2 - 0.008), b = P(sd * (w / 2 + 0.007), y + 0.003, 0), tip = P(sd * (w / 2 - 0.003), y + 0.006, d / 2 + 0.004);
+      tube(a, b, 0.0088, 0.0082, skin, { ...back, n: 8 }); tube(b, tip, 0.0082, 0.0072, skin, { ...front, n: 8, capB: true }); }
+    const tb = P(sd * (w / 2 + 0.01), -0.068, -0.002), tt = P(sd * (w / 2 - 0.017), -0.04, d / 2 + 0.007); tube(tb, tt, 0.0115, 0.0098, skin, { ...front, n: 8, capB: true });
+    const wrist = P(sd * (w / 2 + 0.008), -0.09, -0.03), elbow = v3.add(wrist, v3.add(v3.mul(Ys, -0.3), v3.add(v3.mul(N, 0.12), v3.mul(Xs, sd * 0.2))));
+    tube(v3.mul(v3.add(palm, wrist), 0.5), wrist, 0.026, 0.028, skin, back);
+    tube(v3.add(wrist, v3.mul(v3.sub(elbow, wrist), 0.1)), elbow, 0.05, 0.075, sleeve, { n: 8, zs: 0.08, capA: true, capCol: mixh(sleeve, "#000000", 0.35) });
+  }
+}
+function screenQuad(p00, p10, p01, w, h, draw, zs = -0.05) { const p11 = v3.add(p10, v3.sub(p01, p00)); faceFn([p00, p10, p11, p01], () => { ctx.save(); if (affineTo(p00, p10, p01, w, h)) draw(); ctx.restore(); }, zs); }   // like decal(), but also close to the camera
+const NOTES = [["NEWS · EILMELDUNG", "Bundestag leer: alle 630 Abgeordneten", "verschwunden"], ["NEWS", "Kanzleramt: niemand erreichbar", ""], ["Mama", "Hast du das gesehen??", ""],
+  ["Lea", "Fällt die Arbeit jetzt aus?", ""], ["NEWS · EILMELDUNG", "Auch alle Landtage leer", ""], ["Papa", "Ruf mal an!!!", ""], ["Gruppe: Fußball", "Was ist da los?", ""]];
+function phoneUI(t, o) {   // lock screen in a 680×1450 box: time, date, stacking notifications
+  const g = ctx.createLinearGradient(0, 0, 0, 1450); g.addColorStop(0, "#1B2A4E"); g.addColorStop(1, "#3A2A4A"); ctx.fillStyle = g; rr(0, 0, 680, 1450, 60); ctx.fill();
+  ctx.fillStyle = "#FFFFFF"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = UIF(40, 600); ctx.fillText("Freitag, 11. Dezember", 340, 150); ctx.font = UIF(190, 300); ctx.fillText("07:00", 340, 300);
+  const n = o.notes || 0;
+  for (let i = 0; i < Math.min(NOTES.length, Math.ceil(n)); i++) { const age = n - i, a = clamp(age * 3), y = 470 + (Math.ceil(n) - 1 - i) * 150 - (1 - eout(clamp(age * 2.5))) * 40;
+    if (y > 1300) continue; ctx.globalAlpha = a; ctx.fillStyle = "rgba(235,238,245,.92)"; rr(30, y, 620, 136, 32); ctx.fill();
+    ctx.fillStyle = i % 3 === 2 ? "#3FA34D" : "#D23C32"; rr(52, y + 26, 54, 54, 14); ctx.fill(); ctx.textAlign = "left"; ctx.fillStyle = "#111";
+    ctx.font = UIF(26, 800); ctx.fillText(NOTES[i][0], 124, y + 40); ctx.font = UIF(30, 500); ctx.fillText(NOTES[i][1], 124, y + 80); if (NOTES[i][2]) { ctx.fillText(NOTES[i][2], 124, y + 114); }
+    ctx.fillStyle = "#666"; ctx.textAlign = "right"; ctx.font = UIF(22, 500); ctx.fillText("jetzt", 626, y + 40); ctx.globalAlpha = 1; }
+  if (n > 5) { ctx.fillStyle = "#D23C32"; rr(250, 1310, 180, 70, 35); ctx.fill(); ctx.fillStyle = "#FFF"; ctx.textAlign = "center"; ctx.font = UIF(36, 800); ctx.fillText(Math.min(99, Math.floor(7 + (n - 5) * 40)) + (n > 7 ? "+" : ""), 340, 1346); }
+}
+function duvet(t) {   // the bed in the morning half-light: a soft folded surface under the phone
+  const nx = 10, nz = 8, H2 = (i, j) => 0.45 + 0.05 * Math.sin(i * 1.3 + j * 0.7) + 0.035 * Math.sin(i * 0.4 - j * 1.9);
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const x0 = -1.0 + i * 0.2, z0 = 0.1 + j * 0.2, P = (a, b) => [x0 + a * 0.2, H2(i + a, j + b), z0 + b * 0.2];
+    face([P(0, 0), P(1, 0), P(1, 1), P(0, 1)], "#6C7488", { both: true }); }
+}
+
+// ================================================================ STREET (Wohnstraße): houses both sides, sidewalks, trees, lamps, parked cars, bus stop
+const HOUSES = (() => { const a = []; for (const sd of [-1, 1]) { let z = 12; let i = 0; while (z > -130) { const w = 8 + rnd(i * 7 + (sd > 0 ? 100 : 0)) * 4, fl = 3 + (rnd(i * 13 + sd * 5) > 0.55 ? 1 : 0); i++;
+  a.push({ sd, z0: z - w, z1: z, w, fl, col: ["#E8DCC4", "#D9C7A6", "#E3C3B0", "#CFD3CC", "#E6D9A8", "#C9D2D8", "#D6B9A0"][(i * 3 + (sd > 0 ? 2 : 0)) % 7], roof: ["#4A3E3A", "#3E3A3C", "#5A3E34"][i % 3], k: i * 2 + (sd > 0 ? 1 : 0) }); z -= w + 0.05; } } return a; })();
+function house(Hh, t, o = {}) {   // facade faces the road (x = ±6)
+  const x = Hh.sd * 6, X0 = x + Hh.sd * 10, h = Hh.fl * 3.1 + 0.4, zc = (Hh.z0 + Hh.z1) / 2;
+  box([(x + X0) / 2, 0, zc], 10, h, Hh.w, Hh.col, { shadow: false, cols: { top: "#3A3A3E" } });
+  roof([(x + X0) / 2, 0, zc], Hh.w, h, 10, 3.2, o.snow ? "#E8ECEF" : Hh.roof, { ry: Math.PI / 2, gable: Hh.col });
+  if (o.mud) face(sdq(x - Hh.sd * 0.035, 0, o.mud, Hh.z0 + 0.05, Hh.z1 - 0.05, Hh.sd), "#5E4D38", { zs: -0.04, alpha: 0.88 });
+  const fx = x - Hh.sd * 0.02, nwin = Math.max(2, Math.floor(Hh.w / 2.6));
+  for (let f = 0; f < Hh.fl; f++) for (let c = 0; c < nwin; c++) { const zz = Hh.z0 + (c + 0.5) * Hh.w / nwin, y0 = 0.9 + f * 3.1 + (f ? 0.3 : 0), y1 = y0 + 1.55, k = Hh.k * 97 + f * 11 + c;
+    if (f === 0 && c === Math.floor(nwin / 2)) { const dz = 0.65; face(sdq(fx, 0, 2.3, zz - dz, zz + dz, Hh.sd), "#5A4636", {}); continue; }   // front door
+    const lit = o.lit ? rnd(k) < o.lit : false, glassC = lit ? (rnd(k + 3) < 0.5 ? "#F7C873" : "#EBD9A6") : (o.glass || "#2A3240");
+    face(sdq(fx, y0 - 0.08, y1 + 0.08, zz - 0.62, zz + 0.62, Hh.sd), "#F2F0EA", {}); face(sdq(fx - Hh.sd * 0.01, y0, y1, zz - 0.52, zz + 0.52, Hh.sd), glassC, lit ? { emit: true, lum: 1.05 } : { zs: -0.01 });
+    face(sdq(fx - Hh.sd * 0.015, y0, y1, zz - 0.03, zz + 0.03, Hh.sd), "#F2F0EA", { zs: -0.02 }); face(sdq(fx - Hh.sd * 0.015, (y0 + y1) / 2 + 0.25, (y0 + y1) / 2 + 0.3, zz - 0.52, zz + 0.52, Hh.sd), "#F2F0EA", { zs: -0.02 });
+    if (lit && o.glow) glowAt([fx - Hh.sd * 0.3, (y0 + y1) / 2, zz], 1.6, "255,200,130", 0.22); }
+}
+function sdq(x, y0, y1, z0, z1, sd) { return sd < 0 ? [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]] : [[x, y0, z1], [x, y1, z1], [x, y1, z0], [x, y0, z0]]; }   // facade quad facing the road
+function streetGround(o = {}) {
+  const road = o.road || "#3A3D44", walk = o.walk || "#8C8A84";
+  G([[-3.5, 0, -140], [-3.5, 0, 20], [3.5, 0, 20], [3.5, 0, -140]], road, 0, { flat: false });
+  for (const sd of [-1, 1]) { G(sd > 0 ? [[3.5, 0.14, -140], [3.5, 0.14, 20], [6, 0.14, 20], [6, 0.14, -140]] : [[-6, 0.14, -140], [-6, 0.14, 20], [-3.5, 0.14, 20], [-3.5, 0.14, -140]], walk, 1);
+    G([[sd * 3.5, 0, -140], [sd * 3.5, 0, 20], [sd * 3.5, 0.14, 20], [sd * 3.5, 0.14, -140]], "#A9A79F", 1); }
+  for (let z = 16; z > -140; z -= 6) G([[-0.07, 0.005, z], [-0.07, 0.005, z - 3], [0.07, 0.005, z - 3], [0.07, 0.005, z]], "#D9D6CC", 2, { flat: true, lum: o.night ? 0.5 : 0.9 });
+  if (o.snow) G([[-30, 0.02, -140], [-30, 0.02, 20], [30, 0.02, 20], [30, 0.02, -140]], "#E6EAEE", 3, { alpha: o.snow });
+}
+function tree3(x, z, t, o = {}) {   // street tree; o.season: 0 summer, 1 autumn, 2 bare, 3 spring; o.snow
+  const h = 6.5 + rnd(x * 7 + z) * 1.5; tube([x, 0, z], [x, h * 0.55, z], 0.17, 0.12, "#4E3A2C", { n: 6 }); tube([x, h * 0.45, z], [x + 0.8, h * 0.75, z + 0.3], 0.08, 0.05, "#4E3A2C", { n: 5 }); tube([x, h * 0.45, z], [x - 0.7, h * 0.8, z - 0.2], 0.08, 0.05, "#4E3A2C", { n: 5 });
+  const se = o.season || 0; if (se >= 1.6 && se < 2.6) return;
+  const col = se < 0.5 ? ["#4E7A3A", "#5A8742", "#45703A"] : se < 1.6 ? ["#C4782E", "#B5612A", "#D39A3A"] : ["#7FAE52", "#8CBA5E", "#6FA048"], k = ((Math.floor(x * 3 + z) % 3) + 3) % 3;
+  blob([x, h * 0.72, z], 2.0, col[k % 3], 7); blob([x + 0.9, h * 0.85, z + 0.4], 1.3, col[(k + 1) % 3], 6); blob([x - 0.8, h * 0.88, z - 0.3], 1.2, col[(k + 2) % 3], 6);
+}
+function busStop(z, o = {}) {   // shelter on the right sidewalk (x>0): glass, roof, bench, the yellow-green H sign
+  const x = 4.9; box([x, 2.4, z], 1.6, 0.1, 3.4, "#3A3E46", { shadow: false });
+  for (const zz of [z - 1.65, z + 1.65]) tube([x - 0.75, 0.14, zz], [x - 0.75, 2.4, zz], 0.04, 0.04, "#3A3E46", { n: 4 });
+  face([[x + 0.78, 0.3, z - 1.7], [x + 0.78, 2.35, z - 1.7], [x + 0.78, 2.35, z + 1.7], [x + 0.78, 0.3, z + 1.7]], "#9FC4D8", { both: true, alpha: 0.22 });
+  box([x + 0.45, 0.14, z], 0.4, 0.45, 2.2, "#6A6E76", { shadow: false });
+  const sp = [x - 0.6, 0.14, z - 2.3]; tube(sp, v3.add(sp, [0, 2.6, 0]), 0.04, 0.04, "#8A8E96", { n: 5 });
+  const sc = v3.add(sp, [0, 2.9, 0]); decal(v3.add(sc, [0, 0.3, 0.3]), v3.add(sc, [0, 0.3, -0.3]), v3.add(sc, [0, -0.3, 0.3]), 200, 200, () => { ctx.fillStyle = "#F3D33A"; circle(100, 100, 96); ctx.fill(); ctx.strokeStyle = "#2E8A4A"; ctx.lineWidth = 12; ctx.stroke(); ctx.fillStyle = "#2E8A4A"; ctx.font = UIF(130, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("H", 100, 108); }, -0.1);
+  decal(v3.add(sc, [0, 0.3, -0.3]), v3.add(sc, [0, 0.3, 0.3]), v3.add(sc, [0, -0.3, -0.3]), 200, 200, () => { ctx.fillStyle = "#F3D33A"; circle(100, 100, 96); ctx.fill(); ctx.strokeStyle = "#2E8A4A"; ctx.lineWidth = 12; ctx.stroke(); ctx.fillStyle = "#2E8A4A"; ctx.font = UIF(130, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("H", 100, 108); }, -0.1);
+}
+function streetSet(t, o = {}) {   // o: lit (window share), lamps (on), season, snow, night, from/to (z range of houses to draw)
+  streetGround(o);
+  const zMin = o.zMin ?? -130, zMax = o.zMax ?? 14;
+  for (const Hh of HOUSES) if (Hh.z1 > zMin && Hh.z0 < zMax) house(Hh, t, o);
+  for (let z = 10; z > -120; z -= 14) for (const sd of [-1, 1]) if (z > zMin && z < zMax && !(o.noTree || []).some(q => Math.hypot(q[0] - sd * 4.9, q[1] - z - (sd > 0 ? 5 : 0)) < 1)) tree3(sd * 4.9, z + (sd > 0 ? 5 : 0), t, o);
+  if (o.lamps !== false) for (let z = 4; z > -110; z -= 22) for (const sd of [-1, 1]) if (z > zMin && z < zMax) streetLamp(sd * 4.3, z + (sd > 0 ? 11 : 0), { dir: -sd, on: o.lampsOn !== false, i: o.lampI ?? 1.3 });
+  if (o.parked !== false) for (const [x, z, k] of o.cars || [[-2.6, 2, 1], [-2.6, -6, 2], [-2.6, -20, 3], [2.6, -4, 4], [2.6, -28, 5], [-2.6, -34, 0], [2.6, -40, 2], [-2.6, -48, 4]]) if (z > zMin && z < zMax) car([x, o.float ? o.float(x, z) : 0, z], Math.PI + (o.float ? Math.sin(t * 1.3 + z) * 0.08 : 0), CARCOL[k], { tilt: o.float ? Math.sin(t * 1.7 + x * z) * 0.05 : 0 });
+  if (o.busStop !== false) busStop(-20);
+}
+
+// ================================================================ VEHICLES (forward = local +z)
+const CARCOL = ["#8A1E22", "#2E4E7A", "#C9C9C4", "#2A2C30", "#E3E1DA", "#5A6A5A"];
+function car(pos, ry, col, o = {}) {
+  const L = (x, y, z) => xf([x, y, z], pos, ry);
+  box(pos, 1.8, 0.62, 4.3, col, { ry, y0: 0.28, shadow: false, cols: { top: col } });
+  const cab = [[-0.82, 0.9, -1.0], [0.82, 0.9, -1.0], [0.82, 0.9, 1.25], [-0.82, 0.9, 1.25], [-0.7, 1.42, -0.7], [0.7, 1.42, -0.7], [0.7, 1.42, 0.55], [-0.7, 1.42, 0.55]].map((p) => L(...p));
+  const gl = o.glass || "#1E2632";
+  face([cab[4], cab[5], cab[6], cab[7]].reverse(), col); face([cab[3], cab[2], cab[6], cab[7]], gl); face([cab[0], cab[4], cab[5], cab[1]], gl);
+  face([cab[0], cab[3], cab[7], cab[4]], gl); face([cab[1], cab[5], cab[6], cab[2]], gl);
+  for (const [x, z] of [[-0.8, 1.35], [0.8, 1.35], [-0.8, -1.35], [0.8, -1.35]]) wheel(L(x, 0.33, z), rotY([Math.sign(x), 0, 0], ry), 0.33, 0.24);
+  for (const sd of [-1, 1]) { face([L(sd * 0.55, 0.62, 2.152), L(sd * 0.85, 0.62, 2.152), L(sd * 0.85, 0.75, 2.152), L(sd * 0.55, 0.75, 2.152)].map((p, i, a) => sd > 0 ? p : a[3 - i]), o.lights ? "#FFF6DC" : "#D8D8D0", { emit: !!o.lights, both: true });
+    face([L(sd * 0.55, 0.62, -2.152), L(sd * 0.85, 0.62, -2.152), L(sd * 0.85, 0.75, -2.152), L(sd * 0.55, 0.75, -2.152)], "#B3201E", { emit: !!o.lights, both: true }); }
+  if (o.lights) { glowAt(L(0, 0.7, 2.3), 1.2, "255,240,210", 0.6); }
+  if (!o.noShadow) shadow(pos, 1.9, 4.4, 0.9, ry);
+}
+function bus(pos, ry, t, o = {}) {   // 12 m city bus, doors on its right (local -x), LED destination display
+  const L = (x, y, z) => xf([x, y, z], pos, ry), c = "#ECE8DE";
+  box(pos, 2.55, 2.75, 12, c, { ry, y0: 0.3, shadow: false, cols: { top: "#D8D4CA" } });
+  box(L(0, 0, 0), 2.56, 0.32, 12.02, "#B8312C", { ry, y0: 0.32, shadow: false });
+  for (const sd of [-1, 1]) face(sd > 0 ? [L(1.285, 1.25, -5.6), L(1.285, 2.6, -5.6), L(1.285, 2.6, 5.3), L(1.285, 1.25, 5.3)] : [L(-1.285, 1.25, 5.3), L(-1.285, 2.6, 5.3), L(-1.285, 2.6, -5.6), L(-1.285, 1.25, -5.6)], o.lit ? "#E8D9A8" : "#2A3038", o.lit ? { emit: true, zs: -0.02, lum: 0.9 } : { zs: -0.02 });
+  face([L(1.15, 0.7, 6.012), L(1.15, 2.55, 6.012), L(-1.15, 2.55, 6.012), L(-1.15, 0.7, 6.012)], "#26303C", { zs: -0.02 });
+  const op = o.doors || 0; for (const dz of [3.6, -0.8]) { face([L(-1.29, 0.35, dz + 0.65), L(-1.29, 2.55, dz + 0.65), L(-1.29, 2.55, dz - 0.65), L(-1.29, 0.35, dz - 0.65)], "#1B2028", { zs: -0.03 });
+    if (op < 1) for (const s of [-1, 1]) { const z0 = dz + s * lerp(0.0, 0.62, op), z1 = dz + s * 0.65; face([L(-1.30, 0.35, Math.max(z0, z1)), L(-1.30, 2.55, Math.max(z0, z1)), L(-1.30, 2.55, Math.min(z0, z1)), L(-1.30, 0.35, Math.min(z0, z1))], "#3A4656", { zs: -0.04 }); } }
+  decal(L(-0.95, 2.95, 6.02), L(0.95, 2.95, 6.02), L(-0.95, 2.67, 6.02), 600, 88, () => { ctx.fillStyle = "#14110C"; ctx.fillRect(0, 0, 600, 88); ctx.fillStyle = "#FFA62B"; ctx.font = UIF(58, 800); ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.fillText("12", 18, 47); ctx.font = UIF(48, 700); ctx.fillText(o.dest || "Hauptbahnhof", 112, 47); }, -0.1);
+  for (const sd of [-1, 1]) { const hp = L(sd * 0.95, 0.75, 6.03); face([v3.add(hp, rotY([-0.18, -0.08, 0], ry)), v3.add(hp, rotY([0.18, -0.08, 0], ry)), v3.add(hp, rotY([0.18, 0.08, 0], ry)), v3.add(hp, rotY([-0.18, 0.08, 0], ry))].reverse(), "#FFF4D8", { emit: true, both: true }); glowAt(hp, 1.4, "255,240,210", 0.55); }
+  for (const z of [4.2, -3.8]) for (const sd of [-1, 1]) wheel(L(sd * 1.15, 0.5, z), rotY([sd, 0, 0], ry), 0.5, 0.3);
+  shadow(pos, 2.7, 12.2, 1.4, ry);
+}
+function van(pos, ry, t, o = {}) {   // ambulance (o.kind "rtw") or police car (o.kind "pol"), garbage truck (o.kind "muell")
+  const L = (x, y, z) => xf([x, y, z], pos, ry);
+  if (o.kind === "pol") { car(pos, ry, "#E9EBEE", { lights: true }); box(L(0, 0, 0.2), 1.82, 0.3, 4.32, "#2B4E8C", { ry, y0: 0.58, shadow: false }); blueLights(L(0, 1.44, -0.1), t, 0.5, { ry });
+    decal(L(0.915, 0.86, 1.2), L(0.915, 0.86, -1.2), L(0.915, 0.62, 1.2), 480, 48, () => { ctx.fillStyle = "#F4F4F4"; ctx.font = UIF(44, 800); ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillText("POLIZEI", 240, 26); }, -0.1);
+    decal(L(-0.915, 0.86, -1.2), L(-0.915, 0.86, 1.2), L(-0.915, 0.62, -1.2), 480, 48, () => { ctx.fillStyle = "#F4F4F4"; ctx.font = UIF(44, 800); ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillText("POLIZEI", 240, 26); }, -0.1); return; }
+  if (o.kind === "rtw") { box(pos, 2.1, 2.5, 6.4, "#F2F2EE", { ry, y0: 0.35, shadow: false });
+    box(L(0, 0, -0.4), 2.12, 0.34, 5.62, "#E8452C", { ry, y0: 1.1, shadow: false }); box(L(0, 0, 0), 2.12, 0.12, 6.42, "#F2C21E", { ry, y0: 1.5, shadow: false });
+    face([L(0.95, 1.4, 3.21), L(0.95, 2.3, 3.0), L(-0.95, 2.3, 3.0), L(-0.95, 1.4, 3.21)], "#26303C", { zs: -0.02 }); blueLights(L(0, 2.86, 2.6), t, 1.3, { ry }); blueLights(L(0, 2.86, -3.0), t, 2.1, { ry });
+    for (const sd of [-1, 1]) { const hp = L(sd * 0.8, 0.75, 3.22); glowAt(hp, 1.2, "255,240,210", 0.6); }
+    for (const z of [2.1, -2.0]) for (const sd of [-1, 1]) wheel(L(sd * 0.92, 0.42, z), rotY([sd, 0, 0], ry), 0.42, 0.26);
+    shadow(pos, 2.2, 6.5, 1.5, ry); return; }
+  if (o.kind === "muell") { box(L(0, 0, 3.0), 2.45, 2.4, 2.2, "#F07A22", { ry, y0: 0.45, shadow: false }); face([L(1.1, 1.6, 4.11), L(1.1, 2.6, 4.11), L(-1.1, 2.6, 4.11), L(-1.1, 1.6, 4.11)], "#26303C", { zs: -0.02 });
+    box(L(0, 0, -1.4), 2.5, 2.9, 6.4, "#E9E6DE", { ry, y0: 0.55, shadow: false, cols: { top: "#D8D4CA" } }); box(L(0, 0, -1.4), 2.52, 0.4, 6.42, "#F07A22", { ry, y0: 1.6, shadow: false });
+    box(L(0, 0, -4.9), 2.4, 2.6, 0.8, "#D8D4CA", { ry, y0: 0.6, shadow: false });
+    for (const z of [3.0, -1.0, -3.0]) for (const sd of [-1, 1]) wheel(L(sd * 1.1, 0.5, z), rotY([sd, 0, 0], ry), 0.5, 0.3);
+    blueLights(L(0, 2.9, 3.6), t, 0.2, { ry }); shadow(pos, 2.6, 9, 1.8, ry); }
+}
+function wheel(c, ax, r, wd, hub = "#8E9298") {   // tyre with closed sides + a hubcap on the outer face; ax = unit axle direction pointing outwards
+  tube(v3.sub(c, v3.mul(ax, wd / 2)), v3.add(c, v3.mul(ax, wd / 2)), r, r, "#17181B", { n: 10, capA: true, capB: true, capCol: "#1C1D20" });
+  const o = v3.add(c, v3.mul(ax, wd / 2 + 0.004)); tube(o, v3.add(o, v3.mul(ax, 0.01)), r * 0.55, r * 0.5, hub, { n: 10, capB: true, capCol: hub }); }
+function bin(pos, ry, o = {}) { const L = (x, y, z) => xf([x, y, z], pos, ry); box(pos, 0.6, 1.0, 0.72, o.col || "#3E4A52", { ry, shadow: false }); box(L(0, 1.0, -0.02), 0.64, 0.06, 0.78, mixh(o.col || "#3E4A52", "#000000", 0.2), { ry, shadow: false }); }
+
+// ================================================================ OFFICE (Behörde at night): fluorescent panels, desks, monitors, folder mountains
+function office(t, o = {}) {
+  G([[-10, 0, -14], [-10, 0, 6], [10, 0, 6], [10, 0, -14]], "#5A5E66");
+  G([[-10, 3.0, -14], [10, 3.0, -14], [10, 3.0, 6], [-10, 3.0, 6]], "#C9CAC6");
+  G([[-10, 0, -14], [10, 0, -14], [10, 3.0, -14], [-10, 3.0, -14]], "#B9B7AE", 1); G([[-10, 0, -14], [-10, 3.0, -14], [-10, 3.0, 6], [-10, 0, 6]], "#ADABA2", 1); G([[10, 0, -14], [10, 0, 6], [10, 3.0, 6], [10, 3.0, -14]], "#ADABA2", 1);
+  for (let x = -6; x <= 6; x += 4) for (let z = -11; z <= 3; z += 3.5) { const on = o.flicker && rnd(Math.floor(t * 12) + x * 7 + z) < 0.12 ? 0 : 1; G([[x - 0.6, 2.99, z - 0.3], [x + 0.6, 2.99, z - 0.3], [x + 0.6, 2.99, z + 0.3], [x - 0.6, 2.99, z + 0.3]], on ? "#F4F6F0" : "#8A8C88", 2, { emit: !!on }); if (on) plight([x, 2.7, z], [0.92, 0.95, 1.0], o.li ?? 0.5, 3.2); }
+  for (const [x, z] of [[-4, -8], [0, -8], [4, -8], [-4, -4], [4, -4], [-4, 0], [4, 0]]) desk([x, 0, z], 0, t, { pile: 3 + Math.floor(rnd(x * 3 + z) * 6) });
+  for (let x = -9; x <= 9; x += 1.0) box([x, 0, -13.6], 0.9, 1.9, 0.6, "#8E9298", { shadow: false, cols: { front: "#9EA2A8" } });
+  for (let x = -9; x <= 9; x += 1.0) for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) box([x - 0.35 + k * 0.13, 0.2 + r * 0.6, -13.25], 0.1, 0.42, 0.04, ["#C23B32", "#2E5A9A", "#D9A63A", "#3F8A4D"][(Math.floor(x) + r + k) & 3], { shadow: false });
+}
+function desk(p, ry, t, o = {}) { const L = (x, y, z) => xf([x, y, z], p, ry);
+  box(p, 1.8, 0.04, 0.85, "#C9B48E", { ry, y0: 0.72, shadow: false, cols: { top: "#D5C29C" } }); for (const [x, z] of [[-0.85, -0.38], [0.85, -0.38], [-0.85, 0.38], [0.85, 0.38]]) box(L(x, 0, z), 0.05, 0.72, 0.05, "#55575C", { ry, shadow: false });
+  box(L(0.35, 0.76, -0.3), 0.6, 0.38, 0.04, "#1A1C20", { ry, shadow: false, cols: { front: "#7FA6D8" } }); plight(L(0.35, 0.95, 0), [0.4, 0.55, 0.9], 0.5, 1.2);
+  for (let i = 0; i < (o.pile || 0); i++) box(L(-0.45 + (i % 2) * 0.05, 0.76 + i * 0.075, 0.05), 0.36, 0.07, 0.3, ["#C23B32", "#2E5A9A", "#D9A63A", "#3F8A4D", "#7A5A9A"][i % 5], { ry, shadow: false, cols: { top: "#EAE6DA" } });
+}
+
+// ================================================================ FLOOD WATER: tiles sorted with the world, so submerged parts disappear under the surface
+function water(t, lvl, o = {}) {
+  const x0 = o.x0 ?? -6.2, x1 = o.x1 ?? 6.2, z0 = o.z0 ?? -70, z1 = o.z1 ?? 10, st = o.step || 1.6, col = o.col || "#3B4A44";
+  for (let x = x0; x < x1; x += st) for (let z = z0; z < z1; z += st) { const xa = Math.min(x + st, x1), za = Math.min(z + st, z1), y = (xx, zz) => lvl + Math.sin(xx * 1.7 + t * 2.4) * 0.03 + Math.sin(zz * 1.3 - t * 1.9) * 0.03;
+    face([[x, y(x, z), z], [x, y(x, za), za], [xa, y(xa, za), za], [xa, y(xa, z), z]], col, { both: true, alpha: o.alpha ?? 0.93, zs: -0.02 }); }
+  OVER.push(() => { ctx.save(); ctx.strokeStyle = "rgba(200,215,225,.16)"; ctx.lineWidth = 1.6;   // ripple glints
+    for (let i = 0; i < 90; i++) { const x = lerp(x0, x1, rnd(i * 3)), z = lerp(z0 * 0.5, z1, rnd(i * 5)), ph = (t * 0.6 + rnd(i * 7)) % 1, p = projW([x, lvl + 0.02, z]), p2 = projW([x + 0.6 + ph, lvl + 0.02, z]); if (!p || !p2) continue;
+      ctx.globalAlpha = Math.sin(ph * Math.PI); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p2[0], p2[1]); ctx.stroke(); } ctx.restore(); });
+}
+function floatJunk(t, lvl, items) { for (const [x, z, k] of items) { const y = lvl + Math.sin(t * 1.8 + k) * 0.04, ry = t * 0.15 + k; if (k % 3 === 0) bin([x, y - 0.6, z], ry, { col: "#3E6A9A" }); else box([x, y - 0.1, z], 0.6 + (k % 2) * 0.4, 0.25, 0.5, k % 2 ? "#8A6A4A" : "#C9C4B8", { ry, shadow: false }); } }
+
+// ================================================================ SQUARES: Belgian guild houses (s09), German market square with half-timbered houses (s18–s19)
+function guildHouse(x, z, w, h, col, ry, k, o = {}) {   // tall narrow house with a stepped gable, facing +z after ry
+  const L = (a, b, c) => xf([a, b, c], [x, 0, z], ry);
+  box([x, 0, z], w, h, 6, col, { ry, shadow: false, cols: { top: "#3A3A3E" } });
+  for (let s = 0; s < 4; s++) { const sw = w * (1 - s * 0.22), sh = 1.1; box(L(0, 0, 2.7), sw, sh, 0.6, col, { ry, y0: h + s * sh, shadow: false }); }
+  const fl = Math.floor(h / 3.2); for (let f = 0; f < fl; f++) for (let c = 0; c < 3; c++) { const xx = (c - 1) * w * 0.28, y0 = 1.2 + f * 3.2, lit = o.lit ? rnd(k * 31 + f * 7 + c) < o.lit : false;
+    face([L(xx - 0.5, y0, 3.02), L(xx + 0.5, y0, 3.02), L(xx + 0.5, y0 + 1.8, 3.02), L(xx - 0.5, y0 + 1.8, 3.02)], lit ? "#F6C66E" : "#3A3E48", lit ? { emit: true } : { zs: -0.01 });
+    face([L(xx - 0.62, y0 + 1.85, 3.03), L(xx + 0.62, y0 + 1.85, 3.03), L(xx + 0.62, y0 + 2.0, 3.03), L(xx - 0.62, y0 + 2.0, 3.03)], "#C9A247", { zs: -0.02, lum: 1.1 }); }
+}
+function fachwerk(x, z, w, h, ry, k, o = {}) {   // half-timbered house: white plaster, dark beams, red roof, facing +z after ry
+  const L = (a, b, c) => xf([a, b, c], [x, 0, z], ry), col = ["#F1ECE0", "#EDE3CC", "#F3E9DA"][k % 3], beam = ["#4A3326", "#5A3A28", "#3E2E24"][k % 3];
+  box([x, 0, z], w, h, 8, col, { ry, shadow: false }); roof([x, 0, z], w, h, 8, 4.2, ["#9A3A2A", "#8A3428", "#A24432"][k % 3], { ry, gable: col });
+  const fz = 4.02, B = (a0, b0, a1, b1, wd = 0.16) => { const d = [a1 - a0, b1 - b0], l = Math.hypot(...d), n = [-d[1] / l * wd / 2, d[0] / l * wd / 2]; face([L(a0 - n[0], b0 - n[1], fz), L(a1 - n[0], b1 - n[1], fz), L(a1 + n[0], b1 + n[1], fz), L(a0 + n[0], b0 + n[1], fz)], beam, { zs: -0.02, both: true }); };
+  const fl = Math.floor(h / 2.9); for (let f = 0; f <= fl; f++) B(-w / 2, f * 2.9 + 0.1, w / 2, f * 2.9 + 0.1, 0.22);
+  for (let f = 0; f < fl; f++) { const y0 = f * 2.9 + 0.1, y1 = y0 + 2.9; for (let i = 0; i <= 4; i++) { const xx = -w / 2 + i * w / 4; B(xx, y0, xx, y1); }
+    B(-w / 2, y0, -w / 4, y1, 0.12); B(w / 4, y0, w / 2, y1, 0.12);
+    for (const xx of [-w / 8 - 0.4, w / 8 + 0.4]) { if (f === 0 && xx < 0) continue; const lit = o.lit ? rnd(k * 17 + f * 3 + (xx > 0 ? 1 : 0)) < o.lit : false; face([L(xx - 0.5, y0 + 0.9, fz + 0.01), L(xx + 0.5, y0 + 0.9, fz + 0.01), L(xx + 0.5, y0 + 2.2, fz + 0.01), L(xx - 0.5, y0 + 2.2, fz + 0.01)], lit ? "#F2CB80" : "#38404A", lit ? { emit: true } : { zs: -0.03 }); } }
+  face([L(-w / 8 - 0.9, 0.1, fz + 0.01), L(-w / 8 + 0.1, 0.1, fz + 0.01), L(-w / 8 + 0.1, 2.3, fz + 0.01), L(-w / 8 - 0.9, 2.3, fz + 0.01)], "#5A3A28", { zs: -0.03 });
+}
+function cobble(x0, z0, x1, z1, c0 = "#8E857A", c1 = "#7E766C", st = 2) { for (let x = x0; x < x1; x += st) for (let z = z0; z < z1; z += st) G([[x, 0, z], [x, 0, z + st], [x + st, 0, z + st], [x + st, 0, z]], ((Math.floor(x / st) + Math.floor(z / st)) & 1) ? c0 : c1, 0); }
+function fountain(p, t) { cyl(p, 2.4, 0.6, "#A8A196", 12, { top: "#5E7E8A" }); cyl(v3.add(p, [0, 0.6, 0]), 0.35, 1.6, "#A8A196", 8); cyl(v3.add(p, [0, 2.2, 0]), 0.9, 0.2, "#A8A196", 10, { top: "#6E8E9A" });
+  OVER.push(() => { const q = projW(v3.add(p, [0, 2.5, 0])); if (!q) return; ctx.save(); ctx.strokeStyle = "rgba(220,235,245,.5)"; ctx.lineWidth = Math.max(1, q[2] * 0.03); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.quadraticCurveTo(q[0] + Math.cos(a) * q[2] * 0.6, q[1] - q[2] * 0.25, q[0] + Math.cos(a) * q[2] * 0.95, q[1] + q[2] * 0.6); ctx.stroke(); } ctx.restore(); }); }
+function ballotBox(p, t, o = {}) { box(p, 0.7, 0.75, 0.55, "#E6E8EA", { shadow: true, cols: { top: "#F2F4F5" } }); box(v3.add(p, [0, 0.75, 0]), 0.34, 0.01, 0.05, "#222", { shadow: false });
+  decal(v3.add(p, [-0.3, 0.6, 0.281]), v3.add(p, [0.3, 0.6, 0.281]), v3.add(p, [-0.3, 0.3, 0.281]), 300, 150, () => { ctx.fillStyle = "#2E5A9A"; ctx.font = UIF(64, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("WAHL", 150, 75); }, -0.1); }
+
+// ---------------------------------------------------------------- Folge 32 "Keine Politiker mehr?" – one 3D scene per sentence (rule 1)
+// Each scene: shot() moves the camera, env() sets light and haze, skyDraw() paints the background, the world is built from faces, flush() paints it (inside rolled()).
+// Screen-space weather, bloom, grade, the sentence block and the HUD come afterwards in _text.js (hudSpot).
+function scene3d(S, lt, A, E, sky, build) { GROUND = []; FACES = []; OVER = []; shot(S, lt, A); env(E); rolled(() => { skyDraw(...sky); build(); flush(); }); }
+const HALLNIGHT = { haze: [16, 22, 40], fog: { near: 18, far: 70, max: 0.55 }, amb: 0.42, dif: 0.25, light: [0.2, 0.9, 0.3], shadowA: 0.1 };
+const HALLLIT = { haze: [60, 52, 48], fog: { near: 24, far: 90, max: 0.35 }, amb: 0.6, dif: 0.3, light: [0.2, 0.9, 0.4], shadowA: 0.14 };
+const HALLSKY = ["#05070D", "#0E1424", "#0B0F18"];
+function moonBeams(a = 1) {   // moonlight through the dome glass onto the seats
+  for (const [x, z, r] of [[-3, 4, 2.6], [4, 7, 2.2], [0, -2, 1.8], [-7, 10, 2.4]]) { beam([x * 0.25, 22, z * 0.2], [x, 1.5, z], r, "170,195,255", 0.11 * a); pool([x, 0.05, z], r * 1.1, "150,180,255", 0.12 * a); plight([x, 6, z], [0.35, 0.45, 0.8], 0.55 * a, 5); }
+}
+function hallPeople(t, fn) { for (const Sx of HALL.seats) fn(Sx); }
+
+// s01: the session hall, full – everybody dissolves into dust, the lights die, moonlight remains
+function sVanish(t, lt, S) {
+  const vt = lt + (S.vt0 || 0), lit = 1 - clamp((vt - 0.9) / 0.5) * (0.7 + 0.3 * (rnd(Math.floor(vt * 30)) > 0.5 ? 1 : 0));
+  scene3d(S, Math.max(0, vt), { e0: [0, 1.75, -6.0], t0: [0, 2.6, 6], e1: [0.6, 4.2, -9.6], t1: [0, 2.2, 6], fov: 64, fov1: 68, hand: 0.6, d: 3.0, roll0: 0.04, roll1: -0.02 },
+    lit > 0.5 ? HALLLIT : HALLNIGHT, HALLSKY, () => {
+      hallShell(t, { lit }); if (lit < 0.9) moonBeams(1 - lit);
+      for (const Sx of HALL.seats) { seatAt(Sx); if (S.dim) { const a = clamp((vt + 0.85 - Sx.row * 0.025 - rnd(Sx.k * 7) * 0.2) / 0.25); if (a > 0) { GALPHA = a; seatedFigure(Sx, t, Sx.k, { near: 6.5 }); GALPHA = 1; } continue; } const dly = (S.dim ? -10 : 0.05) + Sx.row * 0.09 + rnd(Sx.k * 7) * 0.35, u = (vt - dly) / 0.45;
+        if (u < 1) { if (u > 0) GALPHA = clamp(1 - u); seatedFigure(Sx, t, Sx.k, { near: 6.5 }); GALPHA = 1; }
+        if (u > 0) dissolveFX(xf([0, 0.9, 0.05], Sx.p, Sx.ry), Sx.k, u * 0.45); }
+    });
+}
+// s02: from high above: all 630 seats empty, papers drifting down through the moon beams
+const PAPERS = (() => { const a = []; for (let i = 0; i < 40; i++) a.push({ x: (rnd(i * 3) - 0.5) * 30, z: rnd(i * 5) * 20 - 4, y0: 6 + rnd(i * 7) * 9, sp: 0.6 + rnd(i * 11) * 0.8, k: i }); return a; })();
+function paper(p, t, k) { const a = t * (1.5 + rnd(k) * 2) + k, b = Math.sin(t * 2.3 + k) * 0.9, X = rotY([0.11 * Math.cos(b), 0.11 * Math.sin(b), 0], a), Z = rotY([0, 0, 0.15], a);
+  face([v3.sub(v3.sub(p, X), Z), v3.sub(v3.add(p, X), Z), v3.add(v3.add(p, X), Z), v3.add(v3.sub(p, X), Z)], "#E8E4DA", { both: true, lum: 1.1 }); }
+function sSeats(t, lt, S) {
+  scene3d(S, lt, { e0: [0, 15, -15], t0: [0, 0, 4], e1: [7, 19, -6], t1: [0, 0, 6], fov: 58, hand: 0.4, roll0: -0.05, roll1: 0.03 }, HALLNIGHT, HALLSKY, () => {
+    hallShell(t, {}); moonBeams(1.2);
+    for (const Sx of HALL.seats) seatAt(Sx);
+    for (const P of PAPERS) { const y = P.y0 - (lt + 1.5) * P.sp * 1.2; if (y > 0.3) paper([P.x + Math.sin(lt * 1.3 + P.k) * 0.8, y, P.z], lt, P.k); }
+  });
+}
+// s03: the empty big chair in a beam of moonlight; on "Stuhl" a shadow slides across it
+function sChair(t, lt, S) {
+  const kt = S.k - S.s;
+  scene3d(S, lt, { e0: [0.5, 2.75, -5.0], t0: [0, 2.0, -11], e1: [0.1, 2.5, -8.3], t1: [0, 2.2, -11], fov: 50, fov1: 42, hand: 0.5, roll0: 0.03, roll1: -0.01 }, HALLNIGHT, HALLSKY, () => {
+    hallShell(t, { chairCol: "#6A3426" }); plight([0.5, 3.3, -9.9], [1.0, 0.85, 0.7], 1.1, 1.8);
+    OVER.push(() => { ctx.save(); ctx.globalCompositeOperation = "lighter"; for (let i = 0; i < 46; i++) { const u = (rnd(i * 7) + t * 0.03 * (0.5 + rnd(i))) % 1, q = projW([(rnd(i * 3) - 0.5) * 1.6 + Math.sin(t * 0.7 + i) * 0.1, 1.5 + u * 3.5, -10.6 + (rnd(i * 5) - 0.5) * 1.2]); if (!q) continue; ctx.fillStyle = `rgba(200,215,255,${0.5 * rnd(i * 11)})`; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(1.2, q[2] * 0.012), 0, 7); ctx.fill(); } ctx.restore(); }); beam([0, 22, -6], [0, 1.6, -11], 1.5, "185,205,255", 0.22); pool([0, 1.27, -10.6], 1.6, "170,195,255", 0.25); plight([0, 4.5, -9.6], [0.6, 0.7, 1.0], 1.4, 3.5);
+    for (const Sx of HALL.seats) if (Sx.row < 4) seatAt(Sx);
+    const sh = (lt - kt + 0.2) / 1.0; if (sh > 0 && sh < 1) OVER.push(() => { const q = projW([lerp(-3, 3, sh), 2.2, -10.4]); if (!q) return; ctx.save(); ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.filter = "blur(18px)"; ctx.beginPath(); ctx.ellipse(q[0], q[1], q[2] * 0.35, q[2] * 1.1, 0.15, 0, 7); ctx.fill(); ctx.restore(); });
+  });
+}
+function sTodo(t, lt, S) { sSeats(t, lt, S); }
+const DRAW = { vanish: sVanish, seats: sSeats, chair: sChair };
+for (const id of ["phone", "door", "bus", "services", "dienst", "belgien", "jahr", "haushalt", "noetig", "flut", "hilfe", "niemand", "sitzt", "gewaehlt", "markt", "wahl", "erfunden", "cta"]) if (!DRAW[id]) DRAW[id] = sTodo;
+
+// ---------------------------------------------------------------- Folge 32 scenes s04–s21 (s01–s03 in _scenes.js). One scene per sentence, each with its own camera move and action.
+const E_DAWN = { haze: [196, 166, 156], fog: { near: 25, far: 170, max: 0.55 }, amb: 0.6, dif: 0.45, light: [0.15, 0.35, -0.92], shadowA: 0.26, shadow: "#1A1420" };
+const S_DAWN = ["#24345A", "#F2B48C", "#3E3E46", { mid: "#7E86AA", sun: [0.12, 0.07, -1], sunCol: "255,190,130", sunR: 560, sunCore: 0.9, clouds: { n: 8, col: "rgba(255,190,160,.22)", h: 500 } }];
+const E_DAY = { haze: [200, 214, 230], fog: { near: 40, far: 260, max: 0.6 }, amb: 0.72, dif: 0.38, light: [-0.5, 0.75, 0.45], shadowA: 0.28 };
+const S_DAY = ["#3F78BE", "#D6E4F0", "#8A8A88", { clouds: { n: 10, col: "rgba(255,255,255,.5)", h: 700 } }];
+const E_NIGHT = { haze: [14, 18, 28], fog: { near: 12, far: 90, max: 0.78 }, amb: 0.3, dif: 0.12, light: [0.3, 0.8, 0.2], shadowA: 0.1 };
+const S_STORM = (t) => ["#05070B", "#1A2230", "#0B0E14", { clouds: { n: 18, col: "rgba(44,52,68,.75)", t: t * 8, h: 900 } }];
+const E_OVC = { haze: [150, 156, 164], fog: { near: 30, far: 200, max: 0.55 }, amb: 0.7, dif: 0.22, light: [-0.3, 0.9, 0.3], shadowA: 0.12 };
+const S_OVC = ["#6C7682", "#B4BAC2", "#6A6A68", { clouds: { n: 14, col: "rgba(120,126,136,.5)", h: 800 } }];
+const flashAt = (t, times) => lightning(t, times);
+function fitOut(kind) { return kind === "casual" ? { outfit: kind } : { outfit: kind, top: OUTFIT[kind].top, legs: OUTFIT[kind].legs }; }   // personK colours a figure at random; uniforms keep theirs
+function walkPath(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1] || 0, b[1] || 0, u), lerp(a[2], b[2], u)]; }
+
+// ================================================================ s04 "7 Uhr. Dein Handy explodiert." – POV in bed, the phone in your hands lights up, notifications pile up, it vibrates
+function bedroom(t, o = {}) {
+  G([[-3, 0, -2], [-3, 0, 3], [3, 0, 3], [3, 0, -2]], "#2E2A28");
+  face([[-3, 0, 2.3], [3, 0, 2.3], [3, 2.7, 2.3], [-3, 2.7, 2.3]], "#3A3E4E", { both: true });
+  face([[-1.5, 0, -2], [-1.5, 2.7, -2], [-1.5, 2.7, 2.3], [-1.5, 0, 2.3]], "#33374A", { both: true }); face([[1.9, 0, -2], [1.9, 2.7, -2], [1.9, 2.7, 2.3], [1.9, 0, 2.3]], "#33374A", { both: true });
+  // window with the dawn behind the blind
+  screenQuad([-1.15, 2.25, 2.28], [-0.05, 2.25, 2.28], [-1.15, 1.0, 2.28], 300, 340, () => { const g = ctx.createLinearGradient(0, 0, 0, 340); g.addColorStop(0, "#3A4C7A"); g.addColorStop(0.65, "#C98E7A"); g.addColorStop(1, "#F2B48C"); ctx.fillStyle = g; ctx.fillRect(0, 0, 300, 340);
+    ctx.fillStyle = "rgba(20,22,30,.55)"; for (let y = 0; y < 340; y += 17) ctx.fillRect(0, y, 300, 6); ctx.fillStyle = "#2A2D38"; ctx.fillRect(146, 0, 8, 340); ctx.fillRect(0, 0, 300, 8); ctx.fillRect(0, 332, 300, 8); }, 0.02);
+  glowAt([-0.6, 1.6, 2.2], 1.4, "240,170,140", 0.35); plight([-0.6, 1.6, 1.9], [0.75, 0.6, 0.62], 0.9, 2.2);
+  for (const x of [-1.32, 0.12]) face([[x, 0.9, 2.25], [x + 0.2, 0.9, 2.25], [x + 0.2, 2.45, 2.25], [x, 2.45, 2.25]], "#5A2E34", { both: true, zs: -0.03 });
+  duvet(t);
+  box([1.35, 0, 0.9], 0.5, 0.55, 0.45, "#4A3A30", { shadow: false, cols: { top: "#5A4838" } });   // nightstand + alarm clock showing 07:00
+  box([1.32, 0.55, 0.85], 0.22, 0.1, 0.09, "#16171A", { shadow: false });
+  screenQuad([1.23, 0.63, 0.804], [1.41, 0.63, 0.804], [1.23, 0.57, 0.804], 180, 60, () => { ctx.fillStyle = "#0B0B0C"; ctx.fillRect(0, 0, 180, 60); ctx.fillStyle = "#FF4A3A"; ctx.font = UIF(46, 700); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("07:00", 90, 32); }, -0.02);
+  glowAt([1.32, 0.6, 0.79], 0.25, "255,70,50", 0.5); plight([1.32, 0.65, 0.7], [0.9, 0.2, 0.15], 0.3, 0.6);
+}
+function sPhone(t, lt, S) {
+  const kt = S.k - S.s, boom = lt > kt - 0.12, notes = clamp(lt / 0.2) + Math.max(0, lt - 0.45) * 1.1 + Math.max(0, lt - kt + 0.12) * 9;
+  scene3d(S, lt, { e0: [0.02, 1.09, -0.2], t0: [0.03, 0.86, 0.17], e1: [0.0, 1.07, -0.15], t1: [0.03, 0.86, 0.17], fov: 52, fov1: 48, hand: 0.35, roll0: -0.04, roll1: 0.02 },
+    { haze: [20, 22, 30], fog: { near: 5, far: 40, max: 0.3 }, amb: 0.3, dif: 0.15, light: [-0.6, 0.5, 0.7], shadowA: 0.1 }, ["#0A0C12", "#141822", "#0A0C12"], () => {
+      bedroom(t); phoneRig([0.03, 0.86, 0.17], t, { notes, shake: boom ? 1.6 : 0, flash: boom ? Math.max(0, 1 - (lt - kt + 0.12) * 3) : 0 });
+    });
+}
+
+// ================================================================ s05 "Du rennst raus und erwartest Chaos." – the front door swings open, out onto a calm street at dawn
+function sDoor(t, lt, S) {
+  const kt = S.k - S.s, op = eout(clamp((lt - 0.05) / 0.55)), th = op * 1.75, look = smooth(kt - 0.5, kt + 0.25, lt) - smooth(kt + 0.4, kt + 1.1, lt) * 1.6;
+  scene3d(S, lt, { e0: [-8.6, 1.62, 0.0], t0: [-3, 1.5, -1.0], e1: [-4.0, 1.62, 0.35], t1: [3, 1.4, -16], fov: 60, fov1: 56, hand: 1.0, roll0: 0.03, roll1: -0.02, ease: 0.8 }, E_DAWN, S_DAWN, () => {
+    { const fv = 360 / Math.PI * Math.atan(960 / CAM.f); setCam(CAM.e, v3.add(CAM.e, v3.mul(rotY(CAM.fwd, -look * 0.42), 10)), fv); }
+    streetSet(t, { lit: 0.25, lampI: 0.7, season: 0, zMin: -95, zMax: 14, cars: [[-2.6, -20, 3], [2.6, -28, 5], [-2.6, -34, 0], [2.6, -40, 2], [-2.6, -48, 4]], noTree: [[-4.9, -4]] });
+    car([1.5, 0, -46 + lt * 9], 0, CARCOL[1], { lights: true });
+    // hallway inside the house: walls around the doorway, floor, ceiling, warm ceiling lamp
+    for (const q of [[[-6.06, 0, -4], [-6.06, 3, -4], [-6.06, 3, -0.55], [-6.06, 0, -0.55]], [[-6.06, 0, 0.55], [-6.06, 3, 0.55], [-6.06, 3, 4], [-6.06, 0, 4]], [[-6.06, 2.2, -0.55], [-6.06, 3, -0.55], [-6.06, 3, 0.55], [-6.06, 2.2, 0.55]]]) face(q, "#D8CFBE", { both: true });
+    G([[-11, 0.02, -1.2], [-11, 0.02, 1.2], [-6.06, 0.02, 1.2], [-6.06, 0.02, -1.2]], "#6A5040", 0, { lit: true });
+    face([[-11, 2.9, -1.2], [-6.06, 2.9, -1.2], [-6.06, 2.9, 1.2], [-11, 2.9, 1.2]], "#E6E0D4", { both: true });
+    for (const z of [-1.2, 1.2]) face([[-11, 0, z], [-6.06, 0, z], [-6.06, 2.9, z], [-11, 2.9, z]], "#CEC4B2", { both: true });
+    plight([-8.5, 2.6, 0], [1.0, 0.8, 0.55], 0.9, 2.2); glowAt([-8.5, 2.85, 0], 0.5, "255,220,170", 0.6);
+    box([-9.6, 0, 1.0], 0.9, 0.5, 0.3, "#5A4636", { shadow: false }); for (let i = 0; i < 3; i++) box([-9.9 + i * 0.3, 0.5, 1.02], 0.24, 0.1, 0.22, ["#2A2C30", "#7A2A2A", "#E8E6E0"][i], { shadow: false });   // shoe rack
+    tube([-8.0, 1.75, 1.15], [-8.0, 1.75, 1.0], 0.015, 0.015, "#888", { n: 4 }); obox([-8.0, 1.3, 1.05], [0.22, 0, 0], [0, 0.45, 0], [0, 0, 0.08], "#2E4A6A");   // jacket on a hook
+    // door frame + the opening door
+    for (const z of [-0.6, 0.6]) box([-6.03, 0, z], 0.14, 2.25, 0.1, "#E8E4DC", { shadow: false }); box([-6.03, 2.2, 0], 0.14, 0.08, 1.3, "#E8E4DC", { shadow: false });
+    const H = [-6.05, 0, 0.55], dd = [-Math.sin(th), 0, -Math.cos(th)], pp = [Math.cos(th), 0, -Math.sin(th)];
+    obox(v3.add(H, v3.add(v3.mul(dd, 0.55), [0, 1.1, 0])), v3.mul(dd, 0.55), [0, 1.1, 0], v3.mul(pp, 0.025), "#5A4636", { front: "#6A5442", back: "#6A5442" });
+    tube(v3.add(H, v3.add(v3.mul(dd, 0.98), [0, 1.05, 0])), v3.add(H, v3.add(v3.add(v3.mul(dd, 0.98), v3.mul(pp, -0.07)), [0, 1.05, 0])), 0.012, 0.012, "#C9C4B8", { n: 4 });
+    // calm morning: a jogger, a woman with coffee, a man with a briefcase
+    person([5.5, 0.14, -20 + lt * 2.6], Math.PI, t, { outfit: "casual", top: "#C23B32", legs: "#22252E", pose: "run", hairStyle: "short", hair: HAIR.blond, noShadow: true });
+    personK([-5.5, 0.14, -14 - lt * 1.2], Math.PI, t, 21, { pose: "walk", noShadow: true });
+    personK([5.5, 0.14, -34 + lt * 1.3], 0, t, 34, { pose: "walk", outfit: "coat", noShadow: true });
+  });
+}
+
+// ================================================================ s06 "Doch der Bus kommt. Sogar pünktlich." – at the stop: the bus rolls in, stops exactly on time, the doors open
+function stopDisplay(p, t, arrived) {   // pole-mounted departure display (DFI) facing -z
+  tube([p[0], 0.14, p[2]], [p[0], p[1] + 0.3, p[2]], 0.05, 0.05, "#5A5E66", { n: 5 }); box([p[0], p[1] - 0.3, p[2]], 1.3, 0.62, 0.12, "#2A2D33", { shadow: false });
+  screenQuad([p[0] + 0.6, p[1] + 0.27, p[2] - 0.065], [p[0] - 0.6, p[1] + 0.27, p[2] - 0.065], [p[0] + 0.6, p[1] - 0.27, p[2] - 0.065], 640, 288, () => {
+    ctx.fillStyle = "#0E0D0A"; ctx.fillRect(0, 0, 640, 288); ctx.fillStyle = "#FFB23A"; ctx.textBaseline = "middle"; ctx.font = UIF(40, 800); ctx.textAlign = "left"; ctx.fillText("12", 24, 60); ctx.fillText("Hauptbahnhof", 100, 60);
+    ctx.textAlign = "right"; ctx.fillText(arrived ? "jetzt" : "1 min", 616, 60); ctx.textAlign = "left"; ctx.font = UIF(34, 700); ctx.globalAlpha = 0.85; ctx.fillText("4", 24, 140); ctx.fillText("Klinikum", 100, 140); ctx.textAlign = "right"; ctx.fillText("6 min", 616, 140);
+    ctx.textAlign = "left"; ctx.fillText("12", 24, 210); ctx.fillText("Hauptbahnhof", 100, 210); ctx.textAlign = "right"; ctx.fillText("11 min", 616, 210); ctx.globalAlpha = 1; ctx.font = UIF(28, 700); ctx.textAlign = "right"; ctx.fillText("07:04", 616, 262); }, -0.02);
+  glowAt([p[0], p[1], p[2] - 0.1], 0.8, "255,170,60", 0.25);
+}
+function sBus(t, lt, S) {
+  const pt = S.p - S.s, u = clamp(lt / pt), zc = -16 + 52 * Math.pow(1 - u, 2.1), doors = eout(clamp((lt - pt - 0.08) / 0.45)), brake = lt > pt - 0.5 && lt < pt + 0.15;
+  scene3d(S, lt, { e0: [4.35, 1.62, -26.0], t0: [1.6, 1.9, -8], e1: [4.9, 1.66, -29.5], t1: [2.0, 1.75, -19], fov: 56, fov1: 52, hand: 0.8, roll0: 0.03, roll1: -0.015 }, E_DAWN, S_DAWN, () => {
+    streetSet(t, { lit: 0.22, lampI: 0.6, season: 0, zMin: -66, zMax: 16, parked: false }); for (const [z, k] of [[2, 1], [-6, 3], [-20, 0], [-34, 5]]) car([-2.6, 0, z], Math.PI, CARCOL[k]);
+    bus([1.8, 0, zc], Math.PI, t, { doors, lit: true, dest: "Hauptbahnhof" });
+    if (brake) for (const sd of [-1, 1]) { const q = [1.8 + sd * 0.95, 0.9, zc + 6.05]; glowAt(q, 0.9, "255,40,30", 0.8); }
+    stopDisplay([5.55, 2.45, -22.2], t, lt > pt - 0.05);
+    const board = (i) => clamp((lt - pt - 0.35 - i * 0.18) / 0.9);
+    person(walkPath([4.6, 0.14, -20.4], [3.3, 0.14, -19.9], board(0)), Math.PI / 2 + 0.6, t, { outfit: "casual", top: "#7F9CBA", legs: "#2A3048", pose: board(0) > 0 && board(0) < 1 ? "walk" : "phone", hairStyle: "long", hair: HAIR.dark, skin: SK.c, noShadow: true });
+    personK(walkPath([4.3, 0.14, -21.3], [3.3, 0.14, -20.0], board(1)), Math.PI / 2 + 0.2, t, 13, { pose: board(1) > 0 && board(1) < 1 ? "walk" : "stand", outfit: "coat", noShadow: true });
+    personK([5.0, 0.14, -18.8], -Math.PI / 2 - 0.5, t, 40, { pose: "stand", noShadow: true });
+  });
+}
+
+// ================================================================ s07 "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter." – ambulance, police car and bin lorry pass on the words
+function sServices(t, lt, S) {
+  const A = S.a - S.s, B = S.b - S.s, C = S.c - S.s;
+  scene3d(S, lt, { e0: [-4.9, 1.55, -23.5], t0: [0.4, 1.3, -45], e1: [-4.7, 1.6, -24.6], t1: [-1.2, 1.2, -40], fov: 56, hand: 1.0, roll0: -0.02, roll1: 0.02 }, E_DAWN, S_DAWN, () => {
+    streetSet(t, { lit: 0.2, lampI: 0.5, season: 0, zMin: -95, zMax: 0, cars: [[2.9, -60, 1], [2.9, -74, 3]] });
+    const za = -23 - (A + 0.75 - lt) * 18; if (za > -95 && za < -18) van([-1.6, 0, za], 0, t, { kind: "rtw" });
+    const zb = -18 - (lt - B + 0.1) * 15; if (lt > B - 0.1 && zb > -95) van([1.7, 0, zb], Math.PI, t, { kind: "pol" });
+    const uc = clamp((lt - C + 0.3) / 1.3), zt = -36 - 30 * Math.pow(1 - uc, 2); if (lt > C - 0.3) van([-1.7, 0, zt], 0, t, { kind: "muell" });
+    const wk = clamp((lt - C - 1.0) / 0.7); if (lt > C - 0.3) { person([lerp(-2.6, -4.3, wk), wk > 0.1 ? 0.14 : 0.02, zt - 5.5], -Math.PI / 2, t, { outfit: "worker", pose: wk > 0 && wk < 1 ? "walk" : "stand", hairStyle: "short", hair: HAIR.dark, noShadow: true }); bin([-4.8, 0.14, zt - 5.4], 0, { col: "#3E4A52" }); }
+    personK([5.2, 0.14, -48 + lt * 1.3], 0, t, 8, { pose: "walk", noShadow: true }); personK([5.4, 0.14, -32 - lt * 1.1], Math.PI, t, 55, { pose: "walk", noShadow: true });
+  });
+}
+
+// ================================================================ s08 "Denn 5,4 Millionen Menschen arbeiten im öffentlichen Dienst." – crane up over a sea of nurses, police, firefighters, workers, clerks
+const DIENST = ["nurse", "police", "fire", "worker", "suit", "casual", "nurse", "police", "casual", "worker"];
+const DCOL = { nurse: ["#4FA3A0", "#4FA3A0"], police: ["#22314F", "#1E2638"], fire: ["#2A2E36", "#2A2E36"], worker: ["#F07A22", "#2E3440"], suit: ["#262A34", "#22252E"] };
+const CROWD8 = (() => { const a = []; let k = 0; for (let z = -5.2; z > -125; z -= 0.95) for (let x = -22; x <= 22; x += 0.95) { k++; a.push([x + (rnd(k * 3) - 0.5) * 0.5, z + (rnd(k * 5) - 0.5) * 0.5, k]); } return a; })();
+function govBuilding(z, t) {   // a wide classical building at the end of the square: steps, columns, lit windows
+  box([0, 0, z], 70, 18, 14, "#C9C1B0", { shadow: false, cols: { top: "#8E887C" } }); box([0, 0, z + 8], 34, 1.2, 4, "#B8B0A0", { shadow: false });
+  roof([0, 0, z + 5], 34, 18, 8, 5, "#B3AC9F", { gable: "#C9C1B0" });
+  for (let x = -15; x <= 15; x += 2.5) cyl([x, 1.2, z + 8.6], 0.5, 16.8, "#E2DCCD", 8, { shadow: false });
+  for (let x = -33; x <= 33; x += 3) for (let y = 3; y < 16; y += 4.2) if (Math.abs(x) > 17) face([[x - 0.7, y, z + 7.02], [x + 0.7, y, z + 7.02], [x + 0.7, y + 2.6, z + 7.02], [x - 0.7, y + 2.6, z + 7.02]], rnd(Math.round(x * 7 + y)) < 0.4 ? "#F2CF8A" : "#5A5E68", { zs: -0.05 });
+}
+function sDienst(t, lt, S) {
+  scene3d(S, lt, { e0: [0.35, 1.62, 2.3], t0: [0, 1.5, -2.5], e1: [3.5, 27, 15], t1: [0, 0, -48], fov: 50, fov1: 60, hand: 0.6, ease: 0.85, roll0: 0.02, roll1: -0.04 }, { ...E_DAY, light: [-0.6, 0.65, 0.5] }, ["#3F78BE", "#E6D8C4", "#7E7A72", { clouds: { n: 10, col: "rgba(255,250,240,.5)", h: 700 }, sun: [-0.5, 0.25, -1], sunCol: "255,220,170", sunR: 500 }], () => {
+    G([[-60, 0, -150], [-60, 0, 30], [60, 0, 30], [60, 0, -150]], "#9A928A");
+    for (let z = 0; z > -140; z -= 6) G([[-30, 0.003, z], [30, 0.003, z], [30, 0.003, z - 0.12], [-30, 0.003, z - 0.12]], "#8A8278", 1);
+    govBuilding(-140, t);
+    for (const sd of [-1, 1]) for (let z = -10; z > -130; z -= 14) { box([sd * 34, 0, z], 10, 16 + rnd(z * 3 + sd) * 8, 12, ["#D9CDB8", "#C8B8A2", "#E0D6C4"][Math.abs(Math.round(z / 14) + sd) % 3], { shadow: false }); }
+    for (const [x, z, k] of CROWD8) { const kind = DIENST[k % DIENST.length], c = DCOL[kind];
+      mini([x, 0, z], k, { cols: c ? { top: c[0], legs: c[1] } : null, h: 1.62 + rnd(k * 7) * 0.22 }); }
+    let k = 0; for (const z of [-0.6, -1.5, -2.4, -3.3, -4.2]) for (let x = -3.4; x <= 3.4; x += 0.85) { k++; const kind = DIENST[(k * 3) % DIENST.length];
+      personK([x + (rnd(k) - 0.5) * 0.2, 0, z], (rnd(k * 9) - 0.5) * 0.3, t, k * 7 + 3, { ...fitOut(kind), noShadow: z < -2, look: (rnd(k * 5) - 0.5) * 0.5, hairStyle: kind === "police" || kind === "fire" ? "short" : undefined }); }
+  });
+}
+
+// ================================================================ s09 "Belgien hatte sogar 541 Tage keine neue Regierung." – a Belgian square in time-lapse: days and nights rush by, life goes on
+function sBelgien(t, lt, S) {
+  const cyc = lt * 0.85, day = 0.5 + 0.5 * Math.cos(cyc * 6.283), a = lerp(-0.35, 0.3, eio(clamp(lt / 4.6))), R = 24;
+  const E = { haze: [lerp(18, 200, day), lerp(22, 210, day), lerp(36, 228, day)], fog: { near: 30, far: 200, max: 0.5 }, amb: lerp(0.32, 0.76, day), dif: lerp(0.1, 0.36, day), light: [Math.cos(cyc * 6.283 + 1), 0.7, -0.4], shadowA: 0.22 * day };
+  const sky = [mixh("#060A16", "#4A82C8", day), mixh("#1C2440", "#E8D6C0", day), "#5A5650", { stars: (1 - day) * 0.7, sun: day > 0.2 ? [Math.cos(cyc * 6.283) * 0.8, 0.25, -1] : null, sunCol: "255,214,160", sunR: 380 }];
+  scene3d(S, lt, { e0: [Math.sin(a) * R, 7.5, Math.cos(a) * R - 6], t0: [0, 4, -14], fov: 56, hand: 0.25, lin: true }, E, sky, () => {
+    cobble(-22, -32, 22, 20, "#8A8076", "#7C7268", 2.5);
+    const COLS = ["#E3D3A8", "#C9A26A", "#B8B2A6", "#A8553E", "#D9C38C", "#8C8478", "#E6DCC2", "#B07A4A"], lit = (1 - day) * 0.75;
+    let k = 0; for (let x = -17; x <= 17; x += 4.3) { k++; guildHouse(x, -37, 4.2, 12 + rnd(k * 3) * 7, COLS[k % 8], 0, k, { lit }); }
+    for (let z = -30; z <= 8; z += 4.3) { k++; guildHouse(-25, z, 4.2, 11 + rnd(k * 3) * 6, COLS[k % 8], -Math.PI / 2, k, { lit }); k++; guildHouse(25, z, 4.2, 11 + rnd(k * 5) * 6, COLS[(k + 3) % 8], Math.PI / 2, k, { lit }); }
+    box([-12, 0, -40], 6, 34, 6, "#B8A47E", { shadow: false }); cone([-12, 34, -40], 3.6, 12, "#5A6E6A", 8);   // town-hall tower
+    if (day < 0.45) for (const [x, z] of [[-10, -6], [10, -6], [-10, -24], [10, -24]]) streetLamp(x, z, { i: 1.2, dir: x > 0 ? -1 : 1 });
+    for (let i = 0; i < 5; i++) { const x = -15 + i * 3.2, z = -28; cone([x, 2.2, z], 1.4, 0.6, i % 2 ? "#B5332E" : "#E8E2D6", 8, 0); tube([x, 0, z], [x, 2.2, z], 0.03, 0.03, "#333", { n: 4 }); cyl([x, 0, z], 0.4, 0.75, "#4A3A30", 8, { shadow: false });
+      for (const dx of [-0.7, 0.7]) mini([x + dx, 0, z + 0.3], i * 5 + (dx > 0 ? 1 : 0), { h: 1.2 }); }
+    { const fp = [6, 0, -18]; tube(fp, v3.add(fp, [0, 8, 0]), 0.06, 0.05, "#CCC", { n: 5 });
+      for (let i = 0; i < 3; i++) { const wv = (x) => Math.sin(t * 6 - x * 3) * 0.12; const x0 = i * 0.55, x1 = x0 + 0.55; face([[fp[0] + x0, 7.9 + wv(x0), fp[2] + wv(x0) * 0.6], [fp[0] + x1, 7.9 + wv(x1), fp[2] + wv(x1) * 0.6], [fp[0] + x1, 6.8 + wv(x1), fp[2] + wv(x1) * 0.6], [fp[0] + x0, 6.8 + wv(x0), fp[2] + wv(x0) * 0.6]], ["#1A1A1A", "#F2C21E", "#D8332A"][i], { both: true }); } }
+    for (let i = 0; i < 70; i++) { const ph = (lt * (1.6 + rnd(i * 3) * 1.6) + rnd(i * 7)) % 1, a0 = [lerp(-18, 18, rnd(i * 11)), 0, lerp(-30, 12, rnd(i * 13))], a1 = [lerp(-18, 18, rnd(i * 17)), 0, lerp(-30, 12, rnd(i * 19))];
+      mini(walkPath(a0, a1, ph), i * 3 + 1, { walk: true, t: t * 3, a: 0.75 }); }
+  });
+}
+
+// ================================================================ s10 "Klingt entspannt? Dann spul ein Jahr vor." – the street, locked-off from a balcony, fast-forwarded through four seasons
+function sJahr(t, lt, S) {
+  const dur = S.e - S.s, se = clamp(lt / dur) * 4, sea = se < 0.5 ? 0 : se < 1.5 ? 1 : se < 2.5 ? 2 : se < 3.5 ? 3 : 0, snow = smooth(1.6, 2.0, se) * (1 - smooth(2.4, 2.8, se)), dn = 0.5 + 0.5 * Math.cos(lt * 6.283 * 3.2);
+  const E = { haze: [lerp(20, 205, dn), lerp(26, 212, dn), lerp(40, 225, dn)], fog: { near: 30, far: 170, max: 0.55 }, amb: lerp(0.34, 0.75, dn), dif: lerp(0.1, 0.38, dn), light: [Math.cos(lt * 20), 0.75, -0.4], shadowA: 0.25 * dn };
+  const sky = [mixh("#070B16", snow > 0.3 ? "#8A96A6" : "#4A82C8", dn), mixh("#1C2440", "#E2E6EC", dn), "#5A5650", { stars: (1 - dn) * 0.5 }];
+  scene3d(S, lt, { e0: [-5.4, 7.4, 9], t0: [1.5, 0.6, -24], fov: 58, hand: 0.05, lin: true }, E, sky, () => {
+    streetSet(t, { lit: (1 - dn) * 0.8, lampsOn: dn < 0.5, season: sea, snow, zMin: -110, zMax: 8, parked: false });
+    for (let i = 0; i < 6; i++) { const lane = i % 2 ? 1.8 : -1.8, dir = lane > 0 ? -1 : 1, z = ((lt * 38 * (1 + rnd(i) * 0.6) + rnd(i * 7) * 120) % 130) * dir + (dir > 0 ? -110 : 10);
+      GALPHA = 0.55; car([lane, 0, z], dir > 0 ? 0 : Math.PI, CARCOL[i % 6], { lights: dn < 0.5, noShadow: true }); GALPHA = 1; }
+    for (let i = 0; i < 16; i++) { const sd = i % 2 ? 1 : -1, z = ((lt * 14 * (1 + rnd(i * 3)) + rnd(i * 5) * 90) % 90) * (sd > 0 ? -1 : 1) + (sd > 0 ? 0 : -90); mini([sd * 4.7, 0.14, z], i * 7, { walk: true, t: t * 4, a: 0.6 }); }
+  });
+}
+
+// ================================================================ s11 "Ohne Parlament gibt es keinen neuen Haushalt." – the budget binder lies on the lectern of the empty hall; on the word a stamp slams down
+function binder(p, t, stampU) {
+  box(p, 0.34, 0.085, 0.44, "#7A1E22", { shadow: false, cols: { top: "#86242A", front: "#E8E2D2", back: "#E8E2D2", side: "#E8E2D2" } });
+  const y = p[1] + 0.0855, x0 = p[0] - 0.17, x1 = p[0] + 0.17, z0 = p[2] - 0.22, z1 = p[2] + 0.22;
+  screenQuad([x0, y, z0], [x1, y, z0], [x0, y, z1], 340, 440, () => { ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#E9DFC6"; ctx.font = SERIF(25, 700); ctx.fillText("DEUTSCHER BUNDESTAG", 170, 70); ctx.fillRect(60, 96, 220, 3);
+    ctx.font = SERIF(48, 800); ctx.fillText("HAUSHALT", 170, 170); ctx.font = SERIF(62, 800); ctx.fillText("2027", 170, 235); ctx.font = SERIF(22, 600); ctx.fillText("Entwurf · 4.212 Seiten", 170, 300);
+    if (stampU > 0) { const s = lerp(2.4, 1, eout(clamp(stampU * 4))); ctx.save(); ctx.translate(170, 360); ctx.rotate(-0.16); ctx.scale(s, s); ctx.globalAlpha = clamp(stampU * 6); ctx.strokeStyle = "#E5443D"; ctx.lineWidth = 6; ctx.strokeRect(-150, -42, 300, 84);
+      ctx.fillStyle = "#E5443D"; ctx.font = SERIF(34, 800); ctx.fillText("NICHT", 0, -14); ctx.fillText("BESCHLOSSEN", 0, 22); ctx.restore(); } }, -0.01);
+}
+function sHaushalt(t, lt, S) {
+  const kt = S.k - S.s, su = lt - kt + 0.05;
+  scene3d(S, lt, { e0: [0.32, 1.95, -7.35], t0: [0, 1.38, -8.0], e1: [0.9, 2.55, -6.3], t1: [0, 1.45, -8.9], fov: 46, fov1: 52, hand: 0.4, ease: 0.7, roll0: 0.05, roll1: -0.02 }, HALLNIGHT, HALLSKY, () => {
+    hallShell(t, {}); moonBeams(0.9); beam([0, 22, -6], [0, 1.6, -11], 1.5, "185,205,255", 0.18); pool([0, 1.27, -10.6], 1.5, "170,195,255", 0.2);
+    for (const Sx of HALL.seats) if (Sx.row < 5) seatAt(Sx);
+    plight([0.4, 2.4, -7.6], [1.0, 0.86, 0.66], 0.9, 1.3); binder([0, 1.3, -8.0], t, su > 0 ? su : 0);
+    if (su > 0 && su < 0.6) dissolveFX([0, 1.4, -8.0], 77, su * 2, 0.6, ["#E8E2D2", "#C9C4B8"]);
+  });
+}
+
+// ================================================================ s12 "Der Staat darf nur noch das Nötigste bezahlen." – a clerk stamps folders: salaries paid, new school stopped, bridge stopped
+const FOLD = [["GEHÄLTER", "#2E5A9A", "BEZAHLT", "#22314F"], ["NEUE SCHULE", "#D9A63A", "GESTOPPT", "#E5443D"], ["BRÜCKE", "#3F8A4D", "GESTOPPT", "#E5443D"]];
+function sNoetig(t, lt, S) {
+  const T0 = [0.36, 0.98, 1.58];
+  scene3d(S, lt, { e0: [0.05, 1.62, 0.42], t0: [0, 0.76, -0.22], e1: [-0.05, 1.5, 0.3], t1: [0, 0.76, -0.24], fov: 50, fov1: 46, hand: 0.4 }, { haze: [40, 46, 56], fog: { near: 6, far: 40, max: 0.3 }, amb: 0.38, dif: 0.26, light: [0.2, 0.9, 0.3], shadowA: 0.2 }, ["#1A1E26", "#2A2E36", "#1A1E26"], () => {
+    office(t, { flicker: true, li: 0.035 });
+    box([0, 0, -0.2], 1.7, 0.04, 0.85, "#5A402C", { y0: 0.72, shadow: false, cols: { top: "#6E4E36" } });
+    for (let i = 0; i < 7; i++) box([-0.62, 0.76 + i * 0.05, -0.38], 0.26, 0.048, 0.34, ["#C23B32", "#2E5A9A", "#D9A63A", "#3F8A4D", "#7A5A9A"][i % 5], { shadow: false, cols: { top: "#EAE6DA" } });   // done pile
+    cyl([0.58, 0.76, -0.45], 0.045, 0.1, "#E8E6E0", 8, { shadow: false, top: "#3A2418" });   // coffee
+    box([0.35, 0.76, -0.62], 0.62, 0.38, 0.04, "#1A1C20", { shadow: false, cols: { front: "#6F96C8" } }); plight([0.35, 1.0, -0.5], [0.4, 0.55, 0.9], 0.5, 0.8);
+    for (let i = 0; i < 3; i++) { const d = lt - T0[i], x = d < -0.3 ? 9 : d < 0 ? lerp(0.9, 0, eout(clamp((d + 0.3) / 0.3))) : d < 0.25 ? 0 : lerp(0, -0.95, eio(clamp((d - 0.25) / 0.3))); if (x > 2 || x < -0.94) continue;
+      const p = [x, 0.76, -0.2], F = FOLD[i]; box(p, 0.26, 0.022, 0.34, F[1], { shadow: false, cols: { top: F[1] } }); box([x + 0.005, 0.782, -0.2], 0.24, 0.004, 0.32, "#F2EEE4", { shadow: false });
+      screenQuad([x - 0.12, 0.787, -0.36], [x + 0.12, 0.787, -0.36], [x - 0.12, 0.787, -0.04], 240, 320, () => { ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = "#2A2A2E"; ctx.font = SERIF(15, 700); ctx.fillText("ANTRAG AUF MITTEL", 120, 40); ctx.fillRect(40, 56, 160, 2);
+        ctx.font = SERIF(i === 1 ? 30 : 34, 800); ctx.fillText(F[0], 120, 110); for (let r = 0; r < 6; r++) ctx.fillRect(36, 150 + r * 18, 168 - (r % 3) * 30, 3);
+        if (d > 0) { const s = lerp(1.8, 1, eout(clamp(d / 0.08))); ctx.save(); ctx.translate(120, 250); ctx.rotate(-0.18); ctx.scale(s, s); ctx.globalAlpha = 0.9; ctx.strokeStyle = F[3]; ctx.lineWidth = 5; ctx.strokeRect(-92, -30, 184, 60); ctx.fillStyle = F[3]; ctx.font = SERIF(36, 800); ctx.fillText(F[2], 0, 3); ctx.restore(); } }, -0.01); }
+    // the stamp in the clerk's hand: down on each folder, up between
+    let hy = 0.3; for (const T of T0) { const d = lt - T; if (d > -0.18 && d < 0.2) hy = Math.min(hy, d < 0 ? lerp(0.3, 0, eio(clamp((d + 0.18) / 0.18))) : lerp(0, 0.3, eio(clamp(d / 0.2)))); }
+    const sx = 0.02 + hy * 1.1, sb = [sx, 0.79 + hy * 0.8, -0.18 + hy * 0.3]; box(sb, 0.13, 0.03, 0.07, "#2A2A2E", { shadow: false, cols: { top: "#3A3A40" } }); tube(v3.add(sb, [0, 0.03, 0]), v3.add(sb, [0, 0.12, 0]), 0.012, 0.016, "#7A5236", { n: 6 });
+    const knob = v3.add(sb, [0, 0.15, 0]); ellip(knob, 0.03, 0.025, 0.03, "#7A5236", { nl: 4, no: 6 });
+    obox(v3.add(knob, [0.0, 0.035, 0.02]), [0.045, 0, 0], [0, 0.03, 0], [0, 0, 0.05], SK.a); tube(v3.add(knob, [0, 0.05, 0.06]), v3.add(knob, [0.12, 0.32, 0.5]), 0.035, 0.05, "#D8D2C4", { n: 7, zs: 0.05 });
+  });
+}
+
+// ================================================================ s13 "Und dann kommt die Flut." – a storm night: a brown wave rolls down the street towards you, lightning on the word
+function floodStreet(t, lvl, zf, o = {}) {   // o.crest: height of the wave front above the level
+  streetSet(t, { lit: 0.45, lampI: 1.1, season: 0, zMin: o.zMin ?? -95, zMax: o.zMax ?? 14, float: (x, z) => (z < zf ? Math.max(0, lvl - 0.55) : 0), busStop: o.busStop, cars: [[-2.6, -9, 2], [2.6, -18, 5], [-2.6, -26, 3], [2.6, -34, 0], [-2.6, -44, 2], [2.6, -52, 4]] });
+  water(t, lvl, { x0: -6, x1: 6, z0: -96, z1: Math.min(zf, 12), step: 2, col: "#5A5440", alpha: 1 });
+  if (zf < 12) for (let x = -6; x < 6; x += 1) { const cr = (xx) => lvl + (o.crest ?? 1.25) + Math.sin(t * 9 + xx * 1.7) * 0.15, P = (xx, y, dz) => [xx, y, zf + dz];
+    face([P(x, 0, 0.6), P(x + 1, 0, 0.6), P(x + 1, cr(x + 1), -0.5), P(x, cr(x), -0.5)], "#7A6E52", { both: true });
+    face([P(x, cr(x), -0.5), P(x + 1, cr(x + 1), -0.5), P(x + 1, cr(x + 1) - 0.25, 0.05), P(x, cr(x) - 0.35, 0.05)], "#F2F0E8", { both: true, zs: -0.02, emit: 0.55 });
+    face([P(x, cr(x), -0.5), P(x + 1, cr(x + 1), -0.5), P(x + 1, lvl, -3.0), P(x, lvl, -3.0)], "#6A604A", { both: true }); }
+  for (let z = 4; z > -110; z -= 22) for (const sd of [-1, 1]) wetStreaks([sd * 3.4, 0, z + (sd > 0 ? 11 : 0)], "255,200,140", 3.5, 0.3);
+}
+function sFlut(t, lt, S) {
+  const kt = S.k - S.s, zf = lerp(-70, 9, eio(clamp(lt / 1.75))), lv = 0.85, fl = flashAt(lt, [kt - 0.02]);
+  const E = { ...E_NIGHT, amb: 0.3 + fl * 0.6, light: [0.2, 0.9, -0.3] };
+  scene3d(S, lt, { e0: [0.6, 1.35, 7], t0: [0, 1.4, -20], e1: [0.4, 1.5, 6.2], t1: [0, 1.2, -16], fov: 60, hand: 1.4, roll0: 0.03, roll1: -0.03 }, E, S_STORM(t), () => {
+    floodStreet(t, lv, zf);
+    if (zf > -60) OVER.push(() => { ctx.save(); for (let i = 0; i < 70; i++) { const x = lerp(-6, 6, rnd(i * 3)), q = projW([x, lv + 0.8 + rnd(i * 5) * 1.6 * Math.abs(Math.sin(t * 5 + i)), zf - 0.2 + rnd(i * 9) * 0.8]); if (!q) continue; ctx.fillStyle = `rgba(225,228,222,${0.6 * rnd(i * 7)})`; circle(q[0], q[1], Math.max(1.5, q[2] * 0.05)); ctx.fill(); } ctx.restore(); });
+  });
+}
+
+// ================================================================ s14 "2021 beschloss der Bundestag bis zu 30 Milliarden Euro Fluthilfe." – flashback: the vote, the money (≈ 90 pallets of 500-euro notes), the rebuilding
+function cashPallet(p, k) { box(p, 1.2, 0.14, 1.0, "#9A7A52", { shadow: false }); box(v3.add(p, [0, 0.14, 0]), 1.08, 0.78, 0.9, "#9C86AE", { shadow: false, cols: { top: "#A890BA", front: "#8E78A2", side: "#86709A" } });
+  for (const y of [0.3, 0.62]) box(v3.add(p, [0, y, 0]), 1.1, 0.04, 0.92, "#E8E2D2", { shadow: false });
+  const y = p[1] + 0.925; screenQuad([p[0] - 0.54, y, p[2] - 0.45], [p[0] + 0.54, y, p[2] - 0.45], [p[0] - 0.54, y, p[2] + 0.45], 216, 180, () => { for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) { ctx.fillStyle = (r + c) % 2 ? "#B49CC8" : "#A68ABE"; ctx.fillRect(c * 72 + 2, r * 36 + 2, 68, 32); ctx.fillStyle = "rgba(255,255,255,.55)"; ctx.font = SERIF(16, 800); ctx.fillText("500", c * 72 + 8, r * 36 + 24); ctx.fillStyle = "rgba(60,40,80,.35)"; ctx.beginPath(); ctx.arc(c * 72 + 52, r * 36 + 18, 9, 0, 7); ctx.fill(); } }, -0.02); }
+function sHilfe(t, lt, S) {
+  const kt = S.k - S.s;
+  if (lt < 2.3) {   // A: the full, lit hall in 2021 – everybody raises a hand
+    const up = smooth(1.15, 1.55, lt);
+    scene3d(S, lt, { e0: [-7, 6.5, 6], t0: [0, 1.5, -6], e1: [-3.5, 4.2, 1], t1: [0, 1.6, -7], fov: 58, hand: 0.5, d: 2.3, roll0: -0.03, roll1: 0.01 }, HALLLIT, HALLSKY, () => {
+      hallShell(t, { lit: 1 });
+      for (const Sx of HALL.seats) { seatAt(Sx); const d = Math.hypot(Sx.p[0] - CAM.e[0], Sx.p[2] - CAM.e[2]), pos = xf([0, 0, 0.05], Sx.p, Sx.ry), k = Sx.k, raised = up > rnd(k * 13) * 0.9;
+        if (d < 6.5) personK([pos[0], Sx.p[1], pos[2]], Sx.ry, t, k, { pose: "sit", seat: 0.47, outfit: k % 3 ? "suit" : "casual", noShadow: true, arms: raised ? [null, "raise"] : null, raise: clamp((up - rnd(k * 13) * 0.9) * 5), look: (rnd(k * 3) - 0.5) * 0.6 });
+        else mini([pos[0], Sx.p[1] + 0.44, pos[2]], k, { h: 0.95, cols: { top: k % 4 ? "#262A34" : "#4A3A48", legs: "#22252E" }, arm: raised ? "up" : null, card: "#F3EEE4", zs: -0.01 }); }
+      bigChair([0, 1.25, -11.05], 1.0); personK([0, 1.25, -11.0], 0, t, 5, { pose: "sit", seat: 0.56, outfit: "suit", noShadow: true });
+    });
+  } else if (lt < 3.95) {   // B: what "up to 30 billion" looks like – about 90 pallets of 500-euro notes
+    const l2 = lt - 2.3;
+    scene3d(S, l2, { e0: [-2, 2.2, 6], t0: [3, 0.6, -8], e1: [6, 7.5, 9], t1: [4, 0, -10], fov: 56, fov1: 62, hand: 0.5, d: 1.65, ease: 0.8 }, { haze: [40, 38, 34], fog: { near: 12, far: 70, max: 0.6 }, amb: 0.52, dif: 0.3, light: [0.3, 0.9, 0.4], shadowA: 0.25 }, ["#14120F", "#2A2620", "#14120F"], () => {
+      G([[-12, 0, -40], [-12, 0, 12], [24, 0, 12], [24, 0, -40]], "#5A5650"); for (let z = 10; z > -40; z -= 4) G([[-12, 0.003, z], [24, 0.003, z], [24, 0.003, z - 0.1], [-12, 0.003, z - 0.1]], "#E2C23A", 1, { lum: 0.6 });
+      for (let x = -6; x <= 20; x += 6) { const p = [x, 7.5, -12]; plight(p, [1, 0.9, 0.7], 0.55, 9); glowAt(p, 1.4, "255,230,180", 0.5); box([x, 7.6, -12], 1.4, 0.1, 0.4, "#F4F0E2", { shadow: false, cols: { top: "#F4F0E2" } }); }
+      let k = 0; for (let r = 0; r < 9; r++) for (let c = 0; c < 10; c++) { k++; const pop = clamp((l2 * 3.2) - (r * 10 + c) * 0.035); if (pop <= 0) continue; const p = [c * 1.9 - 4, 0, -r * 1.7 + 2]; cashPallet(v3.add(p, [0, (1 - eout(pop)) * 3, 0]), k); }
+    });
+  } else {   // C: the rebuilding – mud, rubble, workers, a truck
+    const l3 = lt - 3.95;
+    scene3d(S, l3, { e0: [1.5, 1.7, 8], t0: [-2, 1.3, -12], e1: [0.6, 1.8, 3.5], t1: [-2.5, 1.4, -16], fov: 58, hand: 0.8, d: 1.95 }, E_OVC, S_OVC, () => {
+      streetSet(t, { lit: 0, lampsOn: false, season: 0, mud: 1.5, road: "#5E5040", walk: "#6E604C", zMin: -80, zMax: 14, parked: false, busStop: false });
+      for (let i = 0; i < 10; i++) { const x = -4.6 + (i % 2) * 0.8, z = -4 - i * 4.2; box([x, 0.14, z], 1.2 + rnd(i) * 0.8, 0.5 + rnd(i * 3) * 0.6, 1.0, ["#6A5442", "#8A8478", "#4A4E56", "#9A7A52"][i % 4], { ry: rnd(i * 5), shadow: false }); }
+      van([1.9, 0, -14], Math.PI, t, { kind: "muell" });
+      for (let i = 0; i < 6; i++) { const z = -2 - i * 2.6, w = clamp(((l3 * 0.6 + i * 0.17) % 1)); person([lerp(-3.2, -1.2, i % 2 ? w : 1 - w), 0.02, z], i % 2 ? -Math.PI / 2 : Math.PI / 2, t, { outfit: "worker", pose: "walk", hairStyle: i % 3 ? "short" : "long", hair: HAIRS[i % 8], skin: SKINS[i % 6], ph: i, noShadow: true }); }
+    });
+  }
+}
+
+function deskPhone(p, t, ring) {   // grey office desk phone: slanted body, keypad, handset that rattles while it rings
+  const j = ring ? Math.sin(t * 70) * 0.006 : 0, P = (x, y, z) => v3.add(p, [x, y, z]);
+  box(p, 0.26, 0.035, 0.22, "#2A2B2F", { shadow: false });
+  face([P(-0.13, 0.035, 0.11), P(0.13, 0.035, 0.11), P(0.13, 0.085, -0.11), P(-0.13, 0.085, -0.11)], "#3A3C42", {});
+  for (const x of [-0.13, 0.13]) face([P(x, 0.035, 0.11), P(x, 0.085, -0.11), P(x, 0.035, -0.11)], "#2A2B2F", { both: true });
+  face([P(-0.13, 0.035, -0.11), P(0.13, 0.035, -0.11), P(0.13, 0.085, -0.11), P(-0.13, 0.085, -0.11)], "#25262A", { both: true });
+  screenQuad(P(0.0, 0.05, 0.08), P(0.11, 0.05, 0.08), P(0.0, 0.078, -0.04), 110, 120, () => { ctx.fillStyle = "#3A3C42"; ctx.fillRect(0, 0, 110, 120); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { ctx.fillStyle = "#C9C6BE"; ctx.fillRect(8 + c * 34, 6 + r * 28, 26, 20); } }, -0.01);
+  screenQuad(P(-0.11, 0.06, 0.04), P(-0.02, 0.06, 0.04), P(-0.11, 0.075, -0.03), 90, 70, () => { ctx.fillStyle = ring ? "#B8D86A" : "#6A7A50"; ctx.fillRect(0, 0, 90, 70); ctx.fillStyle = "#1A2010"; ctx.font = UIF(16, 800); ctx.textAlign = "center"; ctx.fillText("ANRUF", 45, 30); ctx.fillText("112 ...", 45, 54); }, -0.012);
+  const hy = 0.105 + Math.abs(j); for (const x of [-0.11, 0.11]) box(P(x, hy - 0.025, -0.075), 0.06, 0.04, 0.07, "#2E3034", { shadow: false, cols: { top: "#3A3C42" } });
+  obox(P(0, hy + 0.012, -0.075 + j), [0.12, 0, 0], [0, 0.014, 0], [0, 0, 0.025], "#34363B", { zs: -0.01 });
+  if (ring) glowAt(P(0.1, 0.09, -0.09), 0.18, "255,40,30", 1);
+}
+
+// ================================================================ s15 "Jetzt ist niemand da, der das beschließen kann." – a family on a roof in the flood waves torches; the phone on the empty presidium rings and rings
+function sNiemand(t, lt, S) {
+  if (lt < 1.35) {
+    const lv = 2.0;
+    scene3d(S, lt, { e0: [3.2, 2.35, 4], t0: [-4.5, 3.6, -8], e1: [2.6, 2.3, 2.2], t1: [-4.5, 3.4, -8], fov: 52, hand: 1.2, d: 1.35, roll0: 0.04, roll1: -0.02 }, E_NIGHT, S_STORM(t), () => {
+      floodStreet(t, lv, 99, { zMin: -70, crest: 0 });
+      box([-4.4, 0, -8], 3.2, 2.6, 5.5, "#8A8478", { shadow: false, cols: { top: "#5E5A54" } });
+      const P3 = [[-4.9, 2.6, -7.3, "torch", 3], [-4.1, 2.6, -8.1, "wave", 17], [-5.2, 2.6, -8.7, "stand", 30]];
+      for (const [x, y, z, pose, k] of P3) personK([x, y, z], -0.55, t, k, { pose, noShadow: true, s: k === 30 ? 0.72 : 1, ph: k });
+      const tp = [-4.6, 4.3 + Math.sin(t * 7 + 3) * 0.12, -7.1]; beam(tp, [-1.5, 11, -16], 1.4, "255,240,200", 0.2); glowAt(tp, 0.6, "255,240,210", 0.9); plight(tp, [1, 0.95, 0.8], 1.2, 3);
+    });
+  } else {
+    const l2 = lt - 1.35, ring = Math.sin(l2 * 26) > 0 && (l2 % 0.9) < 0.5;
+    scene3d(S, l2, { e0: [1.75, 2.8, -8.3], t0: [0.75, 2.3, -10.25], e1: [1.3, 2.62, -9.2], t1: [0.85, 2.3, -10.25], fov: 48, fov1: 44, hand: 0.6, d: 1.35 }, HALLNIGHT, HALLSKY, () => {
+      hallShell(t, { chairCol: "#6A4636" }); moonBeams(0.8); plight([1.6, 3.4, -9.4], [0.6, 0.7, 1.0], 1.0, 2.6); beam([0, 22, -6], [0, 1.6, -11], 1.5, "185,205,255", 0.2); plight([0, 3.6, -9.8], [0.55, 0.65, 1.0], 1.2, 2.6);
+      for (const Sx of HALL.seats) if (Sx.row < 3) seatAt(Sx);
+      const ph = [0.9, 2.25, -10.25]; deskPhone(ph, t, ring);
+      if (ring) { glowAt(v3.add(ph, [0.09, 0.08, 0.08]), 0.4, "255,60,50", 0.9); plight(v3.add(ph, [0, 0.3, 0.1]), [1, 0.2, 0.15], 0.8, 1.2);
+        OVER.push(() => { const q = projW(v3.add(ph, [0, 0.12, 0])); if (!q) return; ctx.save(); ctx.strokeStyle = "rgba(229,68,61,.55)"; ctx.lineWidth = 3; for (let r = 0; r < 3; r++) { const rr2 = q[2] * (0.12 + ((l2 * 1.6 + r / 3) % 1) * 0.35); ctx.globalAlpha = 1 - ((l2 * 1.6 + r / 3) % 1); ctx.beginPath(); ctx.arc(q[0], q[1], rr2, -2.4, -0.7); ctx.stroke(); } ctx.restore(); }); }
+    });
+  }
+}
+
+// ================================================================ s16 "Und genau dann setzt sich jemand auf den leeren Stuhl." – lightning: a man in a dark coat walks behind the bench and sits down in the big chair
+function strongman(t, lt, kt) {
+  const wu = clamp(lt / (kt - 0.45)), sat = lt > kt - 0.05;
+  if (sat) { person([0, 1.25, -11.0], 0, t, { outfit: "coat", pose: "sit", seat: 0.56, hairStyle: "short", hair: HAIR.black, skin: SK.b, noShadow: true, look: 0 }); return; }
+  const turn = smooth(0.82, 1, wu), x = wu < 0.85 ? lerp(-6.2, -0.4, wu / 0.85) : lerp(-0.4, 0, (wu - 0.85) / 0.15), z = wu < 0.85 ? -11.75 : lerp(-11.75, -11.2, (wu - 0.85) / 0.15);
+  person([x, 1.25, z], lerp(-Math.PI / 2, 0, turn), t, { outfit: "coat", pose: wu < 0.97 ? "walk" : "stand", hairStyle: "short", hair: HAIR.black, skin: SK.b, noShadow: true, look: lerp(0.5, 0, turn) });
+}
+function sSitzt(t, lt, S) {
+  const kt = S.k - S.s, fl = flashAt(lt, [0.55, kt - 0.06, kt + 0.25]);
+  scene3d(S, lt, { e0: [3.2, 2.8, -3.0], t0: [-2.2, 2.45, -11.4], e1: [0.9, 2.6, -5.8], t1: [0, 2.55, -11], fov: 48, fov1: 40, hand: 0.6, ease: 0.6, roll0: 0.03, roll1: -0.02 }, { ...HALLNIGHT, amb: 0.36 + fl * 0.7 }, HALLSKY, () => {
+    hallShell(t, { glass: fl > 0.3 ? "#C8D6F0" : undefined }); moonBeams(0.7);
+    for (const Sx of HALL.seats) if (Sx.row < 6) seatAt(Sx);
+    plight([0, 4.2, -12.2], [0.55, 0.65, 1.0], 0.9 + fl * 2, 3.2);
+    strongman(t, lt, kt);
+  });
+}
+
+// ================================================================ s17 "Niemand hat ihn gewählt." – close-up: backlit, the face in shadow, the image freezes and loses its colour
+function sGewaehlt(t, lt, S) {
+  const kt = S.k - S.s, tf = lt < kt ? lt : kt + (lt - kt) * 0.12, fl = flashAt(tf, [kt - 0.35]);
+  scene3d(S, tf, { e0: [0.55, 2.42, -8.9], t0: [0, 2.62, -11], e1: [0.25, 2.55, -9.7], t1: [0, 2.66, -11], fov: 40, fov1: 34, hand: 0.4, d: 1.9, roll0: -0.04, roll1: -0.01 }, { ...HALLNIGHT, amb: 0.14 + fl * 0.5, dif: 0.04 }, HALLSKY, () => {
+    hallShell(t, { chairCol: "#4A3226" }); plight([0.7, 3.2, -11.9], [0.65, 0.75, 1.0], 2.4, 1.5); plight([-0.8, 2.8, -10.3], [1.0, 0.72, 0.48], 2.0, 1.7);
+    glowAt([0.75, 3.2, -12.2], 1.4, "150,180,255", 0.35);
+    person([0, 1.25, -11.0], 0, t, { outfit: "coat", pose: "sit", seat: 0.56, hairStyle: "short", hair: HAIR.black, skin: SK.b, noShadow: true, nod: -0.12 });
+  });
+}
+
+// ================================================================ s18 "Also treffen sich alle auf dem Marktplatz." – people stream into a half-timbered market square around the fountain
+const MARKT = (() => { const a = [], ents = [[-24, -12], [24, -6], [0, 18], [-10, 18], [12, 18]]; for (let i = 0; i < 260; i++) { const e = ents[i % ents.length], r = 3.5 + Math.sqrt(rnd(i * 3)) * 14, ang = rnd(i * 5) * 6.283;
+  a.push({ s: [e[0] + (rnd(i * 7) - 0.5) * 3, 0, e[1] + (rnd(i * 11) - 0.5) * 3], g: [Math.cos(ang) * r, 0, -8 + Math.sin(ang) * r * 0.75], d: rnd(i * 13) * 0.9, k: i * 3 + 2 }); } return a; })();
+function marketSquare(t, o = {}) {
+  cobble(-26, -34, 26, 22, "#9A9086", "#8A8076", 2.5);
+  let k = 0; for (let x = -20; x <= 20; x += 8.2) { k++; fachwerk(x, -38, 8, 9 + rnd(k) * 4, 0, k, o); }
+  for (let z = -28; z <= 12; z += 8.2) { k++; fachwerk(-30, z, 8, 9 + rnd(k * 3) * 3, -Math.PI / 2, k, o); k++; fachwerk(30, z, 8, 9 + rnd(k * 5) * 3, Math.PI / 2, k, o); }
+  box([0, 0, -44], 10, 16, 8, "#C4B8A0", { shadow: false }); cone([0, 16, -44], 5.5, 9, "#5A6E6A", 4);   // church tower behind
+  fountain([0, 0, -8], t);
+}
+function sMarkt(t, lt, S) {
+  scene3d(S, lt, { e0: [6, 16, 18], t0: [0, 0, -8], e1: [3.5, 3.2, 8], t1: [0, 1.8, -8], fov: 56, fov1: 54, hand: 0.5, ease: 0.8, roll0: -0.04, roll1: 0.02 }, { ...E_DAY, light: [-0.4, 0.8, 0.5] }, S_DAY, () => {
+    marketSquare(t);
+    for (const P of MARKT) { const u = clamp((lt + 0.8 - P.d) / 1.9), p = walkPath(P.s, P.g, eout(u)); crowdK(p, Math.atan2(-(P.g[0] - P.s[0]), P.g[2] - P.s[2]), t, P.k, { pose: u < 0.98 ? "walk" : "stand", near: 8, noShadow: true }); }
+    box([3.2, 0, -3.6], 0.9, 0.45, 0.9, "#7A5A3A", { shadow: false }); person([3.2, 0.45, -3.6], -0.4, t, { outfit: "casual", top: "#C9C9C4", legs: "#2A3048", pose: "point", hairStyle: "bun", hair: HAIR.red, skin: SK.a, noShadow: true });
+  });
+}
+
+// ================================================================ s19 "Sie streiten, stimmen ab und wählen Vertreter." – arguing, cards up on "stimmen", a ballot box on "wählen"
+function sWahl(t, lt, S) {
+  const at = S.a - S.s, kt = S.k - S.s;
+  if (lt < kt - 0.35) {
+    const up = smooth(at - 0.1, at + 0.3, lt);
+    scene3d(S, lt, { e0: [-5, 2.2, 4.5], t0: [1, 1.7, -8], e1: [-2.2, 3.6, 7.5], t1: [0.5, 1.4, -9], fov: 58, hand: 0.8, d: kt - 0.35 }, { ...E_DAY, light: [-0.4, 0.8, 0.5] }, S_DAY, () => {
+      marketSquare(t);
+      for (const P of MARKT) { const raised = up > rnd(P.k * 7) * 0.8; crowdK(P.g, Math.atan2(P.g[0], -(P.g[2] + 8)), t, P.k, { pose: raised ? "card" : (P.k % 5 === 0 ? "point" : "stand"), cardCol: "#F3EEE4", raise: clamp((up - rnd(P.k * 7) * 0.8) * 4), near: 7.5, noShadow: true }); }
+    });
+  } else {
+    const l2 = lt - (kt - 0.35);
+    scene3d(S, l2, { e0: [1.5, 1.5, 0.1], t0: [-0.2, 1.15, -3.0], e1: [2.2, 1.7, 0.9], t1: [-0.3, 1.2, -3.2], fov: 50, hand: 0.6, d: 1.2 }, { ...E_DAY, light: [-0.4, 0.8, 0.5] }, S_DAY, () => {
+      marketSquare(t);
+      box([0, 0, -3.0], 1.6, 0.74, 0.8, "#8A6A4A", { shadow: false, cols: { top: "#9A7A5A" } }); ballotBox([0, 0.74, -3.0], t);
+      const drop = (l2 * 2.2) % 1, hp = [0, lerp(1.78, 1.5, drop), -3.0]; personK([-0.78, 0, -2.85], -Math.PI / 2, t, 44, { pose: "point", noShadow: true });
+      if (drop < 0.85) face([[hp[0] - 0.08, hp[1] + 0.12, hp[2]], [hp[0] + 0.08, hp[1] + 0.12, hp[2]], [hp[0] + 0.08, hp[1], hp[2]], [hp[0] - 0.08, hp[1], hp[2]]], "#F3EEE4", { both: true, lum: 1.1 });
+      for (let i = 0; i < 9; i++) crowdK([-1.6 - i * 0.7, 0, -2.6 + i * 0.3], -Math.PI / 2 + 0.25, t, 60 + i * 5, { pose: "stand", near: 6, noShadow: true });
+      for (const [x, k] of [[-1.5, 71], [-0.3, 72], [1.2, 73]]) personK([x, 0, -5.4], 0, t, k, { pose: "wave", noShadow: true });
+    });
+  }
+}
+
+// ================================================================ s20 "Glückwunsch: Du hast gerade Politiker neu erfunden." – the hall lights up row by row and fills again with ordinary people
+function sErfunden(t, lt, S) {
+  const lit = clamp(lt / 1.6);
+  scene3d(S, lt, { e0: [0, 2.4, -5.0], t0: [0, 2.8, 6], e1: [-1.5, 5.6, -10.2], t1: [0, 2.2, 6], fov: 60, fov1: 68, hand: 0.5, ease: 0.7, roll0: -0.03, roll1: 0.02 }, lit > 0.45 ? HALLLIT : HALLNIGHT, HALLSKY, () => {
+    hallShell(t, { lit }); if (lit < 0.6) moonBeams(1 - lit);
+    for (const Sx of HALL.seats) { seatAt(Sx); const ap = 0.15 + Sx.row * 0.13 + rnd(Sx.k * 7) * 0.3, u = (lt - ap) / 0.4;
+      if (u > 0) { GALPHA = clamp(u * 2); const d = Math.hypot(Sx.p[0] - CAM.e[0], Sx.p[2] - CAM.e[2]), pos = xf([0, 0, 0.05], Sx.p, Sx.ry);
+        if (d < 6.5) personK([pos[0], Sx.p[1], pos[2]], Sx.ry, t, Sx.k + 1000, { pose: "sit", seat: 0.47, ...fitOut(Sx.k % 7 === 0 ? "nurse" : Sx.k % 11 === 0 ? "worker" : "casual"), noShadow: true, look: (rnd(Sx.k) - 0.5) * 0.7 });
+        else mini([pos[0], Sx.p[1] + 0.44, pos[2]], Sx.k + 1000, { h: 0.95, zs: -0.01 }); GALPHA = 1; }
+      else if (u > -1.2) dissolveFX(xf([0, 0.9, 0.05], Sx.p, Sx.ry), Sx.k, -u * 0.8); }
+  });
+}
+
+// ================================================================ s21 "Würdest du kandidieren? Ja oder nein?" – the new hall, full; one seat stays empty in a spotlight: yours
+const MYSEAT = HALL.seats.find((s) => s.row === 2 && Math.abs(s.a + 0.05) < 0.06) || HALL.seats[120];
+function sCta(t, lt, S) {
+  const jt = S.j - S.s, nt = S.n - S.s, pulse = Math.max(0, 1 - Math.abs(lt - jt) * 4) + Math.max(0, 1 - Math.abs(lt - nt) * 4);
+  const sp = MYSEAT.p, L = (x, y, z) => xf([x, y, z], sp, MYSEAT.ry);
+  scene3d(S, lt, { e0: L(0.9, 2.2, -2.0), t0: L(0, 0.7, 0.6), e1: L(0.55, 1.5, -0.72), t1: L(0, 0.86, 0.42), fov: 56, fov1: 44, hand: 0.4, ease: 0.6 }, { ...HALLLIT, amb: 0.42 }, HALLSKY, () => {
+    hallShell(t, { lit: 0.5 });
+    for (const Sx of HALL.seats) { seatAt(Sx, Sx === MYSEAT ? { col: "#4A5AA8" } : {}); if (Sx === MYSEAT) continue; const rl = rotY(v3.sub(Sx.p, sp), -MYSEAT.ry); if (rl[2] < -0.3 && rl[2] > -2.6 && Math.abs(rl[0]) < 1.4) continue; const d = Math.hypot(Sx.p[0] - CAM.e[0], Sx.p[2] - CAM.e[2]), pos = xf([0, 0, 0.05], Sx.p, Sx.ry);
+      if (d < 5.5) personK([pos[0], Sx.p[1], pos[2]], Sx.ry, t, Sx.k + 1000, { pose: "sit", seat: 0.47, ...fitOut(Sx.k % 7 === 0 ? "nurse" : "casual"), noShadow: true, look: (rnd(Sx.k) - 0.5) * 0.9 });
+      else mini([pos[0], Sx.p[1] + 0.44, pos[2]], Sx.k + 1000, { h: 0.95, zs: -0.01 }); }
+    beam([sp[0], 14, sp[2] - 1], [sp[0], sp[1] + 0.3, sp[2]], 0.8, "255,236,200", 0.22 + pulse * 0.15); pool([sp[0], sp[1] + 0.05, sp[2]], 1.0, "255,230,190", 0.35 + pulse * 0.25); plight(L(0, 1.6, 0.1), [1, 0.92, 0.75], 1.3 + pulse * 1.4, 1.6);
+    box(L(0, 0.74, 0.45), 0.5, 0.2, 0.03, "#F3EEE4", { ry: MYSEAT.ry, shadow: false });
+    screenQuad(L(0.24, 0.935, 0.432), L(-0.24, 0.935, 0.432), L(0.24, 0.745, 0.432), 360, 140, () => { ctx.fillStyle = "#F3EEE4"; ctx.fillRect(0, 0, 360, 140); ctx.fillStyle = "#0A1222"; ctx.font = SERIF(104, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("DU?", 180, 76); }, -0.04);
+  });
+}
+
+Object.assign(DRAW, { phone: sPhone, door: sDoor, bus: sBus, services: sServices, dienst: sDienst, belgien: sBelgien, jahr: sJahr, haushalt: sHaushalt, noetig: sNoetig, flut: sFlut, hilfe: sHilfe, niemand: sNiemand, sitzt: sSitzt, gewaehlt: sGewaehlt, markt: sMarkt, wahl: sWahl, erfunden: sErfunden, cta: sCta });
+
+// ---- scene-specific screen effects (called from postFX): lightning flashes, the VHS fast-forward, the 2021 flashback look, the wave hitting the lens
+function sceneFX(t, S, lt) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const kt = S.k - S.s;
+  if (S.id === "jahr") {   // VHS fast-forward: scanlines, a tracking band, colour fringe
+    ctx.fillStyle = "rgba(0,0,0,.16)"; for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1.5);
+    const by = ((lt * 900) % (H + 300)) - 150; ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.fillRect(0, by, W, 60); ctx.fillStyle = "rgba(255,255,255,.18)"; for (let i = 0; i < 40; i++) ctx.fillRect(rnd(i * 3 + Math.floor(lt * 30)) * W, by + rnd(i * 5) * 60, 30 + rnd(i * 7) * 90, 2);
+    ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = 0.18; ctx.drawImage(cv, 6, 0); ctx.globalAlpha = 1; }
+  if (S.id === "flut") { const f = lightning(lt, [kt - 0.02]); if (f > 0) { ctx.fillStyle = `rgba(220,230,255,${f * 0.45})`; ctx.fillRect(0, 0, W, H); }
+    const hit = clamp((lt - 1.45) / 0.15); if (hit > 0) { ctx.fillStyle = `rgba(48,46,36,${hit * 0.8})`; ctx.fillRect(0, 0, W, H); lensDrops(t, 30, hit * 2); } }
+  if (S.id === "sitzt") { const f = lightning(lt, [0.55, kt - 0.06, kt + 0.25]); if (f > 0) { ctx.fillStyle = `rgba(215,228,255,${f * 0.5})`; ctx.fillRect(0, 0, W, H); } }
+  if (S.id === "gewaehlt") { const f = lightning(lt, [kt - 0.35]); if (f > 0) { ctx.fillStyle = `rgba(215,228,255,${f * 0.35})`; ctx.fillRect(0, 0, W, H); }
+    const hb = Math.max(0, Math.sin(lt * 7.5)) ** 8; const g = ctx.createRadialGradient(540, 1050, 300, 540, 1050, 1150); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(120,10,10,${0.35 * hb})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (S.id === "hilfe" && lt < 3.95) { ctx.globalCompositeOperation = "soft-light"; ctx.fillStyle = "rgba(200,150,90,.4)"; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(0,0,0,.05)"; for (let i = 0; i < 6; i++) ctx.fillRect(rnd(i * 9 + Math.floor(t * 24)) * W, 0, 2, H); }
+  if (S.id === "hilfe" && Math.abs(lt - 2.3) < 0.08 || S.id === "hilfe" && Math.abs(lt - 3.95) < 0.08 || S.id === "niemand" && Math.abs(lt - 1.35) < 0.08 || S.id === "wahl" && Math.abs(lt - (kt - 0.35)) < 0.08) { ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(0, 0, W, H); }
+  if ((S.id === "haushalt" || S.id === "noetig") && false) {}
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- Folge 32 – text layer over the 3D world
+// The user's rules: the sentence big at the top, the key word coloured, ONE font, THREE colours. Look of the reference: a serif (Crimson Pro), cream white text, red key word,
+// a small HUD at the left (label · big live value · status line), screen-space weather, bloom and a film grade.
+const SERIF = (s, w = 700) => `${w} ${s}px "Crimson Pro", Georgia, serif`;
+const BG = "#0A1222", WH = "#F3EEE4", RD = "#E5443D";
+const wa = (a) => `rgba(243,238,228,${a})`, ra = (a) => `rgba(229,68,61,${a})`, ba = (a) => `rgba(10,18,34,${a})`;
+const SENT = SPOTK.sent;
+const fmtDE = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// ---- the sentence block at the top: big, word by word, key word red + underline
+const SB = { top: 240, bot: 640, maxW: 940, lh: 1.08 }, sbCache = {};
+function layoutSent(i) {
+  if (sbCache[i]) return sbCache[i];
+  const S = SENT[i];
+  const lay = (size) => { ctx.font = SERIF(size, 700); const sp = ctx.measureText(" ").width + size * 0.08, tw = S.toks.map((w) => ctx.measureText(w).width), lines = []; let cur = [], w = 0;
+    for (let k = 0; k < S.toks.length; k++) { if (cur.length && w + sp + tw[k] > SB.maxW) { lines.push({ ks: cur, w }); cur = []; w = 0; } w += (cur.length ? sp : 0) + tw[k]; cur.push(k); }
+    lines.push({ ks: cur, w }); return { size, lines, sp, tw }; };
+  const fits = (L, n) => L.lines.length <= n && L.lines.length * L.size * SB.lh <= SB.bot - SB.top;
+  let L = null; for (let size = 118; size >= 80 && !L; size -= 4) { const c = lay(size); if (fits(c, 3)) L = c; }
+  for (let size = 92; size >= 60 && !L; size -= 4) { const c = lay(size); if (fits(c, 4)) L = c; }
+  return (sbCache[i] = L || lay(60));
+}
+function topScrim(a = 1) { const g = ctx.createLinearGradient(0, 0, 0, 820); g.addColorStop(0, ba(0.86 * a)); g.addColorStop(0.6, ba(0.62 * a)); g.addColorStop(1, ba(0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 820); }
+function coverTitle() {   // thumbnail / frame 0: <= 5 words, same font, same three colours
+  topScrim(1.05); ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 26; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = SERIF(132, 800); ctx.fillStyle = WH; ctx.fillText("ALLE POLITIKER", 540, 330);
+  ctx.font = SERIF(196, 800); ctx.fillStyle = RD; ctx.fillText("WEG?", 540, 500); const w = ctx.measureText("WEG?").width; ctx.shadowBlur = 0; ctx.fillRect(540 - w / 2, 598, w, 12); ctx.restore();
+}
+function sentenceBlock(t) {
+  const si = sceneAt(t), S = SCENES[si], i = S.si, L = layoutSent(i), Z = SENT[i];
+  const u = si === 0 ? 1 : eout(clamp((t - S.s) / 0.22)), dy = 30 * (1 - u), size = L.size, Hh = L.lines.length * size * SB.lh, y0 = (SB.top + SB.bot) / 2 - Hh / 2 + size * 0.5 + dy;
+  ctx.save(); ctx.globalAlpha = u; ctx.font = SERIF(size, 700); ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 20;
+  L.lines.forEach((ln, r) => { let x = 540 - ln.w / 2; const y = y0 + r * size * SB.lh;
+    for (const k of ln.ks) { const wt = Z.wt[k], said = !S.dim && t >= wt - 0.04, age = t - wt, key = Z.key[k];
+      const pk = said && age < 0.18 ? 1 + Math.min(key ? 0.14 : 0.07, 0.5 * L.sp / L.tw[k]) * (1 - age / 0.18) : 1;   // pop, but never into the neighbours
+      ctx.save(); ctx.translate(x + L.tw[k] / 2, y); ctx.scale(pk, pk); ctx.fillStyle = key ? (said ? RD : ra(0.4)) : (said ? WH : wa(0.36)); ctx.fillText(Z.toks[k], -L.tw[k] / 2, 0);
+      if (key && said) { const q = eout(clamp(age / 0.25)); ctx.shadowBlur = 0; ctx.fillStyle = RD; ctx.fillRect(-L.tw[k] / 2, size * 0.46, L.tw[k] * q, size * 0.07); }
+      ctx.restore(); x += L.tw[k] + L.sp; } });
+  ctx.restore();
+}
+
+// ---- HUD (left, like the reference's HEART RATE block): label · live value · status line
+const day = (n) => "TAG " + fmtDE(n);
+function hudVals(t, S) {   // [label, value text, status]
+  const lt = t - S.s, kt = S.k - S.s, id = S.id, roll = (a, b, d = 0.9, t0 = 0) => lerp(a, b, eout(clamp((lt - t0) / d)));
+  switch (id) {
+    case "vanish": return ["POLITIKER IM AMT", fmtDE(Math.max(0, 630 - Math.floor(630 * clamp((lt - 0.25) / 1.6) ** 0.8))), "SIE VERSCHWINDEN"];
+    case "seats": return ["SITZE BESETZT", "0 / 630", "BUNDESTAG: LEER"];
+    case "chair": return ["OHNE REGIERUNG", "TAG 1 · 00:00", "DER STUHL IST FREI"];
+    case "phone": return ["OHNE REGIERUNG", "TAG 1 · 07:00", "EILMELDUNG"];
+    case "door": return ["OHNE REGIERUNG", "TAG 1 · 07:02", "WO IST DAS CHAOS?"];
+    case "bus": return ["OHNE REGIERUNG", "TAG 1 · 07:04", "BUS: PÜNKTLICH"];
+    case "services": return ["OHNE REGIERUNG", "TAG 1 · 07:09", "ALLES LÄUFT WEITER"];
+    case "dienst": return ["ÖFFENTLICHER DIENST", fmtDE(roll(0, 5379975, Math.max(0.5, kt + 0.3))), "MENSCHEN, KEINE POLITIKER"];
+    case "belgien": return ["BELGIEN 2010–2011", day(Math.max(1, Math.round(roll(1, 541, Math.max(0.5, kt + 0.4))))), "KEINE NEUE REGIERUNG"];
+    case "jahr": return ["OHNE REGIERUNG", day(Math.max(1, Math.round(roll(1, 365, Math.max(0.6, S.e - S.s - 0.3), 0.15)))), "▶▶ EIN JAHR SPÄTER"];
+    case "haushalt": return ["OHNE REGIERUNG", "TAG 365", "KEIN NEUER HAUSHALT"];
+    case "noetig": return ["OHNE REGIERUNG", "TAG 371", "NUR DAS NÖTIGSTE · ART. 111 GG"];
+    case "flut": return ["OHNE REGIERUNG", "TAG 402", "HOCHWASSER"];
+    case "hilfe": return ["FLUTHILFE 2021", fmtDE(roll(0, 30e9, Math.max(0.5, kt + 0.3))) + " €", "VOM BUNDESTAG BESCHLOSSEN"];
+    case "niemand": return ["FLUTHILFE HEUTE", fmtDE(lt < kt ? lerp(30e9, 0, eio(clamp(lt / Math.max(0.3, kt)))) : 0) + " €", "NIEMAND KANN ENTSCHEIDEN"];
+    case "sitzt": return ["OHNE REGIERUNG", "TAG 409", "JEMAND SITZT DA"];
+    case "gewaehlt": return ["OHNE REGIERUNG", "TAG 409", "NICHT GEWÄHLT"];
+    case "markt": return ["OHNE REGIERUNG", "TAG 410", "VERSAMMLUNG"];
+    case "wahl": return ["STIMMEN", fmtDE(roll(0, 1284, Math.max(0.5, kt + 0.6))), "ABSTIMMUNG"];
+    case "erfunden": return ["SITZE BESETZT", fmtDE(Math.round(roll(0, 630, Math.max(0.5, S.e - S.s - 0.5)))) + " / 630", "NEUES PARLAMENT"];
+    case "cta": return ["DEIN PLATZ?", "1 / 630", "KANDIDIERST DU?"];
+  }
+  return ["", "", ""];
+}
+function hud(t) {
+  const si = sceneAt(t), S = SCENES[si]; if (si === 0 && t < 0.6) return;   // frame 0 stays clean for the thumbnail
+  if (S.dim) return;
+  const [lab, val, st] = hudVals(t, S), a = si === 0 ? clamp((t - 0.6) / 0.3) : 1, x = 60, y = 1380, sa = clamp((t - S.s) / 0.2);
+  ctx.save(); ctx.globalAlpha = a;
+  { const g = ctx.createRadialGradient(x + 190, y + 40, 20, x + 190, y + 40, 460); g.addColorStop(0, ba(0.55)); g.addColorStop(0.55, ba(0.3)); g.addColorStop(1, ba(0)); ctx.save(); ctx.translate(x + 190, y + 40); ctx.scale(1, 0.42); ctx.translate(-(x + 190), -(y + 40)); ctx.fillStyle = g; ctx.fillRect(x - 280, y - 420, 940, 940); ctx.restore(); }
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(0,0,0,.75)"; ctx.shadowBlur = 16;
+  ctx.font = SERIF(27, 700); ctx.fillStyle = wa(0.85); ctx.letterSpacing = "4px"; ctx.fillText(lab, x, y); ctx.letterSpacing = "0px";
+  ctx.font = SERIF(74, 700); ctx.fillStyle = WH; ctx.fillText(val, x - 2, y + 72);
+  if (st) { ctx.font = SERIF(30, 700); ctx.letterSpacing = "2px"; ctx.globalAlpha = a * sa; ctx.fillStyle = RD; ctx.fillText(st, x, y + 118); ctx.letterSpacing = "0px"; }
+  ctx.restore();
+}
+
+// ---- per-scene screen effects (after the 3D world, before the text): weather, bloom, grade
+const FX = {
+  vanish: { bloom: 0.6, teal: 0.35, vig: 0.45 }, seats: { bloom: 0.55, teal: 0.4, vig: 0.5 }, chair: { bloom: 0.6, teal: 0.4, vig: 0.6 },
+  phone: { bloom: 0.7, teal: 0.3, vig: 0.55 }, door: { bloom: 0.45, teal: 0.2, warm: 0.25, vig: 0.35 }, bus: { bloom: 0.45, teal: 0.2, warm: 0.25, vig: 0.35 }, services: { bloom: 0.5, teal: 0.2, warm: 0.2, vig: 0.35 },
+  dienst: { bloom: 0.4, warm: 0.3, vig: 0.35 }, belgien: { bloom: 0.45, warm: 0.25, vig: 0.35 }, jahr: { bloom: 0.45, teal: 0.2, vig: 0.4 },
+  haushalt: { bloom: 0.55, teal: 0.3, vig: 0.5 }, noetig: { bloom: 0.3, teal: 0.3, vig: 0.5 },
+  flut: { bloom: 0.6, teal: 0.45, vig: 0.55, rain: 1.0, drops: 1 }, hilfe: { bloom: 0.55, teal: 0.45, vig: 0.5, rain: 0.8 }, niemand: { bloom: 0.6, teal: 0.45, vig: 0.6, rain: 1.0, drops: 1 },
+  sitzt: { bloom: 0.65, teal: 0.45, vig: 0.65 }, gewaehlt: { bloom: 0.6, teal: 0.3, vig: 0.7, sat: 0.75 },
+  markt: { bloom: 0.4, warm: 0.35, vig: 0.3 }, wahl: { bloom: 0.4, warm: 0.35, vig: 0.3 }, erfunden: { bloom: 0.55, warm: 0.3, vig: 0.35 }, cta: { bloom: 0.6, teal: 0.3, vig: 0.55 },
+};
+function postFX(t) {
+  const si = sceneAt(t), S = SCENES[si], lt = t - S.s, F = FX[S.id] || {};
+  if (F.rain) rainFX(t, F.rain, { ang: 0.12 });
+  if (F.bloom) bloom(F.bloom);
+  if (F.drops) lensDrops(t, 12, 1);
+  grade({ teal: F.teal, warm: F.warm, sat: F.sat ? F.sat * clamp(lt / 0.25) : 0, vig: F.vig });
+  if (typeof sceneFX === "function") sceneFX(t, S, lt);
+}
+function hudSpot(t) {
+  postFX(t);
+  if (SPOTK.cover) { coverTitle(); return; }
+  topScrim(); sentenceBlock(t); hud(t);
+}
+
+
+// ---------------------------------------------------------------- portfolio spot renderer: 9:16 canvas, punch zooms, shake, word overlays, captions
+const CAPY = SPOTK.capy || 1335, KEYC = SPOTK.key || "#FFD23F", CAPC = SPOTK.capc || "#FFFFFF";
+const MONO = (s) => `700 ${s}px "JetBrains Mono", monospace`;
+const GRAIN = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const d = g.createImageData(256, 256); const r = rng(5); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
+function quakeAt(t) { let q = 0; for (const [a, amp, d] of QUAKES) { const u = (t - a) / d; if (u >= 0 && u < 1) q = Math.max(q, amp * Math.pow(1 - u, 1.6)); } return q; }
+function sceneAt(t) { let i = 0; while (i + 1 < SCENES.length && t >= SCENES[i + 1].s) i++; return i; }
+function camera(S, t) {
+  const u = eio(clamp((t - S.s) / Math.max(0.5, S.e - S.s))); let z = lerp(S.z0 ?? 1.0, S.z1 ?? 1.05, u);
+  for (const p of PUNCH) { const d = t - p; if (d >= 0 && d < 0.4) z *= 1 + 0.08 * (d < 0.1 ? d / 0.1 : Math.max(0, 1 - (d - 0.1) / 0.3)); }
+  const fx = lerp(S.fx0 ?? S.fx ?? 540, S.fx1 ?? S.fx ?? 540, u), fy = lerp(S.fy0 ?? S.fy ?? 960, S.fy1 ?? S.fy ?? 960, u);
+  ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-fx, -fy);
+}
+function film(t) {
+  const i = sceneAt(t), S = SCENES[i], q = quakeAt(t), f = Math.floor(t * 60);
+  const sx = hash(f * 3 + 1) * 26 * q, sy = hash(f * 5 + 2) * 26 * q, rot = hash(f * 7 + 3) * 0.014 * q;
+  const tr = t - S.s, settle = i > 0 && tr < 0.25 ? 0.05 * Math.pow(1 - tr / 0.25, 2) : 0;
+  ctx.save(); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+  ctx.translate(540 + sx, 960 + sy); ctx.rotate(rot); ctx.scale(1 + settle, 1 + settle); ctx.translate(-540, -960);
+  camera(S, t); DRAW[S.id](t, t - S.s, S); ctx.restore();
+  for (const [ft, fa, col] of FLASHES) if (t >= ft && t < ft + 0.2) { ctx.fillStyle = col.replace("A", String(fa * (1 - (t - ft) / 0.2))); ctx.fillRect(0, 0, W, H); }
+  const vg = ctx.createRadialGradient(540, 900, 520, 540, 900, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.28)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 0.04; ctx.globalCompositeOperation = "overlay"; const ox = -Math.floor(rnd(Math.floor(t * 24)) * 256), oy = -Math.floor(rnd(Math.floor(t * 24) + 1) * 256);
+  for (let y = oy; y < H; y += 256) for (let x = ox; x < W; x += 256) ctx.drawImage(GRAIN, x, y); ctx.restore();
+}
+function overlays(t) {   // big words that slam / pop in
+  for (const [a, b, s, y, size, col, style, rot] of OVL) { if (t < a || t > b) continue; const d = t - a, al = clamp((b - t) / 0.15);
+    let k = 1; if (style === "slam") k = d < 0.12 ? lerp(2.3, 1, eout(d / 0.12)) : 1 + 0.03 * Math.sin(d * 6); else if (style === "pop") k = backOut(d / 0.25);
+    ctx.save(); ctx.globalAlpha = al; ctx.translate(540, y); ctx.rotate(rot); ctx.scale(k, k); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.font = MS(size, 900);
+    const lines = s.split("|"); lines.forEach((ln, j) => { const yy = (j - (lines.length - 1) / 2) * size * 1.05; ctx.lineWidth = size * 0.16; ctx.strokeStyle = "#111"; ctx.strokeText(ln, 0, yy); ctx.fillStyle = col; ctx.fillText(ln, 0, yy); });
+    ctx.restore(); }
+}
+function captions(t) {
+  if (t >= LAST + 0.3) return; let G0 = null; for (const g of CAPG) if (t >= g.t0 && t < g.t1) G0 = g; if (!G0) return;
+  ctx.save(); ctx.font = MS(78, 900); ctx.textBaseline = "middle"; const vis = G0.w.filter((w) => t >= w.t0 - 0.03); if (!vis.length) { ctx.restore(); return; }
+  const sp = ctx.measureText(" ").width + 10, wd = vis.map((w) => ctx.measureText(w.w.toUpperCase()).width), total = wd.reduce((a, b) => a + b, 0) + sp * (vis.length - 1); let x = 540 - total / 2;
+  const SPK = SPOTK.spk || {}, LBL = (SPOTK.spkl || {})[G0.w[0].line];   // optional speaker colours + label (radio voices etc.)
+  vis.forEach((w, i) => { const age = t - w.t0, pop = 1 + 0.14 * Math.max(0, 1 - age / 0.12); ctx.save(); ctx.translate(x + wd[i] / 2, CAPY); ctx.scale(pop, pop); ctx.rotate(w.key ? -0.03 : 0); ctx.textAlign = "center"; ctx.lineJoin = "round";
+    ctx.lineWidth = 16; ctx.strokeStyle = "#111"; ctx.strokeText(w.w.toUpperCase(), 0, 0); ctx.fillStyle = SPK[w.line] || (w.key ? KEYC : CAPC); ctx.fillText(w.w.toUpperCase(), 0, 0); ctx.restore(); x += wd[i] + sp; });
+  if (LBL) { ctx.font = MS(34, 900); const lw = ctx.measureText(LBL).width + 44; ctx.fillStyle = SPK[G0.w[0].line] || KEYC; ctx.beginPath(); ctx.roundRect(540 - lw / 2, CAPY - 118, lw, 54, 27); ctx.fill(); ctx.fillStyle = "#111"; ctx.textAlign = "center"; ctx.fillText(LBL, 540, CAPY - 90); }
+  ctx.restore();
+}
+function render(t) {
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.globalCompositeOperation = "source-over"; ctx.letterSpacing = "0px";
+  film(t);
+  if (typeof hudSpot === "function") hudSpot(t);
+  if (COVER) { coverSpot(); return; }
+  overlays(t); captions(t);
+  if (false) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - DUR + 0.3) / 0.3) * 0.9})`; ctx.fillRect(0, 0, W, H); }
+}
+function coverSpot() {
+  ctx.save(); const g = ctx.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, "rgba(0,0,0,.65)"); g.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 900);
+  ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+  COVERTXT.forEach(([s, y, size, col]) => { ctx.font = MS(size, 900); ctx.lineWidth = size * 0.15; ctx.strokeStyle = "#111"; ctx.strokeText(s, 540, y); ctx.fillStyle = col; ctx.fillText(s, 540, y); });
+  ctx.restore();
+}
+Promise.all([document.fonts.load(MS(64, 900)), document.fonts.load(MS(40, 800)), document.fonts.load(MS(30, 700)), document.fonts.load(MONO(40))].concat(typeof HAND === "function" ? [document.fonts.load(HAND(60, 700))] : []).concat(typeof SERIF === "function" ? [document.fonts.load(SERIF(64, 700)), document.fonts.load(SERIF(30, 600))] : [])).then(() => {
+  const tl = gsap.timeline({ paused: true }); const st = { t: 0 };
+  tl.fromTo(st, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(COVER ? COVER_T : st.t) }, 0);
+  render(COVER ? COVER_T : 0); window.__timelines["world"] = tl; markReady();
+});
+
+  </script>
+</template>

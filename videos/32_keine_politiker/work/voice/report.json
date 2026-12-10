@@ -1,0 +1,52 @@
+{
+ "pA": {
+  "text": "[excited] Über Nacht sind alle Politiker verschwunden. Alle sechshundertdreißig Sitze im Bundestag: leer.",
+  "heard": "Über Nacht sind alle Politiker verschwunden, alle 630 Sitze im Bundestag leer.",
+  "sim": 1.0
+ },
+ "pB": {
+  "text": "[mysterious] Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+  "heard": "Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+  "sim": 1.0
+ },
+ "pC": {
+  "text": "[excited] Sieben Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos. [sarcastic] Doch der Bus kommt. Sogar pünktlich.",
+  "heard": "Sieben Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos, doch der Bus kommt. Sogar pünktlich.",
+  "sim": 0.965
+ },
+ "pD": {
+  "text": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter. Denn fünf Komma vier Millionen Menschen arbeiten im öffentlichen Dienst.",
+  "heard": "Krankenhaus, Polizei, Müllabfuhr – alles läuft weiter. Denn 5,4 Millionen Menschen arbeiten im öffentlichen Dienst.",
+  "sim": 1.0
+ },
+ "pE": {
+  "text": "Belgien hatte sogar fünfhunderteinundvierzig Tage keine neue Regierung. [curious] Klingt entspannt? Dann spul ein Jahr vor.",
+  "heard": "Belgien hatte sogar 541 Tage keine neue Regierung. Klingt entspannt, dann spule ein Jahr vor.",
+  "sim": 0.994
+ },
+ "pF": {
+  "text": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+  "heard": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+  "sim": 1.0
+ },
+ "pG": {
+  "text": "[serious] Und dann kommt die Flut. Zweitausendeinundzwanzig beschloss der Bundestag bis zu dreißig Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+  "heard": "Und dann kommt die Flut. 2021 beschloss der Bundestag bis zu 30 Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+  "sim": 1.0
+ },
+ "pH": {
+  "text": "[mysterious] Und genau dann setzt sich jemand auf den leeren Stuhl. [serious] Niemand hat ihn gewählt.",
+  "heard": "Und genau dann setzt sich jemand auf den leeren Stuhl. Niemand hat ihn gewählt.",
+  "sim": 1.0
+ },
+ "pI": {
+  "text": "Also treffen sich alle auf dem Marktplatz. Sie streiten, stimmen ab und wählen Vertreter.",
+  "heard": "Also treffen sich alle auf dem Marktplatz, sie streiten, stimmen ab und wählen Vertreter.",
+  "sim": 1.0
+ },
+ "pJ": {
+  "text": "[excited] Glückwunsch: Du hast gerade Politiker neu erfunden. [curious] Würdest du kandidieren? Ja oder nein?",
+  "heard": "Glückwunsch, du hast gerade Politiker neu erfunden. Würdest du kandidieren? Ja oder nein?",
+  "sim": 1.0
+ }
+}

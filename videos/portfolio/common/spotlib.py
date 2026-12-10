@@ -211,7 +211,7 @@ def world_file(sp, js_files, cover):
     consts = "".join(f"const {k} = {json.dumps(v, ensure_ascii=False)};\n" for k, v in D.items())
     consts += f"const DUR = {sp.dur};\nconst LAST = {round(sp.last, 3)};\nconst COVER = {'true' if cover else 'false'};\nconst COVER_T = {sp.cover_t};\n"
     fonts = os.path.join(sp.here, "assets", "fonts"); extra = ""   # project-local fonts (variable TTFs), used when present
-    for fam, fn, wr in (("Montserrat", "Montserrat.ttf", "100 900"), ("Caveat", "Caveat.ttf", "400 700")):
+    for fam, fn, wr in (("Montserrat", "Montserrat.ttf", "100 900"), ("Caveat", "Caveat.ttf", "400 700"), ("Crimson Pro", "CrimsonPro.ttf", "200 900")):
         if os.path.exists(os.path.join(fonts, fn)): extra += f'  @font-face{{font-family:"{fam}";font-weight:{wr};src:url("assets/fonts/{fn}") format("truetype")}}\n'
     return f"""<template>
   <style>
@@ -223,7 +223,7 @@ def world_file(sp, js_files, cover):
   <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
     <canvas id="w-canvas" width="1080" height="1920"></canvas>
     <div class="fp" style="font-family:Montserrat;font-weight:900">ÄÖÜß STOPP €</div><div class="fp" style="font-family:Montserrat;font-weight:800">Werner Haustechnik</div><div class="fp" style="font-family:Montserrat;font-weight:700">Café Morgenrot</div>
-    <div class="fp" style="font-family:Montserrat;font-weight:600">Warenkorb</div><div class="fp" style="font-family:'JetBrains Mono';font-weight:700">07:40 19,99</div><div class="fp" style="font-family:Caveat;font-weight:700">Geh zum Turm</div>
+    <div class="fp" style="font-family:Montserrat;font-weight:600">Warenkorb</div><div class="fp" style="font-family:'JetBrains Mono';font-weight:700">07:40 19,99</div><div class="fp" style="font-family:Caveat;font-weight:700">Geh zum Turm</div><div class="fp" style="font-family:'Crimson Pro';font-weight:700">Über 630 Sitze</div>
   </div>
   <script>
 {consts}

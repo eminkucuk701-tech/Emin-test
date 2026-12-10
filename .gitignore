@@ -110,3 +110,19 @@ videos/31_zu_viele_menschen/work/voice/*.take*
 videos/31_zu_viele_menschen/assets/audio/voice_eq.wav
 videos/31_zu_viele_menschen/assets/audio/voice_raw.wav
 videos/31_zu_viele_menschen/assets/audio/mix.wav
+# Folge 32 (videos/32_keine_politiker): explainer on the spot framework; scene source in work/, voice takes kept, generated mixes stay local
+!videos/32_keine_politiker/work/
+videos/32_keine_politiker/work/*
+!videos/32_keine_politiker/work/_engine.js
+!videos/32_keine_politiker/work/_people.js
+!videos/32_keine_politiker/work/_world.js
+!videos/32_keine_politiker/work/_sets.js
+!videos/32_keine_politiker/work/_sets2.js
+!videos/32_keine_politiker/work/_scenes.js
+!videos/32_keine_politiker/work/_scenes2.js
+!videos/32_keine_politiker/work/_text.js
+!videos/32_keine_politiker/work/voice/
+videos/32_keine_politiker/work/voice/*.take*
+videos/32_keine_politiker/assets/audio/voice_eq.wav
+videos/32_keine_politiker/assets/audio/voice_raw.wav
+videos/32_keine_politiker/assets/audio/mix.wav

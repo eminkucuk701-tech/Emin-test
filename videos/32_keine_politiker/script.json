@@ -1,0 +1,131 @@
+{
+ "title": "32_keine_politiker",
+ "lines": [
+  {
+   "id": "s01",
+   "text": "Über Nacht sind alle Politiker verschwunden.",
+   "show": "Über Nacht sind alle Politiker verschwunden.",
+   "key": "verschwunden."
+  },
+  {
+   "id": "s02",
+   "text": "Alle sechshundertdreißig Sitze im Bundestag: leer.",
+   "show": "Alle 630 Sitze im Bundestag: leer.",
+   "key": "leer."
+  },
+  {
+   "id": "s03",
+   "text": "Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "show": "Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "key": "Stuhl"
+  },
+  {
+   "id": "s04",
+   "text": "Sieben Uhr. Dein Handy explodiert.",
+   "show": "7 Uhr. Dein Handy explodiert.",
+   "key": "explodiert."
+  },
+  {
+   "id": "s05",
+   "text": "Du rennst raus und erwartest Chaos.",
+   "show": "Du rennst raus und erwartest Chaos.",
+   "key": "Chaos."
+  },
+  {
+   "id": "s06",
+   "text": "Doch der Bus kommt. Sogar pünktlich.",
+   "show": "Doch der Bus kommt. Sogar pünktlich.",
+   "key": "pünktlich."
+  },
+  {
+   "id": "s07",
+   "text": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter.",
+   "show": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter.",
+   "key": "weiter."
+  },
+  {
+   "id": "s08",
+   "text": "Denn fünf Komma vier Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "show": "Denn 5,4 Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "key": "5,4 Millionen"
+  },
+  {
+   "id": "s09",
+   "text": "Belgien hatte sogar fünfhunderteinundvierzig Tage keine neue Regierung.",
+   "show": "Belgien hatte sogar 541 Tage keine neue Regierung.",
+   "key": "541 Tage"
+  },
+  {
+   "id": "s10",
+   "text": "Klingt entspannt? Dann spul ein Jahr vor.",
+   "show": "Klingt entspannt? Dann spul ein Jahr vor.",
+   "key": "Jahr"
+  },
+  {
+   "id": "s11",
+   "text": "Ohne Parlament gibt es keinen neuen Haushalt.",
+   "show": "Ohne Parlament gibt es keinen neuen Haushalt.",
+   "key": "Haushalt."
+  },
+  {
+   "id": "s12",
+   "text": "Der Staat darf nur noch das Nötigste bezahlen.",
+   "show": "Der Staat darf nur noch das Nötigste bezahlen.",
+   "key": "Nötigste"
+  },
+  {
+   "id": "s13",
+   "text": "Und dann kommt die Flut.",
+   "show": "Und dann kommt die Flut.",
+   "key": "Flut."
+  },
+  {
+   "id": "s14",
+   "text": "Zweitausendeinundzwanzig beschloss der Bundestag bis zu dreißig Milliarden Euro Fluthilfe.",
+   "show": "2021 beschloss der Bundestag bis zu 30 Milliarden Euro Fluthilfe.",
+   "key": "30 Milliarden"
+  },
+  {
+   "id": "s15",
+   "text": "Jetzt ist niemand da, der das beschließen kann.",
+   "show": "Jetzt ist niemand da, der das beschließen kann.",
+   "key": "niemand"
+  },
+  {
+   "id": "s16",
+   "text": "Und genau dann setzt sich jemand auf den leeren Stuhl.",
+   "show": "Und genau dann setzt sich jemand auf den leeren Stuhl.",
+   "key": "Stuhl."
+  },
+  {
+   "id": "s17",
+   "text": "Niemand hat ihn gewählt.",
+   "show": "Niemand hat ihn gewählt.",
+   "key": "gewählt."
+  },
+  {
+   "id": "s18",
+   "text": "Also treffen sich alle auf dem Marktplatz.",
+   "show": "Also treffen sich alle auf dem Marktplatz.",
+   "key": "Marktplatz."
+  },
+  {
+   "id": "s19",
+   "text": "Sie streiten, stimmen ab und wählen Vertreter.",
+   "show": "Sie streiten, stimmen ab und wählen Vertreter.",
+   "key": "wählen"
+  },
+  {
+   "id": "s20",
+   "text": "Glückwunsch: Du hast gerade Politiker neu erfunden.",
+   "show": "Glückwunsch: Du hast gerade Politiker neu erfunden.",
+   "key": "neu erfunden."
+  },
+  {
+   "id": "s21",
+   "text": "Würdest du kandidieren? Ja oder nein?",
+   "show": "Würdest du kandidieren? Ja oder nein?",
+   "key": "kandidieren?"
+  }
+ ]
+}

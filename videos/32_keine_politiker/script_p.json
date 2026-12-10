@@ -1,0 +1,126 @@
+{
+ "title": "32_keine_politiker",
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Über Nacht sind alle Politiker verschwunden. Alle sechshundertdreißig Sitze im Bundestag: leer.",
+   "el_text": "[excited] Über Nacht sind alle Politiker verschwunden. Alle sechshundertdreißig Sitze im Bundestag: leer.",
+   "check": "Über Nacht sind alle Politiker verschwunden. Alle 630 Sitze im Bundestag: leer.",
+   "members": [
+    "s01",
+    "s02"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.3
+  },
+  {
+   "id": "pB",
+   "text": "Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "el_text": "[mysterious] Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "check": "Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "members": [
+    "s03"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pC",
+   "text": "Sieben Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos. Doch der Bus kommt. Sogar pünktlich.",
+   "el_text": "[excited] Sieben Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos. [sarcastic] Doch der Bus kommt. Sogar pünktlich.",
+   "check": "7 Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos. Doch der Bus kommt. Sogar pünktlich.",
+   "members": [
+    "s04",
+    "s05",
+    "s06"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pD",
+   "text": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter. Denn fünf Komma vier Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "el_text": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter. Denn fünf Komma vier Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "check": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter. Denn 5,4 Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "members": [
+    "s07",
+    "s08"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pE",
+   "text": "Belgien hatte sogar fünfhunderteinundvierzig Tage keine neue Regierung. Klingt entspannt? Dann spul ein Jahr vor.",
+   "el_text": "Belgien hatte sogar fünfhunderteinundvierzig Tage keine neue Regierung. [curious] Klingt entspannt? Dann spul ein Jahr vor.",
+   "check": "Belgien hatte sogar 541 Tage keine neue Regierung. Klingt entspannt? Dann spul ein Jahr vor.",
+   "members": [
+    "s09",
+    "s10"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pF",
+   "text": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+   "el_text": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+   "check": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+   "members": [
+    "s11",
+    "s12"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pG",
+   "text": "Und dann kommt die Flut. Zweitausendeinundzwanzig beschloss der Bundestag bis zu dreißig Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+   "el_text": "[serious] Und dann kommt die Flut. Zweitausendeinundzwanzig beschloss der Bundestag bis zu dreißig Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+   "check": "Und dann kommt die Flut. 2021 beschloss der Bundestag bis zu 30 Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+   "members": [
+    "s13",
+    "s14",
+    "s15"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pH",
+   "text": "Und genau dann setzt sich jemand auf den leeren Stuhl. Niemand hat ihn gewählt.",
+   "el_text": "[mysterious] Und genau dann setzt sich jemand auf den leeren Stuhl. [serious] Niemand hat ihn gewählt.",
+   "check": "Und genau dann setzt sich jemand auf den leeren Stuhl. Niemand hat ihn gewählt.",
+   "members": [
+    "s16",
+    "s17"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.35
+  },
+  {
+   "id": "pI",
+   "text": "Also treffen sich alle auf dem Marktplatz. Sie streiten, stimmen ab und wählen Vertreter.",
+   "el_text": "Also treffen sich alle auf dem Marktplatz. Sie streiten, stimmen ab und wählen Vertreter.",
+   "check": "Also treffen sich alle auf dem Marktplatz. Sie streiten, stimmen ab und wählen Vertreter.",
+   "members": [
+    "s18",
+    "s19"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pJ",
+   "text": "Glückwunsch: Du hast gerade Politiker neu erfunden. Würdest du kandidieren? Ja oder nein?",
+   "el_text": "[excited] Glückwunsch: Du hast gerade Politiker neu erfunden. [curious] Würdest du kandidieren? Ja oder nein?",
+   "check": "Glückwunsch: Du hast gerade Politiker neu erfunden. Würdest du kandidieren? Ja oder nein?",
+   "members": [
+    "s20",
+    "s21"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  }
+ ]
+}

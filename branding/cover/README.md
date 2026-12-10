@@ -32,6 +32,7 @@ Alles Wichtige liegt im Bereich, den TikTok im Profil-Raster zeigt (mittlerer 3:
 | `18_allein_tag3.png` | Allein auf der Welt – Tag 3 | WER STEHT DA HINTEN? (Gestalt im Tunnel, Mütze im Vordergrund) |
 | `19_bunker_teil3.png` | 100 Tage im Bunker – Teil 3 (A) | ES DREHT SICH VON SELBST. (Hand greift nach dem Rad, Funken) |
 | `20_zu_viele_menschen.png` | Was, wenn es zu viele Menschen gibt? (Erklärvideo) | ALLE MENSCHEN AUF 1 INSEL? (Korsika voller gelber Punkte) |
+| `21_keine_politiker.png` | Was, wenn es keine Politiker mehr gibt? (Erklärvideo) | ALLE POLITIKER WEG? (Plenarsaal, vordere Reihen zerfallen zu Staub) |
 
 ## So kommen die Cover ins Profil
 
