@@ -1,0 +1,148 @@
+{
+ "title": "100 Tage im Bunker – Teil 3 (A: Luke auf)",
+ "lines": [
+  {
+   "id": "n01",
+   "text": "Du greifst nach dem Rad. Aber es dreht sich schon. Von selbst.",
+   "keys": [
+    "Rad.",
+    "selbst.",
+    "selbst!"
+   ]
+  },
+  {
+   "id": "n02",
+   "text": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+   "keys": [
+    "unten.",
+    "Luke"
+   ]
+  },
+  {
+   "id": "n03",
+   "text": "Tag hundertfünf. Die Luke springt auf. Und unten: niemand.",
+   "keys": [
+    "hundertfünf.",
+    "niemand."
+   ]
+  },
+  {
+   "id": "n04",
+   "text": "Nur eine Leiter. Und nasse Handabdrücke. Ganz frisch.",
+   "keys": [
+    "Handabdrücke.",
+    "frisch."
+   ]
+  },
+  {
+   "id": "n05",
+   "text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+   "keys": [
+    "Kevin"
+   ]
+  },
+  {
+   "id": "n06",
+   "text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig.",
+   "keys": [
+    "Kanarienvögel",
+    "giftig."
+   ]
+  },
+  {
+   "id": "n07",
+   "text": "Du hast Kevin.",
+   "keys": [
+    "Kevin."
+   ]
+  },
+  {
+   "id": "n08",
+   "text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche.",
+   "keys": [
+    "Zwanzig",
+    "Striche."
+   ]
+  },
+  {
+   "id": "n09",
+   "text": "Hundertfünf Stück. Jemand zählt die Tage. Genau wie du.",
+   "keys": [
+    "Hundertfünf",
+    "du."
+   ]
+  },
+  {
+   "id": "n10",
+   "text": "Und die Kreide rollt noch.",
+   "keys": [
+    "rollt"
+   ]
+  },
+  {
+   "id": "n11",
+   "text": "Dann rauscht ein Funkgerät. Die Stimme kennst du:",
+   "keys": [
+    "Funkgerät.",
+    "kennst"
+   ]
+  },
+  {
+   "id": "r01",
+   "text": "Bleiben Sie unten. Egal, was Sie hören.",
+   "keys": []
+  },
+  {
+   "id": "n12",
+   "text": "Die Durchsage kam nie von draußen. Sondern von hier unten.",
+   "keys": [
+    "nie",
+    "hier"
+   ]
+  },
+  {
+   "id": "n14",
+   "text": "Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+   "keys": [
+    "Streichholzschachtel.",
+    "Kevin."
+   ]
+  },
+  {
+   "id": "n15",
+   "text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben.",
+   "keys": [
+    "knallt",
+    "oben."
+   ]
+  },
+  {
+   "id": "n16",
+   "text": "Hinter dir flüstert jemand:",
+   "keys": [
+    "Hinter"
+   ]
+  },
+  {
+   "id": "c01",
+   "text": "Endlich bist du da.",
+   "keys": []
+  },
+  {
+   "id": "n17",
+   "text": "A: Umdrehen. B: Rennen.",
+   "keys": [
+    "A:",
+    "B:"
+   ]
+  },
+  {
+   "id": "n18",
+   "text": "Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+   "keys": [
+    "Schreib",
+    "hundertsechs."
+   ]
+  }
+ ]
+}

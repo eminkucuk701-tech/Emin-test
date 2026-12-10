@@ -1,0 +1,1279 @@
+{
+ "duration": 63.49,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "[whispers] Tag hunderteins. Eine Taschenlampe. Direkt in dein Gesicht.",
+   "t0": 0.0,
+   "t1": 4.178
+  },
+  {
+   "id": "p1",
+   "text": "Da ist er. Der aus dem Bunker.",
+   "t0": 4.478,
+   "t1": 7.085
+  },
+  {
+   "id": "p2",
+   "text": "[excited] Tag hundert. Die Tür geht auf. Aber du ziehst sie wieder zu. So wie das Radio gesagt hat.",
+   "t0": 7.985,
+   "t1": 12.7
+  },
+  {
+   "id": "p3",
+   "text": "Am nächsten Morgen: der letzte Schluck Wasser. Wasser für hundert Tage. Und heute ist Tag hunderteins.",
+   "t0": 13.0,
+   "t1": 20.036
+  },
+  {
+   "id": "p4",
+   "text": "Also gehst du raus. Kevin sitzt in deiner Tasche. Er wurde nicht gefragt.",
+   "t0": 20.336,
+   "t1": 24.867
+  },
+  {
+   "id": "p5",
+   "text": "Draußen. Asche. Überall. [whispers] Und kein einziges Geräusch.",
+   "t0": 25.167,
+   "t1": 30.059
+  },
+  {
+   "id": "p6",
+   "text": "Im Licht deiner Lampe: Fußspuren. Ganz frisch. Sie führen direkt zu deiner Bunkertür.",
+   "t0": 30.359,
+   "t1": 35.925
+  },
+  {
+   "id": "p7",
+   "text": "Daneben ein Stuhl. Und hundert Striche an der Wand. [whispers] Jemand hat hier draußen gewartet. Die ganzen hundert Tage.",
+   "t0": 36.225,
+   "t1": 43.509
+  },
+  {
+   "id": "p8",
+   "text": "[excited] Dann gehen drei Lichter an. Drei Gestalten mit Gasmasken.",
+   "t0": 43.809,
+   "t1": 47.386
+  },
+  {
+   "id": "p9",
+   "text": "Ganz ruhig. Wir bringen dich in die Zone. Dort gibt es Wasser.",
+   "t0": 47.686,
+   "t1": 51.851
+  },
+  {
+   "id": "p10",
+   "text": "Kevin verkriecht sich ganz tief in deine Tasche. Und Kevin hat vor nichts Angst.",
+   "t0": 52.201,
+   "t1": 56.506
+  },
+  {
+   "id": "p11",
+   "text": "[excited] Gehst du mit? Schreib JA oder NEIN in die Kommentare. Die Mehrheit entscheidet Tag hundertzwei.",
+   "t0": 56.806,
+   "t1": 62.59
+  }
+ ],
+ "words": [
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 0.224,
+   "t1": 0.266,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "101.",
+   "src": "hunderteins.",
+   "t0": 0.303,
+   "t1": 1.081,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Eine",
+   "src": "Eine",
+   "t0": 1.214,
+   "t1": 1.747,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Taschenlampe.",
+   "src": "Taschenlampe.",
+   "t0": 1.803,
+   "t1": 2.488,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Direkt",
+   "src": "Direkt",
+   "t0": 2.621,
+   "t1": 3.303,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 3.352,
+   "t1": 3.451,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 3.481,
+   "t1": 3.599,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Gesicht.",
+   "src": "Gesicht.",
+   "t0": 3.673,
+   "t1": 4.192,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Da",
+   "src": "Da",
+   "t0": 4.478,
+   "t1": 4.626,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 4.681,
+   "t1": 4.848,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "er.",
+   "src": "er.",
+   "t0": 4.922,
+   "t1": 5.144,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 5.348,
+   "t1": 5.959,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "aus",
+   "src": "aus",
+   "t0": 6.015,
+   "t1": 6.181,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 6.237,
+   "t1": 6.404,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Bunker.",
+   "src": "Bunker.",
+   "t0": 6.478,
+   "t1": 7.07,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 8.059,
+   "t1": 8.101,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "100.",
+   "src": "hundert.",
+   "t0": 8.138,
+   "t1": 8.545,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 8.619,
+   "t1": 8.842,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Tür",
+   "src": "Tür",
+   "t0": 8.879,
+   "t1": 8.99,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "geht",
+   "src": "geht",
+   "t0": 9.034,
+   "t1": 9.212,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "auf.",
+   "src": "auf.",
+   "t0": 9.268,
+   "t1": 9.508,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 9.627,
+   "t1": 10.101,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 10.15,
+   "t1": 10.249,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "ziehst",
+   "src": "ziehst",
+   "t0": 10.268,
+   "t1": 10.397,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "sie",
+   "src": "sie",
+   "t0": 10.434,
+   "t1": 10.545,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "wieder",
+   "src": "wieder",
+   "t0": 10.577,
+   "t1": 10.768,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "zu.",
+   "src": "zu.",
+   "t0": 10.817,
+   "t1": 10.99,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "So",
+   "src": "So",
+   "t0": 11.163,
+   "t1": 11.508,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 11.545,
+   "t1": 11.657,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 11.694,
+   "t1": 11.805,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Radio",
+   "src": "Radio",
+   "t0": 11.854,
+   "t1": 12.101,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "gesagt",
+   "src": "gesagt",
+   "t0": 12.157,
+   "t1": 12.471,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "hat.",
+   "src": "hat.",
+   "t0": 12.49,
+   "t1": 12.694,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Am",
+   "src": "Am",
+   "t0": 13.0,
+   "t1": 13.148,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "nächsten",
+   "src": "nächsten",
+   "t0": 13.189,
+   "t1": 13.518,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Morgen:",
+   "src": "Morgen:",
+   "t0": 13.555,
+   "t1": 13.963,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 14.092,
+   "t1": 14.481,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "letzte",
+   "src": "letzte",
+   "t0": 14.555,
+   "t1": 15.0,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Schluck",
+   "src": "Schluck",
+   "t0": 15.029,
+   "t1": 15.222,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Wasser.",
+   "src": "Wasser.",
+   "t0": 15.264,
+   "t1": 15.592,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Wasser",
+   "src": "Wasser",
+   "t0": 15.719,
+   "t1": 16.481,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "für",
+   "src": "für",
+   "t0": 16.537,
+   "t1": 16.703,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "100",
+   "src": "hundert",
+   "t0": 16.777,
+   "t1": 17.0,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Tage.",
+   "src": "Tage.",
+   "t0": 17.089,
+   "t1": 17.518,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 17.648,
+   "t1": 18.037,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "heute",
+   "src": "heute",
+   "t0": 18.074,
+   "t1": 18.259,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 18.314,
+   "t1": 18.481,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 18.537,
+   "t1": 18.703,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "101.",
+   "src": "hunderteins.",
+   "t0": 18.74,
+   "t1": 19.963,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 20.336,
+   "t1": 20.558,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "gehst",
+   "src": "gehst",
+   "t0": 20.577,
+   "t1": 20.706,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 20.731,
+   "t1": 20.78,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "raus.",
+   "src": "raus.",
+   "t0": 20.817,
+   "t1": 21.225,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "Kevin",
+   "src": "Kevin",
+   "t0": 21.336,
+   "t1": 21.891,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "sitzt",
+   "src": "sitzt",
+   "t0": 21.947,
+   "t1": 22.188,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 22.213,
+   "t1": 22.262,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 22.287,
+   "t1": 22.484,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Tasche.",
+   "src": "Tasche.",
+   "t0": 22.54,
+   "t1": 22.928,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Er",
+   "src": "Er",
+   "t0": 23.077,
+   "t1": 23.373,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "wurde",
+   "src": "wurde",
+   "t0": 23.398,
+   "t1": 23.521,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 23.558,
+   "t1": 23.743,
+   "key": true,
+   "line": "p4"
+  },
+  {
+   "w": "gefragt.",
+   "src": "gefragt.",
+   "t0": 23.78,
+   "t1": 24.854,
+   "key": false,
+   "line": "p4"
+  },
+  {
+   "w": "Draußen.",
+   "src": "Draußen:",
+   "t0": 25.167,
+   "t1": 25.944,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Asche.",
+   "src": "Asche.",
+   "t0": 26.056,
+   "t1": 26.759,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "Überall.",
+   "src": "Überall.",
+   "t0": 26.811,
+   "t1": 27.241,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 27.581,
+   "t1": 27.692,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "kein",
+   "src": "kein",
+   "t0": 27.781,
+   "t1": 28.136,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "einziges",
+   "src": "einziges",
+   "t0": 28.229,
+   "t1": 28.803,
+   "key": false,
+   "line": "p5"
+  },
+  {
+   "w": "Geräusch.",
+   "src": "Geräusch.",
+   "t0": 28.877,
+   "t1": 30.062,
+   "key": true,
+   "line": "p5"
+  },
+  {
+   "w": "Im",
+   "src": "Im",
+   "t0": 30.359,
+   "t1": 30.433,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Licht",
+   "src": "Licht",
+   "t0": 30.483,
+   "t1": 30.73,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 30.755,
+   "t1": 30.952,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Lampe:",
+   "src": "Lampe:",
+   "t0": 30.989,
+   "t1": 31.693,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Fußspuren.",
+   "src": "Fußspuren.",
+   "t0": 31.785,
+   "t1": 32.804,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Ganz",
+   "src": "Ganz",
+   "t0": 32.989,
+   "t1": 33.322,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "frisch.",
+   "src": "frisch.",
+   "t0": 33.371,
+   "t1": 34.026,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 34.109,
+   "t1": 34.359,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "führen",
+   "src": "führen",
+   "t0": 34.396,
+   "t1": 34.656,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "direkt",
+   "src": "direkt",
+   "t0": 34.698,
+   "t1": 34.952,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 34.977,
+   "t1": 35.026,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "deiner",
+   "src": "deiner",
+   "t0": 35.051,
+   "t1": 35.322,
+   "key": false,
+   "line": "p6"
+  },
+  {
+   "w": "Bunkertür.",
+   "src": "Bunkertür.",
+   "t0": 35.359,
+   "t1": 35.915,
+   "key": true,
+   "line": "p6"
+  },
+  {
+   "w": "Daneben",
+   "src": "Daneben",
+   "t0": 36.225,
+   "t1": 36.596,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 36.633,
+   "t1": 36.744,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Stuhl.",
+   "src": "Stuhl.",
+   "t0": 36.843,
+   "t1": 37.337,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 37.54,
+   "t1": 38.151,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "100",
+   "src": "hundert",
+   "t0": 38.225,
+   "t1": 38.522,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Striche",
+   "src": "Striche",
+   "t0": 38.577,
+   "t1": 38.892,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "an",
+   "src": "an",
+   "t0": 38.917,
+   "t1": 38.966,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 38.985,
+   "t1": 39.04,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Wand.",
+   "src": "Wand.",
+   "t0": 39.1,
+   "t1": 39.855,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Jemand",
+   "src": "Jemand",
+   "t0": 40.195,
+   "t1": 40.262,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 40.28,
+   "t1": 40.336,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "hier",
+   "src": "hier",
+   "t0": 40.365,
+   "t1": 40.484,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "draußen",
+   "src": "draußen",
+   "t0": 40.502,
+   "t1": 40.706,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "gewartet.",
+   "src": "gewartet.",
+   "t0": 40.743,
+   "t1": 41.299,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 41.428,
+   "t1": 41.817,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "ganzen",
+   "src": "ganzen",
+   "t0": 41.854,
+   "t1": 42.188,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "100",
+   "src": "hundert",
+   "t0": 42.225,
+   "t1": 42.484,
+   "key": true,
+   "line": "p7"
+  },
+  {
+   "w": "Tage.",
+   "src": "Tage.",
+   "t0": 42.558,
+   "t1": 43.521,
+   "key": false,
+   "line": "p7"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 43.883,
+   "t1": 43.907,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "gehen",
+   "src": "gehen",
+   "t0": 43.944,
+   "t1": 44.13,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 44.174,
+   "t1": 44.352,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Lichter",
+   "src": "Lichter",
+   "t0": 44.401,
+   "t1": 44.722,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "an.",
+   "src": "an.",
+   "t0": 44.796,
+   "t1": 45.241,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "3",
+   "src": "Drei",
+   "t0": 45.389,
+   "t1": 45.611,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Gestalten",
+   "src": "Gestalten",
+   "t0": 45.67,
+   "t1": 46.13,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "mit",
+   "src": "mit",
+   "t0": 46.148,
+   "t1": 46.204,
+   "key": false,
+   "line": "p8"
+  },
+  {
+   "w": "Gasmasken.",
+   "src": "Gasmasken.",
+   "t0": 46.278,
+   "t1": 47.389,
+   "key": true,
+   "line": "p8"
+  },
+  {
+   "w": "Ganz",
+   "src": "Ganz",
+   "t0": 47.686,
+   "t1": 48.131,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "ruhig.",
+   "src": "ruhig.",
+   "t0": 48.186,
+   "t1": 48.649,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Wir",
+   "src": "Wir",
+   "t0": 48.76,
+   "t1": 49.094,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "bringen",
+   "src": "bringen",
+   "t0": 49.131,
+   "t1": 49.39,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "dich",
+   "src": "dich",
+   "t0": 49.434,
+   "t1": 49.612,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 49.637,
+   "t1": 49.686,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 49.723,
+   "t1": 49.834,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Zone.",
+   "src": "Zone.",
+   "t0": 49.938,
+   "t1": 50.723,
+   "key": true,
+   "line": "p9"
+  },
+  {
+   "w": "Dort",
+   "src": "Dort",
+   "t0": 50.782,
+   "t1": 51.02,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "gibt",
+   "src": "gibt",
+   "t0": 51.064,
+   "t1": 51.242,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 51.291,
+   "t1": 51.39,
+   "key": false,
+   "line": "p9"
+  },
+  {
+   "w": "Wasser.",
+   "src": "Wasser.",
+   "t0": 51.443,
+   "t1": 51.834,
+   "key": true,
+   "line": "p9"
+  },
+  {
+   "w": "Kevin",
+   "src": "Kevin",
+   "t0": 52.201,
+   "t1": 52.423,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "verkriecht",
+   "src": "verkriecht",
+   "t0": 52.482,
+   "t1": 52.868,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 52.912,
+   "t1": 53.09,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "ganz",
+   "src": "ganz",
+   "t0": 53.179,
+   "t1": 53.534,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "tief",
+   "src": "tief",
+   "t0": 53.571,
+   "t1": 53.756,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 53.781,
+   "t1": 53.83,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "deine",
+   "src": "deine",
+   "t0": 53.868,
+   "t1": 54.053,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Tasche.",
+   "src": "Tasche.",
+   "t0": 54.108,
+   "t1": 54.756,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 54.84,
+   "t1": 55.09,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Kevin",
+   "src": "Kevin",
+   "t0": 55.164,
+   "t1": 55.534,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 55.571,
+   "t1": 55.682,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "vor",
+   "src": "vor",
+   "t0": 55.719,
+   "t1": 55.83,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "nichts",
+   "src": "nichts",
+   "t0": 55.862,
+   "t1": 56.053,
+   "key": true,
+   "line": "p10"
+  },
+  {
+   "w": "Angst.",
+   "src": "Angst.",
+   "t0": 56.108,
+   "t1": 56.497,
+   "key": false,
+   "line": "p10"
+  },
+  {
+   "w": "Gehst",
+   "src": "Gehst",
+   "t0": 56.869,
+   "t1": 57.028,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 57.053,
+   "t1": 57.102,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "mit?",
+   "src": "mit?",
+   "t0": 57.158,
+   "t1": 57.695,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Schreib",
+   "src": "Schreib",
+   "t0": 57.788,
+   "t1": 58.288,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "JA",
+   "src": "JA",
+   "t0": 58.387,
+   "t1": 58.584,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 58.614,
+   "t1": 58.732,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "NEIN",
+   "src": "NEIN",
+   "t0": 58.781,
+   "t1": 58.954,
+   "key": true,
+   "line": "p11"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 59.003,
+   "t1": 59.102,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 59.121,
+   "t1": 59.176,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Kommentare.",
+   "src": "Kommentare.",
+   "t0": 59.214,
+   "t1": 59.769,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 59.936,
+   "t1": 60.436,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Mehrheit",
+   "src": "Mehrheit",
+   "t0": 60.465,
+   "t1": 60.732,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "entscheidet",
+   "src": "entscheidet",
+   "t0": 60.762,
+   "t1": 61.176,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "Tag",
+   "src": "Tag",
+   "t0": 61.288,
+   "t1": 61.621,
+   "key": false,
+   "line": "p11"
+  },
+  {
+   "w": "102.",
+   "src": "hundertzwei.",
+   "t0": 61.658,
+   "t1": 62.584,
+   "key": true,
+   "line": "p11"
+  }
+ ]
+}

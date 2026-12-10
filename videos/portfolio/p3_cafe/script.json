@@ -1,0 +1,68 @@
+{
+ "title": "p3_cafe",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "POV: Sieben Uhr vierzig. Deine Bahn kommt in zwölf Minuten.",
+   "keys": [
+    "POV:",
+    "zwölf"
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Und du brauchst Kaffee. Jetzt.",
+   "keys": [
+    "Kaffee.",
+    "Jetzt."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Café Morgenrot, direkt am Bahnhof.",
+   "keys": [
+    "Morgenrot,"
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Du bestellst in der App, und wenn du reinkommst, steht dein Cappuccino schon da.",
+   "keys": [
+    "App,",
+    "Cappuccino"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Dazu ein Croissant. Noch warm.",
+   "keys": [
+    "Croissant.",
+    "warm."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Und jeder zehnte Kaffee? Geht auf uns.",
+   "keys": [
+    "zehnte",
+    "uns."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Du erwischst die Bahn. Mit Kaffee. Läuft.",
+   "keys": [
+    "Bahn.",
+    "Läuft."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Café Morgenrot. Wir sehen uns morgen früh.",
+   "keys": [
+    "Morgenrot.",
+    "morgen"
+   ]
+  }
+ ]
+}

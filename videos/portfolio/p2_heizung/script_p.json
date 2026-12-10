@@ -1,0 +1,65 @@
+{
+ "title": "p2_heizung",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Deine Heizung gluckert und wird oben nicht richtig warm? Dann ist Luft drin. Und die kostet dich bei jedem Heizen Geld. So entlüftest du in drei Schritten.",
+   "keys": [
+    "gluckert",
+    "warm?",
+    "Luft",
+    "Geld.",
+    "drei"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l00",
+    "l01",
+    "l02"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Erstens: Thermostat voll aufdrehen, Umwälzpumpe ausschalten und eine Stunde warten. Zweitens: Mit dem Entlüftungsschlüssel das Ventil öffnen. Es zischt. Kommt Wasser, sofort zudrehen. Tuch drunter nicht vergessen.",
+   "keys": [
+    "Erstens:",
+    "Stunde",
+    "Zweitens:",
+    "zischt.",
+    "Wasser,",
+    "zudrehen."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l03",
+    "l04",
+    "l05"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Drittens: Am Kessel den Wasserdruck prüfen. Meist sollte er zwischen eins und zwei Bar liegen.",
+   "keys": [
+    "Drittens:",
+    "Bar"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l06"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Immer noch kalt? Dann ruf uns an. Werner Haustechnik. In Musterstadt meist innerhalb von achtundvierzig Stunden bei dir.",
+   "keys": [
+    "kalt?",
+    "Werner",
+    "achtundvierzig"
+   ],
+   "gap": 0.3,
+   "members": [
+    "l07"
+   ]
+  }
+ ]
+}

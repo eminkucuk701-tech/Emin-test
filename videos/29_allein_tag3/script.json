@@ -1,0 +1,285 @@
+{
+ "title": "Allein auf der Welt – Tag 3",
+ "lines": [
+  {
+   "id": "n00",
+   "text": "Wem folgst du?",
+   "keys": [
+    "folgst"
+   ]
+  },
+  {
+   "id": "n01",
+   "text": "Drei: Keks.",
+   "keys": [
+    "Keks."
+   ]
+  },
+  {
+   "id": "n02",
+   "text": "Du folgst dem Hund.",
+   "keys": [
+    "Hund."
+   ]
+  },
+  {
+   "id": "n04",
+   "text": "Drei Uhr elf.",
+   "keys": [
+    "elf."
+   ]
+  },
+  {
+   "id": "n05",
+   "text": "Ein U-Bahn-Tunnel.",
+   "keys": [
+    "U-Bahn-Tunnel."
+   ]
+  },
+  {
+   "id": "n06",
+   "text": "Keks knurrt ins Dunkle.",
+   "keys": [
+    "knurrt"
+   ]
+  },
+  {
+   "id": "c01",
+   "text": "Ich sehe dein Licht.",
+   "keys": []
+  },
+  {
+   "id": "n07",
+   "text": "Aber dein Licht ist aus.",
+   "keys": [
+    "aus."
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Vier Stunden vorher.",
+   "keys": [
+    "vorher."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Keks zieht dich weg vom Bahnhof.",
+   "keys": [
+    "weg"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Er folgt einer Spur.",
+   "keys": [
+    "Spur."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Auf seiner Hundemarke:",
+   "keys": [
+    "Hundemarke:"
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Mamas Schrift.",
+   "keys": [
+    "Mamas"
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Folge ihm.",
+   "keys": [
+    "Folge",
+    "ihm."
+   ]
+  },
+  {
+   "id": "c02",
+   "text": "Falsche Richtung.",
+   "keys": []
+  },
+  {
+   "id": "l08",
+   "text": "Er sieht dich.",
+   "keys": [
+    "sieht"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Taschenlampe aus.",
+   "keys": [
+    "aus."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Halb drei.",
+   "keys": [
+    "Halb",
+    "drei."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Keks zieht dich in die U-Bahn.",
+   "keys": [
+    "U-Bahn."
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Im Tunnel blinkt etwas.",
+   "keys": [
+    "blinkt"
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Ein Funkgerät. Auf Mamas Kanal.",
+   "keys": [
+    "Mamas",
+    "Kanal."
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Und ein Kassettenrekorder.",
+   "keys": [
+    "Kassettenrekorder."
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Du drückst auf Play.",
+   "keys": [
+    "Play."
+   ]
+  },
+  {
+   "id": "m01",
+   "text": "Schatz? Glaub ihm nicht.",
+   "keys": []
+  },
+  {
+   "id": "l17",
+   "text": "Eine Aufnahme.",
+   "keys": [
+    "Aufnahme."
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Mama war nie am Funk.",
+   "keys": [
+    "nie"
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Auf der Kassette steht: Für Tag drei.",
+   "keys": [
+    "Tag",
+    "drei."
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Sie wusste es. Vorher.",
+   "keys": [
+    "wusste",
+    "Vorher."
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Drei Uhr elf.",
+   "keys": [
+    "elf."
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "Keks knurrt wieder.",
+   "keys": [
+    "knurrt"
+   ]
+  },
+  {
+   "id": "c03",
+   "text": "Ich sehe dein Licht.",
+   "keys": []
+  },
+  {
+   "id": "l23",
+   "text": "Drei Uhr zwölf.",
+   "keys": [
+    "zwölf."
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "Alle Lampen im Tunnel gehen an.",
+   "keys": [
+    "Lampen",
+    "an."
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "Und ganz hinten steht jemand.",
+   "keys": [
+    "jemand."
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "Was tust du?",
+   "keys": [
+    "tust"
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "Rennen?",
+   "keys": [
+    "Rennen?"
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "Rufen?",
+   "keys": [
+    "Rufen?"
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "Oder Keks loslassen?",
+   "keys": [
+    "Keks",
+    "loslassen?"
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "Schreib es in die Kommentare.",
+   "keys": [
+    "Kommentare."
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Die Mehrheit entscheidet Tag vier.",
+   "keys": [
+    "Tag",
+    "vier."
+   ]
+  }
+ ]
+}

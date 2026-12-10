@@ -1,0 +1,529 @@
+<title>Notfallkarte</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700;800&display=swap">
+<style>
+/* Layout: form on the left, live preview (phone + wallet card) on the right; stacks to one column on phones */
+:root {
+  --bg: #F2F4F7; --surface: #FFFFFF; --sunk: #E8ECF1; --ink: #132033; --muted: #566377; --line: #D5DCE5;
+  --red: #C62828; --red-soft: #FBE9E9; --on-red: #FFFFFF; --green: #0F8A4C; --focus: #1D5BD6;
+  --note-bg: #FFF3D1; --note-ink: #573F00;
+  --f-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --f-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0E141C; --surface: #161F2B; --sunk: #1D2836; --ink: #E7ECF3; --muted: #9DA9B9; --line: #2B3747;
+    --red: #F06262; --red-soft: #3A1D20; --on-red: #1A0B0B; --green: #34B873; --focus: #7EA6FF; --note-bg: #3A3013; --note-ink: #FFE3A1; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0E141C; --surface: #161F2B; --sunk: #1D2836; --ink: #E7ECF3; --muted: #9DA9B9; --line: #2B3747;
+  --red: #F06262; --red-soft: #3A1D20; --on-red: #1A0B0B; --green: #34B873; --focus: #7EA6FF; --note-bg: #3A3013; --note-ink: #FFE3A1; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+
+.top { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.mark { width: 52px; height: 52px; border-radius: 10px; background: var(--green); position: relative; flex: none; }
+.mark::before, .mark::after { content: ""; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.mark::before { width: 12px; height: 32px; } .mark::after { width: 32px; height: 12px; }
+.top-text { min-width: 0; flex: 1 1 320px; }
+.top h1 { font-size: 2.4rem; font-weight: 800; line-height: 1; }
+.top p { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--sunk); color: var(--ink); font-size: 0.86rem; }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; align-items: start; }
+@media (max-width: 880px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+form { display: grid; gap: 20px; min-width: 0; }
+.example { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: space-between; padding: 12px 14px; border-radius: 10px; background: var(--note-bg); color: var(--note-ink); }
+.example p { margin: 0; min-width: 0; flex: 1 1 240px; }
+fieldset { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 18px; margin: 0; display: grid; gap: 14px; min-width: 0; }
+legend { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; padding: 0 6px; }
+legend span { color: var(--red); margin-right: 6px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+label { display: grid; gap: 4px; font-size: 0.92rem; font-weight: 700; min-width: 0; }
+label small { font-weight: 400; color: var(--muted); }
+input[type="text"], input[type="tel"], input[type="date"], select, textarea {
+  font: inherit; font-weight: 400; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%; min-width: 0; }
+textarea { min-height: 76px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, [role="tab"]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.flags { display: flex; flex-wrap: wrap; gap: 8px; }
+.flag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-weight: 400; cursor: pointer; }
+.flag:has(input:checked) { border-color: var(--red); background: var(--red-soft); font-weight: 700; }
+.flag input { accent-color: var(--red); width: 18px; height: 18px; margin: 0; }
+.sub { font-family: var(--f-display); font-weight: 700; font-size: 1rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.side { display: grid; gap: 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); min-width: 0; }
+@media (max-width: 880px) { .side { position: static; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.tabs { display: flex; gap: 6px; background: var(--sunk); padding: 4px; border-radius: 10px; }
+[role="tab"] { flex: 1; font: inherit; font-weight: 700; border: 0; border-radius: 8px; padding: 9px 8px; background: transparent; color: var(--muted); cursor: pointer; }
+[role="tab"][aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.phone { position: relative; width: min(100%, 270px); margin: 0 auto; border-radius: 34px; border: 8px solid #10161F; background: #10161F; overflow: hidden; }
+.phone canvas { display: block; width: 100%; height: auto; }
+.lock { position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: #fff; pointer-events: none; }
+.lock b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 3.4rem; line-height: 1; }
+.lock span { font-size: 0.8rem; opacity: .85; }
+.cards { display: grid; gap: 10px; }
+.cards canvas { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.cards p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+.controls { display: grid; gap: 10px; }
+.btn { font: inherit; font-weight: 700; border-radius: 10px; padding: 11px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.btn.primary { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.btn.quiet { background: transparent; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.btnrow .btn { flex: 1 1 140px; }
+.hint { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.confirm { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px; border-radius: 10px; background: var(--red-soft); }
+.confirm p { margin: 0; flex: 1 1 180px; font-weight: 700; }
+
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.howto section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.howto h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.howto ol { margin: 0; padding-left: 1.2em; }
+.howto p { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
+.foot { color: var(--muted); font-size: 0.86rem; max-width: 70ch; }
+
+.sheet { position: fixed; inset: 0; background: rgba(5,8,12,.86); display: grid; place-items: center; z-index: 20;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 16px) max(16px, env(safe-area-inset-left, 0px)); }
+.sheet-in { background: var(--surface); border-radius: 14px; padding: 14px; display: grid; gap: 10px; max-width: 520px; width: 100%; max-height: 100%; overflow: auto; }
+.sheet img { width: 100%; height: auto; border-radius: 8px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 700; z-index: 30; max-width: calc(100% - 32px); }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: rise .2s ease-out; } @keyframes rise { from { transform: translate(-50%, 8px); opacity: 0; } } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="top-text">
+      <h1>Notfallkarte</h1>
+      <p>Deine wichtigsten Gesundheitsdaten als Bild für den Sperrbildschirm und als Karte fürs Portemonnaie. Rettungskräfte sehen sie sofort, ohne dein Handy zu entsperren.</p>
+    </div>
+    <span class="pill">Bleibt auf deinem Gerät, nichts wird hochgeladen</span>
+  </header>
+
+  <div class="app">
+    <form id="form" autocomplete="off" novalidate>
+      <div class="example" id="exampleBar">
+        <p>Das sind Beispieldaten. Tippe in ein Feld, um mit deinen eigenen Angaben zu starten.</p>
+        <button type="button" class="btn" id="startOwn">Eigene Daten eingeben</button>
+      </div>
+
+      <fieldset>
+        <legend><span>1</span>Über dich</legend>
+        <div class="row">
+          <label for="name">Vor- und Nachname<input type="text" id="name" name="name"></label>
+          <label for="birth">Geburtsdatum<input type="date" id="birth" name="birth"></label>
+        </div>
+        <div class="row">
+          <label for="blood">Blutgruppe
+            <select id="blood" name="blood">
+              <option value="">Weiß ich nicht</option><option>0 Rh+</option><option>0 Rh−</option><option>A Rh+</option><option>A Rh−</option>
+              <option>B Rh+</option><option>B Rh−</option><option>AB Rh+</option><option>AB Rh−</option>
+            </select>
+          </label>
+          <label for="langs">Sprachen, die du sprichst<input type="text" id="langs" name="langs" placeholder="z. B. Deutsch, Türkisch"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span>Gesundheit</legend>
+        <label for="allergies">Allergien und Unverträglichkeiten<textarea id="allergies" name="allergies" placeholder="z. B. Penicillin, Nüsse, Wespenstich"></textarea></label>
+        <label for="meds">Medikamente <small>eins pro Zeile, mit Dosis</small><textarea id="meds" name="meds" placeholder="z. B. Metformin 1000 mg, morgens und abends"></textarea></label>
+        <label for="conditions">Vorerkrankungen<textarea id="conditions" name="conditions" placeholder="z. B. Bluthochdruck, Asthma"></textarea></label>
+        <div class="sub" id="flagsLabel">Wichtig für Rettungskräfte</div>
+        <div class="flags" role="group" aria-labelledby="flagsLabel" id="flags"></div>
+        <label for="notes">Weitere Hinweise<textarea id="notes" name="notes" placeholder="z. B. Hörgerät, Kontaktlinsen, Patientenverfügung liegt im Wohnzimmerschrank"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span>Wen anrufen?</legend>
+        <div class="sub">Notfallkontakt 1</div>
+        <div class="row">
+          <label for="c1name">Name<input type="text" id="c1name" name="c1name"></label>
+          <label for="c1rel">Beziehung<input type="text" id="c1rel" name="c1rel" placeholder="z. B. Sohn"></label>
+          <label for="c1tel">Telefon<input type="tel" id="c1tel" name="c1tel"></label>
+        </div>
+        <div class="sub">Notfallkontakt 2 <small>(optional)</small></div>
+        <div class="row">
+          <label for="c2name">Name<input type="text" id="c2name" name="c2name"></label>
+          <label for="c2rel">Beziehung<input type="text" id="c2rel" name="c2rel"></label>
+          <label for="c2tel">Telefon<input type="tel" id="c2tel" name="c2tel"></label>
+        </div>
+        <div class="sub">Hausarzt oder Hausärztin</div>
+        <div class="row">
+          <label for="docname">Name<input type="text" id="docname" name="docname"></label>
+          <label for="doctel">Telefon<input type="tel" id="doctel" name="doctel"></label>
+        </div>
+      </fieldset>
+
+      <div class="panel">
+        <div class="sub">Deine Daten</div>
+        <p class="hint">Gespeichert wird nur in diesem Browser. Mit einer Sicherung kannst du die Angaben später auf einem anderen Gerät laden.</p>
+        <div class="btnrow">
+          <button type="button" class="btn" id="backupSave">Sicherung speichern</button>
+          <button type="button" class="btn" id="backupLoad">Sicherung laden</button>
+          <button type="button" class="btn quiet" id="wipe">Alles löschen</button>
+        </div>
+        <input type="file" id="backupFile" accept=".json,application/json" hidden>
+        <div class="confirm" id="wipeConfirm" hidden>
+          <p>Wirklich alle Angaben löschen?</p>
+          <button type="button" class="btn primary" id="wipeYes">Ja, löschen</button>
+          <button type="button" class="btn" id="wipeNo">Abbrechen</button>
+        </div>
+      </div>
+    </form>
+
+    <aside class="side" aria-label="Vorschau">
+      <div class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabWall" aria-selected="true" aria-controls="viewWall">Sperrbildschirm</button>
+          <button type="button" role="tab" id="tabCard" aria-selected="false" aria-controls="viewCard">Karte</button>
+        </div>
+
+        <div id="viewWall" role="tabpanel" aria-labelledby="tabWall" class="controls">
+          <div class="phone">
+            <canvas id="wall" width="1179" height="2556" aria-label="Vorschau des Sperrbildschirms"></canvas>
+            <div class="lock" aria-hidden="true"><span id="lockDate"></span><b>09:41</b></div>
+          </div>
+          <label for="device">Handy
+            <select id="device">
+              <option value="1179x2556">iPhone (ab iPhone 14 Pro)</option>
+              <option value="1170x2532">iPhone (iPhone 12 bis 14)</option>
+              <option value="1080x2400">Android</option>
+              <option value="750x1334">iPhone SE</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" id="saveWall">Bild speichern</button>
+          <p class="hint">Oben bleibt Platz für die Uhr, unten für Taschenlampe und Kamera.</p>
+        </div>
+
+        <div id="viewCard" role="tabpanel" aria-labelledby="tabCard" class="controls" hidden>
+          <div class="cards">
+            <canvas id="cardFront" width="1011" height="638" aria-label="Vorderseite der Karte"></canvas>
+            <canvas id="cardBack" width="1011" height="638" aria-label="Rückseite der Karte"></canvas>
+            <p>Scheckkartengröße 85,6 × 54 mm. Zwei Exemplare auf einer A4-Seite: eins fürs Portemonnaie, eins für Auto oder Kühlschrank.</p>
+          </div>
+          <button type="button" class="btn primary" id="savePdf">Karte als PDF speichern</button>
+          <button type="button" class="btn" id="saveCardPng">Karte als Bild speichern</button>
+          <p class="hint">Beim Drucken „Tatsächliche Größe“ bzw. 100 % wählen, nicht „An Seite anpassen“.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="howto">
+    <section>
+      <h3>iPhone</h3>
+      <ol>
+        <li>Bild speichern, dann in der Fotos-App öffnen.</li>
+        <li>Teilen-Symbol, dann „Als Hintergrund“.</li>
+        <li>„Als Sperrbildschirm festlegen“ wählen.</li>
+      </ol>
+      <p>Richte zusätzlich den offiziellen Notfallpass in der Health-App ein. Ihn können Rettungskräfte über „Notruf“ öffnen.</p>
+    </section>
+    <section>
+      <h3>Android</h3>
+      <ol>
+        <li>Bild speichern, dann in der Galerie öffnen.</li>
+        <li>Menü (⋮), dann „Als Hintergrund festlegen“.</li>
+        <li>„Sperrbildschirm“ wählen.</li>
+      </ol>
+      <p>Zusätzlich: Einstellungen, „Sicherheit und Notfall“, „Medizinische Informationen“. Je nach Hersteller heißt es etwas anders.</p>
+    </section>
+    <section>
+      <h3>Karte</h3>
+      <ol>
+        <li>PDF auf weißem, etwas dickerem Papier drucken.</li>
+        <li>Ausschneiden und in der Mitte an der gestrichelten Linie falten.</li>
+        <li>Mit Klebefolie überziehen, dann hält sie Jahre.</li>
+      </ol>
+      <p>Hinter die Krankenkassenkarte stecken, dort schauen Rettungskräfte zuerst.</p>
+    </section>
+  </div>
+
+  <p class="foot">Die Notfallkarte ersetzt keine ärztliche Beratung und ist kein Medizinprodukt. Halte die Angaben aktuell: Auf Bild und Karte steht, von wann sie sind.</p>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <h2 id="sheetTitle" style="font-size:1.3rem">Bild sichern</h2>
+    <p class="hint" id="sheetHint">Halte das Bild gedrückt und wähle „Zu Fotos hinzufügen“ oder „Bild speichern“.</p>
+    <img id="sheetImg" alt="Erzeugtes Bild zum Sichern">
+    <button type="button" class="btn" id="sheetClose">Schließen</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const FD = '"Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif';
+  const FB = '"Atkinson Hyperlegible", system-ui, -apple-system, sans-serif';
+  const KEY = "notfallkarte.v1";
+  const FIELDS = ["name", "birth", "blood", "langs", "allergies", "meds", "conditions", "notes", "c1name", "c1rel", "c1tel", "c2name", "c2rel", "c2tel", "docname", "doctel"];
+  const FLAGS = [["f_thin", "Nimmt Blutverdünner", "BLUTVERDÜNNER"], ["f_diab", "Diabetes", "DIABETES"], ["f_pace", "Herzschrittmacher", "HERZSCHRITTMACHER"],
+    ["f_epi", "Epilepsie", "EPILEPSIE"], ["f_asthma", "Asthma", "ASTHMA"], ["f_preg", "Schwanger", "SCHWANGER"], ["f_organ", "Organspendeausweis", "ORGANSPENDEAUSWEIS"]];
+  const EXAMPLE = { example: true, name: "Helga Beispiel", birth: "1951-03-12", blood: "A Rh+", langs: "Deutsch",
+    allergies: "Penicillin", meds: "Apixaban 5 mg, morgens und abends\nRamipril 5 mg, morgens\nMetformin 1000 mg, morgens und abends",
+    conditions: "Vorhofflimmern, Bluthochdruck, Diabetes Typ 2", notes: "Hörgerät rechts. Patientenverfügung liegt im Wohnzimmerschrank.",
+    c1name: "Murat Beispiel", c1rel: "Sohn", c1tel: "0170 000 0001", c2name: "Anna Beispiel", c2rel: "Tochter", c2tel: "0170 000 0002",
+    docname: "Dr. med. Weber", doctel: "089 000 0003", f_thin: true, f_diab: true };
+
+  // ---------------------------------------------------------------- state
+  function blank() { const d = { example: false }; FIELDS.forEach((k) => (d[k] = "")); FLAGS.forEach(([k]) => (d[k] = false)); return d; }
+  function loadStored() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+  function store(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* private mode: keep working without storage */ } }
+  let state = Object.assign(blank(), loadStored() || EXAMPLE);
+
+  // flags UI
+  const flagsBox = $("flags");
+  FLAGS.forEach(([k, label]) => { const l = document.createElement("label"); l.className = "flag"; l.htmlFor = k;
+    const i = document.createElement("input"); i.type = "checkbox"; i.id = k; i.name = k; l.append(i, document.createTextNode(label)); flagsBox.append(l); });
+
+  function toForm() { FIELDS.forEach((k) => ($(k).value = state[k] || "")); FLAGS.forEach(([k]) => ($(k).checked = !!state[k])); $("exampleBar").hidden = !state.example; }
+  function fromForm() { FIELDS.forEach((k) => (state[k] = $(k).value.trim() === "" ? "" : $(k).value)); FLAGS.forEach(([k]) => (state[k] = $(k).checked)); }
+
+  // ---------------------------------------------------------------- text helpers
+  const font = (w, px, fam) => `${w} ${Math.max(6, Math.round(px))}px ${fam}`;
+  function wrapText(ctx, text, maxW) {
+    const out = [];
+    for (const para of String(text || "").split(/\r?\n/)) {
+      const words = para.trim().split(/\s+/).filter(Boolean); let line = "";
+      for (let w of words) {
+        while (ctx.measureText(w).width > maxW && w.length > 1) {
+          let i = w.length; while (i > 1 && ctx.measureText(w.slice(0, i)).width > maxW) i--;
+          if (line) { out.push(line); line = ""; } out.push(w.slice(0, i)); w = w.slice(i);
+        }
+        const t = line ? line + " " + w : w;
+        if (ctx.measureText(t).width <= maxW) line = t; else { if (line) out.push(line); line = w; }
+      }
+      if (line) out.push(line);
+    }
+    return out;
+  }
+  function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function firstAid(ctx, x, y, s) {   // ISO 7010 E003 "Erste Hilfe": white cross on green
+    ctx.fillStyle = "#0F8A4C"; rrect(ctx, x, y, s, s, s * 0.14); ctx.fill();
+    const a = s * 0.22, b = s * 0.62; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x + (s - a) / 2, y + (s - b) / 2, a, b); ctx.fillRect(x + (s - b) / 2, y + (s - a) / 2, b, a);
+  }
+  function birthText(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if (!m) return "";
+    const now = new Date(), y = +m[1], mo = +m[2], d = +m[3]; let age = now.getFullYear() - y; if (now.getMonth() + 1 < mo || (now.getMonth() + 1 === mo && now.getDate() < d)) age--;
+    return `geb. ${m[3]}.${m[2]}.${m[1]}` + (age >= 0 && age < 130 ? ` (${age} J.)` : "");
+  }
+  const stand = () => "Stand: " + new Date().toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  const medsText = (t) => String(t || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).map((s) => "• " + s).join("\n");
+
+  // ---------------------------------------------------------------- blocks (measure at scale k, then draw)
+  const INK = "#132033", MUTED = "#4F5B6E", RED = "#B71C1C";
+  function textBlock(ctx, label, text, o) {
+    return { gap: o.gap, measure(k, w) { this.k = k; ctx.font = font(o.bold ? 700 : 400, o.size * k, FB); this.lines = wrapText(ctx, text, w); return (label ? o.lsize * k * 1.3 : 0) + this.lines.length * o.size * k * 1.27; },
+      draw(x, y) { const k = this.k; let yy = y; if (label) { ctx.font = font(700, o.lsize * k, FD); ctx.fillStyle = o.lcolor || RED; ctx.fillText(label.toUpperCase(), x, yy); yy += o.lsize * k * 1.3; }
+        ctx.font = font(o.bold ? 700 : 400, o.size * k, FB); ctx.fillStyle = o.color || INK; for (const ln of this.lines) { ctx.fillText(ln, x, yy); yy += o.size * k * 1.27; } } };
+  }
+  function nameBlock(ctx, d, o) {
+    const subParts = [birthText(d.birth), d.blood ? "Blutgruppe " + d.blood : "", d.langs ? "spricht " + d.langs : ""].filter(Boolean);
+    return { gap: o.gap, measure(k, w) { this.k = k; ctx.font = font(700, o.name * k, FD); this.n = wrapText(ctx, d.name || "Name fehlt", w); ctx.font = font(400, o.sub * k, FB); this.s = wrapText(ctx, subParts.join(" · "), w);
+        return this.n.length * o.name * k * 1.05 + (this.s.length ? 6 * k + this.s.length * o.sub * k * 1.25 : 0); },
+      draw(x, y) { const k = this.k; let yy = y; ctx.font = font(700, o.name * k, FD); ctx.fillStyle = INK; for (const ln of this.n) { ctx.fillText(ln, x, yy); yy += o.name * k * 1.05; }
+        yy += 6 * k; ctx.font = font(400, o.sub * k, FB); ctx.fillStyle = MUTED; for (const ln of this.s) { ctx.fillText(ln, x, yy); yy += o.sub * k * 1.25; } } };
+  }
+  function chipsBlock(ctx, items, o) {
+    return { gap: o.gap, measure(k, w) { this.k = k; ctx.font = font(700, o.size * k, FD); const h = o.size * k * 1.75, px = o.size * k * 0.65, sp = o.size * k * 0.42; let x = 0, row = 0; this.pos = []; this.h = h;
+        for (const it of items) { const cw = Math.min(w, ctx.measureText(it).width + px * 2); if (x > 0 && x + cw > w) { row++; x = 0; } this.pos.push([x, row * (h + sp), cw, it]); x += cw + sp; }
+        return (row + 1) * h + row * sp; },
+      draw(x0, y0) { const k = this.k; ctx.font = font(700, o.size * k, FD); ctx.textBaseline = "middle";
+        for (const [x, y, cw, it] of this.pos) { rrect(ctx, x0 + x, y0 + y, cw, this.h, this.h / 2); ctx.fillStyle = "#FDECEC"; ctx.fill(); ctx.lineWidth = Math.max(1, 2.5 * k); ctx.strokeStyle = "#C62828"; ctx.stroke();
+          ctx.fillStyle = RED; ctx.fillText(it, x0 + x + o.size * k * 0.65, y0 + y + this.h / 2 + 1 * k); }
+        ctx.textBaseline = "top"; } };
+  }
+  function contactsBlock(ctx, list, o) {
+    return { gap: o.gap, measure(k, w) { this.k = k; this.rows = list.map((c) => { ctx.font = font(400, o.nsize * k, FB); const n = wrapText(ctx, c.who, w); return { n, tel: c.tel }; });
+        return o.lsize * k * 1.3 + this.rows.reduce((h, r) => h + r.n.length * o.nsize * k * 1.22 + (r.tel ? o.tsize * k * 1.15 : 0) + 10 * k, 0); },
+      draw(x, y, w) { const k = this.k; let yy = y; ctx.font = font(700, o.lsize * k, FD); ctx.fillStyle = RED; ctx.fillText("IM NOTFALL ANRUFEN", x, yy); yy += o.lsize * k * 1.3;
+        for (const r of this.rows) { ctx.font = font(400, o.nsize * k, FB); ctx.fillStyle = MUTED; for (const ln of r.n) { ctx.fillText(ln, x, yy); yy += o.nsize * k * 1.22; }
+          if (r.tel) { let ts = o.tsize * k; ctx.font = font(700, ts, FB); while (ctx.measureText(r.tel).width > w && ts > 8) { ts *= 0.92; ctx.font = font(700, ts, FB); } ctx.fillStyle = INK; ctx.fillText(r.tel, x, yy); yy += o.tsize * k * 1.15; }
+          yy += 10 * k; } } };
+  }
+  function contactList(d) {
+    const who = (n, r) => [n, r ? `(${r})` : ""].filter(Boolean).join(" ");
+    return [[d.c1name, d.c1rel, d.c1tel], [d.c2name, d.c2rel, d.c2tel]].filter(([n, , t]) => n || t).map(([n, r, t]) => ({ who: who(n, r) || "Kontakt", tel: t }));
+  }
+  function flagChips(d) { return FLAGS.filter(([k]) => d[k]).map(([, , chip]) => chip); }
+  function stackHeight(blocks, k, w) { let h = 0; blocks.forEach((b, i) => { h += b.measure(k, w) + (i < blocks.length - 1 ? b.gap * k : 0); }); return h; }
+  function drawStack(blocks, x, y, k, w) { let yy = y; blocks.forEach((b) => { b.measure(k, w); b.draw(x, yy, w); yy += b.measure(k, w) + b.gap * k; }); }
+  function fit(blocks, w, avail, k0, kMin) { let k = k0; while (k > kMin && stackHeight(blocks, k, w) > avail) k *= 0.95; return k; }
+  function watermark(ctx, cx, cy, size) {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32); ctx.font = font(800, size, FD); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillStyle = "rgba(198,40,40,0.16)"; ctx.fillText("BEISPIEL", 0, 0); ctx.restore(); ctx.textAlign = "left"; ctx.textBaseline = "top";
+  }
+  const hasContent = (d) => FIELDS.some((k) => d[k]) || FLAGS.some(([k]) => d[k]);
+
+  // ---------------------------------------------------------------- lock-screen wallpaper
+  function drawWall(cv, d, W, H) {
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext("2d"), s = W / 1080; ctx.textBaseline = "top"; ctx.textAlign = "left";
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0B111B"); g.addColorStop(1, "#1A2537"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const tall = H / W > 1.9, top = H * (tall ? 0.37 : 0.33), bottom = H * (tall ? 0.875 : 0.9);
+    const px = 56 * s, pw = W - 112 * s, pad = 40 * s, iw = pw - pad * 2, head = 128 * s;
+    const blocks = [];
+    if (hasContent(d)) {
+      const o = { gap: 26 };
+      blocks.push(nameBlock(ctx, d, { name: 64, sub: 32, gap: 24 }));
+      const chips = flagChips(d); if (chips.length) blocks.push(chipsBlock(ctx, chips, { size: 28, gap: 26 }));
+      if (d.allergies) blocks.push(textBlock(ctx, "Allergien", d.allergies, { size: 36, lsize: 27, bold: true, color: RED, gap: o.gap }));
+      if (d.meds) blocks.push(textBlock(ctx, "Medikamente", medsText(d.meds), { size: 33, lsize: 27, gap: o.gap }));
+      if (d.conditions) blocks.push(textBlock(ctx, "Vorerkrankungen", d.conditions, { size: 33, lsize: 27, gap: o.gap }));
+      if (d.notes) blocks.push(textBlock(ctx, "Hinweise", d.notes, { size: 31, lsize: 27, gap: o.gap }));
+      const cl = contactList(d); if (cl.length) blocks.push(contactsBlock(ctx, cl, { lsize: 27, nsize: 30, tsize: 46, gap: 18 }));
+      if (d.docname || d.doctel) blocks.push(textBlock(ctx, "Hausarzt", [d.docname, d.doctel].filter(Boolean).join(" · "), { size: 30, lsize: 27, gap: 18 }));
+      blocks.push(textBlock(ctx, "", stand(), { size: 24, color: MUTED, gap: 0 }));
+    } else blocks.push(textBlock(ctx, "", "Fülle links das Formular aus. Deine Angaben erscheinen hier.", { size: 34, color: MUTED, gap: 0 }));
+    const avail = bottom - top - head - pad * 2, k = fit(blocks, iw, avail, s, s * 0.45), ch = stackHeight(blocks, k, iw), ph = head + pad * 2 + Math.min(ch, avail);
+    const y0 = bottom - ph;   // the card sits low, just above the camera / flashlight buttons
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.45)"; ctx.shadowBlur = 40 * s; rrect(ctx, px, y0, pw, ph, 34 * s); ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.restore();
+    ctx.save(); rrect(ctx, px, y0, pw, ph, 34 * s); ctx.clip(); ctx.fillStyle = "#C62828"; ctx.fillRect(px, y0, pw, head);
+    firstAid(ctx, px + pad, y0 + (head - 78 * s) / 2, 78 * s); ctx.restore();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = font(800, 56 * s, FD); ctx.fillText("NOTFALL-INFO", px + pad + 100 * s, y0 + 24 * s);
+    ctx.font = font(600, 26 * s, FD); ctx.globalAlpha = 0.86; ctx.fillText("EMERGENCY INFORMATION", px + pad + 102 * s, y0 + 84 * s); ctx.globalAlpha = 1;
+    ctx.save(); rrect(ctx, px, y0 + head, pw, ph - head, 0); ctx.clip(); drawStack(blocks, px + pad, y0 + head + pad, k, iw); ctx.restore();
+    if (d.example) watermark(ctx, W / 2, y0 + ph * 0.55, 190 * s);
+  }
+
+  // ---------------------------------------------------------------- wallet card (85.6 × 54 mm at 300 dpi = 1011 × 638 px)
+  function cardFrame(ctx, W, H) { ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = "#C9D1DC"; ctx.lineWidth = 3; ctx.strokeRect(1.5, 1.5, W - 3, H - 3); }
+  function drawFront(cv, d) {
+    const W = cv.width, H = cv.height, ctx = cv.getContext("2d"); ctx.textBaseline = "top"; ctx.textAlign = "left"; cardFrame(ctx, W, H);
+    const head = 150, pad = 40; ctx.fillStyle = "#C62828"; ctx.fillRect(0, 0, W, head); firstAid(ctx, pad, 32, 86);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = font(800, 70, FD); ctx.fillText("NOTFALLKARTE", pad + 112, 26); ctx.font = font(600, 28, FD); ctx.globalAlpha = 0.88; ctx.fillText("EMERGENCY CARD", pad + 114, 98); ctx.globalAlpha = 1;
+    const blocks = [];
+    if (hasContent(d)) {
+      blocks.push(nameBlock(ctx, d, { name: 56, sub: 27, gap: 18 }));
+      const chips = flagChips(d); if (chips.length) blocks.push(chipsBlock(ctx, chips, { size: 24, gap: 18 }));
+      if (d.allergies) blocks.push(textBlock(ctx, "Allergien", d.allergies, { size: 30, lsize: 23, bold: true, color: RED, gap: 0 }));
+    } else blocks.push(textBlock(ctx, "", "Noch keine Angaben", { size: 30, color: MUTED, gap: 0 }));
+    const iw = W - pad * 2, avail = H - head - pad - 64, k = fit(blocks, iw, avail, 1, 0.5);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, head, W, H - head - 56); ctx.clip(); drawStack(blocks, pad, head + 26, k, iw); ctx.restore();
+    ctx.font = font(400, 22, FB); ctx.fillStyle = MUTED; ctx.fillText("Medikamente und Kontakte auf der Rückseite · see back", pad, H - 46);
+    if (d.example) watermark(ctx, W / 2, H * 0.6, 150);
+  }
+  function drawBack(cv, d) {
+    const W = cv.width, H = cv.height, ctx = cv.getContext("2d"); ctx.textBaseline = "top"; ctx.textAlign = "left"; cardFrame(ctx, W, H);
+    ctx.fillStyle = "#C62828"; ctx.fillRect(0, 0, W, 16);
+    const pad = 36, blocks = [];
+    if (d.meds) blocks.push(textBlock(ctx, "Medikamente", medsText(d.meds), { size: 25, lsize: 20, gap: 14 }));
+    if (d.conditions) blocks.push(textBlock(ctx, "Vorerkrankungen", d.conditions, { size: 25, lsize: 20, gap: 14 }));
+    if (d.notes) blocks.push(textBlock(ctx, "Hinweise", d.notes, { size: 23, lsize: 20, gap: 14 }));
+    const cl = contactList(d); if (cl.length) blocks.push(contactsBlock(ctx, cl, { lsize: 20, nsize: 22, tsize: 32, gap: 6 }));
+    if (d.docname || d.doctel) blocks.push(textBlock(ctx, "Hausarzt", [d.docname, d.doctel].filter(Boolean).join(" · "), { size: 23, lsize: 20, gap: 10 }));
+    blocks.push(textBlock(ctx, "", stand(), { size: 19, color: MUTED, gap: 0 }));
+    // two columns when it helps: medical left, contacts right
+    const colW = (W - pad * 3) / 2, split = blocks.findIndex((b, i) => i > 0 && i >= Math.ceil(blocks.length / 2));
+    const left = split > 0 ? blocks.slice(0, split) : blocks, right = split > 0 ? blocks.slice(split) : [];
+    const avail = H - 16 - pad * 2, k = Math.min(fit(left, colW, avail, 1, 0.45), right.length ? fit(right, colW, avail, 1, 0.45) : 1);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 16, W, H - 16); ctx.clip(); drawStack(left, pad, 16 + pad, k, colW); if (right.length) drawStack(right, pad * 2 + colW, 16 + pad, k, colW); ctx.restore();
+    if (right.length) { ctx.strokeStyle = "#E1E6EE"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(pad * 1.5 + colW, 16 + pad); ctx.lineTo(pad * 1.5 + colW, H - pad); ctx.stroke(); }
+    if (d.example) watermark(ctx, W / 2, H * 0.55, 150);
+  }
+
+  // ---------------------------------------------------------------- render
+  let timer = 0;
+  function renderAll() {
+    const [W, H] = $("device").value.split("x").map(Number);
+    drawWall($("wall"), state, W, H); drawFront($("cardFront"), state); drawBack($("cardBack"), state);
+  }
+  function schedule() { clearTimeout(timer); timer = setTimeout(renderAll, 160); }
+  $("lockDate").textContent = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+
+  // ---------------------------------------------------------------- form events
+  const form = $("form");
+  function startOwn(focusEl) {
+    state = blank(); store(state); toForm(); renderAll();
+    if (focusEl && focusEl.focus) focusEl.focus();
+  }
+  $("startOwn").addEventListener("click", () => startOwn($("name")));
+  form.addEventListener("pointerdown", (e) => { if (state.example && e.target.closest("fieldset")) startOwn(null); }, true);
+  form.addEventListener("focusin", (e) => { if (state.example && e.target.closest("fieldset")) startOwn(e.target); });
+  form.addEventListener("input", () => { if (state.example) return; fromForm(); store(state); schedule(); });
+  form.addEventListener("change", () => { if (state.example) return; fromForm(); store(state); schedule(); });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  $("device").addEventListener("change", renderAll);
+
+  // tabs
+  const tabs = [[$("tabWall"), $("viewWall")], [$("tabCard"), $("viewCard")]];
+  function selectTab(i) { tabs.forEach(([t, v], j) => { t.setAttribute("aria-selected", String(i === j)); t.tabIndex = i === j ? 0 : -1; v.hidden = i !== j; }); }
+  tabs.forEach(([t], i) => { t.addEventListener("click", () => selectTab(i)); t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = (i + 1) % 2; selectTab(n); tabs[n][0].focus(); } }); });
+  selectTab(0);
+
+  // ---------------------------------------------------------------- saving files
+  let downloads = null;
+  if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then((d) => { downloads = d; }).catch(() => {});
+  let toastTimer = 0;
+  function toast(msg) { const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3200); }
+  function showSheet(url, hint) { $("sheetImg").src = url; $("sheetHint").textContent = hint || "Halte das Bild gedrückt und wähle „Zu Fotos hinzufügen“ oder „Bild speichern“."; $("sheet").hidden = false; $("sheetClose").focus(); }
+  $("sheetClose").addEventListener("click", () => ($("sheet").hidden = true));
+  $("sheet").addEventListener("click", (e) => { if (e.target === $("sheet")) $("sheet").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("sheet").hidden = true; });
+  const toBlob = (cv) => new Promise((res) => cv.toBlob((b) => res(b), "image/png"));
+  async function offer(filename, data, fallbackCanvas) {
+    if (!downloads) { if (fallbackCanvas) showSheet(fallbackCanvas.toDataURL("image/png")); else toast("Speichern geht hier nicht. Öffne die Seite im Browser."); return; }
+    try { await downloads.save({ filename, data }); toast("Gespeichert."); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === "declined") toast("Speichern abgebrochen.");
+      else if (c === "rate_limited") toast("Einen Moment warten, dann noch einmal tippen.");
+      else if (c === "host_unavailable") { if (fallbackCanvas) showSheet(fallbackCanvas.toDataURL("image/png")); else toast("Diese App kann keine Dateien speichern. Öffne die Seite im Browser."); }
+      else if (fallbackCanvas) showSheet(fallbackCanvas.toDataURL("image/png"));
+      else toast("Speichern hat nicht geklappt.");
+    }
+  }
+  const safeName = () => (state.name || "notfallkarte").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "notfallkarte";
+  $("saveWall").addEventListener("click", async () => { renderAll(); const cv = $("wall"); offer(`sperrbildschirm-${safeName()}.png`, await toBlob(cv), cv); });
+  function bothSides() { const c = document.createElement("canvas"); c.width = 2022 + 24; c.height = 638; const x = c.getContext("2d"); x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, c.width, c.height);
+    x.drawImage($("cardFront"), 0, 0); x.drawImage($("cardBack"), 1011 + 24, 0); x.setLineDash([10, 10]); x.strokeStyle = "#8A94A3"; x.lineWidth = 2; x.beginPath(); x.moveTo(1011 + 12, 0); x.lineTo(1011 + 12, 638); x.stroke(); return c; }
+  $("saveCardPng").addEventListener("click", async () => { renderAll(); const c = bothSides(); offer(`notfallkarte-${safeName()}.png`, await toBlob(c), c); });
+  $("savePdf").addEventListener("click", async () => {
+    renderAll();
+    if (!window.jspdf || !window.jspdf.jsPDF) { toast("PDF geht gerade nicht. Nimm „Karte als Bild speichern“."); return; }
+    const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), f = $("cardFront").toDataURL("image/png"), b = $("cardBack").toDataURL("image/png");
+    const cw = 85.6, chh = 54, x0 = (210 - cw * 2) / 2;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.text("Notfallkarte zum Ausschneiden", x0, 20);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+    doc.text(["Drucken in tatsächlicher Größe (100 %), nicht »An Seite anpassen«.", "Ausschneiden, an der gestrichelten Linie falten, mit Klebefolie überziehen.", "Hinter die Krankenkassenkarte ins Portemonnaie stecken."], x0, 27);
+    [0, 1].forEach((i) => {
+      const y = 48 + i * 80; doc.addImage(f, "PNG", x0, y, cw, chh); doc.addImage(b, "PNG", x0 + cw, y, cw, chh);
+      doc.setDrawColor(120); doc.setLineWidth(0.2); doc.setLineDashPattern([1.2, 1.2], 0); doc.line(x0 + cw, y - 5, x0 + cw, y + chh + 5); doc.setLineDashPattern([], 0);
+      const m = 4; [[x0, y], [x0 + cw * 2, y], [x0, y + chh], [x0 + cw * 2, y + chh]].forEach(([cx, cy]) => { const sx = cx === x0 ? -1 : 1, sy = cy === y ? -1 : 1; doc.line(cx + sx * 1, cy, cx + sx * (1 + m), cy); doc.line(cx, cy + sy * 1, cx, cy + sy * (1 + m)); });
+    });
+    doc.setFontSize(8); doc.setTextColor(110); doc.text(stand() + " · Kein Medizinprodukt, Angaben bitte aktuell halten.", x0, 285);
+    offer(`notfallkarte-${safeName()}.pdf`, doc.output("blob"), null);
+  });
+
+  // backup + wipe
+  $("backupSave").addEventListener("click", () => { fromForm(); const data = JSON.stringify(Object.assign({ app: "notfallkarte", version: 1 }, state, { example: false }), null, 2); offer(`notfallkarte-sicherung-${safeName()}.json`, data, null); });
+  $("backupLoad").addEventListener("click", () => $("backupFile").click());
+  $("backupFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0]; if (!file) return; const r = new FileReader();
+    r.onload = () => { try { const j = JSON.parse(String(r.result)); if (!j || typeof j !== "object" || j.app !== "notfallkarte") throw new Error("x");
+        const next = blank(); FIELDS.forEach((k) => (next[k] = typeof j[k] === "string" ? j[k].slice(0, 2000) : "")); FLAGS.forEach(([k]) => (next[k] = j[k] === true));
+        state = next; store(state); toForm(); renderAll(); toast("Sicherung geladen."); }
+      catch (err) { toast("Das ist keine Sicherung der Notfallkarte."); } e.target.value = ""; };
+    r.readAsText(file);
+  });
+  $("wipe").addEventListener("click", () => { $("wipeConfirm").hidden = false; $("wipeYes").focus(); });
+  $("wipeNo").addEventListener("click", () => ($("wipeConfirm").hidden = true));
+  $("wipeYes").addEventListener("click", () => { $("wipeConfirm").hidden = true; state = blank(); store(state); toForm(); renderAll(); toast("Alle Angaben gelöscht."); });
+
+  // ---------------------------------------------------------------- start
+  toForm(); renderAll();
+  if (document.fonts && document.fonts.load) Promise.all([`800 40px "Barlow Semi Condensed"`, `700 40px "Barlow Semi Condensed"`, `600 40px "Barlow Semi Condensed"`, `400 40px "Atkinson Hyperlegible"`, `700 40px "Atkinson Hyperlegible"`]
+    .map((f) => document.fonts.load(f).catch(() => null))).then(renderAll);
+})();
+</script>

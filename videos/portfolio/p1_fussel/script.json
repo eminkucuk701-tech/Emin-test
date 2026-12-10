@@ -1,0 +1,69 @@
+{
+ "title": "p1_fussel",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Stopp! Wirf diesen Pulli nicht weg.",
+   "keys": [
+    "Stopp!",
+    "weg."
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Diese Knötchen sind keine Altersschwäche. Das sind nur Fusseln.",
+   "keys": [
+    "Fusseln."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Und die sind in zehn Sekunden weg. Schau.",
+   "keys": [
+    "zehn",
+    "Schau."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Sechs Klingen. Akku mit USB-C. Und der Auffangbehälter ist in einer Sekunde leer.",
+   "keys": [
+    "Klingen.",
+    "USB-C.",
+    "leer."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Funktioniert bei Wolle, Baumwolle, Sofas und sogar Autositzen.",
+   "keys": [
+    "Sofas",
+    "Autositzen."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Vorher. Nachher.",
+   "keys": [
+    "Vorher.",
+    "Nachher."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Statt neuem Pulli für sechzig Euro: einmal neunzehn neunundneunzig.",
+   "keys": [
+    "sechzig",
+    "neunundneunzig."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Tipp auf den Warenkorb, solange der Rabatt noch läuft.",
+   "keys": [
+    "Warenkorb,",
+    "Rabatt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "title": "Stell dir vor, du kannst nie wieder schlafen",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Stell dir vor, du kannst ab heute nie wieder schlafen.",
+   "keys": [
+    "nie",
+    "schlafen."
+   ],
+   "gap": 0.1
+  },
+  {
+   "id": "l00x",
+   "text": "Und warte, bis du siehst, was am dritten Tag passiert.",
+   "keys": [
+    "dritten",
+    "passiert."
+   ],
+   "red": [
+    "dritten"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l01",
+   "text": "Klingt erstmal praktisch, oder? Acht Stunden mehr am Tag. Vier Monate mehr im Jahr.",
+   "keys": [
+    "praktisch,",
+    "Acht",
+    "Vier"
+   ],
+   "cool": [
+    "Acht",
+    "Vier"
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Na gut, einen Haken gibt es doch.",
+   "keys": [
+    "Haken"
+   ],
+   "red": [
+    "Haken"
+   ],
+   "gap": 0.3
+  },
+  {
+   "id": "l04",
+   "text": "Nach siebzehn Stunden reagierst du wie mit einem halben Promille.",
+   "keys": [
+    "siebzehn",
+    "halben",
+    "Promille."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Nach vierundzwanzig: wie mit einem ganzen. Ohne einen einzigen Schluck.",
+   "keys": [
+    "vierundzwanzig:",
+    "ganzen.",
+    "Schluck."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Dann kommt der Sekundenschlaf. Dein Gehirn schaltet einfach ab, ohne dich zu fragen.",
+   "keys": [
+    "Sekundenschlaf.",
+    "ab,"
+   ],
+   "red": [
+    "Sekundenschlaf."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Bei Tempo hundert fährst du so in zwei Sekunden über fünfzig Meter blind.",
+   "keys": [
+    "hundert",
+    "zwei",
+    "fünfzig",
+    "blind."
+   ],
+   "red": [
+    "blind."
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Nach zwei Tagen bleibt in deinem Kopf der Müll liegen. Den spült dein Gehirn nämlich vor allem im Schlaf raus.",
+   "keys": [
+    "zwei",
+    "Müll",
+    "Schlaf"
+   ]
+  },
+  {
+   "id": "l08b",
+   "text": "Dazu hast du ständig Heißhunger, denn dein Körper schüttet mehr Hungerhormone aus.",
+   "keys": [
+    "Heißhunger,",
+    "Hungerhormone"
+   ]
+  },
+  {
+   "id": "l08c",
+   "text": "Deine Katze schläft derweil bis zu sechzehn Stunden am Tag. Sie hat das bessere Leben.",
+   "keys": [
+    "Katze",
+    "sechzehn",
+    "bessere"
+   ],
+   "cool": [
+    "Katze",
+    "sechzehn",
+    "bessere"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Nach drei Tagen siehst du Dinge, die gar nicht da sind. Schatten werden zu Gestalten.",
+   "keys": [
+    "drei",
+    "Dinge,",
+    "nicht",
+    "Gestalten."
+   ],
+   "red": [
+    "nicht",
+    "Gestalten."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Der Rekord: Ein Schüler namens Randy Gardner blieb elf Tage wach.",
+   "keys": [
+    "Rekord:",
+    "elf"
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Er wurde gereizt, vergaß ständig Dinge, und schlief danach vierzehn Stunden am Stück.",
+   "keys": [
+    "gereizt,",
+    "vergaß",
+    "vierzehn"
+   ],
+   "cool": [
+    "vierzehn"
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Aber was passiert, wenn der Schlaf nie wieder zurückkommt?",
+   "keys": [
+    "nie",
+    "zurückkommt?"
+   ],
+   "red": [
+    "nie"
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l13",
+   "text": "Das siehst du in Teil zwei.",
+   "keys": [
+    "zwei."
+   ]
+  }
+ ]
+}

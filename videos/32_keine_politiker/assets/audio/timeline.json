@@ -1,0 +1,1259 @@
+{
+ "duration": 63.085,
+ "lines": [
+  {
+   "id": "pA",
+   "text": "[excited] Über Nacht sind alle Politiker verschwunden. Alle sechshundertdreißig Sitze im Bundestag: leer.",
+   "t0": 0.05,
+   "t1": 5.801
+  },
+  {
+   "id": "pB",
+   "text": "[mysterious] Und warte, wer sich gleich auf den leeren Stuhl setzt.",
+   "t0": 6.101,
+   "t1": 8.453
+  },
+  {
+   "id": "pC",
+   "text": "[excited] Sieben Uhr. Dein Handy explodiert. Du rennst raus und erwartest Chaos. [sarcastic] Doch der Bus kommt. Sogar pünktlich.",
+   "t0": 8.673,
+   "t1": 15.185
+  },
+  {
+   "id": "pD",
+   "text": "Krankenhaus, Polizei, Müllabfuhr: Alles läuft weiter. Denn fünf Komma vier Millionen Menschen arbeiten im öffentlichen Dienst.",
+   "t0": 15.405,
+   "t1": 23.708
+  },
+  {
+   "id": "pE",
+   "text": "Belgien hatte sogar fünfhunderteinundvierzig Tage keine neue Regierung. [curious] Klingt entspannt? Dann spul ein Jahr vor.",
+   "t0": 23.928,
+   "t1": 31.11
+  },
+  {
+   "id": "pF",
+   "text": "Ohne Parlament gibt es keinen neuen Haushalt. Der Staat darf nur noch das Nötigste bezahlen.",
+   "t0": 31.33,
+   "t1": 35.945
+  },
+  {
+   "id": "pG",
+   "text": "[serious] Und dann kommt die Flut. Zweitausendeinundzwanzig beschloss der Bundestag bis zu dreißig Milliarden Euro Fluthilfe. Jetzt ist niemand da, der das beschließen kann.",
+   "t0": 36.165,
+   "t1": 46.12
+  },
+  {
+   "id": "pH",
+   "text": "[mysterious] Und genau dann setzt sich jemand auf den leeren Stuhl. [serious] Niemand hat ihn gewählt.",
+   "t0": 46.34,
+   "t1": 51.733
+  },
+  {
+   "id": "pI",
+   "text": "Also treffen sich alle auf dem Marktplatz. Sie streiten, stimmen ab und wählen Vertreter.",
+   "t0": 52.083,
+   "t1": 56.543
+  },
+  {
+   "id": "pJ",
+   "text": "[excited] Glückwunsch: Du hast gerade Politiker neu erfunden. [curious] Würdest du kandidieren? Ja oder nein?",
+   "t0": 56.763,
+   "t1": 62.265
+  }
+ ],
+ "words": [
+  {
+   "w": "Über",
+   "src": "Über",
+   "t0": 0.088,
+   "t1": 0.136,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Nacht",
+   "src": "Nacht",
+   "t0": 0.199,
+   "t1": 0.513,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "sind",
+   "src": "sind",
+   "t0": 0.574,
+   "t1": 0.815,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "alle",
+   "src": "alle",
+   "t0": 0.875,
+   "t1": 1.117,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Politiker",
+   "src": "Politiker",
+   "t0": 1.18,
+   "t1": 1.645,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "verschwunden.",
+   "src": "verschwunden.",
+   "t0": 1.677,
+   "t1": 2.513,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Alle",
+   "src": "Alle",
+   "t0": 2.581,
+   "t1": 2.853,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "sechshundertdreißig",
+   "src": "sechshundertdreißig",
+   "t0": 2.903,
+   "t1": 3.683,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Sitze",
+   "src": "Sitze",
+   "t0": 3.74,
+   "t1": 3.985,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 4.01,
+   "t1": 4.06,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Bundestag:",
+   "src": "Bundestag:",
+   "t0": 4.091,
+   "t1": 4.74,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "leer.",
+   "src": "leer.",
+   "t0": 4.845,
+   "t1": 5.796,
+   "key": false,
+   "line": "pA"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 6.139,
+   "t1": 6.181,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "warte,",
+   "src": "warte,",
+   "t0": 6.219,
+   "t1": 6.558,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "wer",
+   "src": "wer",
+   "t0": 6.577,
+   "t1": 6.634,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 6.679,
+   "t1": 6.86,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "gleich",
+   "src": "gleich",
+   "t0": 6.904,
+   "t1": 7.162,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 7.2,
+   "t1": 7.313,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 7.332,
+   "t1": 7.389,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "leeren",
+   "src": "leeren",
+   "t0": 7.439,
+   "t1": 7.69,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Stuhl",
+   "src": "Stuhl",
+   "t0": 7.766,
+   "t1": 7.992,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "setzt.",
+   "src": "setzt.",
+   "t0": 8.049,
+   "t1": 8.445,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "7",
+   "src": "Sieben",
+   "t0": 8.71,
+   "t1": 8.884,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Uhr.",
+   "src": "Uhr.",
+   "t0": 8.978,
+   "t1": 9.337,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Dein",
+   "src": "Dein",
+   "t0": 9.538,
+   "t1": 10.016,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Handy",
+   "src": "Handy",
+   "t0": 10.054,
+   "t1": 10.242,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "explodiert.",
+   "src": "explodiert.",
+   "t0": 10.303,
+   "t1": 11.186,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 11.249,
+   "t1": 11.375,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "rennst",
+   "src": "rennst",
+   "t0": 11.393,
+   "t1": 11.601,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "raus",
+   "src": "raus",
+   "t0": 11.639,
+   "t1": 11.827,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 11.846,
+   "t1": 11.903,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "erwartest",
+   "src": "erwartest",
+   "t0": 11.953,
+   "t1": 12.28,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Chaos.",
+   "src": "Chaos.",
+   "t0": 12.356,
+   "t1": 12.809,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Doch",
+   "src": "Doch",
+   "t0": 13.259,
+   "t1": 13.283,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 13.321,
+   "t1": 13.434,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Bus",
+   "src": "Bus",
+   "t0": 13.491,
+   "t1": 13.66,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "kommt.",
+   "src": "kommt.",
+   "t0": 13.71,
+   "t1": 14.113,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Sogar",
+   "src": "Sogar",
+   "t0": 14.189,
+   "t1": 14.415,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "pünktlich.",
+   "src": "pünktlich.",
+   "t0": 14.528,
+   "t1": 15.17,
+   "key": false,
+   "line": "pC"
+  },
+  {
+   "w": "Krankenhaus,",
+   "src": "Krankenhaus,",
+   "t0": 15.405,
+   "t1": 16.197,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Polizei,",
+   "src": "Polizei,",
+   "t0": 16.226,
+   "t1": 16.763,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Müllabfuhr:",
+   "src": "Müllabfuhr:",
+   "t0": 16.914,
+   "t1": 17.82,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Alles",
+   "src": "Alles",
+   "t0": 17.996,
+   "t1": 18.499,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "läuft",
+   "src": "läuft",
+   "t0": 18.549,
+   "t1": 18.726,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "weiter.",
+   "src": "weiter.",
+   "t0": 18.769,
+   "t1": 19.103,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Denn",
+   "src": "Denn",
+   "t0": 19.254,
+   "t1": 19.858,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "5",
+   "src": "fünf",
+   "t0": 19.933,
+   "t1": 20.16,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Komma",
+   "src": "Komma",
+   "t0": 20.216,
+   "t1": 20.499,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "4",
+   "src": "vier",
+   "t0": 20.522,
+   "t1": 20.612,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Millionen",
+   "src": "Millionen",
+   "t0": 20.643,
+   "t1": 20.914,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 20.981,
+   "t1": 21.518,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "arbeiten",
+   "src": "arbeiten",
+   "t0": 21.619,
+   "t1": 22.046,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 22.096,
+   "t1": 22.197,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "öffentlichen",
+   "src": "öffentlichen",
+   "t0": 22.235,
+   "t1": 22.65,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Dienst.",
+   "src": "Dienst.",
+   "t0": 22.695,
+   "t1": 23.707,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Belgien",
+   "src": "Belgien",
+   "t0": 23.928,
+   "t1": 24.305,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "hatte",
+   "src": "hatte",
+   "t0": 24.331,
+   "t1": 24.456,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "sogar",
+   "src": "sogar",
+   "t0": 24.506,
+   "t1": 24.758,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "fünfhunderteinundvierzig",
+   "src": "fünfhunderteinundvierzig",
+   "t0": 24.89,
+   "t1": 26.267,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Tage",
+   "src": "Tage",
+   "t0": 26.343,
+   "t1": 26.645,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "keine",
+   "src": "keine",
+   "t0": 26.708,
+   "t1": 27.022,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "neue",
+   "src": "neue",
+   "t0": 27.083,
+   "t1": 27.324,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Regierung.",
+   "src": "Regierung.",
+   "t0": 27.381,
+   "t1": 28.192,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Klingt",
+   "src": "Klingt",
+   "t0": 28.563,
+   "t1": 28.801,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "entspannt?",
+   "src": "entspannt?",
+   "t0": 28.824,
+   "t1": 29.669,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Dann",
+   "src": "Dann",
+   "t0": 29.76,
+   "t1": 30.122,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "spul",
+   "src": "spul",
+   "t0": 30.198,
+   "t1": 30.424,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 30.462,
+   "t1": 30.575,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Jahr",
+   "src": "Jahr",
+   "t0": 30.605,
+   "t1": 30.726,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "vor.",
+   "src": "vor.",
+   "t0": 30.801,
+   "t1": 31.103,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Ohne",
+   "src": "Ohne",
+   "t0": 31.33,
+   "t1": 31.481,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Parlament",
+   "src": "Parlament",
+   "t0": 31.512,
+   "t1": 32.01,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "gibt",
+   "src": "gibt",
+   "t0": 32.085,
+   "t1": 32.387,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 32.463,
+   "t1": 32.614,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "keinen",
+   "src": "keinen",
+   "t0": 32.657,
+   "t1": 32.915,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "neuen",
+   "src": "neuen",
+   "t0": 32.953,
+   "t1": 33.142,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Haushalt.",
+   "src": "Haushalt.",
+   "t0": 33.192,
+   "t1": 34.198,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Der",
+   "src": "Der",
+   "t0": 34.217,
+   "t1": 34.274,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Staat",
+   "src": "Staat",
+   "t0": 34.324,
+   "t1": 34.5,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "darf",
+   "src": "darf",
+   "t0": 34.546,
+   "t1": 34.727,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 34.746,
+   "t1": 34.802,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "noch",
+   "src": "noch",
+   "t0": 34.832,
+   "t1": 34.953,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 34.972,
+   "t1": 35.029,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Nötigste",
+   "src": "Nötigste",
+   "t0": 35.104,
+   "t1": 35.481,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "bezahlen.",
+   "src": "bezahlen.",
+   "t0": 35.538,
+   "t1": 35.934,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 36.203,
+   "t1": 36.231,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "dann",
+   "src": "dann",
+   "t0": 36.277,
+   "t1": 36.458,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 36.521,
+   "t1": 36.835,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 36.854,
+   "t1": 36.911,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Flut.",
+   "src": "Flut.",
+   "t0": 36.986,
+   "t1": 37.741,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Zweitausendeinundzwanzig",
+   "src": "Zweitausendeinundzwanzig",
+   "t0": 37.835,
+   "t1": 39.099,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "beschloss",
+   "src": "beschloss",
+   "t0": 39.212,
+   "t1": 39.929,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 39.948,
+   "t1": 40.005,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Bundestag",
+   "src": "Bundestag",
+   "t0": 40.05,
+   "t1": 40.609,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "bis",
+   "src": "bis",
+   "t0": 40.646,
+   "t1": 40.76,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 40.835,
+   "t1": 40.986,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "30",
+   "src": "dreißig",
+   "t0": 41.08,
+   "t1": 41.59,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Milliarden",
+   "src": "Milliarden",
+   "t0": 41.653,
+   "t1": 42.269,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Euro",
+   "src": "Euro",
+   "t0": 42.329,
+   "t1": 42.571,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Fluthilfe.",
+   "src": "Fluthilfe.",
+   "t0": 42.646,
+   "t1": 43.628,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Jetzt",
+   "src": "Jetzt",
+   "t0": 43.691,
+   "t1": 44.005,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 44.024,
+   "t1": 44.08,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "niemand",
+   "src": "niemand",
+   "t0": 44.13,
+   "t1": 44.382,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "da,",
+   "src": "da,",
+   "t0": 44.458,
+   "t1": 44.609,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 44.646,
+   "t1": 44.76,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 44.778,
+   "t1": 44.835,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "beschließen",
+   "src": "beschließen",
+   "t0": 44.873,
+   "t1": 45.363,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "kann.",
+   "src": "kann.",
+   "t0": 45.394,
+   "t1": 46.118,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 46.377,
+   "t1": 46.42,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "genau",
+   "src": "genau",
+   "t0": 46.495,
+   "t1": 46.873,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "dann",
+   "src": "dann",
+   "t0": 46.963,
+   "t1": 47.325,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "setzt",
+   "src": "setzt",
+   "t0": 47.42,
+   "t1": 47.778,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 47.824,
+   "t1": 48.005,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "jemand",
+   "src": "jemand",
+   "t0": 48.048,
+   "t1": 48.307,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 48.344,
+   "t1": 48.458,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "den",
+   "src": "den",
+   "t0": 48.476,
+   "t1": 48.533,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "leeren",
+   "src": "leeren",
+   "t0": 48.583,
+   "t1": 48.835,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Stuhl.",
+   "src": "Stuhl.",
+   "t0": 48.91,
+   "t1": 49.741,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Niemand",
+   "src": "Niemand",
+   "t0": 50.191,
+   "t1": 50.467,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 50.486,
+   "t1": 50.542,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "ihn",
+   "src": "ihn",
+   "t0": 50.58,
+   "t1": 50.693,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "gewählt.",
+   "src": "gewählt.",
+   "t0": 50.731,
+   "t1": 51.75,
+   "key": false,
+   "line": "pH"
+  },
+  {
+   "w": "Also",
+   "src": "Also",
+   "t0": 52.083,
+   "t1": 52.309,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "treffen",
+   "src": "treffen",
+   "t0": 52.347,
+   "t1": 52.611,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "sich",
+   "src": "sich",
+   "t0": 52.657,
+   "t1": 52.838,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "alle",
+   "src": "alle",
+   "t0": 52.868,
+   "t1": 52.989,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 53.026,
+   "t1": 53.14,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "dem",
+   "src": "dem",
+   "t0": 53.158,
+   "t1": 53.215,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Marktplatz.",
+   "src": "Marktplatz.",
+   "t0": 53.26,
+   "t1": 54.008,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Sie",
+   "src": "Sie",
+   "t0": 54.074,
+   "t1": 54.272,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "streiten,",
+   "src": "streiten,",
+   "t0": 54.317,
+   "t1": 54.951,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "stimmen",
+   "src": "stimmen",
+   "t0": 54.996,
+   "t1": 55.253,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "ab",
+   "src": "ab",
+   "t0": 55.328,
+   "t1": 55.479,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 55.555,
+   "t1": 55.781,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "wählen",
+   "src": "wählen",
+   "t0": 55.819,
+   "t1": 56.008,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Vertreter.",
+   "src": "Vertreter.",
+   "t0": 56.038,
+   "t1": 56.536,
+   "key": false,
+   "line": "pI"
+  },
+  {
+   "w": "Glückwunsch:",
+   "src": "Glückwunsch:",
+   "t0": 56.801,
+   "t1": 57.425,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 57.526,
+   "t1": 57.727,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "hast",
+   "src": "hast",
+   "t0": 57.757,
+   "t1": 57.878,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "gerade",
+   "src": "gerade",
+   "t0": 57.91,
+   "t1": 58.104,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Politiker",
+   "src": "Politiker",
+   "t0": 58.18,
+   "t1": 58.783,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "neu",
+   "src": "neu",
+   "t0": 58.84,
+   "t1": 59.01,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "erfunden.",
+   "src": "erfunden.",
+   "t0": 59.047,
+   "t1": 59.764,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Würdest",
+   "src": "Würdest",
+   "t0": 60.119,
+   "t1": 60.293,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 60.318,
+   "t1": 60.368,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "kandidieren?",
+   "src": "kandidieren?",
+   "t0": 60.406,
+   "t1": 61.312,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "Ja",
+   "src": "Ja",
+   "t0": 61.425,
+   "t1": 61.651,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "oder",
+   "src": "oder",
+   "t0": 61.696,
+   "t1": 61.878,
+   "key": false,
+   "line": "pJ"
+  },
+  {
+   "w": "nein?",
+   "src": "nein?",
+   "t0": 61.928,
+   "t1": 62.255,
+   "key": false,
+   "line": "pJ"
+  }
+ ]
+}

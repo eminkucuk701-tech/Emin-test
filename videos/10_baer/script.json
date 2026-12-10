@@ -1,0 +1,173 @@
+{
+ "title": "Der Bär und die Kettensäge",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Dieser Bär hat gerade eine Kettensäge angeworfen. Mit seiner eigenen Wut.",
+   "keys": [
+    "Kettensäge",
+    "Wut."
+   ],
+   "red": [
+    "Wut."
+   ],
+   "gap": 0.1
+  },
+  {
+   "id": "l01",
+   "text": "Zehn Sekunden vorher.",
+   "keys": [
+    "Zehn"
+   ],
+   "cool": [
+    "Zehn"
+   ],
+   "gap": 0.35
+  },
+  {
+   "id": "l02",
+   "text": "Ein Bär findet im Wald eine Kettensäge. Ausgeschaltet. Völlig harmlos.",
+   "keys": [
+    "Kettensäge.",
+    "harmlos."
+   ],
+   "cool": [
+    "harmlos."
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Er stupst die Kette an und ritzt sich die Pfote auf. Nur ein winziger Kratzer.",
+   "keys": [
+    "Pfote",
+    "winziger",
+    "Kratzer."
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Doch der Bär denkt: Ich werde angegriffen.",
+   "keys": [
+    "angegriffen."
+   ],
+   "red": [
+    "angegriffen."
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Also schlägt er zu. Die Säge kippt, die Kette schneidet tiefer.",
+   "keys": [
+    "schlägt",
+    "tiefer."
+   ],
+   "red": [
+    "tiefer."
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Wütend beißt er in den Griff, reißt daran und erwischt das Starterseil.",
+   "keys": [
+    "beißt",
+    "Starterseil."
+   ],
+   "red": [
+    "Starterseil."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Der Motor brüllt los. Und je mehr er kämpft, desto schlimmer wird es.",
+   "keys": [
+    "brüllt",
+    "kämpft,",
+    "schlimmer"
+   ],
+   "red": [
+    "brüllt",
+    "schlimmer"
+   ],
+   "gap": 0.5
+  },
+  {
+   "id": "l08",
+   "text": "Nicht die Säge hat ihn verletzt, sondern seine Reaktion.",
+   "keys": [
+    "Säge",
+    "Reaktion."
+   ],
+   "gap": 0.25
+  },
+  {
+   "id": "l09",
+   "text": "Im Treibsand ist es genauso: Wer zappelt, steckt immer fester. Wer ruhig bleibt, sinkt höchstens bis zur Hüfte.",
+   "keys": [
+    "Treibsand",
+    "zappelt,",
+    "ruhig",
+    "Hüfte."
+   ],
+   "red": [
+    "zappelt,"
+   ],
+   "cool": [
+    "ruhig",
+    "Hüfte."
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Und wir machen das jeden Tag. Jemand hupt dich an. Ein winziger Kratzer am Ego.",
+   "keys": [
+    "jeden",
+    "hupt",
+    "Ego."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Du hupst zurück, fährst dicht auf, steigst aus.",
+   "keys": [
+    "zurück,",
+    "dicht",
+    "aus."
+   ],
+   "red": [
+    "aus."
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Und plötzlich kostet dich ein Hupen deine Nerven, deine Zeit und vielleicht deinen Führerschein.",
+   "keys": [
+    "Nerven,",
+    "Zeit",
+    "Führerschein."
+   ],
+   "red": [
+    "Führerschein."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Also zähl bis drei, bevor du reagierst. Der Bär hätte einfach weitergehen können.",
+   "keys": [
+    "drei,",
+    "weitergehen"
+   ],
+   "cool": [
+    "drei,",
+    "weitergehen"
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Nicht jeder Kampf ist es wert. Schick das jemandem, der das gerade braucht.",
+   "keys": [
+    "Kampf",
+    "Schick"
+   ]
+  }
+ ]
+}

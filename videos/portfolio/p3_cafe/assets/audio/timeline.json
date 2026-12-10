@@ -1,0 +1,511 @@
+{
+ "duration": 25.686,
+ "lines": [
+  {
+   "id": "p0",
+   "text": "[excited] POV: Sieben Uhr vierzig. Deine Bahn kommt in zwölf Minuten. Und du brauchst Kaffee. Jetzt.",
+   "t0": 0.35,
+   "t1": 6.178
+  },
+  {
+   "id": "p1",
+   "text": "Café Morgenrot, direkt am Bahnhof. Du bestellst in der App, und wenn du reinkommst, steht dein Cappuccino schon da. Dazu ein Croissant. Noch warm.",
+   "t0": 6.478,
+   "t1": 14.952
+  },
+  {
+   "id": "p2",
+   "text": "Und jeder zehnte Kaffee? Geht auf uns. Du erwischst die Bahn. Mit Kaffee. [laughs] Läuft.",
+   "t0": 15.252,
+   "t1": 21.247
+  },
+  {
+   "id": "p3",
+   "text": "Café Morgenrot. Wir sehen uns morgen früh.",
+   "t0": 21.547,
+   "t1": 24.786
+  }
+ ],
+ "words": [
+  {
+   "w": "POV:",
+   "src": "POV:",
+   "t0": 0.427,
+   "t1": 0.65,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "7",
+   "src": "Sieben",
+   "t0": 0.727,
+   "t1": 1.035,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Uhr",
+   "src": "Uhr",
+   "t0": 1.092,
+   "t1": 1.265,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "40.",
+   "src": "vierzig.",
+   "t0": 1.342,
+   "t1": 2.419,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Deine",
+   "src": "Deine",
+   "t0": 2.445,
+   "t1": 2.573,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Bahn",
+   "src": "Bahn",
+   "t0": 2.612,
+   "t1": 2.804,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "kommt",
+   "src": "kommt",
+   "t0": 2.83,
+   "t1": 2.958,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 3.009,
+   "t1": 3.112,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "12",
+   "src": "zwölf",
+   "t0": 3.138,
+   "t1": 3.342,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Minuten.",
+   "src": "Minuten.",
+   "t0": 3.4,
+   "t1": 4.073,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 4.14,
+   "t1": 4.342,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 4.368,
+   "t1": 4.419,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "brauchst",
+   "src": "brauchst",
+   "t0": 4.438,
+   "t1": 4.65,
+   "key": false,
+   "line": "p0"
+  },
+  {
+   "w": "Kaffee.",
+   "src": "Kaffee.",
+   "t0": 4.688,
+   "t1": 5.035,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Jetzt.",
+   "src": "Jetzt.",
+   "t0": 5.162,
+   "t1": 6.188,
+   "key": true,
+   "line": "p0"
+  },
+  {
+   "w": "Café",
+   "src": "Café",
+   "t0": 6.478,
+   "t1": 6.785,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Morgenrot,",
+   "src": "Morgenrot,",
+   "t0": 6.862,
+   "t1": 7.631,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "direkt",
+   "src": "direkt",
+   "t0": 7.676,
+   "t1": 7.939,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 7.99,
+   "t1": 8.093,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Bahnhof.",
+   "src": "Bahnhof.",
+   "t0": 8.131,
+   "t1": 8.631,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 8.811,
+   "t1": 9.17,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "bestellst",
+   "src": "bestellst",
+   "t0": 9.216,
+   "t1": 9.555,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "in",
+   "src": "in",
+   "t0": 9.581,
+   "t1": 9.631,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 9.651,
+   "t1": 9.708,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "App,",
+   "src": "App,",
+   "t0": 9.785,
+   "t1": 10.093,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 10.131,
+   "t1": 10.247,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "wenn",
+   "src": "wenn",
+   "t0": 10.262,
+   "t1": 10.324,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "du",
+   "src": "du",
+   "t0": 10.35,
+   "t1": 10.401,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "reinkommst,",
+   "src": "reinkommst,",
+   "t0": 10.452,
+   "t1": 11.324,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "steht",
+   "src": "steht",
+   "t0": 11.362,
+   "t1": 11.555,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "dein",
+   "src": "dein",
+   "t0": 11.585,
+   "t1": 11.708,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Cappuccino",
+   "src": "Cappuccino",
+   "t0": 11.747,
+   "t1": 12.324,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 12.35,
+   "t1": 12.478,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "da.",
+   "src": "da.",
+   "t0": 12.555,
+   "t1": 12.862,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Dazu",
+   "src": "Dazu",
+   "t0": 12.978,
+   "t1": 13.324,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 13.362,
+   "t1": 13.478,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "Croissant.",
+   "src": "Croissant.",
+   "t0": 13.516,
+   "t1": 14.016,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Noch",
+   "src": "Noch",
+   "t0": 14.144,
+   "t1": 14.478,
+   "key": false,
+   "line": "p1"
+  },
+  {
+   "w": "warm.",
+   "src": "warm.",
+   "t0": 14.555,
+   "t1": 14.939,
+   "key": true,
+   "line": "p1"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 15.252,
+   "t1": 15.482,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "jeder",
+   "src": "jeder",
+   "t0": 15.521,
+   "t1": 15.713,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "zehnte",
+   "src": "zehnte",
+   "t0": 15.752,
+   "t1": 15.944,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Kaffee?",
+   "src": "Kaffee?",
+   "t0": 16.021,
+   "t1": 16.406,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Geht",
+   "src": "Geht",
+   "t0": 16.585,
+   "t1": 17.021,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 17.059,
+   "t1": 17.175,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "uns.",
+   "src": "uns.",
+   "t0": 17.252,
+   "t1": 17.559,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Du",
+   "src": "Du",
+   "t0": 17.764,
+   "t1": 18.175,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "erwischst",
+   "src": "erwischst",
+   "t0": 18.213,
+   "t1": 18.559,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 18.579,
+   "t1": 18.636,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Bahn.",
+   "src": "Bahn.",
+   "t0": 18.675,
+   "t1": 19.021,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Mit",
+   "src": "Mit",
+   "t0": 19.136,
+   "t1": 19.482,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Kaffee.",
+   "src": "Kaffee.",
+   "t0": 19.521,
+   "t1": 20.059,
+   "key": false,
+   "line": "p2"
+  },
+  {
+   "w": "Läuft.",
+   "src": "Läuft.",
+   "t0": 20.675,
+   "t1": 21.252,
+   "key": true,
+   "line": "p2"
+  },
+  {
+   "w": "Café",
+   "src": "Café",
+   "t0": 21.547,
+   "t1": 21.932,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "Morgenrot.",
+   "src": "Morgenrot.",
+   "t0": 22.008,
+   "t1": 22.778,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "Wir",
+   "src": "Wir",
+   "t0": 22.97,
+   "t1": 23.547,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "sehen",
+   "src": "sehen",
+   "t0": 23.598,
+   "t1": 23.855,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "uns",
+   "src": "uns",
+   "t0": 23.893,
+   "t1": 24.008,
+   "key": false,
+   "line": "p3"
+  },
+  {
+   "w": "morgen",
+   "src": "morgen",
+   "t0": 24.085,
+   "t1": 24.316,
+   "key": true,
+   "line": "p3"
+  },
+  {
+   "w": "früh.",
+   "src": "früh.",
+   "t0": 24.393,
+   "t1": 24.778,
+   "key": false,
+   "line": "p3"
+  }
+ ]
+}

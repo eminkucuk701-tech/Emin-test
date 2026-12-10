@@ -1,0 +1,234 @@
+{
+ "title": "100 Tage im Bunker – Teil 3 (A: Luke auf)",
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Du greifst nach dem Rad. Aber es dreht sich schon. Von selbst.",
+   "keys": [
+    "Rad.",
+    "selbst.",
+    "selbst!"
+   ],
+   "gap": 0.45,
+   "members": [
+    "n01"
+   ],
+   "voice": "A",
+   "el_text": "Du greifst nach dem Rad. [gasps] Aber es dreht sich schon. [shouts] Von selbst!",
+   "check": "Du greifst nach dem Rad. Aber es dreht sich schon. Von selbst.",
+   "maxpause": 0.45
+  },
+  {
+   "id": "pB",
+   "text": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+   "keys": [
+    "unten.",
+    "Luke"
+   ],
+   "gap": 0.29,
+   "members": [
+    "n02"
+   ],
+   "voice": "A",
+   "el_text": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+   "check": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+   "maxpause": 0.45
+  },
+  {
+   "id": "pC",
+   "text": "Tag hundertfünf. Die Luke springt auf. Und unten: niemand.",
+   "keys": [
+    "hundertfünf.",
+    "niemand."
+   ],
+   "gap": 0.35,
+   "members": [
+    "n03"
+   ],
+   "voice": "A",
+   "el_text": "[excited] Tag hundertfünf. Die Luke springt auf. [whispers] Und unten: niemand.",
+   "check": "Tag hundertfünf. Die Luke springt auf. Und unten: niemand.",
+   "maxpause": 0.45,
+   "pre": 0.15
+  },
+  {
+   "id": "pD",
+   "text": "Nur eine Leiter. Und nasse Handabdrücke. Ganz frisch.",
+   "keys": [
+    "Handabdrücke.",
+    "frisch."
+   ],
+   "gap": 0.3,
+   "members": [
+    "n04"
+   ],
+   "voice": "A",
+   "el_text": "Nur eine Leiter. [whispers] Und nasse Handabdrücke. Ganz frisch.",
+   "check": "Nur eine Leiter. Und nasse Handabdrücke. Ganz frisch.",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pE",
+   "text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+   "keys": [
+    "Kevin"
+   ],
+   "gap": 0.25,
+   "members": [
+    "n05"
+   ],
+   "voice": "A",
+   "el_text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+   "check": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pF",
+   "text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. Du hast Kevin.",
+   "keys": [
+    "Kanarienvögel",
+    "giftig.",
+    "Kevin."
+   ],
+   "gap": 0.3,
+   "members": [
+    "n06",
+    "n07"
+   ],
+   "voice": "A",
+   "el_text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. [laughs] Du hast Kevin.",
+   "check": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. Du hast Kevin.",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pG",
+   "text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
+   "keys": [
+    "Zwanzig",
+    "Striche.",
+    "Hundertfünf",
+    "du.",
+    "rollt"
+   ],
+   "gap": 0.3,
+   "members": [
+    "n08",
+    "n09",
+    "n10"
+   ],
+   "voice": "A",
+   "el_text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. [whispers] Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
+   "check": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pH",
+   "text": "Dann rauscht ein Funkgerät. Die Stimme kennst du:",
+   "keys": [
+    "Funkgerät.",
+    "kennst"
+   ],
+   "gap": 0.3,
+   "members": [
+    "n11"
+   ],
+   "voice": "A",
+   "el_text": "Dann rauscht ein Funkgerät. [whispers] Die Stimme kennst du:",
+   "check": "Dann rauscht ein Funkgerät. Die Stimme kennst du:",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pR",
+   "text": "Bleiben Sie unten. Egal, was Sie hören.",
+   "keys": [],
+   "gap": 0.3,
+   "members": [
+    "r01"
+   ],
+   "voice": "R",
+   "check": "Bleiben Sie unten. Egal, was Sie hören.",
+   "el_tempo": 1.0
+  },
+  {
+   "id": "pI",
+   "text": "Die Durchsage kam nie von draußen. Sondern von hier unten.",
+   "keys": [
+    "nie",
+    "hier"
+   ],
+   "gap": 0.3,
+   "members": [
+    "n12"
+   ],
+   "voice": "A",
+   "el_text": "Die Durchsage kam nie von draußen. [whispers] Sondern von hier unten.",
+   "check": "Die Durchsage kam nie von draußen. Sondern von hier unten.",
+   "maxpause": 0.45
+  },
+  {
+   "id": "pJ",
+   "text": "Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+   "keys": [
+    "Streichholzschachtel.",
+    "Kevin."
+   ],
+   "gap": 0.35,
+   "members": [
+    "n14"
+   ],
+   "voice": "A",
+   "el_text": "[sarcastic] Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+   "check": "Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pK",
+   "text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. Hinter dir flüstert jemand:",
+   "keys": [
+    "knallt",
+    "oben.",
+    "Hinter"
+   ],
+   "gap": 0.3,
+   "members": [
+    "n15",
+    "n16"
+   ],
+   "voice": "A",
+   "el_text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. [whispers] Hinter dir flüstert jemand:",
+   "check": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. Hinter dir flüstert jemand:",
+   "maxpause": 0.4
+  },
+  {
+   "id": "pL",
+   "text": "Endlich bist du da.",
+   "keys": [],
+   "gap": 0.55,
+   "members": [
+    "c01"
+   ],
+   "voice": "C",
+   "el_text": "[whispers] Endlich bist du da.",
+   "check": "Endlich bist du da."
+  },
+  {
+   "id": "pM",
+   "text": "A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+   "keys": [
+    "A:",
+    "B:",
+    "Schreib",
+    "hundertsechs."
+   ],
+   "gap": 0.3,
+   "members": [
+    "n17",
+    "n18"
+   ],
+   "voice": "A",
+   "el_text": "[excited] A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+   "check": "A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+   "maxpause": 0.4
+  }
+ ]
+}

@@ -1,0 +1,577 @@
+<template>
+  <style>
+  @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/CrimsonPro.ttf") format("truetype"); font-weight: 200 900; font-style: normal; }
+  @font-face { font-family: "Crimson Pro"; src: url("assets/fonts/CrimsonPro-Italic.ttf") format("truetype"); font-weight: 200 900; font-style: italic; }
+  #root{position:absolute;inset:0;overflow:hidden;background:#BCD8F0}
+  #w-canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+  .fp{position:absolute;left:0;top:0;opacity:0;font-size:20px}
+  </style>
+  <div id="root" data-composition-id="world" data-width="1080" data-height="1920">
+    <canvas id="w-canvas" width="1080" height="1920"></canvas>
+    <div class="fp" style="font-family:'Crimson Pro';font-style:italic">What if …</div><div class="fp" style="font-family:'Crimson Pro'">What if 1,037 mph</div>
+    <div class="fp" style="font-family:Inter;font-weight:600">EARTH'S SPIN</div><div class="fp" style="font-family:Inter;font-weight:500">WIND</div>
+  </div>
+  <script>
+const SHOTS = [{"s": 0.0, "view": "street", "e": [0.4, 8.6, 11.8], "t": [34, 1.5, -3], "e1": [1.0, 8.5, 11.5], "calm": true}, {"s": 13.0, "view": "street", "e": [4, 7.6, 11.4], "t": [22, 0.5, 0], "e1": [5, 7.4, 11.2]}, {"s": 21.0, "view": "street", "e": [0.4, 8.5, 11.8], "t": [30, 22, -6], "t1": [30, 27, -6], "fov": 72}, {"s": 29.2, "view": "street", "e": [8, 6.5, 9.6], "t": [30, 8, -12], "e1": [7.4, 6.4, 9.4]}, {"s": 33.4, "view": "street", "e": [0.4, 8.6, 11.8], "t": [40, 4, -4], "e1": [1.2, 8.5, 11.5]}, {"s": 37.6, "view": "street", "e": [3, 4.2, 9.2], "t": [19, 2.2, 0], "e1": [3.6, 4.1, 9.0]}, {"s": 41.8, "view": "street", "e": [0.5, 9.0, 11.8], "t": [60, 0.5, 0], "e1": [0.5, 9.3, 11.8]}, {"s": 46.0, "view": "street", "e": [34, 7, 9.2], "t": [60, 15, -10], "e1": [35, 7.2, 9.0], "fov": 64}, {"s": 50.2, "view": "street", "e": [0.4, 8.6, 11.8], "t": [36, 3.5, -3], "e1": [0.6, 8.6, 11.7], "calm": true}, {"s": 55.0, "view": "street", "e": [0.4, 8.6, 11.8], "t": [32, 6, -3], "e1": [0, 8.8, 11.8], "t1": [30, 14, -3]}, {"s": 59.2, "view": "street", "e": [0.4, 8.6, 11.8], "t": [30, 12, -3], "e1": [10, 380, 46], "t1": [24, 0, -24], "acc": 2.2, "toSpace": true}, {"s": 66.0, "view": "space", "e": [0, 0, 0], "t": [1, 0, 0]}, {"s": 70.0, "view": "end", "e": [0, 0, 0], "t": [1, 0, 0]}];
+const CAPS = [{"t0": 0.3, "t1": 4.6, "lines": ["What if the Earth", "started spinning faster?"], "title": true}, {"t0": 5.0, "t1": 8.4, "lines": ["You are standing on the equator."], "title": false}, {"t0": 8.8, "t1": 12.6, "lines": ["The ground here moves east", "at 1,037 miles an hour."], "title": false}, {"t0": 13.0, "t1": 16.4, "lines": ["Now it starts to speed up."], "title": false}, {"t0": 16.8, "t1": 20.6, "lines": ["The ground does.", "The air does not."], "title": false}, {"t0": 21.0, "t1": 24.8, "lines": ["The sun races across the sky."], "title": false}, {"t0": 25.2, "t1": 28.8, "lines": ["A day now lasts 12 hours."], "title": false}, {"t0": 29.2, "t1": 33.0, "lines": ["The wind is already stronger", "than any hurricane."], "title": false}, {"t0": 33.4, "t1": 37.2, "lines": ["Day. Night. Day. Night."], "title": false}, {"t0": 37.6, "t1": 41.4, "lines": ["You weigh a third less."], "title": false}, {"t0": 41.8, "t1": 45.6, "lines": ["The oceans rush", "toward the equator."], "title": false}, {"t0": 46.0, "t1": 49.8, "lines": ["Buildings start to pull apart."], "title": false}, {"t0": 50.2, "t1": 54.6, "lines": ["At 17,670 miles an hour…"], "title": false}, {"t0": 55.0, "t1": 58.8, "lines": ["…you weigh nothing."], "title": false}, {"t0": 59.2, "t1": 63.4, "lines": ["There is nothing left", "to hold you down."], "title": false}, {"t0": 63.8, "t1": 69.2, "lines": ["And you keep rising."], "title": false}];
+const SPIN = [[0, 1037], [13, 1037], [28, 2074], [33.4, 5200], [37.6, 10300], [46, 14200], [54.6, 17670], [77.5, 17670]];
+const SUNP = [[0, 900], [13, 900], [17, 35], [21, 4.5], [25.2, 5.5], [29.2, 3.6], [33.4, 1.8], [37.6, 1.2], [46, 0.85], [55, 0.7], [77.5, 0.7]];
+const THETA0 = 2.1738159571204223;
+const EV = {"wave": 44.9, "wind0": 16.8, "awning0": 29.6, "snap0": 30.4, "hop0": 37.6, "flood0": 41.8, "flood1": 45.6, "chunk0": 46.0, "float0": 55.0, "lift0": 59.2, "space0": 66.0, "end0": 70.0};
+const FADES = [[0.0, 0.3, 1.0, 0.0], [66.0, 66.6, 1.0, 0.0], [69.3, 70.0, 0.0, 1.0]];
+const SHAKES = [[16.8, 0.6, 14], [29.8, 0.5, 18], [30.6, 0.4, 14], [33.4, 0.5, 10], [44.85, 1.0, 30], [46.0, 0.6, 18], [48.3, 0.5, 16], [55.0, 0.5, 12]];
+const FLASHES = [[44.9, 0.45], [55.0, 0.3]];
+const DUR = 77.5;
+const COVER = false;
+
+// Folge 17 – What if the Earth started spinning faster? Low-poly 3D city (style of the user's reference), every pixel a function of t.
+// Injected by build_hf.py: SHOTS, CAPS, SPIN, SUNP, FADES, DUR, COVER, EV.
+const W = 1080, H = 1920;
+const cv = document.getElementById("w-canvas");
+const MAIN = cv.getContext("2d");
+const WC = document.createElement("canvas"); WC.width = W; WC.height = H; const WCTX = WC.getContext("2d");
+let ctx = MAIN;
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+let markReady; window.__hf.buildReady["world"] = new Promise((r) => { markReady = r; });
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eio = (u) => { u = clamp(u); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const eout = (u) => 1 - Math.pow(1 - clamp(u), 3);
+const backOut = (u) => { u = clamp(u); const c = 1.8; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const on = (t, a, d = 0.35) => eout((t - a) / d);
+function rnd(i) { let x = (i | 0) ^ 0x9E3779B9; x = Math.imul(x ^ (x >>> 16), 0x85EBCA6B); x = Math.imul(x ^ (x >>> 13), 0xC2B2AE35); x ^= x >>> 16; return (x >>> 0) / 4294967296; }
+const hash = (i) => rnd(i) * 2 - 1;
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function shake(t, t0, d = 0.4, amp = 12) { const u = (t - t0) / d; if (u < 0 || u > 1) return [0, 0]; const f = Math.floor(t * 60), k = (1 - u) * amp; return [hash(f * 3 + 1) * k, hash(f * 5 + 2) * k]; }
+function mixc(a, b, u) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16); const r = lerp(pa >> 16, pb >> 16, u), g = lerp((pa >> 8) & 255, (pb >> 8) & 255, u), bl = lerp(pa & 255, pb & 255, u); return `rgb(${r | 0},${g | 0},${bl | 0})`; }
+const LG = (s) => `${s}px "League Gothic"`;
+const OS = (s, w = 600) => `${w} ${s}px Oswald`;
+
+// ---------------------------------------------------------------- primitives
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function poly(pts) { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.closePath(); }
+function circle(x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); }
+function vgrad(y0, y1, stops) { const g = ctx.createLinearGradient(0, y0, 0, y1); stops.forEach(([o, c]) => g.addColorStop(o, c)); return g; }
+function txt(s, x, y, font, color = "#FFFFFF", o = {}) {
+  ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.font = font; ctx.textAlign = o.align || "center"; ctx.textBaseline = "middle";
+  if (o.ls) ctx.letterSpacing = o.ls + "px";
+  if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = o.glowR || 30; }
+  if (o.stroke) { ctx.lineJoin = "round"; ctx.lineWidth = o.stroke; ctx.strokeStyle = o.strokeColor || "#000"; ctx.strokeText(s, x, y); }
+  ctx.fillStyle = color; ctx.fillText(s, x, y);
+  if (o.glow && o.glow2) { ctx.shadowBlur = (o.glowR || 30) * 2; ctx.fillText(s, x, y); }
+  ctx.restore();
+}
+
+
+// ---------------------------------------------------------------- tiny flat-shaded 3D engine (canvas 2D): perspective camera, low-poly meshes, painter's sort, ground shadows
+let CAM = null;
+let LIGHT = (() => { const v = [-0.45, 0.9, 0.5], l = Math.hypot(...v); return v.map((c) => c / l); })();
+const v3 = { sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  lerp: (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)] };
+function setCam(e, t, fovDeg = 55) { const fwd = v3.norm(v3.sub(t, e)), right = v3.norm(v3.cross(fwd, [0, 1, 0])), up = v3.cross(right, fwd);
+  CAM = { e, fwd, right, up, f: 960 / Math.tan(fovDeg * Math.PI / 360) }; }
+function toView(p) { const d = v3.sub(p, CAM.e); return [v3.dot(d, CAM.right), v3.dot(d, CAM.up), v3.dot(d, CAM.fwd)]; }
+function proj(v) { return [540 + CAM.f * v[0] / v[2], 960 - CAM.f * v[1] / v[2]]; }
+function projW(p) { const v = toView(p); return v[2] > 0.3 ? [...proj(v), CAM.f / v[2]] : null; }
+let GROUND = [], FACES = [], OVER = [];
+let SHADOWCOL = "rgba(40,44,60,.2)", SHADOWA = 0.2;
+let HAZE = [214, 232, 244]; let FOG = { near: 30, far: 240, max: 0.8 }; let AMB = 0.8, DIF = 0.26;
+function shadeRGB(hex, l) { const n = parseInt(hex.slice(1), 16); return [Math.min(255, (n >> 16) * l), Math.min(255, ((n >> 8) & 255) * l), Math.min(255, (n & 255) * l)]; }
+function fogCol(hex, l, f) { const c = shadeRGB(hex, l); return `rgb(${lerp(c[0], HAZE[0], f) | 0},${lerp(c[1], HAZE[1], f) | 0},${lerp(c[2], HAZE[2], f) | 0})`; }
+function shadeCol(hex, l) { const n = parseInt(hex.slice(1), 16); return `rgb(${Math.min(255, (n >> 16) * l) | 0},${Math.min(255, ((n >> 8) & 255) * l) | 0},${Math.min(255, (n & 255) * l) | 0})`; }
+const NEAR = 0.35;
+function clipNear(v) { const out = []; for (let i = 0; i < v.length; i++) { const a = v[i], b = v[(i + 1) % v.length], ia = a[2] >= NEAR, ib = b[2] >= NEAR; if (ia) out.push(a);
+  if (ia !== ib) { const k = (NEAR - a[2]) / (b[2] - a[2]); out.push([a[0] + k * (b[0] - a[0]), a[1] + k * (b[1] - a[1]), NEAR]); } } return out; }
+function face(pts, col, o = {}) {
+  let v = pts.map(toView); if (v.every((q) => q[2] < NEAR)) return; if (v.some((q) => q[2] < NEAR)) { v = clipNear(v); if (v.length < 3) return; }
+  let n = v3.norm(v3.cross(v3.sub(pts[1], pts[0]), v3.sub(pts[2], pts[0])));
+  const facing = v3.dot(n, v3.sub(CAM.e, pts[0])); if (!o.both && facing <= 0) return; if (o.both && facing < 0) n = v3.mul(n, -1);
+  const l = o.flat ? (o.lum || 1) : clamp(AMB + DIF * Math.max(0, v3.dot(n, LIGHT)) - 0.05 * Math.max(0, -v3.dot(n, LIGHT)), 0, 1.12) * (o.lum || 1);
+  const z = v.reduce((s, q) => s + q[2], 0) / v.length; (o.ground ? GROUND : FACES).push({ s: v.map(proj), col, l, z, a: o.alpha ?? 1, bias: o.bias || 0, fog: clamp((z - FOG.near) / FOG.far) * FOG.max, zs: o.zs || 0, tex: o.tex });
+}
+function flush() {
+  GROUND.sort((a, b) => (a.bias - b.bias) || (b.z - a.z)); FACES.sort((a, b) => (b.z + b.zs) - (a.z + a.zs));
+  for (const L of [GROUND, FACES]) {
+    for (const F of L) { if (F.fn) { ctx.globalAlpha = 1; F.fn(); continue; } ctx.globalAlpha = F.a; ctx.fillStyle = F.a < 1 ? F.col : fogCol(F.col, F.l, F.fog); ctx.beginPath(); ctx.moveTo(F.s[0][0], F.s[0][1]); for (let i = 1; i < F.s.length; i++) ctx.lineTo(F.s[i][0], F.s[i][1]); ctx.closePath(); ctx.fill();
+      if (F.a >= 1) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 1.2; ctx.stroke(); }
+      if (F.tex) { const T2 = F.tex, vz = [T2.p00, T2.p10, T2.p01].map((q) => toView(q)[2]); if (Math.min(...vz) > 2.5 && Math.min(...vz) > 0.3 * Math.max(...vz)) { ctx.save(); ctx.clip(); ctx.globalAlpha = T2.a * (1 - F.fog); if (affineTo(T2.p00, T2.p10, T2.p01, T2.w, T2.h)) T2.draw(); ctx.restore(); } } } ctx.globalAlpha = 1; }
+  GROUND = []; FACES = [];
+  for (const fn of OVER) fn(); OVER = [];
+}
+function rotY(p, a) { const c = Math.cos(a), s = Math.sin(a); return [p[0] * c - p[2] * s, p[1], p[0] * s + p[2] * c]; }
+function xf(local, pos, ry) { return v3.add(rotY(local, ry || 0), pos); }
+function shadow(pos, w, d, h, ry) {   // projected footprint on the ground
+  const ly = Math.max(0.35, LIGHT[1]), k = h / ly, sx = -LIGHT[0] * k, sz = -LIGHT[2] * k, c = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2]].map((p) => xf(p, pos, ry));
+  const hull = [c[0], c[1], [c[1][0] + sx, 0.02, c[1][2] + sz], [c[2][0] + sx, 0.02, c[2][2] + sz], [c[3][0] + sx, 0.02, c[3][2] + sz], c[3]].map((p) => [p[0], 0.02, p[2]]);
+  face([hull[0], hull[5], hull[4], hull[3], hull[2], hull[1]], SHADOWCOL, { ground: true, alpha: SHADOWA, both: true, bias: 9 });
+}
+function boxSeg(pos, w, h, d, col, o = {}, seg = 1) {   // long box split into pieces (correct depth sorting next to small objects)
+  if (w >= d) { const n = Math.max(1, Math.ceil(w / seg)), pw = w / n; for (let i = 0; i < n; i++) box(xf([-w / 2 + pw * (i + 0.5), 0, 0], pos, o.ry || 0), pw + 0.002, h, d, col, { ...o, shadow: false }); }
+  else { const n = Math.max(1, Math.ceil(d / seg)), pd = d / n; for (let i = 0; i < n; i++) box(xf([0, 0, -d / 2 + pd * (i + 0.5)], pos, o.ry || 0), w, h, pd + 0.002, col, { ...o, shadow: false }); }
+  if (o.shadow !== false) shadow(pos, w, d, h + (o.y0 || 0), o.ry || 0);
+}
+function cylX(c, r, len, col, n = 8) {   // cylinder along local x (wheels), c = centre
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283, P = (x, t) => [c[0] + x, c[1] + Math.sin(t) * r, c[2] + Math.cos(t) * r];
+    face([P(-len / 2, a), P(len / 2, a), P(len / 2, b), P(-len / 2, b)], col, { both: true }); }
+  for (const sx of [-1, 1]) { const pts = []; for (let i = 0; i < n; i++) { const a = (sx > 0 ? i : n - i) / n * 6.283; pts.push([c[0] + sx * len / 2, c[1] + Math.sin(a) * r, c[2] + Math.cos(a) * r]); } face(pts, "#9A9EA6", { both: true }); }
+}
+function blob(c, r, col, n = 6) {   // low-poly round crown / bush (two stacked frusta + caps)
+  const ring = (y, rr2, off) => { const p = []; for (let i = 0; i < n; i++) { const a = (i + off) / n * 6.283; p.push([c[0] + Math.cos(a) * rr2, c[1] + y, c[2] + Math.sin(a) * rr2]); } return p; };
+  const r0 = ring(-r * 0.75, r * 0.55, 0), r1 = ring(0, r, 0.5), r2 = ring(r * 0.75, r * 0.55, 0);
+  const B = { both: true }; for (let i = 0; i < n; i++) { const j = (i + 1) % n; face([r0[i], r1[i], r1[j]], col, B); face([r0[i], r1[j], r0[j]], col, B); face([r1[i], r2[i], r2[j]], col, B); face([r1[i], r2[j], r1[j]], col, B); }
+  face(r2.slice().reverse(), col, B);
+}
+function wallGrid(pos, w, h, d, col, ry = 0, cell = 1.3) {   // four walls split into a grid (correct sorting next to windows, doors and dogs)
+  const P = (a, b, c) => xf([a, b, c], pos, ry), x = w / 2, z = d / 2, nx = Math.ceil(w / cell), nz = Math.ceil(d / cell), ny = Math.ceil(h / cell);
+  for (let j = 0; j < ny; j++) { const y0 = h * j / ny, y1 = h * (j + 1) / ny;
+    for (let i = 0; i < nx; i++) { const a = -x + w * i / nx, b = -x + w * (i + 1) / nx; face([P(a, y0, -z), P(a, y1, -z), P(b, y1, -z), P(b, y0, -z)], col); face([P(a, y0, z), P(b, y0, z), P(b, y1, z), P(a, y1, z)], col); }
+    for (let i = 0; i < nz; i++) { const a = -z + d * i / nz, b = -z + d * (i + 1) / nz; face([P(-x, y0, a), P(-x, y0, b), P(-x, y1, b), P(-x, y1, a)], col); face([P(x, y0, a), P(x, y1, a), P(x, y1, b), P(x, y0, b)], col); } }
+}
+function box(pos, w, h, d, col, o = {}) {   // pos = centre of the base
+  const ry = o.ry || 0, x = w / 2, z = d / 2, y0 = o.y0 || 0, P = (a, b, c) => xf([a, b + y0, c], pos, ry), cs = o.cols || {}, fo = o.zs ? { zs: o.zs } : undefined;
+  face([P(-x, h, -z), P(-x, h, z), P(x, h, z), P(x, h, -z)], cs.top || col, fo);
+  face([P(-x, 0, -z), P(-x, h, -z), P(x, h, -z), P(x, 0, -z)], cs.front || col, fo);
+  face([P(-x, 0, z), P(x, 0, z), P(x, h, z), P(-x, h, z)], cs.back || col, fo);
+  face([P(-x, 0, -z), P(-x, 0, z), P(-x, h, z), P(-x, h, -z)], cs.side || col, fo);
+  face([P(x, 0, -z), P(x, h, -z), P(x, h, z), P(x, 0, z)], cs.side || col, fo);
+  if (o.shadow !== false && y0 < 0.5 && pos[1] < 0.5) shadow(pos, w, d, h, ry);
+}
+function roof(pos, w, h0, d, rh, col, o = {}) {   // gable roof, ridge along local x, eaves at height h0
+  const ry = o.ry || 0, x = w / 2, z = d / 2, P = (a, b, c) => xf([a, b, c], pos, ry);
+  face([P(-x, h0, -z), P(-x, h0 + rh, 0), P(x, h0 + rh, 0), P(x, h0, -z)], col); face([P(-x, h0, z), P(x, h0, z), P(x, h0 + rh, 0), P(-x, h0 + rh, 0)], col);
+  const g = o.gable || "#E8E4DC"; face([P(-x + 0.3, h0, -z + 0.3), P(-x + 0.3, h0, z - 0.3), P(-x + 0.3, h0 + rh - 0.2, 0)], g); face([P(x - 0.3, h0, -z + 0.3), P(x - 0.3, h0 + rh - 0.2, 0), P(x - 0.3, h0, z - 0.3)], g);
+}
+function cyl(pos, r, h, col, n = 8, o = {}) { const y0 = o.y0 || 0, P = (a, y) => v3.add(pos, [Math.cos(a) * r, y + y0, Math.sin(a) * r]);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283; face([P(a, 0), P(a, h), P(b, h), P(b, 0)], col); }
+  const top = []; for (let i = n; i > 0; i--) top.push(P(i / n * 6.283, h)); face(top, o.top || col);
+  if (o.shadow !== false && y0 < 0.5) shadow(pos, r * 1.6, r * 1.6, h, 0); }
+function cone(pos, r, h, col, n = 7, y0 = 0) { const P = (a) => v3.add(pos, [Math.cos(a) * r, y0, Math.sin(a) * r]), apex = v3.add(pos, [0, y0 + h, 0]);
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, b = (i + 1) / n * 6.283; face([P(a), apex, P(b)], col); } }
+function groundQuad(x0, z0, x1, z1, col, y = 0, bias = 0) { face([[x0, y, z0], [x0, y, z1], [x1, y, z1], [x1, y, z0]], col, { ground: true, bias }); }
+function groundTiles(x0, z0, x1, z1, col, step = 10, y = 0, bias = 0) { for (let x = x0; x < x1; x += step) for (let z = z0; z < z1; z += step) groundQuad(x, z, Math.min(x + step, x1), Math.min(z + step, z1), col, y, bias); }
+function disc(c, r, col, y = 0.03, n = 28, bias = 0) { const pts = []; for (let i = n; i > 0; i--) { const a = i / n * 6.283; pts.push([c[0] + Math.cos(a) * r, y, c[2] + Math.sin(a) * r]); } face(pts, col, { ground: true, bias }); }
+function label3d(p, s, size, col, bg, o = {}) { OVER.push(() => { const q = projW(p); if (!q) return; const fs = size * q[2]; if (fs < 6) return; ctx.save(); ctx.font = (o.font || "800 ") + fs + "px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  if (bg) { const w = ctx.measureText(s).width + fs * 0.6; ctx.fillStyle = bg; rr(q[0] - w / 2, q[1] - fs * 0.62, w, fs * 1.24, fs * 0.18); ctx.fill(); if (o.border) { ctx.strokeStyle = o.border; ctx.lineWidth = fs * 0.08; rr(q[0] - w / 2, q[1] - fs * 0.62, w, fs * 1.24, fs * 0.18); ctx.stroke(); } }
+  ctx.fillStyle = col; ctx.fillText(s, q[0], q[1] + fs * 0.04); ctx.restore(); }); }
+function line3d(pts, col, wpx) { OVER.push(() => { const s = pts.map(projW); if (s.some((q) => !q)) return; ctx.save(); ctx.strokeStyle = col; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.lineWidth = Math.max(1.5, wpx * s[0][2]); ctx.beginPath(); s.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke(); ctx.restore(); }); }
+
+function faceFn(pts, fn, zs = -0.05) {   // custom 2D drawing sorted with the faces (decals, screens, text on surfaces)
+  const v = pts.map(toView); if (v.some((q) => q[2] < NEAR)) return; const z = v.reduce((a, q) => a + q[2], 0) / v.length; FACES.push({ fn, z, zs, l: 1, a: 1 }); }
+function affineTo(p00, p10, p01, w, h) { const a = projW(p00), b = projW(p10), c = projW(p01); if (!a || !b || !c) return false;
+  ctx.transform((b[0] - a[0]) / w, (b[1] - a[1]) / w, (c[0] - a[0]) / h, (c[1] - a[1]) / h, a[0], a[1]); return true; }
+function decal(p00, p10, p01, w, h, draw, zs = -0.08) {   // draw(ctx) in a w×h local box mapped onto the 3D parallelogram p00 (top-left), p10 (top-right), p01 (bottom-left)
+  const nn = v3.cross(v3.sub(p10, p00), v3.sub(p01, p00)); if (v3.dot(nn, v3.sub(CAM.e, p00)) > 0) return;   // decals are seen from the side their corners read left-to-right
+  const p11 = v3.add(p10, v3.sub(p01, p00)); const vz = [p00, p10, p01, p11].map((q) => toView(q)[2]), zmin = Math.min(...vz), zmax = Math.max(...vz); if (zmin < 2.5 || zmin < 0.3 * zmax) return; faceFn([p00, p10, p11, p01], () => { ctx.save(); if (affineTo(p00, p10, p01, w, h)) draw(); ctx.restore(); }, zs); }
+
+
+// ---------------------------------------------------------------- oriented boxes, limbs, blocky people, babies, animals
+const SK = { a: "#E8B590", b: "#C98F68", c: "#94603F", d: "#F0C7A6" };
+const HAIR = { brown: "#4A3324", black: "#24201E", blond: "#C99E5E", red: "#A2512E", grey: "#A9A7A3", white: "#EFEEEA", salt: "#8E8A84" };
+function fwdOf(ry) { return [-Math.sin(ry), 0, Math.cos(ry)]; }
+function obox(c, X, Y, Z, col, o = {}) {
+  const P = (a, b, d) => [c[0] + a * X[0] + b * Y[0] + d * Z[0], c[1] + a * X[1] + b * Y[1] + d * Z[1], c[2] + a * X[2] + b * Y[2] + d * Z[2]];
+  const fo = { zs: o.zs || 0, both: !!o.both };
+  face([P(-1, 1, -1), P(-1, 1, 1), P(1, 1, 1), P(1, 1, -1)], o.top || col, fo);
+  face([P(-1, -1, -1), P(-1, 1, -1), P(1, 1, -1), P(1, -1, -1)], col, fo);
+  face([P(-1, -1, 1), P(1, -1, 1), P(1, 1, 1), P(-1, 1, 1)], col, fo);
+  face([P(-1, -1, -1), P(-1, -1, 1), P(-1, 1, 1), P(-1, 1, -1)], col, fo);
+  face([P(1, -1, -1), P(1, 1, -1), P(1, 1, 1), P(1, -1, 1)], col, fo);
+  face([P(-1, -1, -1), P(1, -1, -1), P(1, -1, 1), P(-1, -1, 1)], col, fo);
+}
+function limb(a, b, w, d, col, fwd, o) {   // box from point a to point b, cross-section w × d
+  const Y = v3.mul(v3.sub(b, a), 0.5), yn = v3.norm(Y); let hint = Math.abs(v3.dot(yn, fwd)) > 0.8 ? [0, 1, 0] : fwd;
+  let z = v3.sub(hint, v3.mul(yn, v3.dot(hint, yn))); if (Math.hypot(z[0], z[1], z[2]) < 1e-4) z = [0, 0, 1]; z = v3.norm(z);
+  const x = v3.cross(yn, z); obox(v3.mul(v3.add(a, b), 0.5), v3.mul(x, w / 2), Y, v3.mul(z, d / 2), col, o);
+}
+function eyeQuad(L, x, y, z, w, h, col, zs = -0.06) { face([L(x - w / 2, y - h / 2, z), L(x + w / 2, y - h / 2, z), L(x + w / 2, y + h / 2, z), L(x - w / 2, y + h / 2, z)], col, { zs, flat: true }); }
+// o: s scale, kid, shirt, pants, skin, hair, hairStyle (short|long|bun|bald), walk (bool), ph, sit (seat height, m), arms (down|up|lap|wave|hold|glass), look (head yaw), old, hat, glasses
+function human(pos, ry, t, o = {}) {
+  const s = (o.s || 1) * (o.kid ? 0.62 : 1), hs = o.kid ? 1.28 : 1, f = fwdOf(ry), L = (x, y, z) => xf([x * s, y * s, z * s], pos, ry);
+  const skin = o.skin || SK.a, shirt = o.shirt || "#6E8FC0", pants = o.pants || "#4A5266", shoe = o.shoe || "#3A3A42", hair = o.hair || HAIR.brown;
+  const ph = (t * 5.6 + (o.ph || 0)), sw = o.walk ? Math.sin(ph) : 0, bob = o.walk ? Math.abs(Math.cos(ph)) * 0.035 : 0;
+  const sit = o.sit != null, hipY = sit ? o.sit / s : 0.86 + bob, torH = 0.6, hw = 0.11;
+  for (const side of [-1, 1]) {
+    if (o.noLegs) break;
+    const hip = L(side * hw, hipY, 0);
+    if (sit && o.legsFlat) { const kn = L(side * hw, hipY + 0.02, 0.45), ft = L(side * hw, hipY + 0.04, 0.88); limb(hip, kn, 0.18 * s, 0.19 * s, pants, f); limb(kn, ft, 0.16 * s, 0.17 * s, pants, f); }
+    else if (sit) { const kn = L(side * hw * 1.05, hipY + (o.knees || 0) + 0.03, 0.42), ft = L(side * hw * 1.1, Math.max(0.05, hipY + (o.knees || 0) - 0.48), 0.5 + (o.knees || 0) * 0.2);
+      limb(hip, kn, 0.18 * s, 0.19 * s, pants, f); limb(kn, ft, 0.16 * s, 0.17 * s, pants, f); box(v3.add(ft, [0, -0.05 * s, 0]), 0.15 * s, 0.08 * s, 0.25 * s, shoe, { ry, shadow: false }); }
+    else { const a = sw * 0.42 * side, ft = L(side * hw, 0.06, Math.sin(a) * 0.82), kn = L(side * hw, hipY * 0.5 + 0.03, Math.sin(a) * 0.41 + (o.walk ? 0.04 : 0));
+      limb(hip, kn, 0.17 * s, 0.19 * s, pants, f); limb(kn, ft, 0.16 * s, 0.18 * s, pants, f); box(L(side * hw, 0, Math.sin(a) * 0.82 + 0.05), 0.15 * s, 0.08 * s, 0.26 * s, shoe, { ry, shadow: false }); }
+  }
+  box(L(0, hipY - 0.06, 0), 0.5 * s, (torH + 0.06) * s, 0.28 * s, shirt, { ry, shadow: false, cols: { top: shirt } });
+  const shY = hipY + torH - 0.07;
+  for (const side of [-1, 1]) {
+    const sh = L(side * 0.31, shY, 0); let hand;
+    const arms = typeof o.arms === "object" ? o.arms[side < 0 ? 0 : 1] : (o.arms || (sit ? "lap" : "down"));
+    if (arms === "up") hand = L(side * 0.3, shY + 0.62, 0.05);
+    else if (arms === "chain") hand = L(side * 0.27, shY + 0.42, 0.12);
+    else if (arms === "lap") hand = L(side * 0.2, hipY + 0.1, 0.36);
+    else if (arms === "hold") hand = L(side * 0.1, shY - 0.12, 0.42);
+    else if (arms === "glass") hand = L(side * 0.18, shY + 0.05, 0.4);
+    else if (arms === "wave") hand = L(side * 0.42, shY + 0.5 + Math.sin(t * 9) * 0.06, 0.08);
+    else if (arms === "table") hand = L(side * 0.22, hipY + 0.3, 0.5);
+    else hand = L(side * 0.34, hipY + 0.02, -sw * side * 0.3);
+    const el = v3.add(v3.mul(v3.add(sh, hand), 0.5), v3.mul([0, -1, 0], 0.04 * s));
+    limb(sh, el, 0.15 * s, 0.16 * s, o.sleeve || shirt, f); limb(el, hand, 0.14 * s, 0.15 * s, o.sleeve || shirt, f);
+    box(v3.add(hand, [0, -0.06 * s, 0]), 0.11 * s, 0.12 * s, 0.11 * s, skin, { ry, shadow: false });
+  }
+  // head
+  const hy = hipY + torH + 0.03, hry = ry + (o.look || 0), LH = (x, y, z) => xf([x * s, y * s, z * s], L(0, 0, 0), hry);
+  box(LH(0, hy, 0), 0.36 * s * hs, 0.37 * s * hs, 0.34 * s * hs, skin, { ry: hry, shadow: false });
+  const fz = 0.17 * hs + 0.004, ey = hy + 0.2 * hs;
+  if (o.eyesClosed) { eyeQuad(LH, -0.075 * hs, ey, fz, 0.06 * hs, 0.012, "#3A2A22"); eyeQuad(LH, 0.075 * hs, ey, fz, 0.06 * hs, 0.012, "#3A2A22"); }
+  else { eyeQuad(LH, -0.075 * hs, ey, fz, 0.042 * hs, 0.05 * hs, "#2A2220"); eyeQuad(LH, 0.075 * hs, ey, fz, 0.042 * hs, 0.05 * hs, "#2A2220"); }
+  eyeQuad(LH, -0.075 * hs, ey + 0.05 * hs, fz, 0.07 * hs, 0.016 * hs, o.old ? "#C9C6C0" : hair);
+  eyeQuad(LH, 0.075 * hs, ey + 0.05 * hs, fz, 0.07 * hs, 0.016 * hs, o.old ? "#C9C6C0" : hair);
+  if (o.smile) eyeQuad(LH, 0, hy + 0.08 * hs, fz, 0.09 * hs, 0.014, "#8E4E3E");
+  if (o.glasses) { eyeQuad(LH, 0, ey, fz + 0.002, 0.27 * hs, 0.012, "#4A4A50", -0.07); for (const gx of [-0.075, 0.075]) { eyeQuad(LH, gx * hs, ey + 0.035 * hs, fz + 0.002, 0.08 * hs, 0.01, "#4A4A50", -0.07); eyeQuad(LH, gx * hs, ey - 0.035 * hs, fz + 0.002, 0.08 * hs, 0.01, "#4A4A50", -0.07); } }
+  const st = o.hairStyle || "short", top = hy + 0.37 * hs;
+  if (st !== "bald") box(LH(0, top - 0.01, -0.01), 0.385 * s * hs, 0.08 * s * hs, 0.37 * s * hs, hair, { ry: hry, shadow: false });
+  else { box(LH(-0.17 * hs, hy + 0.12 * hs, -0.03), 0.05 * s * hs, 0.14 * s * hs, 0.3 * s * hs, hair, { ry: hry, shadow: false }); box(LH(0.17 * hs, hy + 0.12 * hs, -0.03), 0.05 * s * hs, 0.14 * s * hs, 0.3 * s * hs, hair, { ry: hry, shadow: false }); }
+  if (st !== "bald") box(LH(0, hy + (st === "long" ? -0.12 : 0.14) * hs, -0.165 * hs), 0.385 * s * hs, (st === "long" ? 0.5 : 0.24) * s * hs, 0.05 * s * hs, hair, { ry: hry, shadow: false });
+  if (st === "long") for (const sx of [-1, 1]) box(LH(sx * 0.18 * hs, hy - 0.04 * hs, -0.06), 0.04 * s * hs, 0.38 * s * hs, 0.22 * s * hs, hair, { ry: hry, shadow: false });
+  if (st === "bun") box(LH(0, top + 0.04, -0.12 * hs), 0.17 * s, 0.13 * s, 0.15 * s, hair, { ry: hry, shadow: false });
+  if (o.hat) { box(LH(0, top + 0.05, 0), 0.24 * s * hs, 0.06 * s, 0.24 * s * hs, o.hat, { ry: hry, shadow: false }); cone(LH(0, 0, 0), 0.13 * s * hs, 0.28 * s, o.hat, 6, top * s + 0.1 * s); }
+  if (!o.noShadow) shadow(pos, 0.5 * s, 0.4 * s, 1.75 * s, ry);
+}
+function baby(pos, ry, t, o = {}) {   // swaddled newborn lying along local z, head at +z, face up
+  const L = (x, y, z) => xf([x, y, z], pos, ry), br = Math.sin(t * 2.2 + (o.ph || 0)) * 0.006;
+  box(L(0, 0, -0.06), 0.24, 0.13 + br, 0.38, o.blanket || "#A9C4E0", { ry, shadow: false, cols: { top: o.blanket2 || o.blanket || "#B8CFE6" } });
+  box(L(0, 0.005, 0.17), 0.16, 0.13, 0.15, SK.d, { ry, shadow: false });
+  box(L(0, 0.0, 0.26), 0.18, 0.15, 0.06, o.hat || "#F3F0EA", { ry, shadow: false }); box(L(0, 0.11, 0.2), 0.18, 0.04, 0.14, o.hat || "#F3F0EA", { ry, shadow: false });
+  const yt = 0.137, Q = (x, z, w, d, col) => face([L(x - w / 2, yt, z - d / 2), L(x - w / 2, yt, z + d / 2), L(x + w / 2, yt, z + d / 2), L(x + w / 2, yt, z - d / 2)], col, { zs: -0.06, flat: true });
+  Q(-0.035, 0.175, 0.035, 0.008, "#5A4038"); Q(0.035, 0.175, 0.035, 0.008, "#5A4038"); Q(0, 0.125, 0.02, 0.006, "#C98A7A");
+  face([L(-0.04, yt, 0.14), L(-0.04, yt, 0.155), L(-0.06, yt, 0.155), L(-0.06, yt, 0.14)], "#F2B8A8", { zs: -0.05, flat: true, both: true });
+}
+function deer(pos, ry, t, o = {}) {   // faces local +x
+  const L = (x, y, z) => xf([x, y, z], pos, ry), f = fwdOf(ry - Math.PI / 2), c = "#A9784E", d = "#8A5E3C", graze = o.graze ? 0.5 + 0.5 * Math.sin(t * 0.9) : 0;
+  for (const [lx, lz] of [[0.38, -0.12], [0.38, 0.12], [-0.38, -0.12], [-0.38, 0.12]]) limb(L(lx, 0.78, lz), L(lx + (lx > 0 ? 0.02 : -0.02), 0.02, lz), 0.07, 0.07, d, f);
+  box(L(0, 0.72, 0), 1.0, 0.36, 0.34, c, { ry, shadow: false }); box(L(-0.52, 0.86, 0), 0.06, 0.12, 0.12, "#F2EEE6", { ry, shadow: false });
+  const nk = L(0.42, 0.98, 0), hd = L(0.6 + graze * 0.1, 1.42 - graze * 0.9, 0); limb(nk, hd, 0.16, 0.16, c, f);
+  box(v3.add(hd, [0, -0.06, 0]), 0.2, 0.17, 0.17, c, { ry, shadow: false }); box(v3.add(L(0.14, 0, 0), [hd[0] - pos[0], hd[1] - 0.07, hd[2] - pos[2]]), 0.12, 0.1, 0.11, "#7A5236", { ry, shadow: false });
+  for (const sz of [-1, 1]) { const b = v3.add(hd, rotY([-0.02, 0.1, sz * 0.06], ry)); limb(b, v3.add(b, rotY([0.02, 0.24, sz * 0.12], ry)), 0.025, 0.025, "#E3D2B4", f); limb(v3.add(b, rotY([0.01, 0.15, sz * 0.08], ry)), v3.add(b, rotY([0.12, 0.24, sz * 0.1], ry)), 0.02, 0.02, "#E3D2B4", f);
+    box(v3.add(hd, rotY([-0.08, 0.04, sz * 0.12], ry)), 0.05, 0.08, 0.1, d, { ry, shadow: false }); }
+  shadow(pos, 1.1, 0.4, 1.4, ry);
+}
+function stork(c, t, dir = -1, s = 1) {   // flying along x (dir), wings flapping, bundle hanging from the beak
+  const ry = dir < 0 ? Math.PI : 0, L = (x, y, z) => xf([x * s, y * s, z * s], c, ry), f = [0, 0, 1], fl = Math.sin(t * 7.5);
+  box(L(0, -0.16, 0), 0.8 * s, 0.32 * s, 0.32 * s, "#F4F4F2", { ry, shadow: false });
+  box(L(-0.45, -0.1, 0), 0.22 * s, 0.14 * s, 0.26 * s, "#2A2A2E", { ry, shadow: false });
+  limb(L(0.35, 0.0, 0), L(0.75, 0.12, 0), 0.12 * s, 0.12 * s, "#F4F4F2", f);
+  box(L(0.82, 0.05, 0), 0.18 * s, 0.16 * s, 0.15 * s, "#F4F4F2", { ry, shadow: false });
+  limb(L(0.9, 0.12, 0), L(1.38, 0.04, 0), 0.06 * s, 0.05 * s, "#E0743A", f);
+  for (const sz of [-1, 1]) { limb(L(-0.3, -0.12, sz * 0.08), L(-1.05, -0.2, sz * 0.08), 0.04 * s, 0.04 * s, "#E0743A", f);
+    const root = L(0.05, -0.02, sz * 0.15), a = fl * 0.75, tip = L(-0.05, Math.sin(a) * 0.9, sz * (0.15 + Math.cos(a) * 0.95)), mid = v3.mul(v3.add(root, tip), 0.5);
+    obox(mid, v3.mul([1, 0, 0], 0.26 * s * (dir < 0 ? -1 : 1)), v3.mul(v3.sub(tip, root), 0.5), [0, 0.03 * s, 0], "#F4F4F2", { both: true });
+    const tip2 = v3.add(tip, v3.mul(v3.sub(tip, root), 0.55)); obox(v3.mul(v3.add(tip, tip2), 0.5), v3.mul([1, 0, 0], 0.22 * s * (dir < 0 ? -1 : 1)), v3.mul(v3.sub(tip2, tip), 0.5), [0, 0.03 * s, 0], "#26262A", { both: true }); }
+  const bk = L(1.3, 0.02, 0), sway = Math.sin(t * 3.1) * 0.08, bd = v3.add(bk, [sway * s, -0.55 * s, 0]);
+  line3d([bk, bd], "#E8E2D6", 0.02 * s); box(v3.add(bd, [0, -0.32 * s, 0]), 0.3 * s, 0.32 * s, 0.26 * s, "#F2C4D2", { shadow: false }); box(v3.add(bd, [0, -0.06 * s, 0]), 0.18 * s, 0.1 * s, 0.16 * s, "#F7DCE5", { shadow: false });
+}
+
+
+// ---------------------------------------------------------------- environment: spin, sun, wind, weight (all functions of t)
+const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
+function keyAt(K, t, log) { if (t <= K[0][0]) return K[0][1]; for (let i = 0; i + 1 < K.length; i++) { const [a, va] = K[i], [b, vb] = K[i + 1]; if (t <= b) { const u = (t - a) / (b - a);
+  return log ? Math.exp(lerp(Math.log(va), Math.log(vb), u)) : lerp(va, vb, u * u * (3 - 2 * u)); } } return K[K.length - 1][1]; }
+const spinAt = (t) => keyAt(SPIN, t, false), periodAt = (t) => keyAt(SUNP, t, true);
+const SUNTAB = (() => { const dt = 0.01, n = Math.ceil((DUR + 1) / dt) + 2, a = new Float64Array(n); let th = THETA0; for (let i = 0; i < n; i++) { a[i] = th; th += 2 * Math.PI * dt / periodAt(i * dt); } return a; })();
+const ENV = {};
+function envAt(t) {
+  const v = spinAt(t), w = v < 1040 ? 9 + 7 * Math.sin(t * 0.6) ** 2 : 9 + Math.min(2450, 2600 * (1 - Math.exp(-(v - 1037) / 5200)));
+  ENV.t = t; ENV.v = v; ENV.wind = w; ENV.wf = clamp((w - 10) / 1500); ENV.weight = Math.max(0, 1 - (v / 17670) ** 2);
+  const th = SUNTAB[Math.min(SUNTAB.length - 1, Math.round(t / 0.01))], sd = v3.norm([Math.cos(th), Math.sin(th), -0.2]); ENV.th = th; ENV.sun = sd; ENV.elev = sd[1];
+  const P = periodAt(t), soft = clamp((4 - P) / 3) * 0.55; ENV.P = P;
+  ENV.dl = Math.max(smooth(-0.14, 0.32, sd[1]), soft * 0.9 + 0.1 * soft * Math.sin(th));   // fast cycles: pulse instead of black nights
+  ENV.dust = clamp((w - 220) / 1300) * 0.8; ENV.float = Math.max(0, t - EV.float0);
+  LIGHT = sd[1] > 0.06 ? v3.norm([sd[0], Math.max(0.25, sd[1]), sd[2]]) : v3.norm([0.3, 0.8, 0.45]);
+  AMB = 0.36 + 0.46 * ENV.dl; DIF = 0.05 + 0.24 * ENV.dl;
+  const [top, hor] = skyCols(); HAZE = hor; ENV.top = top; ENV.hor = hor;
+  FOG = { near: 30, far: lerp(320, 90, ENV.dust), max: lerp(0.75, 0.95, ENV.dust) };
+  SHADOWCOL = "#141826"; SHADOWA = 0.24 * ENV.dl;
+}
+function mix3(a, b, u) { return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)]; }
+function skyCols() {
+  const e = ENV.elev, day = [[78, 142, 214], [188, 216, 240]], gold = [[104, 124, 182], [244, 170, 96]], dusk = [[40, 44, 92], [196, 104, 118]], night = [[8, 11, 30], [26, 34, 62]];
+  let top, hor; if (e > 0.25) { top = day[0]; hor = day[1]; } else if (e > 0.02) { const u = (e - 0.02) / 0.23; top = mix3(gold[0], day[0], u); hor = mix3(gold[1], day[1], u); }
+  else if (e > -0.16) { const u = (e + 0.16) / 0.18; top = mix3(dusk[0], gold[0], u); hor = mix3(dusk[1], gold[1], u); } else { const u = clamp((e + 0.4) / 0.24); top = mix3(night[0], dusk[0], u); hor = mix3(night[1], dusk[1], u); }
+  const soft = clamp((4 - ENV.P) / 3) * 0.5; top = mix3(top, [92, 112, 150], soft); hor = mix3(hor, [176, 168, 160], soft);
+  const dust = [176, 136, 104], dustT = [140, 104, 80]; return [mix3(top, dustT, ENV.dust), mix3(hor, dust, ENV.dust)];
+}
+const rgb = (c) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+
+// ---------------------------------------------------------------- city layout
+const BCOL = ["#B5583F", "#C46A48", "#D07A4E", "#E3B547", "#E8C35E", "#E4D3B4", "#D9876A", "#A84E3A"], TCOL = ["#7FA2C8", "#93B4D6", "#6E8FB5", "#A9C0D8"];
+const CITY = (() => { const B = []; let k = 0;
+  for (const side of [-1, 1]) { let x = 330; while (x > -90) { const len = 13 + rnd(k * 7 + 1) * 10, x1 = x - len; k++;
+    const inCross = x1 < 32 && x > 12, ours = side > 0 && x1 < 9 && x > -12;
+    if (inCross) { x = 12; continue; } if (ours) { B.push({ side, x0: 9, x1: -12, h: 24, col: "#E4D3B4", ours: true, k }); x = -12.6; continue; }
+    B.push({ side, x0: x, x1, h: 13 + rnd(k * 7 + 2) * 20 + (x > 160 ? 12 : 0), col: BCOL[(k * 3 + (side > 0 ? 1 : 0)) % BCOL.length], bal: rnd(k * 7 + 3) > 0.45, k }); x = x1 - 0.6; } }
+  return B; })();
+const TOWERS = (() => { const a = []; let i = 0; for (let gx = -2; gx <= 11; gx++) for (let gz = 0; gz < 3; gz++) { i++; if (rnd(i * 5) < 0.3) continue;
+  const z = -(36 + gz * 34 + rnd(i * 3) * 12), x = gx * 30 + hash(i * 7) * 10; if (Math.abs(x - 22) < 12) continue; a.push({ x, z, w: 14 + rnd(i * 11) * 12, d: 14 + rnd(i * 13) * 10, h: 50 + rnd(i * 17) * 110, col: TCOL[i % 4], i }); }
+  for (let j = 0; j < 7; j++) a.push({ x: 60 + j * 34, z: 40 + rnd(j + 90) * 30, w: 16, d: 16, h: 45 + rnd(j + 70) * 70, col: TCOL[j % 4], i: 200 + j }); return a; })();
+const WINTEX = (() => { const make = (bg, gl) => { const c = document.createElement("canvas"); c.width = 128; c.height = 512; const g = c.getContext("2d"); g.fillStyle = bg; g.fillRect(0, 0, 128, 512); g.fillStyle = gl;
+  for (let y = 4; y < 512; y += 16) for (let x = 4; x < 128; x += 14) g.fillRect(x, y, 10, 11); return c; }; return [make("#6F8EB2", "#3E5778"), make("#86A6C8", "#4C6A8E"), make("#5F7EA4", "#34496A"), make("#9AB2CC", "#5A7494")]; })();
+function quadFace(p, col, o) { face(p, col, { both: true, ...o }); }
+function building(b, t, near) {
+  const zf = b.side < 0 ? -10 : 10, zb = zf + b.side * -(-14), sgn = b.side < 0 ? 1 : -1;   // facade plane zf, faces the street
+  const zBack = b.side < 0 ? -24 : 24, v = toView([(b.x0 + b.x1) / 2, b.h / 2, zf]); if (v[2] < -25 && !near) return; const far = v[2] > 190;
+  const segs = Math.max(1, Math.ceil((b.x0 - b.x1) / 4)), dx = (b.x0 - b.x1) / segs, shake = EV && t > EV.chunk0 ? Math.sin(t * 31 + b.k) * 0.03 * clamp((t - EV.chunk0) / 3) : 0;
+  for (let i = 0; i < segs; i++) { const xa = b.x0 - i * dx + shake, xb = xa - dx; quadFace([[xa, 0, zf], [xa, b.h, zf], [xb, b.h, zf], [xb, 0, zf]], b.col); }
+  quadFace([[b.x0, 0, zf], [b.x0, b.h, zf], [b.x0, b.h, zBack], [b.x0, 0, zBack]], b.col, { lum: 0.93 }); quadFace([[b.x1, 0, zf], [b.x1, b.h, zf], [b.x1, b.h, zBack], [b.x1, 0, zBack]], b.col, { lum: 0.93 });
+  quadFace([[b.x0, b.h, zf], [b.x1, b.h, zf], [b.x1, b.h, zBack], [b.x0, b.h, zBack]], b.col, { lum: 1.04 });
+  shadow([(b.x0 + b.x1) / 2, 0, (zf + zBack) / 2], b.x0 - b.x1, 14, b.h, 0);
+  if (far) return;
+  const wz = zf + sgn * 0.04, night = 1 - ENV.dl;
+  for (let y = 4.2; y + 2.0 < b.h - 0.6; y += 3.2) { const fl = Math.round(y / 3.2);
+    for (let x = b.x0 - 1.4; x - 1.4 > b.x1 + 0.6; x -= 2.6) { const r = rnd(b.k * 997 + fl * 31 + Math.round(x * 3)), lit = r > 0.45 ? night * (0.6 + 0.4 * r) : 0;
+      const gc = lit > 0.05 ? mixc("#3B4A63", "#FFD98A", Math.min(1, lit)) : (b.ours ? "#56688A" : "#3B4A63");
+      quadFace([[x, y, wz], [x, y + 2.0, wz], [x - 1.4, y + 2.0, wz], [x - 1.4, y, wz]], gc, { zs: -0.25, flat: lit > 0.05, lum: lit > 0.05 ? 1 : 0.95 + 0.1 * r });
+      if (b.bal && fl % 2 === 0 && Math.round(x / 2.6) % 2 === 0 && y < 20) box([x - 0.7, y - 0.25, zf + sgn * 0.55], 1.9, 0.16, 1.1, "#D8D2C8", { shadow: false, zs: -0.3 }); } }
+  // shop floor
+  quadFace([[b.x0, 0, wz], [b.x0, 3.6, wz], [b.x1, 3.6, wz], [b.x1, 0, wz]], "#2E3646", { zs: -0.2, lum: 0.9 + 0.5 * night });
+  const aw = SIGN[b.k % SIGN.length], rip = EV && t > EV.awning0 + (b.k % 5) * 0.6;
+  if (!rip) { const aY = 3.7, flap = Math.sin(t * 17 + b.k) * 0.12 * ENV.wf; quadFace([[b.x0 - 0.4, aY, zf + sgn * 0.05], [b.x1 + 0.4, aY, zf + sgn * 0.05], [b.x1 + 0.4, aY - 0.7 + flap, zf + sgn * 1.5], [b.x0 - 0.4, aY - 0.7 + flap, zf + sgn * 1.5]], aw, { zs: -0.35 }); }
+}
+const SIGN = ["#D9483B", "#2E8B57", "#E8B23A", "#3E6FB0", "#C94F8A", "#F08A3C"];
+function tower(tw) { const v = toView([tw.x, tw.h * 0.5, tw.z]); if (v[2] < -40) return;
+  const x0 = tw.x - tw.w / 2, x1 = tw.x + tw.w / 2, z0 = tw.z - tw.d / 2, z1 = tw.z + tw.d / 2, h = tw.h, tex = WINTEX[tw.i % 4], near = v[2] < 420;
+  const paint = () => { ctx.drawImage(tex, 0, 0); if (ENV.dl < 0.6) { ctx.fillStyle = `rgba(255,214,140,${(0.6 - ENV.dl) * 0.7})`; for (let y = 4; y < 512; y += 16) for (let x = 4; x < 128; x += 14) if (rnd(tw.i * 77 + x * 3 + y) > 0.55) ctx.fillRect(x, y, 10, 11); } };
+  const T = (p00, p10, p01, a) => near ? { p00, p10, p01, w: 128, h: 512, a, draw: paint } : undefined;
+  face([[x0, 0, z1], [x1, 0, z1], [x1, h, z1], [x0, h, z1]], tw.col, { tex: T([x0, h, z1], [x1, h, z1], [x0, 0, z1], 0.85) });
+  face([[x0, 0, z0], [x0, h, z0], [x1, h, z0], [x1, 0, z0]], tw.col, { tex: T([x1, h, z0], [x0, h, z0], [x1, 0, z0], 0.85) });
+  face([[x1, 0, z0], [x1, h, z0], [x1, h, z1], [x1, 0, z1]], tw.col, { lum: 0.95, tex: T([x1, h, z1], [x1, h, z0], [x1, 0, z1], 0.7) });
+  face([[x0, 0, z0], [x0, 0, z1], [x0, h, z1], [x0, h, z0]], tw.col, { lum: 0.95, tex: T([x0, h, z0], [x0, h, z1], [x0, 0, z0], 0.7) });
+  face([[x0, h, z0], [x0, h, z1], [x1, h, z1], [x1, h, z0]], tw.col, { lum: 1.05 });
+  if (v[2] < 260) shadow([tw.x, 0, tw.z], tw.w, tw.d, tw.h, 0); }
+function palm(x, z, t, h = 7.5, k = 0, yo = 0) {
+  const wf = clamp((ENV.wind - 10) / 450), sway = Math.sin(t * (1.4 + wf * 6) + k) * (0.15 + wf * 0.5), bend = -(wf * wf * 3.2 + wf * 0.6) + sway, f = [0, 0, 1]; let prev = [x, yo, z];
+  for (let s = 1; s <= 5; s++) { const u = s / 5, p = [x + bend * u * u, yo + h * u, z + Math.sin(k + u * 2) * 0.12]; limb(prev, p, 0.34 - 0.02 * s, 0.34 - 0.02 * s, "#8A6A48", f); prev = p; }
+  const top = prev;
+  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + k, L2 = 2.8, dxw = -wf * 2.4 + Math.sin(t * 9 + i) * wf * 0.4, end = [top[0] + Math.cos(a) * L2 * (1 - wf * 0.5) + dxw, top[1] - 1.1 + wf * 0.8 * Math.sin(t * 7 + i), top[2] + Math.sin(a) * L2 * (1 - wf * 0.4)];
+    const mid = [(top[0] + end[0]) / 2, top[1] + 0.35 - wf * 0.2, (top[2] + end[2]) / 2], side = v3.mul(v3.norm(v3.cross(v3.sub(end, top), [0, 1, 0])), 0.34);
+    face([top, v3.add(mid, side), end], i % 2 ? "#3F8A3A" : "#4E9A44", { both: true }); face([top, end, v3.sub(mid, side)], i % 2 ? "#4E9A44" : "#3F8A3A", { both: true }); }
+  if (yo < 0.3) shadow([x, 0, z], 3, 3, h, 0);
+}
+function trafficLight(x, z, dir, t, k) {
+  const tilt = EV ? clamp((t - EV.snap0 - k * 0.7) / 1.4) : 0, ang = tilt * 1.2, f = [1, 0, 0];
+  const base = [x, 0, z], top = [x - Math.sin(ang) * 5.2, Math.cos(ang) * 5.2, z], arm = [top[0] - Math.sin(ang) * 0.1, top[1], z + dir * 4.2];
+  limb(base, top, 0.18, 0.18, "#2C3036", f); limb(top, arm, 0.12, 0.12, "#2C3036", [1, 0, 0]);
+  const hp = [arm[0], arm[1] - 0.5, arm[2]]; box([hp[0], hp[1] - 0.55, hp[2]], 0.38, 1.05, 0.38, "#24272C", { shadow: false });
+  const ph = Math.floor((t + k * 3) / 3.3) % 3, on = ["#E5483B", "#F2C14E", "#4CC46A"];
+  for (let j = 0; j < 3; j++) { const lit = ph === j && ENV.dust < 0.7; const yy = hp[1] + 0.32 - j * 0.33;
+    face([[hp[0] + 0.2, yy - 0.12, hp[2] - 0.12], [hp[0] + 0.2, yy + 0.12, hp[2] - 0.12], [hp[0] + 0.2, yy + 0.12, hp[2] + 0.12], [hp[0] + 0.2, yy - 0.12, hp[2] + 0.12]], lit ? on[j] : "#3A3E44", { both: true, zs: -0.05, flat: lit }); }
+}
+function carP(i, t) {   // car i position (x, y, z, ry)
+  const lane = [-4.5, -1.6, 1.6, 4.5][i % 4], dir = lane < 0 ? 1 : -1, sp = 9 + (i % 3) * 2.5, x0 = 150 - i * 21;
+  let x = ((x0 + dir * sp * Math.min(t, EV.wind0) + 1e4) % 220) - 50; const slow = Math.max(0, Math.min(t, EV.float0) - EV.wind0);
+  x += dir * sp * Math.max(0, slow - slow * slow / 30) - ENV.wf * ENV.wf * slow * slow * 0.9 * (1 + (i % 3) * 0.3);
+  let y = 0, ry = dir > 0 ? -Math.PI / 2 : Math.PI / 2, z = lane;
+  if ((i === 1 || i === 6) && t > EV.snap0 + (i === 6 ? 1.4 : 0) && t < EV.flood0) { const s3 = t - EV.snap0 - (i === 6 ? 1.4 : 0); x = (i === 1 ? 46 : 58) - 0.5 * 16 * s3 * s3; y = Math.abs(Math.sin(s3 * 2.6)) * 1.8 + 0.5 * 2.2 * s3 * s3; ry += s3 * 3.5; z += s3 * 1.2; }
+  if (t > EV.flood0) { const h = waterAt(x, t); if (h > 0.5) { y = h - 0.45 + Math.sin(t * 2 + i) * 0.06; ry += Math.sin(t * 0.7 + i) * 0.5; z += Math.sin(t * 0.4 + i) * 0.8; } }
+  if (ENV.float > 0) { const s = Math.max(0, ENV.float - (i % 5) * 0.35); y += 0.5 * (0.5 + (i % 4) * 0.25) * s * s; ry += s * (0.3 + (i % 3) * 0.2); }
+  return [x, y, z, ry];
+}
+function car(pos, ry, col) { const L = (x, y, z) => xf([x, y, z], pos, ry);
+  boxSeg(pos, 1.8, 0.62, 4.1, col, { ry, y0: 0.32, shadow: pos[1] < 0.2 }, 1.4); box(L(0, 0.94, -0.2), 1.58, 0.56, 2.1, col, { ry, shadow: false }); box(L(0, 0.99, -0.2), 1.6, 0.4, 1.9, "#4E6077", { ry, shadow: false, zs: 0.05 });
+  for (const [x, z] of [[-0.9, 1.28], [0.9, 1.28], [-0.9, -1.28], [0.9, -1.28]]) cylX(L(x, 0.33, z), 0.33, 0.22, "#24262A", 7); }
+const CARCOL = ["#E8B23A", "#3E6FB0", "#C93A33", "#F2F2F2", "#2E3238", "#6FA0C8", "#E8B23A", "#7A8E5A", "#D9D9D9", "#9A3A5A"];
+const PEOPLE = (() => { const a = []; for (let i = 0; i < 40; i++) { const side = i % 2 ? 1 : -1, cw = i >= 32; a.push({ i, side, z: cw ? (i % 2 ? 7.6 : -7.6) + (rnd(i) - 0.5) * 1.2 : side * (7.2 + rnd(i * 3) * 1.8), x0: cw ? 14.6 + rnd(i * 5) * 1.2 : -15 + rnd(i * 7) * 120,
+  dir: cw ? 0 : (rnd(i * 11) > 0.5 ? 1 : -1), sp: 1.1 + rnd(i * 13) * 0.6, shirt: ["#E25B4F", "#4E86D6", "#F2C14E", "#5DBB63", "#F2F2F2", "#9A5DD6", "#F08A3C", "#2E3238", "#E77DA0", "#3CC6D1"][i % 10],
+  pants: ["#2E3442", "#4A5266", "#6E5A48", "#2A2A30", "#3E5A8A"][i % 5], hair: [HAIR.black, HAIR.brown, HAIR.blond, HAIR.black, HAIR.red, HAIR.brown][i % 6], skin: [SK.a, SK.b, SK.c, SK.a, SK.d][i % 5], long: i % 3 === 0 }); } return a; })();
+function personState(p, t) {
+  let x = p.x0 + p.dir * p.sp * Math.min(t, EV.wind0), y = 0, walk = p.dir !== 0, arms = "down", noLegs = false, look = 0;
+  if (p.dir) x = ((x + 1e4 + 20) % 125) - 20;
+  let zc = 0; if (p.dir === 0 && t > 9) { zc = -Math.sign(p.z) * Math.min(Math.max(0, Math.min(t, EV.wind0) - 9) * 1.2, 15); walk = t > 9 && t < EV.wind0; }
+  if (t > EV.wind0) { const s = t - EV.wind0, wf = ENV.wf, fly = rnd(p.i * 17) < 0.3;
+    if (fly) { const s2 = Math.max(0, t - (EV.wind0 + 1.5 + rnd(p.i * 19) * 9)); x -= 0.5 * 12 * s2 * s2; y += 0.5 * 2.6 * s2 * s2 + Math.abs(Math.sin(s2 * 4)) * 0.6 * Math.min(1, s2); arms = "up"; walk = s2 <= 0 && s < 4; look = -0.6; }
+    else { x += p.dir * p.sp * Math.max(0, 2 - s) * 0.5 - Math.min(3 + rnd(p.i * 3) * 9, wf * wf * s * s * 0.4); look = -0.6; arms = s > 3 ? "up" : "down"; walk = s < 4; } }
+  if (t > EV.hop0 && t < EV.float0) { const T = 1.25 + rnd(p.i) * 0.5, s = (t - EV.hop0 + rnd(p.i * 9) * T) % T, H = 0.6 + 7 * (1 - ENV.weight); y = Math.sin(Math.PI * s / T) * H; walk = false; arms = "up"; }
+  if (t > EV.flood0) { const h = waterAt(x, t); if (h > 0.9) { y = h - 0.75 + Math.sin(t * 2.4 + p.i) * 0.08; noLegs = true; arms = "up"; } }
+  if (ENV.float > 0) { const s = Math.max(0, ENV.float - rnd(p.i * 5) * 1.6); y += 0.5 * (0.6 + rnd(p.i * 7) * 0.9) * s * s; arms = "up"; noLegs = false; walk = false; }
+  return { x, y, walk, arms, noLegs, look, zc };
+}
+// ---------------------------------------------------------------- flood
+function floodFront(t) { return lerp(300, -60, clamp((t - EV.flood0) / (EV.flood1 - EV.flood0)) ** 0.85); }
+function waterAt(x, t) { if (t < EV.flood0) return 0; const f = floodFront(t), d = x - f; if (d < 0) return 0; const hm = lerp(2.2, 3.0, clamp((t - EV.flood1) / 6)); return Math.min(hm, 0.6 + d * 0.08); }
+function water(t) {
+  if (t < EV.flood0) return; const f = floodFront(t), lift = ENV.float, drain = clamp(lift / 2.5);
+  const step = 10;
+  for (let x = Math.max(f, -60); x < 330; x += step) { const xb = Math.min(x + step, 330), h = (waterAt((x + xb) / 2, t)) * (1 - drain); if (h <= 0.02) continue;
+    for (const [z0, z1] of [[-10, 10]]) face([[x, h, z0], [x, h, z1], [xb, h, z1], [xb, h, z0]], "#2E7F9A", { ground: true, alpha: 0.86, both: true, bias: 6 });
+    if (x > -20 && x < 70) for (let k = 0; k < 2; k++) { const zz = -9 + ((t * 3 + k * 9 + x * 0.7) % 18); face([[x, h + 0.01, zz], [x, h + 0.01, zz + 0.25], [xb, h + 0.01, zz + 0.25], [xb, h + 0.01, zz]], "#7FC2D6", { ground: true, alpha: 0.35, both: true, bias: 7 }); } }
+  if (f > -60 && f < 330 && drain < 0.5) { const H = 8.5 + Math.sin(t * 5) * 0.4;
+    face([[f, 0, -10], [f, H, -10], [f, H, 10], [f, 0, 10]], "#3A8FAA", { both: true, alpha: 0.9 });
+    face([[f + 1.5, H, -10], [f - 0.6, H + 0.5, -10], [f - 0.6, H + 0.5, 10], [f + 1.5, H, 10]], "#EAF6FA", { both: true, alpha: 0.95, zs: -0.2 });
+    face([[f - 0.6, H + 0.5, -10], [f - 3.2, H - 1.2, -10], [f - 3.2, H - 1.2, 10], [f - 0.6, H + 0.5, 10]], "#CFEAF2", { both: true, alpha: 0.9, zs: -0.3 });
+    for (let k = 0; k < 24; k++) { const zz = -11 + k * 0.95, yy = H + 0.4 + Math.abs(Math.sin(t * 6 + k)) * 2.6; blob([f - 0.8 + Math.sin(k * 3 + t * 4) * 1.2, yy, zz], 0.6 + 0.4 * rnd(k), "#F2FAFC", 5); } }
+}
+// ---------------------------------------------------------------- debris, chunks, floating water
+const DEBRIS = (() => { const a = []; for (let i = 0; i < 260; i++) a.push({ i, t0: EV.wind0 + 0.1 + i * 0.15, thr: rnd(i * 3), y0: 1 + rnd(i * 5) * 15, z0: -9 + rnd(i * 7) * 22, s: 0.3 + rnd(i * 11) ** 2 * 2.0, sp: 0.6 + rnd(i * 13) * 0.8,
+  col: ["#C9B48A", "#E8E2D6", "#4E9A44", "#8A6A48", "#D9483B", "#3E6FB0", "#B5583F", "#F2F2F2"][i % 8] }); return a; })();
+function debris(t) {
+  for (const d of DEBRIS) { if (t < d.t0) continue; const age = t - d.t0, wf = keyWind(d.t0); if (d.thr > wf * 4 + 0.08 || t > EV.float0 + 6) continue; const life = 5.5; if (age > life && ENV.float <= 0) continue;
+    const spd = (14 + wf * 60) * d.sp, x = 100 - age * spd, y = d.y0 + Math.sin(age * 3 + d.i) * 1.5 + (ENV.float > 0 ? 0.5 * ENV.float * ENV.float * (0.5 + d.sp) : 0), z = d.z0 + Math.sin(age * 2 + d.i) * 2;
+    if (x < -15) continue; const a = age * (4 + d.sp * 6) + d.i, b = age * 3 + d.i * 0.5;
+    obox([x, y, z], [Math.cos(a) * d.s * 0.5, Math.sin(a) * d.s * 0.3, 0], [0, Math.cos(b) * d.s * 0.35, Math.sin(b) * d.s * 0.35], [0.02, 0, 0.02], d.col, { both: true }); }
+}
+let WINDTAB = null; function keyWind(t) { return clamp((Math.min(2450, 2600 * (1 - Math.exp(-(Math.max(0, spinAt(t) - 1037)) / 5200)))) / 1500); }
+const CHUNKS = (() => { const a = []; let i = 0; for (const b of CITY) { if (b.side > 0 || b.x0 < -5 || b.x1 > 110) continue; for (let j = 0; j < 7; j++) { i++; a.push({ b, x: lerp(b.x1 + 2.5, b.x0 - 2.5, rnd(i * 3)), y: 4 + rnd(i * 5) * (b.h - 8), w: 2.6 + rnd(i * 7) * 3.6, h: 2 + rnd(i * 11) * 2.6, tc: EV.chunk0 + 0.2 + rnd(i * 13) ** 1.5 * 6.5, i }); } } return a; })();
+function chunks(t) {
+  for (const c of CHUNKS) { if (t < c.tc) continue; const s = t - c.tc, up = 0.5 * (1.0 + 1.2 * (1 - ENV.weight)) * s * s * (0.6 + rnd(c.i) * 0.8) + (ENV.float > 0 ? ENV.float * ENV.float * 0.8 : 0);
+    const p = [c.x - ENV.wf * s * s * 1.2, c.y + up, -10.6 + s * (1.2 + rnd(c.i * 3))], ry = s * (0.5 + rnd(c.i * 5));
+    box(p, c.w, c.h, 1.0, c.b.col, { ry, shadow: false }); box(v3.add(p, rotY([0, 0, 0.51], ry)), c.w * 0.4, c.h * 0.5, 0.02, "#3B4A63", { ry, y0: c.h * 0.25, shadow: false });
+    decal([c.x - c.w / 2, c.y + c.h, -9.95], [c.x + c.w / 2, c.y + c.h, -9.95], [c.x - c.w / 2, c.y, -9.95], 10, 10, () => { ctx.fillStyle = "#2A2420"; ctx.fillRect(0, 0, 10, 10); }, -0.4); }
+}
+function cracks(t) {
+  if (t < EV.chunk0 - 1.5) return; const a = clamp((t - EV.chunk0 + 1.5) / 3);
+  decal([-10, 0.02, -6], [70, 0.02, -6], [-10, 0.02, 6], 800, 120, () => { ctx.strokeStyle = "rgba(20,18,16,.85)"; ctx.lineWidth = 2.2; ctx.beginPath();
+    for (let k = 0; k < 9; k++) { let x = 40 + k * 85, y = 0; ctx.moveTo(x, y); for (let s = 0; s < 8 * a; s++) { x += hash(k * 31 + s) * 26; y += 15; ctx.lineTo(x, y); if (s % 3 === 1) { ctx.moveTo(x, y); ctx.lineTo(x + hash(k + s * 7) * 30, y + 10); ctx.moveTo(x, y); } } } ctx.stroke(); }, 0.5);
+}
+const BLOBS = (() => { const a = []; for (let i = 0; i < 60; i++) a.push({ x: -5 + rnd(i * 3) * 75, z: -9 + rnd(i * 5) * 18, r: 0.25 + rnd(i * 7) ** 2 * 1.6, ts: rnd(i * 11) * 2.2, a: 0.8 + rnd(i * 13) * 1.4, i }); return a; })();
+function floatWater(t) { if (ENV.float <= 0) return; for (const b of BLOBS) { const s = ENV.float - b.ts; if (s < 0) continue; const y = 1.8 + 0.5 * b.a * s * s + Math.sin(s * 2 + b.i) * 0.3;
+  blob([b.x + Math.sin(s + b.i) * 0.8, y, b.z], b.r * (1 + 0.08 * Math.sin(s * 5 + b.i)), b.i % 3 ? "#3F93AE" : "#5FB0C8", 6); } }
+
+// ---------------------------------------------------------------- the street
+function balcony() {
+  box([-0.65, 6.8, 12.0], 3.7, 0.22, 2.2, "#CFC8BC", { shadow: false });
+  for (let x = -2.4; x <= 1.15; x += 0.3) box([x, 7.02, 10.95], 0.05, 0.98, 0.05, "#8E949C", { shadow: false });
+  for (let z = 11.25; z <= 13.0; z += 0.3) box([1.2, 7.02, z], 0.05, 0.98, 0.05, "#8E949C", { shadow: false });
+  limb([-2.5, 8.02, 10.95], [1.2, 8.02, 10.95], 0.09, 0.07, "#9AA0A8", [0, 0, 1]); limb([1.2, 8.02, 10.95], [1.2, 8.02, 13.1], 0.07, 0.09, "#9AA0A8", [1, 0, 0]);
+  limb([-2.5, 7.1, 10.95], [1.2, 7.1, 10.95], 0.05, 0.05, "#8E949C", [0, 0, 1]); limb([1.2, 7.1, 10.95], [1.2, 7.1, 13.1], 0.05, 0.05, "#8E949C", [1, 0, 0]); }
+function streetWorld(t, S) {
+  envAt(t);
+  groundTiles(-120, -260, 340, 260, "#858A92", 40); groundTiles(-120, -10, 340, 10, "#A9A49A", 20, 0, 1);
+  groundTiles(-120, -6, 340, 6, "#4E5560", 20, 0, 2); groundTiles(13, -260, 31, 260, "#A9A49A", 20, 0, 1); groundTiles(16, -260, 28, 260, "#4E5560", 20, 0, 2);
+  groundQuad(-120, -0.16, 340, -0.04, "#E3C14E", 0, 3); groundQuad(-120, 0.04, 340, 0.16, "#E3C14E", 0, 3);
+  for (let x = -110; x < 330; x += 6) for (const z of [-3, 3]) if (x < 11 || x > 32) groundQuad(x, z - 0.07, x + 2.8, z + 0.07, "#D8D8D2", 0, 3);
+  for (const cx of [13.6, 30.4]) for (let z = -5.4; z < 5.5; z += 1.1) groundQuad(cx - 1.3, z, cx + 1.3, z + 0.55, "#E4E4DE", 0, 3);
+  for (const cz of [-8.2, 8.2]) for (let x = 16.6; x < 27.6; x += 1.1) groundQuad(x, cz - 1.2, x + 0.55, cz + 1.2, "#E4E4DE", 0, 3);
+  cracks(t); water(t);
+  for (const b of CITY) if (!b.ours) building(b, t, false);
+  for (const tw of TOWERS) tower(tw);
+  for (let x = -6, k = 0; x < 140; x += 13, k++) { if (x > 10 && x < 34) continue; for (const z of [-8.7, 8.7]) { if (z > 0 && x < 10) continue;
+    const fl = ENV.float > 0 ? Math.max(0, ENV.float - 1.4 - (k % 4) * 0.45) : 0; palm(x, z, t, 7.2 + rnd(k) * 1.6, k + (z > 0 ? 3 : 0), 0.5 * 1.3 * fl * fl); } }
+  trafficLight(13.4, -8.0, 1, t, 0); trafficLight(30.6, 8.0, -1, t, 1); trafficLight(13.4, 8.0, -1, t, 2); trafficLight(30.6, -8.0, 1, t, 3);
+  for (let i = 0; i < 10; i++) { const [x, y, z, ry] = carP(i, t); if (x < -20 || x > 170) continue; car([x, y, z], ry, CARCOL[i]); }
+  for (const p of PEOPLE) { const st = personState(p, t); if (st.x < -12 || st.x > 120) continue;
+    human([st.x, st.y, p.z + st.zc], p.dir > 0 ? -Math.PI / 2 : (p.dir < 0 ? Math.PI / 2 : (p.z > 0 ? Math.PI : 0)), t, { walk: st.walk, ph: p.i * 1.7, shirt: p.shirt, pants: p.pants, hair: p.hair, skin: p.skin, hairStyle: p.long ? "long" : "short", arms: st.arms, noLegs: st.noLegs, look: st.look, noShadow: st.y > 0.3 }); }
+  hoppers(t); chunks(t); debris(t); floatWater(t);
+  if (CAM.e[1] < 12) balcony();
+}
+
+const HOPPERS = (() => { const a = []; for (let i = 0; i < 12; i++) a.push({ i: 100 + i, x: 15 + rnd(i * 3 + 400) * 18, z: [-7.8, 7.6, -1.5, 2.0][i % 4] + (rnd(i * 5 + 400) - 0.5) * 1.4, shirt: ["#E25B4F", "#4E86D6", "#F2C14E", "#5DBB63", "#F2F2F2", "#9A5DD6"][i % 6], pants: ["#2E3442", "#4A5266", "#6E5A48"][i % 3], hair: [HAIR.black, HAIR.brown, HAIR.blond, HAIR.red][i % 4], skin: [SK.a, SK.b, SK.c, SK.d][i % 4] }); return a; })();
+function hoppers(t) { if (t < EV.hop0) return;
+  for (const p of HOPPERS) { const T2 = 1.3 + rnd(p.i) * 0.5, s = (t - EV.hop0 + rnd(p.i * 9) * T2) % T2, H = 0.8 + 8 * (1 - ENV.weight); let y = Math.sin(Math.PI * s / T2) * H, noLegs = false;
+    const h = waterAt(p.x, t); if (h > 0.9 && ENV.float <= 0) { y = h - 0.75 + Math.sin(t * 2.4 + p.i) * 0.08; noLegs = true; }
+    if (ENV.float > 0) { const f2 = Math.max(0, ENV.float - rnd(p.i * 5) * 1.2); y = Math.max(y, 2.0) + 0.5 * (0.7 + rnd(p.i * 7)) * f2 * f2; noLegs = false; }
+    human([p.x - ENV.wf * 0.6 * Math.sin(t * 2 + p.i), y, p.z], -Math.PI / 2 + (rnd(p.i) - 0.5) * 1.2, t, { shirt: p.shirt, pants: p.pants, hair: p.hair, skin: p.skin, arms: "up", noLegs, noShadow: y > 0.3, look: -0.4 }); } }
+
+
+// ---------------------------------------------------------------- sky, HUD, captions, space, end card, post
+const GRAIN = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d"); const d = g.createImageData(256, 256); const r = rng(77); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; })();
+const BL = document.createElement("canvas"); BL.width = 270; BL.height = 480; const BLX = BL.getContext("2d");
+const SERIF = "'Crimson Pro', Georgia, serif";
+const STARS = (() => { const a = []; for (let i = 0; i < 260; i++) { const u = rnd(i * 3) * 2 - 1, ph = rnd(i * 5) * 6.283, r = Math.sqrt(1 - u * u); a.push([r * Math.cos(ph), r * Math.sin(ph), u, 0.4 + rnd(i * 7) * 1.4]); } return a; })();
+function shotIndex(t) { let i = 0; while (i + 1 < SHOTS.length && t >= SHOTS[i + 1].s) i++; return i; }
+const fmt = (v) => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function skyDraw(t) {
+  const fw = v3.norm([CAM.fwd[0], 0, CAM.fwd[2]]), hz = projW(v3.add([CAM.e[0], 0, CAM.e[2]], v3.mul(fw, 6000))), hy = hz ? clamp(hz[1], -400, 2600) : 2600;
+  ctx.fillStyle = vgrad(Math.min(-300, hy - 2400), hy, [[0, rgb(ENV.top)], [1, rgb(ENV.hor)]]); ctx.fillRect(-300, -300, W + 600, H + 600);
+  const night = clamp(1 - ENV.dl * 1.6) * (1 - ENV.dust);
+  if (night > 0.02) { const th = ENV.th - 1.0; ctx.save(); for (const s of STARS) { const d = [s[0] * Math.cos(th) - s[1] * Math.sin(th), s[0] * Math.sin(th) + s[1] * Math.cos(th), s[2]]; if (d[1] < 0.02) continue;
+    const q = projW(v3.add(CAM.e, v3.mul(d, 5000))); if (!q) continue; ctx.globalAlpha = night * 0.85; ctx.fillStyle = "#FFFFFF"; if (ENV.P < 6) { const d2 = [s[0] * Math.cos(th - 0.25) - s[1] * Math.sin(th - 0.25), s[0] * Math.sin(th - 0.25) + s[1] * Math.cos(th - 0.25), s[2]], q2 = projW(v3.add(CAM.e, v3.mul(d2, 5000)));
+      if (q2) { ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = s[3]; ctx.globalAlpha = night * 0.5; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke(); continue; } }
+    ctx.fillRect(q[0], q[1], s[3] * 1.6, s[3] * 1.6); } ctx.restore(); }
+  // sun with motion trail
+  const sunAt = (th) => v3.norm([Math.cos(th), Math.sin(th), -0.2]), trail = Math.min(1.2, 0.9 / Math.max(0.6, ENV.P)) * 0.9;
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  for (let k = 7; k >= 0; k--) { const d = sunAt(ENV.th - trail * k / 7); if (d[1] < -0.05) continue; const q = projW(v3.add(CAM.e, v3.mul(d, 5000))); if (!q) continue; const a = (k === 0 ? 1 : 0.22 * (1 - k / 8)) * (1 - ENV.dust * 0.7);
+    const g = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], k === 0 ? 300 : 120); g.addColorStop(0, `rgba(255,246,220,${a})`); g.addColorStop(0.18, `rgba(255,226,170,${a * 0.6})`); g.addColorStop(1, "rgba(255,200,140,0)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], q[1], k === 0 ? 300 : 120, 0, 7); ctx.fill(); if (k === 0) { ctx.fillStyle = `rgba(255,252,240,${a})`; ctx.beginPath(); ctx.arc(q[0], q[1], 46, 0, 7); ctx.fill(); } }
+  ctx.restore();
+  // clouds racing west
+  ctx.save(); for (let k = 0; k < 7; k++) { const sp = 6 + ENV.wf * 900 + (ENV.P < 30 ? 140 / ENV.P : 0), x = ((rnd(k) * 1700 - t * sp * (0.6 + rnd(k + 9) * 0.6)) % 1900 + 1900) % 1900 - 300, y = hy - 520 - rnd(k + 4) * 700;
+    if (y > hy - 80) continue; ctx.globalAlpha = 0.55 * (1 - ENV.dust) * (0.4 + 0.6 * ENV.dl); ctx.fillStyle = "#FFFFFF"; for (let j = 0; j < 5; j++) { circle(x + j * 50, y - (j % 2) * 26, 46 - Math.abs(j - 2) * 6); ctx.fill(); } } ctx.restore();
+}
+function hud(t) {
+  let label = "EARTH'S SPIN", big = fmt(ENV.v) + " mph", tiny = "AT THE EQUATOR";
+  if (t >= 13) tiny = `WIND ${fmt(ENV.wind)} MPH`;
+  if (t >= EV.hop0) tiny = `WIND ${fmt(ENV.wind)} MPH · YOU WEIGH ${Math.round(ENV.weight * 100)}%`;
+  if (t >= EV.float0) tiny = "YOU WEIGH 0%";
+  if (t >= EV.space0) { label = "THE GROUND"; big = fmt(lerp(14, 61, clamp((t - EV.space0) / 4))) + " miles below"; tiny = "STILL RISING"; }
+  const pop = t >= EV.float0 && t < EV.float0 + 0.5 ? 1 + 0.22 * (1 - (t - EV.float0) / 0.5) : 1;
+  ctx.save(); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(8,10,20,.6)"; ctx.shadowBlur = 12; ctx.globalAlpha = clamp(t / 0.4);
+  ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.font = "600 17px Inter"; ctx.letterSpacing = "2px"; ctx.fillText(label, 64, 906);
+  ctx.save(); ctx.translate(64, 962); ctx.scale(pop, pop); ctx.fillStyle = "#FFFFFF"; ctx.font = `400 52px ${SERIF}`; ctx.letterSpacing = "0.5px"; ctx.fillText(big, 0, 0); ctx.restore();
+  ctx.fillStyle = "rgba(255,255,255,.66)"; ctx.font = "500 12.5px Inter"; ctx.letterSpacing = "1.6px"; ctx.fillText(tiny, 64, 1000); ctx.letterSpacing = "0px"; ctx.restore();
+}
+function captions(t) {
+  for (const c of CAPS) { if (t < c.t0 || t > c.t1) continue; const a = Math.min(clamp((t - c.t0) / 0.3), clamp((c.t1 - t) / 0.3));
+    ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#FFFFFF"; ctx.shadowColor = "rgba(10,12,24,.7)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 2;
+    if (c.title) { ctx.font = `400 70px ${SERIF}`; c.lines.forEach((s, k) => ctx.fillText(s, 540, 540 + k * 90)); }
+    else { ctx.font = `italic 400 56px ${SERIF}`; c.lines.forEach((s, k) => ctx.fillText(s, 540, 1306 + k * 70)); }
+    ctx.restore(); }
+}
+function spaceDraw(t) {
+  const u = clamp((t - EV.space0) / 4), R = 3400, cy = 1920 + R - 560 + u * 420;
+  ctx.fillStyle = vgrad(0, 1920, [[0, "#02030A"], [1, "#0A1430"]]); ctx.fillRect(0, 0, W, H);
+  ctx.save(); for (let i = 0; i < 220; i++) { ctx.globalAlpha = 0.4 + 0.6 * rnd(i * 9); ctx.fillStyle = "#FFFFFF"; const s = 1 + rnd(i * 3) * 1.8; ctx.fillRect(rnd(i) * W, rnd(i * 5) * H * 0.8, s, s); } ctx.restore();
+  ctx.save(); const g = ctx.createRadialGradient(540, cy, R - 10, 540, cy, R + 120); g.addColorStop(0, "rgba(120,190,255,.9)"); g.addColorStop(1, "rgba(80,150,255,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(540, cy, R + 120, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(540, cy, R, 0, 7); ctx.clip(); ctx.fillStyle = vgrad(cy - R, cy - R + 900, [[0, "#3E8FE0"], [0.4, "#1F5FA8"], [1, "#0E2E60"]]); ctx.fillRect(0, cy - R, W, 1200);
+  for (let k = 0; k < 26; k++) { const x = ((rnd(k) * 1600 - t * 260) % 1700 + 1700) % 1700 - 300, y = cy - R + 30 + rnd(k + 3) * 520; ctx.fillStyle = `rgba(255,255,255,${0.35 + rnd(k + 5) * 0.4})`; ctx.beginPath(); ctx.ellipse(x, y, 90 + rnd(k + 7) * 160, 16 + rnd(k + 8) * 22, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "rgba(60,150,90,.55)"; ctx.beginPath(); ctx.ellipse(((700 - t * 260) % 1700 + 1700) % 1700 - 300, cy - R + 240, 300, 60, 0, 0, 7); ctx.fill();
+  ctx.restore();
+  for (let k = 0; k < 18; k++) { const sp = 120 + rnd(k) * 260, y = 1950 - ((t - EV.space0) * sp + rnd(k + 2) * 1900) % 2200, x = rnd(k + 4) * W, r = 6 + rnd(k + 6) * 22;
+    ctx.fillStyle = k % 3 ? "rgba(70,150,190,.85)" : "rgba(150,110,80,.9)"; ctx.beginPath(); if (k % 3) ctx.arc(x, y, r, 0, 7); else ctx.rect(x, y, r * 1.6, r); ctx.fill(); }
+}
+function endCard(t) {
+  const a = clamp((t - EV.end0) / 0.8); ctx.fillStyle = "#121214"; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.fillStyle = "#F2F0EC"; ctx.font = `400 66px ${SERIF}`; ctx.fillText("What if the Earth started", 540, 860); ctx.fillText("spinning faster?", 540, 942);
+  ctx.globalAlpha = a * clamp((t - EV.end0 - 0.8) / 0.8); ctx.fillStyle = "rgba(220,220,220,.62)"; ctx.font = "600 14px Inter"; ctx.letterSpacing = "2px";
+  ["AT THE EQUATOR THE GROUND MOVES EAST AT 1,037 MPH", "AT 17,670 MPH IT WOULD MOVE AS FAST AS AN ORBIT", "— AND YOU WOULD WEIGH NOTHING"].forEach((s, k) => ctx.fillText(s, 540, 1018 + k * 30)); ctx.letterSpacing = "0px"; ctx.restore();
+}
+function render(t) {
+  const i = shotIndex(t), A = SHOTS[i], B = SHOTS[i + 1], end = B ? B.s : DUR; let u = clamp((t - A.s) / (end - A.s)); u = A.acc ? Math.pow(u, A.acc) : lerp(u, eio(u), 0.5);
+  envAt(t);
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.globalCompositeOperation = "source-over"; ctx.letterSpacing = "0px";
+  if (A.view === "end") { endCard(t); return; }
+  if (A.view === "space") { spaceDraw(t); hud(t); captions(t); for (const [a, b, f0, f1] of FADES) if (t >= a && t <= b) { ctx.fillStyle = `rgba(0,0,0,${lerp(f0, f1, clamp((t - a) / (b - a)))})`; ctx.fillRect(0, 0, W, H); } return; }
+  let sx = 0, sy = 0; const amp = (2 + ENV.wf * 9) * (ENV.float > 0 ? 0.4 : 1) * (A.calm ? 0.3 : 1); sx += Math.sin(t * 23) * amp * 0.6 + hash(Math.floor(t * 30)) * amp * 0.4; sy += Math.cos(t * 19) * amp * 0.5;
+  for (const [st, d, a2] of SHAKES) { const [a, b] = shake(t, st, d, a2); sx += a; sy += b; }
+  const e = v3.add(v3.lerp(A.e, A.e1 || A.e, u), [Math.sin(t * 0.7) * 0.02, Math.sin(t * 0.93 + 1) * 0.015, 0]), tg = v3.lerp(A.t, A.t1 || A.t, u);
+  ctx.translate(sx, sy); setCam(e, tg, A.fov || 58); skyDraw(t); streetWorld(t, A); flush(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  if (ENV.dust > 0.02) { ctx.fillStyle = `rgba(150,110,80,${ENV.dust * 0.28})`; ctx.fillRect(0, 0, W, H);
+    ctx.save(); for (let k = 0; k < 14; k++) { const x = ((rnd(k) * 1300 - t * (300 + rnd(k + 1) * 600)) % 1400 + 1400) % 1400 - 160, y = rnd(k + 3) * 1700 + Math.sin(t * 3 + k) * 40, r = 10 + rnd(k + 5) * 26;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(60,44,34,${0.35 * ENV.dust})`); g.addColorStop(1, "rgba(60,44,34,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.restore(); }
+  if (ENV.wind > 160 && ENV.float <= 0 && !A.calm) { const vp = projW([420, 4, 0]); if (vp) { const k = clamp((ENV.wind - 160) / 900); ctx.save(); ctx.strokeStyle = "rgba(240,232,220,1)"; ctx.lineCap = "round";
+    for (let i = 0; i < 46; i++) { const a = rnd(i * 7) * 6.283, ph = ((t * (1.6 + rnd(i) * 1.4) + rnd(i * 3)) % 1), r0 = 120 + ph * 1400, r1 = r0 + 90 + ph * 260;
+      ctx.globalAlpha = k * 0.22 * Math.sin(ph * Math.PI); ctx.lineWidth = 1.5 + ph * 4; ctx.beginPath(); ctx.moveTo(vp[0] + Math.cos(a) * r0, vp[1] + Math.sin(a) * r0); ctx.lineTo(vp[0] + Math.cos(a) * r1, vp[1] + Math.sin(a) * r1); ctx.stroke(); } ctx.restore(); } }
+  if (t > EV.wave && t < EV.wave + 3.5) { const k = 1 - (t - EV.wave) / 3.5; ctx.save(); for (let i = 0; i < 46; i++) { const x = rnd(i * 13) * W, y0 = rnd(i * 17) * H, y = y0 + (t - EV.wave) * (40 + rnd(i) * 160), r = 12 + rnd(i * 5) * 46;
+    ctx.globalAlpha = k * 0.55; const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(0.6, "rgba(190,225,240,.18)"); g.addColorStop(1, "rgba(120,170,200,.35)"); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+    ctx.globalAlpha = k * k * 0.35; ctx.fillStyle = "#CFE8F2"; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  BLX.filter = "blur(6px)"; BLX.clearRect(0, 0, 270, 480); BLX.drawImage(cv, 0, 0, 270, 480); BLX.filter = "none"; ctx.save(); ctx.globalAlpha = 0.1; ctx.globalCompositeOperation = "screen"; ctx.drawImage(BL, 0, 0, W, H); ctx.restore();
+  if (A.toSpace) { const k = clamp((t - (end - 1.6)) / 1.6); if (k > 0) { ctx.fillStyle = `rgba(4,6,16,${k * k})`; ctx.fillRect(0, 0, W, H); } }
+  const vg = ctx.createRadialGradient(W / 2, H * 0.48, 520, W / 2, H * 0.48, 1250); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(10,8,14,.3)"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+  for (const [a, b, f0, f1] of FADES) if (t >= a && t <= b) { ctx.fillStyle = `rgba(0,0,0,${lerp(f0, f1, clamp((t - a) / (b - a)))})`; ctx.fillRect(0, 0, W, H); }
+  for (const [ft, fa] of FLASHES) if (t >= ft && t < ft + 0.16) { ctx.fillStyle = `rgba(255,255,255,${fa * (1 - (t - ft) / 0.16)})`; ctx.fillRect(0, 0, W, H); }
+  if (COVER) coverOverlay(); else { hud(t); captions(t); }
+  ctx.save(); ctx.globalAlpha = 0.04; ctx.globalCompositeOperation = "overlay"; const f = Math.floor(t * 24); const ox = -Math.floor(rnd(f) * 256), oy = -Math.floor(rnd(f + 1) * 256);
+  for (let y = oy; y < H; y += 256) for (let x = ox; x < W; x += 256) ctx.drawImage(GRAIN, x, y); ctx.restore();
+}
+function coverOverlay() {
+  const g = ctx.createLinearGradient(0, 300, 0, 1250); g.addColorStop(0, "rgba(12,14,24,0)"); g.addColorStop(0.3, "rgba(12,14,24,.45)"); g.addColorStop(0.75, "rgba(12,14,24,.45)"); g.addColorStop(1, "rgba(12,14,24,0)"); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 950);
+  ctx.save(); ctx.textAlign = "center"; ctx.fillStyle = "#FFFFFF"; ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 24; ctx.font = `400 100px ${SERIF}`; ctx.fillText("What if the Earth", 540, 640); ctx.fillText("started spinning", 540, 760);
+  ctx.font = `italic 400 116px ${SERIF}`; ctx.fillStyle = "#FFE2B8"; ctx.fillText("faster?", 540, 900); ctx.restore();
+}
+Promise.all([document.fonts.load(`italic 400 56px 'Crimson Pro'`), document.fonts.load(`400 70px 'Crimson Pro'`), document.fonts.load("600 17px Inter"), document.fonts.load("500 12px Inter")]).then(() => {
+  const tl = gsap.timeline({ paused: true }); const st = { t: 0 };
+  tl.fromTo(st, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => render(st.t) }, 0);
+  render(0); window.__timelines["world"] = tl; markReady();
+});
+
+  </script>
+</template>

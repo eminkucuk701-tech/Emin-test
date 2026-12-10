@@ -1,0 +1,1419 @@
+{
+ "duration": 67.579,
+ "lines": [
+  {
+   "id": "pA1",
+   "text": "[excited] Alle Menschen der Welt passen auf eine einzige Insel. Mit einem Quadratmeter pro Kopf reicht dafür Korsika.",
+   "t0": 0.35,
+   "t1": 5.652
+  },
+  {
+   "id": "pA2",
+   "text": "Aber was passiert, wenn wir immer mehr werden?",
+   "t0": 5.952,
+   "t1": 7.952
+  },
+  {
+   "id": "pB",
+   "text": "[excited] Gerade leben über acht Milliarden Menschen auf der Erde. Jede Sekunde kommen etwa vier Babys dazu. Und nur zwei Menschen sterben. Das sind fast siebzig Millionen mehr. Jedes Jahr.",
+   "t0": 8.172,
+   "t1": 18.545
+  },
+  {
+   "id": "pC1",
+   "text": "[serious] Engpass Nummer eins: Essen.",
+   "t0": 18.765,
+   "t1": 20.276
+  },
+  {
+   "id": "pC2",
+   "text": "Schon jetzt hungern rund sechshundertfünfundvierzig Millionen Menschen.",
+   "t0": 20.476,
+   "t1": 23.521
+  },
+  {
+   "id": "pC3",
+   "text": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "t0": 23.721,
+   "t1": 26.686
+  },
+  {
+   "id": "pD",
+   "text": "Engpass Nummer zwei: Wasser. Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "t0": 26.886,
+   "t1": 32.371
+  },
+  {
+   "id": "pE",
+   "text": "[serious] Engpass Nummer drei: die Erde selbst. Wir leben, als hätten wir eins Komma sieben Erden. Dieses Jahr war das Naturbudget schon am dreißigsten Juli aufgebraucht.",
+   "t0": 32.571,
+   "t1": 42.421
+  },
+  {
+   "id": "pF",
+   "text": "Bis Mitte der zweitausendachtziger Jahre werden wir zehn Komma drei Milliarden. [pause] [mysterious] Und dann passiert etwas Überraschendes. [excited] Die Menschheit beginnt zu schrumpfen. Eine Frau bekommt heute im Schnitt zwei Komma drei Kinder. Neunzehnhundertneunzig waren es drei Komma drei.",
+   "t0": 42.641,
+   "t1": 58.609
+  },
+  {
+   "id": "pG",
+   "text": "[serious] Das größte Problem ist also nicht die Zahl. Sondern wie wir verbrauchen und teilen. [excited] Schick das jemandem, der glaubt, die Erde ist voll.",
+   "t0": 58.829,
+   "t1": 66.679
+  }
+ ],
+ "words": [
+  {
+   "w": "Alle",
+   "src": "Alle",
+   "t0": 0.387,
+   "t1": 0.422,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 0.456,
+   "t1": 0.719,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 0.737,
+   "t1": 0.793,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Welt",
+   "src": "Welt",
+   "t0": 0.837,
+   "t1": 1.015,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "passen",
+   "src": "passen",
+   "t0": 1.044,
+   "t1": 1.237,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 1.256,
+   "t1": 1.311,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "eine",
+   "src": "eine",
+   "t0": 1.356,
+   "t1": 1.533,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "einzige",
+   "src": "einzige",
+   "t0": 1.578,
+   "t1": 1.904,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Insel.",
+   "src": "Insel.",
+   "t0": 1.978,
+   "t1": 2.57,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Mit",
+   "src": "Mit",
+   "t0": 2.644,
+   "t1": 2.867,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "einem",
+   "src": "einem",
+   "t0": 2.904,
+   "t1": 3.089,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Quadratmeter",
+   "src": "Quadratmeter",
+   "t0": 3.138,
+   "t1": 3.756,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "pro",
+   "src": "pro",
+   "t0": 3.793,
+   "t1": 3.904,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Kopf",
+   "src": "Kopf",
+   "t0": 3.959,
+   "t1": 4.2,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "reicht",
+   "src": "reicht",
+   "t0": 4.348,
+   "t1": 4.719,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "dafür",
+   "src": "dafür",
+   "t0": 4.756,
+   "t1": 4.941,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Korsika.",
+   "src": "Korsika.",
+   "t0": 5.015,
+   "t1": 5.533,
+   "key": false,
+   "line": "pA1"
+  },
+  {
+   "w": "Aber",
+   "src": "Aber",
+   "t0": 5.989,
+   "t1": 6.019,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "was",
+   "src": "was",
+   "t0": 6.074,
+   "t1": 6.241,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "passiert,",
+   "src": "passiert,",
+   "t0": 6.3,
+   "t1": 6.908,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "wenn",
+   "src": "wenn",
+   "t0": 6.923,
+   "t1": 6.982,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "wir",
+   "src": "wir",
+   "t0": 7.019,
+   "t1": 7.13,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "immer",
+   "src": "immer",
+   "t0": 7.167,
+   "t1": 7.352,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "mehr",
+   "src": "mehr",
+   "t0": 7.397,
+   "t1": 7.574,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "werden?",
+   "src": "werden?",
+   "t0": 7.627,
+   "t1": 7.945,
+   "key": false,
+   "line": "pA2"
+  },
+  {
+   "w": "Gerade",
+   "src": "Gerade",
+   "t0": 8.209,
+   "t1": 8.39,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "leben",
+   "src": "leben",
+   "t0": 8.427,
+   "t1": 8.613,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "über",
+   "src": "über",
+   "t0": 8.672,
+   "t1": 8.909,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "8",
+   "src": "acht",
+   "t0": 8.946,
+   "t1": 9.131,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Milliarden",
+   "src": "Milliarden",
+   "t0": 9.168,
+   "t1": 9.576,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 9.616,
+   "t1": 9.946,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "auf",
+   "src": "auf",
+   "t0": 9.965,
+   "t1": 10.02,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 10.057,
+   "t1": 10.168,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Erde.",
+   "src": "Erde.",
+   "t0": 10.193,
+   "t1": 10.909,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Jede",
+   "src": "Jede",
+   "t0": 10.946,
+   "t1": 11.131,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Sekunde",
+   "src": "Sekunde",
+   "t0": 11.168,
+   "t1": 11.576,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "kommen",
+   "src": "kommen",
+   "t0": 11.64,
+   "t1": 12.02,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "etwa",
+   "src": "etwa",
+   "t0": 12.079,
+   "t1": 12.316,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "4",
+   "src": "vier",
+   "t0": 12.361,
+   "t1": 12.539,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Babys",
+   "src": "Babys",
+   "t0": 12.594,
+   "t1": 12.909,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "dazu.",
+   "src": "dazu.",
+   "t0": 12.983,
+   "t1": 13.576,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 13.65,
+   "t1": 13.872,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "nur",
+   "src": "nur",
+   "t0": 13.927,
+   "t1": 14.094,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 14.139,
+   "t1": 14.316,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Menschen",
+   "src": "Menschen",
+   "t0": 14.357,
+   "t1": 14.687,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "sterben.",
+   "src": "sterben.",
+   "t0": 14.731,
+   "t1": 15.502,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 15.594,
+   "t1": 15.872,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "sind",
+   "src": "sind",
+   "t0": 15.902,
+   "t1": 16.02,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "fast",
+   "src": "fast",
+   "t0": 16.065,
+   "t1": 16.242,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "70",
+   "src": "siebzig",
+   "t0": 16.279,
+   "t1": 16.613,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Millionen",
+   "src": "Millionen",
+   "t0": 16.65,
+   "t1": 16.983,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "mehr.",
+   "src": "mehr.",
+   "t0": 17.042,
+   "t1": 17.65,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Jedes",
+   "src": "Jedes",
+   "t0": 17.835,
+   "t1": 18.242,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Jahr.",
+   "src": "Jahr.",
+   "t0": 18.287,
+   "t1": 18.539,
+   "key": false,
+   "line": "pB"
+  },
+  {
+   "w": "Engpass",
+   "src": "Engpass",
+   "t0": 18.802,
+   "t1": 18.978,
+   "key": false,
+   "line": "pC1"
+  },
+  {
+   "w": "Nummer",
+   "src": "Nummer",
+   "t0": 19.015,
+   "t1": 19.2,
+   "key": false,
+   "line": "pC1"
+  },
+  {
+   "w": "1:",
+   "src": "eins:",
+   "t0": 19.259,
+   "t1": 19.57,
+   "key": false,
+   "line": "pC1"
+  },
+  {
+   "w": "Essen.",
+   "src": "Essen.",
+   "t0": 19.669,
+   "t1": 20.164,
+   "key": false,
+   "line": "pC1"
+  },
+  {
+   "w": "Schon",
+   "src": "Schon",
+   "t0": 20.476,
+   "t1": 20.624,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "jetzt",
+   "src": "jetzt",
+   "t0": 20.661,
+   "t1": 20.846,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "hungern",
+   "src": "hungern",
+   "t0": 20.876,
+   "t1": 21.142,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "rund",
+   "src": "rund",
+   "t0": 21.187,
+   "t1": 21.365,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "sechshundertfünfundvierzig",
+   "src": "sechshundertfünfundvierzig",
+   "t0": 21.439,
+   "t1": 22.624,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "Millionen",
+   "src": "Millionen",
+   "t0": 22.668,
+   "t1": 23.068,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "Menschen.",
+   "src": "Menschen.",
+   "t0": 23.109,
+   "t1": 23.513,
+   "key": false,
+   "line": "pC2"
+  },
+  {
+   "w": "Gleichzeitig",
+   "src": "Gleichzeitig",
+   "t0": 23.758,
+   "t1": 24.239,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "landet",
+   "src": "landet",
+   "t0": 24.269,
+   "t1": 24.462,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "ein",
+   "src": "ein",
+   "t0": 24.499,
+   "t1": 24.61,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "Fünftel",
+   "src": "Fünftel",
+   "t0": 24.684,
+   "t1": 25.165,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "unseres",
+   "src": "unseres",
+   "t0": 25.184,
+   "t1": 25.35,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "Essens",
+   "src": "Essens",
+   "t0": 25.406,
+   "t1": 25.721,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 25.77,
+   "t1": 25.869,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "Müll.",
+   "src": "Müll.",
+   "t0": 25.894,
+   "t1": 26.684,
+   "key": false,
+   "line": "pC3"
+  },
+  {
+   "w": "Engpass",
+   "src": "Engpass",
+   "t0": 26.886,
+   "t1": 27.256,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Nummer",
+   "src": "Nummer",
+   "t0": 27.293,
+   "t1": 27.478,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "2:",
+   "src": "zwei:",
+   "t0": 27.538,
+   "t1": 27.849,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Wasser.",
+   "src": "Wasser.",
+   "t0": 27.933,
+   "t1": 28.515,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Jeder",
+   "src": "Jeder",
+   "t0": 28.886,
+   "t1": 29.404,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "vierte",
+   "src": "vierte",
+   "t0": 29.453,
+   "t1": 29.701,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Mensch",
+   "src": "Mensch",
+   "t0": 29.745,
+   "t1": 30.145,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "hat",
+   "src": "hat",
+   "t0": 30.219,
+   "t1": 30.441,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "kein",
+   "src": "kein",
+   "t0": 30.515,
+   "t1": 30.812,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "sicheres",
+   "src": "sicheres",
+   "t0": 30.856,
+   "t1": 31.256,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Trinkwasser.",
+   "src": "Trinkwasser.",
+   "t0": 31.281,
+   "t1": 32.367,
+   "key": false,
+   "line": "pD"
+  },
+  {
+   "w": "Engpass",
+   "src": "Engpass",
+   "t0": 32.608,
+   "t1": 32.858,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Nummer",
+   "src": "Nummer",
+   "t0": 32.895,
+   "t1": 33.155,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "3:",
+   "src": "drei:",
+   "t0": 33.184,
+   "t1": 33.377,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 33.562,
+   "t1": 34.118,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Erde",
+   "src": "Erde",
+   "t0": 34.167,
+   "t1": 34.414,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "selbst.",
+   "src": "selbst.",
+   "t0": 34.488,
+   "t1": 35.451,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Wir",
+   "src": "Wir",
+   "t0": 35.581,
+   "t1": 35.969,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "leben,",
+   "src": "leben,",
+   "t0": 36.006,
+   "t1": 36.266,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "als",
+   "src": "als",
+   "t0": 36.303,
+   "t1": 36.414,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "hätten",
+   "src": "hätten",
+   "t0": 36.432,
+   "t1": 36.562,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "wir",
+   "src": "wir",
+   "t0": 36.618,
+   "t1": 36.784,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "1",
+   "src": "eins",
+   "t0": 36.829,
+   "t1": 37.006,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Komma",
+   "src": "Komma",
+   "t0": 37.062,
+   "t1": 37.303,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "7",
+   "src": "sieben",
+   "t0": 37.377,
+   "t1": 37.747,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Erden.",
+   "src": "Erden.",
+   "t0": 37.846,
+   "t1": 38.34,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Dieses",
+   "src": "Dieses",
+   "t0": 38.503,
+   "t1": 39.303,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Jahr",
+   "src": "Jahr",
+   "t0": 39.332,
+   "t1": 39.451,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "war",
+   "src": "war",
+   "t0": 39.488,
+   "t1": 39.599,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 39.636,
+   "t1": 39.747,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Naturbudget",
+   "src": "Naturbudget",
+   "t0": 39.796,
+   "t1": 40.414,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "schon",
+   "src": "schon",
+   "t0": 40.439,
+   "t1": 40.562,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "am",
+   "src": "am",
+   "t0": 40.636,
+   "t1": 40.784,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "dreißigsten",
+   "src": "dreißigsten",
+   "t0": 40.821,
+   "t1": 41.303,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Juli",
+   "src": "Juli",
+   "t0": 41.377,
+   "t1": 41.673,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "aufgebraucht.",
+   "src": "aufgebraucht.",
+   "t0": 41.729,
+   "t1": 42.414,
+   "key": false,
+   "line": "pE"
+  },
+  {
+   "w": "Bis",
+   "src": "Bis",
+   "t0": 42.641,
+   "t1": 42.789,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Mitte",
+   "src": "Mitte",
+   "t0": 42.826,
+   "t1": 43.012,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 43.049,
+   "t1": 43.16,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "zweitausendachtziger",
+   "src": "zweitausendachtziger",
+   "t0": 43.197,
+   "t1": 44.123,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Jahre",
+   "src": "Jahre",
+   "t0": 44.185,
+   "t1": 44.493,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "werden",
+   "src": "werden",
+   "t0": 44.557,
+   "t1": 44.937,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "wir",
+   "src": "wir",
+   "t0": 44.975,
+   "t1": 45.086,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "10",
+   "src": "zehn",
+   "t0": 45.197,
+   "t1": 45.456,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Komma",
+   "src": "Komma",
+   "t0": 45.512,
+   "t1": 45.752,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 45.812,
+   "t1": 46.049,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Milliarden.",
+   "src": "Milliarden.",
+   "t0": 46.111,
+   "t1": 48.049,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Und",
+   "src": "Und",
+   "t0": 48.499,
+   "t1": 48.51,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "dann",
+   "src": "dann",
+   "t0": 48.569,
+   "t1": 48.806,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "passiert",
+   "src": "passiert",
+   "t0": 48.91,
+   "t1": 49.473,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "etwas",
+   "src": "etwas",
+   "t0": 49.51,
+   "t1": 49.695,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Überraschendes.",
+   "src": "Überraschendes.",
+   "t0": 49.732,
+   "t1": 50.806,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Die",
+   "src": "Die",
+   "t0": 51.256,
+   "t1": 51.27,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Menschheit",
+   "src": "Menschheit",
+   "t0": 51.314,
+   "t1": 51.714,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "beginnt",
+   "src": "beginnt",
+   "t0": 51.751,
+   "t1": 52.011,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "zu",
+   "src": "zu",
+   "t0": 52.036,
+   "t1": 52.085,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "schrumpfen.",
+   "src": "schrumpfen.",
+   "t0": 52.14,
+   "t1": 52.677,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Eine",
+   "src": "Eine",
+   "t0": 52.885,
+   "t1": 53.714,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Frau",
+   "src": "Frau",
+   "t0": 53.759,
+   "t1": 53.937,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "bekommt",
+   "src": "bekommt",
+   "t0": 53.962,
+   "t1": 54.159,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "heute",
+   "src": "heute",
+   "t0": 54.196,
+   "t1": 54.381,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "im",
+   "src": "im",
+   "t0": 54.406,
+   "t1": 54.455,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Schnitt",
+   "src": "Schnitt",
+   "t0": 54.485,
+   "t1": 54.677,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "2",
+   "src": "zwei",
+   "t0": 54.751,
+   "t1": 55.048,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Komma",
+   "src": "Komma",
+   "t0": 55.103,
+   "t1": 55.344,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 55.388,
+   "t1": 55.566,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Kinder.",
+   "src": "Kinder.",
+   "t0": 55.619,
+   "t1": 56.381,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Neunzehnhundertneunzig",
+   "src": "Neunzehnhundertneunzig",
+   "t0": 56.406,
+   "t1": 57.196,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "waren",
+   "src": "waren",
+   "t0": 57.245,
+   "t1": 57.492,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "es",
+   "src": "es",
+   "t0": 57.541,
+   "t1": 57.64,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "3",
+   "src": "drei",
+   "t0": 57.7,
+   "t1": 57.937,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Komma",
+   "src": "Komma",
+   "t0": 57.992,
+   "t1": 58.233,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "3.",
+   "src": "drei.",
+   "t0": 58.292,
+   "t1": 58.603,
+   "key": false,
+   "line": "pF"
+  },
+  {
+   "w": "Das",
+   "src": "Das",
+   "t0": 58.866,
+   "t1": 58.893,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "größte",
+   "src": "größte",
+   "t0": 58.938,
+   "t1": 59.19,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Problem",
+   "src": "Problem",
+   "t0": 59.245,
+   "t1": 59.634,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 59.671,
+   "t1": 59.782,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "also",
+   "src": "also",
+   "t0": 59.841,
+   "t1": 60.079,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "nicht",
+   "src": "nicht",
+   "t0": 60.116,
+   "t1": 60.301,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 60.319,
+   "t1": 60.375,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Zahl.",
+   "src": "Zahl.",
+   "t0": 60.479,
+   "t1": 61.412,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Sondern",
+   "src": "Sondern",
+   "t0": 61.449,
+   "t1": 61.708,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "wie",
+   "src": "wie",
+   "t0": 61.801,
+   "t1": 62.079,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "wir",
+   "src": "wir",
+   "t0": 62.116,
+   "t1": 62.227,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "verbrauchen",
+   "src": "verbrauchen",
+   "t0": 62.282,
+   "t1": 62.893,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "und",
+   "src": "und",
+   "t0": 63.004,
+   "t1": 63.338,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "teilen.",
+   "src": "teilen.",
+   "t0": 63.387,
+   "t1": 64.19,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Schick",
+   "src": "Schick",
+   "t0": 64.657,
+   "t1": 64.745,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "das",
+   "src": "das",
+   "t0": 64.801,
+   "t1": 64.967,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "jemandem,",
+   "src": "jemandem,",
+   "t0": 64.999,
+   "t1": 65.338,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "der",
+   "src": "der",
+   "t0": 65.356,
+   "t1": 65.412,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "glaubt,",
+   "src": "glaubt,",
+   "t0": 65.461,
+   "t1": 65.782,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "die",
+   "src": "die",
+   "t0": 65.801,
+   "t1": 65.856,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "Erde",
+   "src": "Erde",
+   "t0": 65.93,
+   "t1": 66.153,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "ist",
+   "src": "ist",
+   "t0": 66.208,
+   "t1": 66.375,
+   "key": false,
+   "line": "pG"
+  },
+  {
+   "w": "voll.",
+   "src": "voll.",
+   "t0": 66.419,
+   "t1": 66.671,
+   "key": false,
+   "line": "pG"
+  }
+ ]
+}

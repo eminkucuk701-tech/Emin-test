@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Folge 4 – Stromausfall</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="86.220" data-width="1080" data-height="1920">
+      <div id="world" data-composition-id="world" data-composition-src="compositions/world.html" data-start="0" data-duration="86.220" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="86.220" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:20"></div>
+      <audio id="a-voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-duration="86.220" data-track-index="3" data-volume="1"></audio>
+      <audio id="a-drone" class="clip" src="assets/audio/drone.mp3" data-start="0" data-duration="86.220" data-track-index="4" data-volume="0.13" data-fade-in="1.0" data-fade-out="1.5"></audio>
+      <audio id="a-pulse" class="clip" src="assets/audio/pulse.mp3" data-start="3.669" data-duration="48.716" data-track-index="5" data-volume="0.07" data-fade-in="0.4" data-fade-out="1.0"></audio>
+      <audio id="s00-city" class="clip" src="assets/sfx/city.mp3" data-start="0.000" data-duration="3.869" data-track-index="6" data-volume="0.35" data-fade-out="0.2"></audio>
+      <audio id="s01-hum" class="clip" src="assets/sfx/hum.mp3" data-start="0.000" data-duration="3.769" data-track-index="7" data-volume="0.25" data-fade-out="0.1"></audio>
+      <audio id="s02-powerdown" class="clip" src="assets/sfx/powerdown.mp3" data-start="3.319" data-duration="4.441" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="s03-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="3.669" data-duration="0.432" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="s04-flicker" class="clip" src="assets/sfx/flicker.mp3" data-start="3.669" data-duration="0.700" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="s06-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="3.956" data-duration="5.544" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="s05-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="4.119" data-duration="2.116" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s07-powercut" class="clip" src="assets/sfx/powercut.mp3" data-start="5.005" data-duration="3.448" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="s08-heartbeat" class="clip" src="assets/sfx/heartbeat.mp3" data-start="6.256" data-duration="3.648" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="s09-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="7.273" data-duration="2.592" data-track-index="10" data-volume="0.45"></audio>
+      <audio id="s10-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="7.293" data-duration="0.444" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="s23-switch" class="clip" src="assets/sfx/switch.mp3" data-start="8.140" data-duration="0.131" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="s24-tvoff" class="clip" src="assets/sfx/tvoff.mp3" data-start="8.190" data-duration="0.496" data-track-index="11" data-volume="0.4"></audio>
+      <audio id="s25-horn1" class="clip" src="assets/sfx/horn1.mp3" data-start="8.740" data-duration="4.362" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="s27-trainbrake" class="clip" src="assets/sfx/trainbrake.mp3" data-start="9.135" data-duration="3.736" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="s26-horn2" class="clip" src="assets/sfx/horn2.mp3" data-start="9.440" data-duration="3.239" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="s29-flicker" class="clip" src="assets/sfx/flicker.mp3" data-start="10.650" data-duration="1.200" data-track-index="6" data-volume="0.2"></audio>
+      <audio id="s28-alarmbell" class="clip" src="assets/sfx/alarmbell.mp3" data-start="10.750" data-duration="2.400" data-track-index="7" data-volume="0.3" data-fade-out="0.4"></audio>
+      <audio id="s11-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="13.335" data-duration="2.592" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s12-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="13.355" data-duration="0.444" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s30-vibrate" class="clip" src="assets/sfx/vibrate.mp3" data-start="14.961" data-duration="1.097" data-track-index="7" data-volume="0.55"></audio>
+      <audio id="s31-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="16.080" data-duration="0.444" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="s33-pop" class="clip" src="assets/sfx/pop.mp3" data-start="16.618" data-duration="0.720" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="s32-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="16.980" data-duration="0.444" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="s34-static" class="clip" src="assets/sfx/static.mp3" data-start="19.322" data-duration="1.254" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="s35-powercut" class="clip" src="assets/sfx/powercut.mp3" data-start="20.622" data-duration="3.448" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="s13-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="21.492" data-duration="2.592" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s14-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="21.512" data-duration="0.444" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="s36-error" class="clip" src="assets/sfx/error.mp3" data-start="22.954" data-duration="1.620" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s37-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="23.264" data-duration="0.575" data-track-index="9" data-volume="0.35"></audio>
+      <audio id="s38-error" class="clip" src="assets/sfx/error.mp3" data-start="23.614" data-duration="1.620" data-track-index="10" data-volume="0.4"></audio>
+      <audio id="s39-whoosh2" class="clip" src="assets/sfx/whoosh2.mp3" data-start="24.594" data-duration="0.366" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="s40-tvoff" class="clip" src="assets/sfx/tvoff.mp3" data-start="25.813" data-duration="0.496" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s15-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="27.917" data-duration="2.592" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s16-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="27.937" data-duration="0.444" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s41-drip" class="clip" src="assets/sfx/drip.mp3" data-start="28.397" data-duration="0.653" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s42-drip" class="clip" src="assets/sfx/drip.mp3" data-start="29.172" data-duration="0.653" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s43-drip" class="clip" src="assets/sfx/drip.mp3" data-start="30.257" data-duration="0.653" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s46-cutpower" class="clip" src="assets/sfx/cutpower.mp3" data-start="30.694" data-duration="3.971" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="s44-drip" class="clip" src="assets/sfx/drip.mp3" data-start="31.652" data-duration="0.653" data-track-index="7" data-volume="0.6"></audio>
+      <audio id="s47-crickets" class="clip" src="assets/sfx/crickets.mp3" data-start="32.299" data-duration="9.304" data-track-index="8" data-volume="0.45" data-fade-out="0.8"></audio>
+      <audio id="s17-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="32.319" data-duration="2.592" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s18-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="32.339" data-duration="0.444" data-track-index="9" data-volume="0.35"></audio>
+      <audio id="s45-drip" class="clip" src="assets/sfx/drip.mp3" data-start="33.357" data-duration="0.653" data-track-index="9" data-volume="0.6"></audio>
+      <audio id="s48-siren" class="clip" src="assets/sfx/siren.mp3" data-start="34.257" data-duration="6.000" data-track-index="9" data-volume="0.15" data-fade-out="1.0"></audio>
+      <audio id="s49-powercut" class="clip" src="assets/sfx/powercut.mp3" data-start="34.791" data-duration="3.448" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="s50-riser" class="clip" src="assets/sfx/riser.mp3" data-start="38.019" data-duration="10.032" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="s51-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="40.219" data-duration="1.802" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s52-hum" class="clip" src="assets/sfx/hum.mp3" data-start="41.603" data-duration="2.174" data-track-index="8" data-volume="0.2" data-fade-out="0.3"></audio>
+      <audio id="s19-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="41.623" data-duration="2.592" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="s20-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="41.643" data-duration="0.444" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="s53-generator" class="clip" src="assets/sfx/generator.mp3" data-start="43.677" data-duration="5.000" data-track-index="6" data-volume="0.35" data-fade-out="0.4"></audio>
+      <audio id="s54-whoosh3" class="clip" src="assets/sfx/whoosh3.mp3" data-start="47.046" data-duration="0.470" data-track-index="8" data-volume="0.3"></audio>
+      <audio id="s21-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="47.166" data-duration="2.592" data-track-index="9" data-volume="0.45"></audio>
+      <audio id="s22-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="47.186" data-duration="0.444" data-track-index="10" data-volume="0.35"></audio>
+      <audio id="s55-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="51.360" data-duration="2.116" data-track-index="6" data-volume="0.5"></audio>
+      <audio id="s56-electric" class="clip" src="assets/sfx/electric.mp3" data-start="54.963" data-duration="2.717" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s58-riser" class="clip" src="assets/sfx/riser.mp3" data-start="57.774" data-duration="10.032" data-track-index="6" data-volume="0.3"></audio>
+      <audio id="s57-surge" class="clip" src="assets/sfx/surge.mp3" data-start="58.345" data-duration="1.202" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s59-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="59.974" data-duration="0.432" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s60-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="60.374" data-duration="0.432" data-track-index="8" data-volume="0.5"></audio>
+      <audio id="s61-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="60.774" data-duration="0.432" data-track-index="7" data-volume="0.5"></audio>
+      <audio id="s62-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="61.174" data-duration="0.432" data-track-index="8" data-volume="0.5"></audio>
+      <audio id="s63-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="62.007" data-duration="5.544" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="s64-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="63.904" data-duration="2.592" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s65-powerdown" class="clip" src="assets/sfx/powerdown.mp3" data-start="67.126" data-duration="4.441" data-track-index="8" data-volume="0.45"></audio>
+      <audio id="s66-pop" class="clip" src="assets/sfx/pop.mp3" data-start="68.653" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s67-pop" class="clip" src="assets/sfx/pop.mp3" data-start="72.474" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s68-pop" class="clip" src="assets/sfx/pop.mp3" data-start="74.253" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s69-pop" class="clip" src="assets/sfx/pop.mp3" data-start="74.603" data-duration="0.720" data-track-index="7" data-volume="0.45"></audio>
+      <audio id="s70-pop" class="clip" src="assets/sfx/pop.mp3" data-start="76.091" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s71-pop" class="clip" src="assets/sfx/pop.mp3" data-start="77.769" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s72-pop" class="clip" src="assets/sfx/pop.mp3" data-start="80.139" data-duration="0.720" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="s73-powerdown" class="clip" src="assets/sfx/powerdown.mp3" data-start="84.571" data-duration="1.639" data-track-index="6" data-volume="0.6"></audio>
+      <audio id="s74-breaker" class="clip" src="assets/sfx/breaker.mp3" data-start="84.921" data-duration="0.432" data-track-index="7" data-volume="0.6"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

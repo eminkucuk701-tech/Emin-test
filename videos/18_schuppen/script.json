@@ -1,0 +1,26 @@
+{
+ "title": "Why do you get dandruff?",
+ "lines": [
+  {"id": "l00", "text": "Why do white flakes keep falling out of your hair?", "keys": ["flakes", "hair?"], "gap": 0.15},
+  {"id": "l01", "text": "And why do they always come back?", "keys": ["always", "back?"], "gap": 0.25},
+  {"id": "l02", "text": "You'd think it's just dry skin. Well, not exactly.", "keys": ["dry", "skin.", "exactly."], "gap": 0.3},
+  {"id": "l03", "text": "And here's the weird part.", "keys": ["weird"], "gap": 0.15},
+  {"id": "l04", "text": "Something is living on your head. Right now.", "keys": ["living", "head.", "now."], "gap": 0.35},
+  {"id": "l05", "text": "So what is it?", "keys": ["what"], "gap": 0.2},
+  {"id": "l06", "text": "Your scalp is skin, hair, and oil.", "keys": ["skin,", "hair,", "oil."], "gap": 0.15},
+  {"id": "l07", "text": "And in that oil lives a tiny yeast called Malassezia.", "keys": ["yeast", "Malassezia."], "gap": 0.2},
+  {"id": "l08", "text": "It lives on almost everyone. It eats your oil all day,", "keys": ["everyone.", "eats"], "gap": 0.1},
+  {"id": "l09", "text": "and leaves behind an acid.", "keys": ["acid."], "gap": 0.2},
+  {"id": "l10", "text": "In about half of all people, that acid irritates the skin.", "keys": ["half", "irritates"], "gap": 0.15},
+  {"id": "l11", "text": "So your scalp panics and sheds up to twice as fast.", "keys": ["panics", "twice"], "gap": 0.15},
+  {"id": "l12", "text": "The cells clump together into flakes big enough to see.", "keys": ["clump", "flakes", "see."], "gap": 0.3},
+  {"id": "l13", "text": "But then, why does it come and go?", "keys": ["come", "go?"], "gap": 0.2},
+  {"id": "l14", "text": "Because the yeast feeds on oil. Skip a wash, and you've set the table.", "keys": ["oil.", "wash,", "table."], "gap": 0.2},
+  {"id": "l15", "text": "Cold air and stress make it worse.", "keys": ["Cold", "stress", "worse."], "gap": 0.2},
+  {"id": "l16", "text": "That's why dandruff shampoo works. It fights the yeast.", "keys": ["shampoo", "yeast."], "gap": 0.15},
+  {"id": "l17", "text": "But only if you leave it on for five minutes.", "keys": ["only", "five", "minutes."], "gap": 0.3},
+  {"id": "l18", "text": "So those flakes aren't dry skin. They're skin that left too early.", "keys": ["aren't", "early."], "gap": 0.3},
+  {"id": "l19", "text": "Send this to someone who still thinks dandruff means a dry scalp.", "keys": ["Send", "dry", "scalp."], "gap": 0.2},
+  {"id": "l20", "text": "You may never see this account again, so follow for more.", "keys": ["never", "follow"], "gap": 0.2}
+ ]
+}

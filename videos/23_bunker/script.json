@@ -1,0 +1,265 @@
+{
+ "title": "100 Tage im Bunker v2",
+ "lines": [
+  {
+   "id": "l00",
+   "text": "Tag siebenundneunzig. Jemand klopft an deine Bunkertür.",
+   "keys": [
+    "siebenundneunzig.",
+    "klopft"
+   ]
+  },
+  {
+   "id": "l01",
+   "text": "Von außen.",
+   "keys": [
+    "außen."
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "Das Problem? Da draußen lebt seit drei Monaten niemand mehr.",
+   "keys": [
+    "niemand"
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "Tag eins. Die Sirenen heulen. Du hast genau zehn Minuten!",
+   "keys": [
+    "Sirenen",
+    "zehn"
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Du rennst in den Bunker unter deinem Haus. Dann bebt die Erde!",
+   "keys": [
+    "Bunker",
+    "bebt"
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Die Tür knallt zu. Ein Zeitschloss. Sie geht erst nach hundert Tagen wieder auf.",
+   "keys": [
+    "knallt",
+    "hundert"
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Egal, was passiert.",
+   "keys": [
+    "passiert."
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Du checkst die Vorräte: Wasser für hundert Tage. Essen für achtzig.",
+   "keys": [
+    "Wasser",
+    "achtzig."
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "Merkst du das Problem?",
+   "keys": [
+    "Problem?"
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Tag drei. Das Radio rauscht. Dann eine letzte Durchsage:",
+   "keys": [
+    "Radio",
+    "Durchsage:"
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Bleiben Sie unten. Egal, was Sie hören.",
+   "keys": [
+    "unten.",
+    "hören."
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "Danach: nur noch Rauschen.",
+   "keys": [
+    "Rauschen."
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "Tag vierzehn. Ohne Sonne verliert dein Körper das Gefühl für Tag und Nacht.",
+   "keys": [
+    "Sonne",
+    "Nacht."
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "Ein Forscher lebte neunzehnhundertzweiundsechzig zwei Monate allein in einer Höhle.",
+   "keys": [
+    "Höhle."
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Als man ihn rausholte, war er sicher: Es fehlt noch fast ein Monat.",
+   "keys": [
+    "Monat."
+   ]
+  },
+  {
+   "id": "l15",
+   "text": "Also machst du jeden Morgen einen Strich an die Wand.",
+   "keys": [
+    "Strich"
+   ]
+  },
+  {
+   "id": "l16",
+   "text": "Tag einunddreißig. Ein Schlag von oben. Der Strom ist weg!",
+   "keys": [
+    "Schlag",
+    "weg!"
+   ]
+  },
+  {
+   "id": "l17",
+   "text": "Ohne Lüftung steigt das Kohlendioxid. Langsam. Lautlos.",
+   "keys": [
+    "Kohlendioxid.",
+    "Lautlos."
+   ]
+  },
+  {
+   "id": "l18",
+   "text": "Echte Schutzräume haben dafür eine Handkurbel.",
+   "keys": [
+    "Handkurbel."
+   ]
+  },
+  {
+   "id": "l19",
+   "text": "Also kurbelst du. Jeden Tag. Stundenlang.",
+   "keys": [
+    "Stundenlang."
+   ]
+  },
+  {
+   "id": "l20",
+   "text": "Tag zweiundfünfzig. Du bekommst Besuch.",
+   "keys": [
+    "Besuch."
+   ]
+  },
+  {
+   "id": "l21",
+   "text": "Eine Kakerlake. Du nennst sie Kevin.",
+   "keys": [
+    "Kakerlake.",
+    "Kevin."
+   ]
+  },
+  {
+   "id": "l22",
+   "text": "Kevin ist jetzt dein bester Freund. Das ist völlig normal. Glaubst du.",
+   "keys": [
+    "Freund.",
+    "Glaubst"
+   ]
+  },
+  {
+   "id": "l23",
+   "text": "Tag siebenundsiebzig. Das Essen wird knapp. Nur noch eine halbe Dose am Tag.",
+   "keys": [
+    "knapp.",
+    "halbe"
+   ]
+  },
+  {
+   "id": "l24",
+   "text": "Kevin bekommt die Krümel.",
+   "keys": [
+    "Krümel."
+   ]
+  },
+  {
+   "id": "l25",
+   "text": "Tag siebenundneunzig. Es klopft.",
+   "keys": [
+    "siebenundneunzig.",
+    "klopft."
+   ]
+  },
+  {
+   "id": "l26",
+   "text": "Dann eine Stimme:",
+   "keys": [
+    "Stimme:"
+   ]
+  },
+  {
+   "id": "l27",
+   "text": "Mach auf. Wir wissen, dass du da unten bist.",
+   "keys": [
+    "wissen,",
+    "unten"
+   ]
+  },
+  {
+   "id": "l28",
+   "text": "Kevin rennt in die hinterste Ecke. Und Kevin hat vor nichts Angst.",
+   "keys": [
+    "Ecke.",
+    "Angst."
+   ]
+  },
+  {
+   "id": "l29",
+   "text": "Tag hundert. Das Zeitschloss klickt.",
+   "keys": [
+    "hundert.",
+    "klickt."
+   ]
+  },
+  {
+   "id": "l30",
+   "text": "Die Tür geht auf. Und draußen ist es still. Zu still.",
+   "keys": [
+    "auf.",
+    "still."
+   ]
+  },
+  {
+   "id": "l31",
+   "text": "Tür A: Du gehst raus.",
+   "keys": [
+    "A:",
+    "raus."
+   ]
+  },
+  {
+   "id": "l32",
+   "text": "Tür B: Du bleibst unten. So wie das Radio gesagt hat.",
+   "keys": [
+    "B:",
+    "unten."
+   ]
+  },
+  {
+   "id": "l33",
+   "text": "Schreib A oder B in die Kommentare. Die Mehrheit entscheidet Tag hunderteins.",
+   "keys": [
+    "A",
+    "B",
+    "Mehrheit"
+   ]
+  }
+ ]
+}

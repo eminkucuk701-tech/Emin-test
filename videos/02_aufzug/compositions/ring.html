@@ -1,0 +1,63 @@
+<template>
+  <style>
+  #root{position:absolute;inset:0;overflow:hidden;background:#BFE0F0;font-family:"Poppins",sans-serif}
+  .abs{position:absolute}
+  #r-track{position:absolute;left:450px;top:700px;border:34px solid #3A4250;box-sizing:border-box;transform:translate(-50%,-50%)}
+  #r-track-wrap{position:absolute;inset:0}
+  .rl{position:absolute;width:100px;height:60px;font:900 40px/60px "Poppins",sans-serif;color:#14213D;text-align:center}
+  .du{position:absolute;width:96px;height:56px;border-radius:16px;background:#FFD60A;color:#111;font:900 30px/56px "Poppins",sans-serif;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+  .chip{position:absolute;border-radius:22px;padding:12px 24px;font:900 40px/1.1 "Poppins",sans-serif;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+  #r-pctwrap,#r-pct2wrap{position:absolute;left:230px;top:605px;width:440px;height:190px;text-align:center}
+  .pct{font:900 150px/190px "Poppins",sans-serif;-webkit-text-stroke:10px #14213D;paint-order:stroke fill}
+  #r-56{position:absolute;left:250px;top:630px;width:400px;height:140px;text-align:center;font:900 96px/140px "Poppins",sans-serif;color:#14213D}
+  #r-orbit{position:absolute;left:450px;top:700px;width:0;height:0}
+  #r-car{position:absolute;left:256px;top:-24px;width:68px;height:48px;border-radius:10px;background:#C3CBD3;border:5px solid #8E98A3}
+  #r-car i{position:absolute;left:8px;top:6px;width:42px;height:26px;background:#FFE58A;border-radius:4px}
+  </style>
+  <div id="root" data-composition-id="ring" data-width="1080" data-height="1920">
+    <div id="r-track-wrap"><div id="r-track"></div></div>
+    <svg id="r-svg" class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle cx="450" cy="700" r="290" fill="none" stroke="#3A4250" stroke-width="34"/>
+      <circle id="r-arc-up" cx="450" cy="700" r="290" fill="none" stroke="#FFD60A" stroke-width="34" stroke-dasharray="0 1822.1" transform="rotate(120 450 700)"/>
+      <circle id="r-arc-dn" cx="450" cy="700" r="290" fill="none" stroke="#9AA3AE" stroke-width="34" stroke-dasharray="0 1822.1" transform="rotate(420 450 700)"/>
+      <circle id="r-arc-s" cx="450" cy="700" r="290" fill="none" stroke="#1FA65A" stroke-width="34" stroke-dasharray="0 1822.1" transform="rotate(300 450 700)"/>
+      <line x1="450.0" y1="960.0" x2="450.0" y2="1020.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="320.0" y1="925.2" x2="290.0" y2="977.1" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="224.8" y1="830.0" x2="172.9" y2="860.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="190.0" y1="700.0" x2="130.0" y2="700.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="224.8" y1="570.0" x2="172.9" y2="540.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="320.0" y1="474.8" x2="290.0" y2="422.9" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="450.0" y1="440.0" x2="450.0" y2="380.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="580.0" y1="474.8" x2="610.0" y2="422.9" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="675.2" y1="570.0" x2="727.1" y2="540.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="710.0" y1="700.0" x2="770.0" y2="700.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="675.2" y1="830.0" x2="727.1" y2="860.0" stroke="#14213D" stroke-width="6" stroke-linecap="round"/><line x1="580.0" y1="925.2" x2="610.0" y2="977.1" stroke="#14213D" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <div class="rl" style="left:400px;top:878px">EG</div><div class="rl" style="left:400px;top:462px">6</div>
+    <div id="r-orbit"><div id="r-car"><i></i></div></div>
+    <div id="r-du1" class="du" style="left:211px;top:1003px">DU</div>
+    <div id="r-du5" class="du" style="left:211px;top:341px;opacity:0">DU</div>
+    <div id="r-lab-top" class="chip" style="left:280px;top:300px;background:#FFD60A;color:#111;opacity:0">über dir: 5 von 6</div>
+    <div id="r-lab-bot" class="chip" style="left:270px;top:1010px;background:#1FA65A;color:#fff;opacity:0">unter dir: 5 von 6</div>
+    <div id="r-56" style="opacity:0">5 von 6</div>
+    <div id="r-pctwrap" style="opacity:0"><span id="r-pct" class="pct" style="color:#FFD60A">0 %</span></div>
+    <div id="r-pct2wrap" style="opacity:0"><span class="pct" style="color:#1FA65A">83 %</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    
+    tl.fromTo("#r-track", {width:140, height:900, x:0, y:0, borderRadius:70}, {width:580, height:580, borderRadius:290, duration:0.7, ease:"power3.out"}, 0);
+    tl.fromTo("#r-svg", {opacity:0}, {opacity:1, duration:0.2, ease:"power2.out"}, 0.62);
+    tl.set("#r-track", {opacity:0}, 0.8);
+    tl.fromTo("#r-orbit", {rotation:90}, {rotation:2136.5, duration:13.643, ease:"none"}, 0);
+    tl.fromTo("#r-orbit", {opacity:0}, {opacity:1, duration:0.2}, 0.7);
+    tl.fromTo("#r-lab-top", {opacity:0, y:-20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 1.257);
+    tl.fromTo("#r-du1", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 0.750);
+    tl.fromTo("#r-arc-up", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.1, ease:"power2.inOut"}, 2.744);
+    tl.fromTo("#r-arc-dn", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"303.7 1822.1"}, duration:0.5, ease:"power2.inOut"}, 3.744);
+    tl.fromTo("#r-56", {scale:0.6, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 4.861);
+    const pct = {v:0};
+    tl.fromTo(pct, {v:0}, {v:83, duration:0.8, ease:"power2.out", onUpdate:() => { const e = document.querySelector("#r-pct"); if (e) e.textContent = Math.round(pct.v) + " %"; }}, 6.796);
+    tl.fromTo("#r-pctwrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 6.796);
+    tl.to("#r-56", {opacity:0, duration:0.15}, 6.776);
+    // Stern: flip to the 5th floor
+    tl.to(["#r-arc-up","#r-arc-dn","#r-du1","#r-lab-top"], {opacity:0, duration:0.25, ease:"power2.in"}, 8.671);
+    tl.to("#r-pctwrap", {opacity:0, duration:0.2}, 8.671);
+    tl.fromTo("#r-du5", {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.35, ease:"back.out(1.6)"}, 8.821);
+    tl.fromTo("#r-arc-s", {attr:{"stroke-dasharray":"0 1822.1"}}, {attr:{"stroke-dasharray":"1518.4 1822.1"}, duration:1.0, ease:"power2.inOut"}, 10.150);
+    tl.fromTo("#r-lab-bot", {opacity:0, y:20}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}, 10.250);
+    tl.fromTo("#r-pct2wrap", {scale:0.5, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:"back.out(1.6)"}, 12.240);
+    
+    window.__timelines["ring"] = tl;
+  </script>
+</template>

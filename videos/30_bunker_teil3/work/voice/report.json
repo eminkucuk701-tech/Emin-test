@@ -1,0 +1,67 @@
+{
+ "pA": {
+  "text": "Du greifst nach dem Rad. [gasps] Aber es dreht sich schon. [shouts] Von selbst!",
+  "heard": "Du greifst nach dem Rad, aber es dreht sich schon von selbst.",
+  "sim": 1.0
+ },
+ "pB": {
+  "text": "Gestern klopfte es von unten. Du hast gewählt: Luke auf.",
+  "heard": "Gestern klopft es von unten. Du hast gewählt. Luke auf!",
+  "sim": 0.99
+ },
+ "pC": {
+  "text": "[excited] Tag hundertfünf. Die Luke springt auf. [whispers] Und unten: niemand.",
+  "heard": "Tag 105, die Luke springt auf und unten niemand.",
+  "sim": 0.86
+ },
+ "pD": {
+  "text": "Nur eine Leiter. [whispers] Und nasse Handabdrücke. Ganz frisch.",
+  "heard": "Nur eine Leiter und nasse Handabdrücke ganz frisch.",
+  "sim": 1.0
+ },
+ "pE": {
+  "text": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+  "heard": "Du kletterst runter. Kevin sitzt auf deiner Schulter.",
+  "sim": 1.0
+ },
+ "pF": {
+  "text": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. [laughs] Du hast Kevin.",
+  "heard": "Früher nahmen Bergleute Kanarienvögel mit. Fiel der Vogel um, war die Luft giftig. Du hast Kevin!",
+  "sim": 1.0
+ },
+ "pG": {
+  "text": "Zwanzig Meter tiefer: ein Gang. An der Wand: Striche. [whispers] Hundertfünf Stück. Jemand zählt die Tage. Genau wie du. Und die Kreide rollt noch.",
+  "heard": "20 Meter tiefer, ein Gang, an der Wand Striche, 105 Stück. Jemand zählt die Tage, genau wie du, und die Kreide rollt noch.",
+  "sim": 0.905
+ },
+ "pH": {
+  "text": "Dann rauscht ein Funkgerät. [whispers] Die Stimme kennst du:",
+  "heard": "Dann rauscht ein Funkgerät. Die Stimme kennst du.",
+  "sim": 1.0
+ },
+ "pI": {
+  "text": "Die Durchsage kam nie von draußen. [whispers] Sondern von hier unten.",
+  "heard": "Die Durchsage kam nie von draußen, sondern von hier unten.",
+  "sim": 1.0
+ },
+ "pJ": {
+  "text": "Daneben: ein Foto. Von dir. Im Schlaf. [sarcastic] Und Kevin? Krabbelt in eine Streichholzschachtel. Darauf steht: Kevin.",
+  "heard": "Daneben ein Foto von dir im Schlaf und Kevin krabbelt in eine Streichholzschachtel. Darauf steht Kevin.",
+  "sim": 1.0
+ },
+ "pK": {
+  "text": "Über dir knallt die Luke zu. Das Rad dreht sich. Von oben. [whispers] Hinter dir flüstert jemand:",
+  "heard": "Über dir knallt die Luke zu, das Rad dreht sich, von oben, hinter dir flüstert jemand.",
+  "sim": 1.0
+ },
+ "pM": {
+  "text": "[excited] A: Umdrehen. B: Rennen. Schreib A oder B. Die Mehrheit entscheidet Tag hundertsechs.",
+  "heard": "a. umdrehen b. rennen Schreib a oder b. Die Mehrheit entscheidet Tag 106.",
+  "sim": 0.898
+ },
+ "pL": {
+  "text": "[whispers] Endlich bist du da.",
+  "heard": "Endlich bist du da!",
+  "sim": 1.0
+ }
+}

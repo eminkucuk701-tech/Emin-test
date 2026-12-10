@@ -1,0 +1,233 @@
+{
+ "title": "Um 2:07 schreibt dir dein Navi",
+ "lines": [
+  {
+   "id": "p0",
+   "text": "Stell dir vor, du fährst um zwei Uhr sieben allein über eine dunkle Landstraße. Plötzlich leuchtet dein Navi auf.",
+   "keys": [
+    "vor,",
+    "allein",
+    "Landstraße.",
+    "Navi"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l00",
+    "l01"
+   ]
+  },
+  {
+   "id": "p1",
+   "text": "Eine neue Nachricht. Von dir selbst. Dein Name. Deine Nummer.",
+   "keys": [
+    "Nachricht.",
+    "selbst.",
+    "Name.",
+    "Nummer."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l02",
+    "l03"
+   ]
+  },
+  {
+   "id": "p2",
+   "text": "Halt nicht an. Ich bin du. Eine Nacht später. Du lachst. Ein dummer Scherz.",
+   "keys": [
+    "nicht",
+    "du.",
+    "später.",
+    "Scherz."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l04",
+    "l05",
+    "l06"
+   ]
+  },
+  {
+   "id": "p3",
+   "text": "Dann schaust du in den Rückspiegel. Hinter dir ist alles dunkel. Kein einziges Licht.",
+   "keys": [
+    "Rückspiegel.",
+    "dunkel.",
+    "Licht."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l07",
+    "l08"
+   ]
+  },
+  {
+   "id": "p4",
+   "text": "Vor dir geht plötzlich eine Laterne an. Darunter steht etwas. Mitten auf der Straße. Es dreht langsam seinen Kopf in Richtung deiner Scheinwerfer.",
+   "keys": [
+    "plötzlich",
+    "Laterne",
+    "etwas.",
+    "Straße.",
+    "Kopf",
+    "Scheinwerfer."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l09",
+    "l10",
+    "l11"
+   ]
+  },
+  {
+   "id": "p5",
+   "text": "Dann geht die Laterne aus. Und bleibt aus. Dein Navi piept.",
+   "keys": [
+    "aus.",
+    "piept."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l12",
+    "l13"
+   ]
+  },
+  {
+   "id": "p6",
+   "text": "Regel eins. Mach niemals das Licht im Auto an.",
+   "keys": [
+    "eins.",
+    "niemals",
+    "Licht"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l14",
+    "l15"
+   ]
+  },
+  {
+   "id": "p7",
+   "text": "Regel zwei. Wenn jemand an die Scheibe klopft, mach nicht auf. Auch nicht, wenn ich es bin.",
+   "keys": [
+    "zwei.",
+    "klopft,",
+    "nicht",
+    "ich"
+   ],
+   "gap": 0.2,
+   "members": [
+    "l16",
+    "l17",
+    "l18"
+   ]
+  },
+  {
+   "id": "p8",
+   "text": "Regel drei. Um zwei Uhr dreiunddreißig legst du dich auf die Rückbank. Und bleibst dort bis Sonnenaufgang.",
+   "keys": [
+    "drei.",
+    "Rückbank.",
+    "Sonnenaufgang."
+   ],
+   "gap": 0.2,
+   "members": [
+    "l19",
+    "l20"
+   ]
+  },
+  {
+   "id": "p9",
+   "text": "Zwei Uhr einunddreißig. Dein Motor geht aus. Mitten im Wald. Schritte auf dem Asphalt. Sie bleiben direkt neben deiner Tür stehen.",
+   "keys": [
+    "einunddreißig.",
+    "Motor",
+    "Wald.",
+    "Schritte",
+    "Tür"
+   ],
+   "gap": 2.3,
+   "members": [
+    "l21",
+    "l22",
+    "l23",
+    "l24"
+   ]
+  },
+  {
+   "id": "p10",
+   "text": "Hey, ich bin's. Mach auf.",
+   "keys": [
+    "bin's.",
+    "auf."
+   ],
+   "gap": 0.25,
+   "members": [
+    "l25"
+   ]
+  },
+  {
+   "id": "p11",
+   "text": "Die Stimme ist deine. Dein Navi piept. Nicht. Das bin nicht ich.",
+   "keys": [
+    "deine.",
+    "piept.",
+    "Nicht.",
+    "ich."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l26",
+    "l27",
+    "l28"
+   ]
+  },
+  {
+   "id": "p12",
+   "text": "Dann schickt es ein Foto. Wie du gerade am Steuer sitzt. Aufgenommen von deiner Rückbank.",
+   "keys": [
+    "Foto.",
+    "Steuer",
+    "Rückbank."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l29",
+    "l30",
+    "l31"
+   ]
+  },
+  {
+   "id": "p13",
+   "text": "Wer dir diese Nachrichten schickt, sitzt in deinem Auto. Und wer an deiner Scheibe klopft, hat deine Stimme.",
+   "keys": [
+    "sitzt",
+    "Auto.",
+    "Scheibe",
+    "Stimme."
+   ],
+   "gap": 0.35,
+   "members": [
+    "l32",
+    "l33"
+   ]
+  },
+  {
+   "id": "p14",
+   "text": "Also, wem vertraust du? Dem Navi oder der Scheibe? Folge für Nacht zwei.",
+   "keys": [
+    "vertraust",
+    "Navi",
+    "Scheibe?",
+    "Folge",
+    "zwei."
+   ],
+   "gap": 0.3,
+   "members": [
+    "l34",
+    "l35",
+    "l36"
+   ]
+  }
+ ]
+}

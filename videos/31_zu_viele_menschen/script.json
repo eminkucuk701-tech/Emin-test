@@ -1,0 +1,137 @@
+{
+ "title": "31_zu_viele_menschen",
+ "lines": [
+  {
+   "id": "s01",
+   "text": "Alle Menschen der Welt passen auf eine einzige Insel.",
+   "show": "Alle Menschen der Welt passen auf eine einzige Insel.",
+   "key": "Insel."
+  },
+  {
+   "id": "s02",
+   "text": "Mit einem Quadratmeter pro Kopf reicht dafür Korsika.",
+   "show": "Mit 1 m² pro Kopf reicht dafür Korsika.",
+   "key": "Korsika."
+  },
+  {
+   "id": "s04",
+   "text": "Aber was passiert, wenn wir immer mehr werden?",
+   "show": "Aber was passiert, wenn wir immer mehr werden?",
+   "key": "mehr"
+  },
+  {
+   "id": "s05",
+   "text": "Gerade leben über acht Milliarden Menschen auf der Erde.",
+   "show": "Gerade leben über 8 Milliarden Menschen auf der Erde.",
+   "key": "8 Milliarden"
+  },
+  {
+   "id": "s06",
+   "text": "Jede Sekunde kommen etwa vier Babys dazu.",
+   "show": "Jede Sekunde kommen etwa 4 Babys dazu.",
+   "key": "4 Babys"
+  },
+  {
+   "id": "s07",
+   "text": "Und nur zwei Menschen sterben.",
+   "show": "Und nur 2 Menschen sterben.",
+   "key": "2"
+  },
+  {
+   "id": "s08",
+   "text": "Das sind fast siebzig Millionen mehr. Jedes Jahr.",
+   "show": "Das sind fast 70 Millionen mehr. Jedes Jahr.",
+   "key": "70 Millionen"
+  },
+  {
+   "id": "s09",
+   "text": "Engpass Nummer eins: Essen.",
+   "show": "Engpass Nr. 1: Essen.",
+   "key": "Essen."
+  },
+  {
+   "id": "s10",
+   "text": "Schon jetzt hungern rund sechshundertfünfundvierzig Millionen Menschen.",
+   "show": "Schon jetzt hungern rund 645 Millionen Menschen.",
+   "key": "645 Millionen"
+  },
+  {
+   "id": "s11",
+   "text": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "show": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "key": "Fünftel"
+  },
+  {
+   "id": "s12",
+   "text": "Engpass Nummer zwei: Wasser.",
+   "show": "Engpass Nr. 2: Wasser.",
+   "key": "Wasser."
+  },
+  {
+   "id": "s13",
+   "text": "Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "show": "Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "key": "Jeder vierte"
+  },
+  {
+   "id": "s14",
+   "text": "Engpass Nummer drei: die Erde selbst.",
+   "show": "Engpass Nr. 3: die Erde selbst.",
+   "key": "Erde"
+  },
+  {
+   "id": "s15",
+   "text": "Wir leben, als hätten wir eins Komma sieben Erden.",
+   "show": "Wir leben, als hätten wir 1,7 Erden.",
+   "key": "1,7 Erden."
+  },
+  {
+   "id": "s16",
+   "text": "Dieses Jahr war das Naturbudget schon am dreißigsten Juli aufgebraucht.",
+   "show": "Dieses Jahr war das Naturbudget schon am 30. Juli aufgebraucht.",
+   "key": "30. Juli"
+  },
+  {
+   "id": "s17",
+   "text": "Bis Mitte der zweitausendachtziger Jahre werden wir zehn Komma drei Milliarden.",
+   "show": "Bis Mitte der 2080er werden wir 10,3 Milliarden.",
+   "key": "10,3 Milliarden."
+  },
+  {
+   "id": "s18",
+   "text": "Und dann passiert etwas Überraschendes.",
+   "show": "Und dann passiert etwas Überraschendes.",
+   "key": "Überraschendes."
+  },
+  {
+   "id": "s19",
+   "text": "Die Menschheit beginnt zu schrumpfen.",
+   "show": "Die Menschheit beginnt zu schrumpfen.",
+   "key": "schrumpfen."
+  },
+  {
+   "id": "s20",
+   "text": "Eine Frau bekommt heute im Schnitt zwei Komma drei Kinder. Neunzehnhundertneunzig waren es drei Komma drei.",
+   "show": "Eine Frau bekommt heute im Schnitt 2,3 Kinder. 1990 waren es 3,3.",
+   "key": "2,3"
+  },
+  {
+   "id": "s21",
+   "text": "Das größte Problem ist also nicht die Zahl.",
+   "show": "Das größte Problem ist also nicht die Zahl.",
+   "key": "Zahl."
+  },
+  {
+   "id": "s22",
+   "text": "Sondern wie wir verbrauchen und teilen.",
+   "show": "Sondern wie wir verbrauchen und teilen.",
+   "key": "teilen."
+  },
+  {
+   "id": "s23",
+   "text": "Schick das jemandem, der glaubt, die Erde ist voll.",
+   "show": "Schick das jemandem, der glaubt, die Erde ist voll.",
+   "key": "voll."
+  }
+ ]
+}

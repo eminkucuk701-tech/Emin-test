@@ -1,0 +1,67 @@
+{
+ "c2": {
+  "text": "Falsche Richtung.",
+  "heard": "Falsche Richtung.",
+  "sim": 1.0
+ },
+ "pB": {
+  "text": "Aber dein Licht [whispers] ist aus.",
+  "heard": "Aber dein Licht ist aus.",
+  "sim": 1.0
+ },
+ "pA": {
+  "text": "Drei Uhr elf. [whispers] Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
+  "heard": "Drei Uhr elf. Ein U-Bahn-Tunnel. Keks knurrt ins Dunkle.",
+  "sim": 1.0
+ },
+ "pC": {
+  "text": "Vier Stunden vorher. [excited] Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
+  "heard": "Vier Stunden vorher. Keks zieht dich weg vom Bahnhof. Er folgt einer Spur.",
+  "sim": 1.0
+ },
+ "pD": {
+  "text": "Auf seiner Hundemarke: [gasps] Mamas Schrift. [whispers] Folge ihm.",
+  "heard": "Auf seiner Hundemarke. Mamas Schrift. Folge ihm.",
+  "sim": 1.0
+ },
+ "pG": {
+  "text": "[gasps] Er sieht dich. [whispers] Taschenlampe aus.",
+  "heard": "Er sieht dich! Taschenlampe aus.",
+  "sim": 1.0
+ },
+ "pH": {
+  "text": "Halb drei. Keks zieht dich in die U-Bahn. [whispers] Im Tunnel blinkt etwas.",
+  "heard": "Halb drei. Keks zieht dich in die U-Bahn. Im Tunnel blinkt etwas.",
+  "sim": 1.0
+ },
+ "pI": {
+  "text": "Ein Funkgerät. [gasps] Auf Mamas Kanal. Und ein Kassettenrekorder. [whispers] Du drückst auf Play.",
+  "heard": "Ein Funkgerät auf Mamas Kanal und ein Kassettenrekorder. Du drückst auf Play.",
+  "sim": 1.0
+ },
+ "pJ": {
+  "text": "[gasps] Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht: Für Tag drei. [whispers] Sie wusste es. Vorher.",
+  "heard": "Eine Aufnahme. Mama war nie am Funk. Auf der Kassette steht, für Tag drei. Sie wusste es. Vorher.",
+  "sim": 1.0
+ },
+ "pK": {
+  "text": "Drei Uhr elf. Keks knurrt wieder.",
+  "heard": "3 Uhr 11, Keks knurrt wieder.",
+  "sim": 0.828
+ },
+ "pL": {
+  "text": "Drei Uhr zwölf. [shouts] Alle Lampen im Tunnel gehen an! [whispers] Und ganz hinten steht jemand.",
+  "heard": "Drei Uhr zwölf, alle Lampen im Tunnel gehen an und ganz hinten steht jemand.",
+  "sim": 1.0
+ },
+ "pN": {
+  "text": "[excited] Was tust du? Rennen? Rufen? Oder Keks loslassen?",
+  "heard": "Was tust du? Rennen? Rufen? Oder Keks loslassen?",
+  "sim": 1.0
+ },
+ "pO": {
+  "text": "Die Mehrheit entscheidet Tag vier.",
+  "heard": "Die Mehrheit entscheidet. Tag 4",
+  "sim": 0.921
+ }
+}
