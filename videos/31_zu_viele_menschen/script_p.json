@@ -1,0 +1,127 @@
+{
+ "title": "31_zu_viele_menschen",
+ "lines": [
+  {
+   "id": "pA1",
+   "text": "Alle Menschen der Welt passen auf eine einzige Insel. Mit einem Quadratmeter pro Kopf reicht dafür Korsika.",
+   "el_text": "[excited] Alle Menschen der Welt passen auf eine einzige Insel. Mit einem Quadratmeter pro Kopf reicht dafür Korsika.",
+   "check": "Alle Menschen der Welt passen auf eine einzige Insel. Mit einem Quadratmeter pro Kopf reicht dafür Korsika.",
+   "members": [
+    "s01",
+    "s02"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.3
+  },
+  {
+   "id": "pA2",
+   "text": "Aber was passiert, wenn wir immer mehr werden?",
+   "el_text": "Aber was passiert, wenn wir immer mehr werden?",
+   "check": "Aber was passiert, wenn wir immer mehr werden?",
+   "members": [
+    "s04"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pB",
+   "text": "Gerade leben über acht Milliarden Menschen auf der Erde. Jede Sekunde kommen etwa vier Babys dazu. Und nur zwei Menschen sterben. Das sind fast siebzig Millionen mehr. Jedes Jahr.",
+   "el_text": "[excited] Gerade leben über acht Milliarden Menschen auf der Erde. Jede Sekunde kommen etwa vier Babys dazu. Und nur zwei Menschen sterben. Das sind fast siebzig Millionen mehr. Jedes Jahr.",
+   "check": "Gerade leben über 8 Milliarden Menschen auf der Erde. Jede Sekunde kommen etwa 4 Babys dazu. Und nur 2 Menschen sterben. Das sind fast 70 Millionen mehr. Jedes Jahr.",
+   "members": [
+    "s05",
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pC1",
+   "text": "Engpass Nummer eins: Essen.",
+   "el_text": "[serious] Engpass Nummer eins: Essen.",
+   "check": "Engpass Nummer 1: Essen.",
+   "members": [
+    "s09"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.2
+  },
+  {
+   "id": "pC2",
+   "text": "Schon jetzt hungern rund sechshundertfünfundvierzig Millionen Menschen.",
+   "el_text": "Schon jetzt hungern rund sechshundertfünfundvierzig Millionen Menschen.",
+   "check": "Schon jetzt hungern rund 645 Millionen Menschen.",
+   "members": [
+    "s10"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.2
+  },
+  {
+   "id": "pC3",
+   "text": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "el_text": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "check": "Gleichzeitig landet ein Fünftel unseres Essens im Müll.",
+   "members": [
+    "s11"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.2
+  },
+  {
+   "id": "pD",
+   "text": "Engpass Nummer zwei: Wasser. Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "el_text": "Engpass Nummer zwei: Wasser. Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "check": "Engpass Nummer 2: Wasser. Jeder vierte Mensch hat kein sicheres Trinkwasser.",
+   "members": [
+    "s12",
+    "s13"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.2
+  },
+  {
+   "id": "pE",
+   "text": "Engpass Nummer drei: die Erde selbst. Wir leben, als hätten wir eins Komma sieben Erden. Dieses Jahr war das Naturbudget schon am dreißigsten Juli aufgebraucht.",
+   "el_text": "[serious] Engpass Nummer drei: die Erde selbst. Wir leben, als hätten wir eins Komma sieben Erden. Dieses Jahr war das Naturbudget schon am dreißigsten Juli aufgebraucht.",
+   "check": "Engpass Nummer 3: die Erde selbst. Wir leben, als hätten wir 1,7 Erden. Dieses Jahr war das Naturbudget schon am 30. Juli aufgebraucht.",
+   "members": [
+    "s14",
+    "s15",
+    "s16"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pF",
+   "text": "Bis Mitte der zweitausendachtziger Jahre werden wir zehn Komma drei Milliarden. Und dann passiert etwas Überraschendes. Die Menschheit beginnt zu schrumpfen. Eine Frau bekommt heute im Schnitt zwei Komma drei Kinder. Neunzehnhundertneunzig waren es drei Komma drei.",
+   "el_text": "Bis Mitte der zweitausendachtziger Jahre werden wir zehn Komma drei Milliarden. [pause] [mysterious] Und dann passiert etwas Überraschendes. [excited] Die Menschheit beginnt zu schrumpfen. Eine Frau bekommt heute im Schnitt zwei Komma drei Kinder. Neunzehnhundertneunzig waren es drei Komma drei.",
+   "check": "Bis Mitte der 2080er werden wir 10,3 Milliarden. Und dann passiert etwas Überraschendes. Die Menschheit beginnt zu schrumpfen. Eine Frau bekommt heute im Schnitt 2,3 Kinder. 1990 waren es 3,3.",
+   "members": [
+    "s17",
+    "s18",
+    "s19",
+    "s20"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.22
+  },
+  {
+   "id": "pG",
+   "text": "Das größte Problem ist also nicht die Zahl. Sondern wie wir verbrauchen und teilen. Schick das jemandem, der glaubt, die Erde ist voll.",
+   "el_text": "[serious] Das größte Problem ist also nicht die Zahl. Sondern wie wir verbrauchen und teilen. [excited] Schick das jemandem, der glaubt, die Erde ist voll.",
+   "check": "Das größte Problem ist also nicht die Zahl. Sondern wie wir verbrauchen und teilen. Schick das jemandem, der glaubt, die Erde ist voll.",
+   "members": [
+    "s21",
+    "s22",
+    "s23"
+   ],
+   "maxpause": 0.45,
+   "gap": 0.3
+  }
+ ]
+}

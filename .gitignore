@@ -96,3 +96,12 @@ videos/30_bunker_teil3/work/voice/*.take*
 videos/30_bunker_teil3/assets/audio/*.wav
 !videos/30_bunker_teil3/assets/audio/voice.wav
 videos/30_bunker_teil3/renders/
+# Folge 31 (videos/31_zu_viele_menschen): explainer on the spot framework; scene source in work/, all voice takes kept (credits are scarce), generated mixes stay local
+!videos/31_zu_viele_menschen/work/
+videos/31_zu_viele_menschen/work/*
+!videos/31_zu_viele_menschen/work/_scenes.js
+!videos/31_zu_viele_menschen/work/voice/
+videos/31_zu_viele_menschen/work/voice/*.take*
+videos/31_zu_viele_menschen/assets/audio/voice_eq.wav
+videos/31_zu_viele_menschen/assets/audio/voice_raw.wav
+videos/31_zu_viele_menschen/assets/audio/mix.wav

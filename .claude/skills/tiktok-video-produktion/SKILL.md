@@ -5,7 +5,7 @@ description: Produziert fertige faceless TikTok-Videos (9:16, 60–70 s, höchst
 
 # TikTok-Video-Produktion (Alltag Simuliert)
 
-> **Zuerst `VIRAL_PROMPT.md` und `STIL_NACHTBLAU.md` (gleicher Ordner) lesen.** Jedes Video 60–70 s, höchstens 1:10. Look wie `videos/26_bunker_v3`. Selbstprüfung (Abschnitt 9) vor jedem Render abhaken. Das ist der verbindliche Maßstab für Hook, Dopamin-Kurve, Animation, Stimme und Ton; alles hier unten ist das Handwerk dazu.
+> **Zuerst `VIRAL_PROMPT.md` und `STIL_NACHTBLAU.md` (gleicher Ordner) lesen.** Für Erklär- und Wissensvideos gelten zusätzlich die Nutzer-Regeln in `VIRAL_PROMPT.md` Abschnitt 3a: ein Satz = eine Szene, Satz groß oben, Schlüsselwort farbig, eine Schrift, drei Farben, Standbild jeder Szene vor dem Render. Vorlage: `videos/31_zu_viele_menschen`. Jedes Video 60–70 s, höchstens 1:10. Look wie `videos/26_bunker_v3`. Selbstprüfung (Abschnitt 9) vor jedem Render abhaken. Das ist der verbindliche Maßstab für Hook, Dopamin-Kurve, Animation, Stimme und Ton; alles hier unten ist das Handwerk dazu.
 
 ### Stand Dezember 2026 (Folgen 19–23, Portfolio) – ersetzt ältere Angaben, wo sie sich widersprechen
 - Standard ist **Vollbild 9:16** (keine Letterbox-Balken): Szenen im 1920×1080-Filmraum mit 1080/960 skalieren (Ausschnitt 960×1707) oder direkt im Hochformat zeichnen; HUD oben (y 150–470), Untertitel y 1250–1450. Beispiel: `videos/23_bunker` (v2), Kundenspots `videos/portfolio`.

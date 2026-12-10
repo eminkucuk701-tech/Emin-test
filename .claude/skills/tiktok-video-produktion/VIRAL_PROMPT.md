@@ -62,6 +62,22 @@
 - **Satisfying-Momente einbauen:** Vorher/Nachher-Schieber, Behälter füllt sich, Häkchen ploppen nacheinander auf, Stempelkarte füllt sich, Teile rasten ein.
 - **Wiedererkennbare Figur:** das Kind mit der gelben Mütze in Großaufnahmen mit klarer Mimik (geschockt, verängstigt, glücklich, müde).
 
+## 3a. Erklärvideos und Wissensfolgen (Regeln des Nutzers, verbindlich seit 10.12.2026)
+
+Gilt für jedes Erklär- und „Was wäre wenn“-Video. Vorlage: `videos/31_zu_viele_menschen`. Der Ablauf:
+1. Zuerst ein **60-Sekunden-Skript mit starkem Hook** schreiben und **jede Zahl per Websuche prüfen**. Die Quellen kommen in `POST.md`.
+2. **Jeder Satz bekommt eine eigene Szene mit eigener Animation** (eine Szene pro Satz-ID in `script.json`).
+3. **Alle 2–3 Sekunden passiert etwas Neues.** Bei längeren Sätzen kommen Unter-Takte auf Wortzeiten dazu: Zähler, Pop, Stempel, zweite Beschriftung.
+4. **Der Satz steht groß oben** (y ≈ 250–650). Er erscheint Wort für Wort, gesprochene Wörter voll, kommende gedimmt. **Das wichtigste Wort ist farbig** (gelb und unterstrichen).
+   - Mehrteilige Schlüsselwörter („8 Milliarden“) bleiben ein Token und werden nie umbrochen.
+   - Lieber 3 kleinere Zeilen (≥ 72 px) als 4.
+   - Wortabstand = Leerzeichen + 0,1 × Schriftgröße. Der Pop des gesprochenen Wortes wächst pro Seite höchstens um ein Viertel davon. Sonst liest sich Montserrat 900 als „dasjemandem“ (Folge 31, beim Standbild-Check gefunden).
+   - Untertitel unten entfallen dann.
+5. **Eine Schrift (Montserrat), drei Farben** (Nachtblau, Cremeweiß, Signalgelb). Abstufungen nur über Deckkraft, keine vierte Farbe, auch nicht in Icons, Diagrammen oder auf dem Cover.
+6. **Von jeder Szene ein Standbild machen** (nach ihrem Schlüsselwort), selbst auf Lesbarkeit, Überlappung und Abschneiden prüfen und Fehler korrigieren, **bevor** gerendert wird. Die Szene danach erneut ansehen.
+
+Technik: Spot-Gerüst (`videos/portfolio/common/spotlib.py`) mit `captions()` → `[]` und dem Satzblock in `hudSpot` (siehe `videos/31_zu_viele_menschen/work/_scenes.js`). Das Cover entsteht mit `build_hf.py --covermode` (≤ 5 Wörter).
+
 ## 4. Stimme
 
 - **Energisch und ausdrucksstark.** Verwende ElevenLabs `eleven_v3` mit Audio-Tags: `[whispers]`, `[excited]`, `[shouts]`, `[gasps]`, `[laughs]`, `[pause]`.
@@ -127,3 +143,4 @@ Alles muss „Ja“ sein, sonst erst nachbessern.
 - [ ] Ende ist Loop oder Kommentar-Frage, Handlungsaufruf ≤ 6 Wörter?
 - [ ] Länge 60–70 s (höchstens 1:10)? Look nach `STIL_NACHTBLAU.md` (Grading, Taschenlampen, Figur im neuen Stil)?
 - [ ] Fakten geprüft, Quellen und Lizenzen in `POST.md`, nichts Erfundenes als echt dargestellt?
+- [ ] Erklärvideo: ein Satz = eine Szene, Satz groß oben mit farbigem Schlüsselwort, eine Schrift, drei Farben, Standbild jeder Szene geprüft (Abschnitt 3a)?
