@@ -21,14 +21,14 @@ function layoutSent(i) {
   return (sbCache[i] = L || lay(60));
 }
 function topScrim(a = 1) { const g = ctx.createLinearGradient(0, 0, 0, 820); g.addColorStop(0, ba(0.86 * a)); g.addColorStop(0.6, ba(0.62 * a)); g.addColorStop(1, ba(0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 820); }
-function coverTitle() {   // thumbnail / frame 0: <= 5 words, same font, same three colours
-  topScrim(1.05); ctx.save(); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 26; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+function coverTitle(a = 1, z = 1) {   // thumbnail / frame 0: <= 5 words, same font, same three colours; a < 1, z > 1 while it flies past the camera into the first sentence
+  ctx.save(); ctx.globalAlpha = a; topScrim(1.05); ctx.translate(540, 420); ctx.scale(z, z); ctx.translate(-540, -420); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 26; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.font = SERIF(132, 800); ctx.fillStyle = WH; ctx.fillText("ALLE POLITIKER", 540, 330);
   ctx.font = SERIF(196, 800); ctx.fillStyle = RD; ctx.fillText("WEG?", 540, 500); const w = ctx.measureText("WEG?").width; ctx.shadowBlur = 0; ctx.fillRect(540 - w / 2, 598, w, 12); ctx.restore();
 }
 function sentenceBlock(t) {
   const si = sceneAt(t), S = SCENES[si], i = S.si, L = layoutSent(i), Z = SENT[i];
-  const u = si === 0 ? 1 : eout(clamp((t - S.s) / 0.22)), dy = 30 * (1 - u), size = L.size, Hh = L.lines.length * size * SB.lh, y0 = (SB.top + SB.bot) / 2 - Hh / 2 + size * 0.5 + dy;
+  const u = si === 0 ? eout(clamp((t - 0.13) / 0.24)) : eout(clamp((t - S.s) / 0.22)), dy = 30 * (1 - u), size = L.size, Hh = L.lines.length * size * SB.lh, y0 = (SB.top + SB.bot) / 2 - Hh / 2 + size * 0.5 + dy;
   ctx.save(); ctx.globalAlpha = u; ctx.font = SERIF(size, 700); ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 20;
   L.lines.forEach((ln, r) => { let x = 540 - ln.w / 2; const y = y0 + r * size * SB.lh;
     for (const k of ln.ks) { const wt = Z.wt[k], said = !S.dim && t >= wt - 0.04, age = t - wt, key = Z.key[k];
@@ -103,4 +103,5 @@ function hudSpot(t) {
   postFX(t);
   if (SPOTK.cover) { coverTitle(); return; }
   topScrim(); sentenceBlock(t); hud(t);
+  if (t < 0.2) { const q = clamp(t / 0.2); coverTitle(1 - eio(q), 1 + 0.45 * eout(q)); }   // frame 0 = the thumbnail title over the moving hall; it flies past the camera in 0.2 s (no separate cover frame)
 }

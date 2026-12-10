@@ -19,7 +19,7 @@ Erklärvideo, 9:16, 64,2 s, Deutsch. Lautheit −14,1 LUFS, Spitze −0,8 dBFS; 
 
 ## Szenen (ein Satz = eine Szene)
 
-1. Voller Plenarsaal, alle Abgeordneten zerfallen zu Staub, das Licht geht aus.
+1. Voller Plenarsaal; der Titel „ALLE POLITIKER WEG?“ (zugleich Bild 0 und Vorschaubild) fliegt in 0,2 s an der Kamera vorbei. Die Stimme setzt nach 0,09 s ein, vorher gibt es kein Geräusch. Die Abgeordneten zerfallen zu Staub, das Licht flackert aus und bleibt aus.
 2. Von oben: 630 leere Sitze, Papiere fallen durch das Mondlicht.
 3. Der leere Präsidentenstuhl (Leder, Mondlicht, Staub), ein Schatten huscht vorbei.
 4. 07:00, POV: dein Handy im Bett, die Eilmeldungen stapeln sich.
@@ -83,6 +83,6 @@ Und wen hättest du auf dem Marktplatz gewählt? 🗳️
 
 ## Bauen
 
-- Stimme: `script_p.json` mit `pipeline/voice_elevenlabs.py lines … --voice iP95p4xoKVk53GoZ742B`, dann `assemble … --tempo 1.06`.
+- Stimme: `script_p.json` mit `pipeline/voice_elevenlabs.py lines … --voice iP95p4xoKVk53GoZ742B`, dann `VOICE_LEAD=0.05 … assemble … --tempo 1.06` (v2: Stimme beginnt nach 0,09 s statt 0,39 s, Nutzer-Feedback „Es soll direkt mit dem Video starten“).
 - Video: `PYTHONPATH=../../pipeline /home/user/venvs/cb/bin/python build_hf.py`, Render mit HyperFrames.
-- Cover: `--covermode` und Standbild bei 0,9 s („ALLE POLITIKER WEG?“ über dem zerfallenden Saal).
+- Cover-PNG: `--covermode` und Standbild bei 0,9 s („ALLE POLITIKER WEG?“ über dem zerfallenden Saal). Im Video steht der Titel ab v2 direkt im ersten Bild (kein eingeblendetes Einzelbild mehr).

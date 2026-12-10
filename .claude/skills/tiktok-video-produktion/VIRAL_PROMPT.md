@@ -16,6 +16,11 @@
 - **Nie** schwarz, leer, ein Logo oder ein langsames Einblenden.
 - Im ersten Frame passiert sofort Bewegung, dazu ein **Knall**: Treffer-Sound (Impact oder Braam) plus Bass, Weißblitz und Kamera-Shake.
 - Oben steht eine **große Textzeile mit höchstens 5 Wörtern**. Viele schauen ohne Ton.
+- **Direkt starten** (Nutzer-Feedback zu Folge 32, 10.12.2026: „Es soll direkt mit dem Video starten und nicht davor noch irgendwelche Sounds“):
+  - Die Stimme beginnt nach höchstens 0,1 s (`VOICE_LEAD=0.05` beim Zusammensetzen statt 0,35).
+  - Kein Geräusch vor dem ersten Wort; Treffer und Atmo setzen mit dem ersten Wort ein.
+  - Kein hart eingeblendetes Cover-Einzelbild. Der Cover-Titel steht im echten ersten Bild über der laufenden Szene und fliegt in 0,2 s weg, danach kommt der Satz.
+  - Die Kamera bewegt sich ab Bild 0 (lineare Fahrt, kein langsames Anfahren). Ein Lichtflackern hört nach dem Effekt auf und flackert nicht weiter.
 
 **Hook-Baukasten:** Nimm mindestens einen, besser zwei kombiniert.
 1. **Vorblende:** den Höhepunkt zeigen (z. B. „Tag 97 – es klopft von außen“), dann VHS-Rücklauf zum Anfang.

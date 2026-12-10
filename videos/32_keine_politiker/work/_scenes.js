@@ -12,8 +12,8 @@ function hallPeople(t, fn) { for (const Sx of HALL.seats) fn(Sx); }
 
 // s01: the session hall, full – everybody dissolves into dust, the lights die, moonlight remains
 function sVanish(t, lt, S) {
-  const vt = lt + (S.vt0 || 0), lit = 1 - clamp((vt - 0.9) / 0.5) * (0.7 + 0.3 * (rnd(Math.floor(vt * 30)) > 0.5 ? 1 : 0));
-  scene3d(S, Math.max(0, vt), { e0: [0, 1.75, -6.0], t0: [0, 2.6, 6], e1: [0.6, 4.2, -9.6], t1: [0, 2.2, 6], fov: 64, fov1: 68, hand: 0.6, d: 3.0, roll0: 0.04, roll1: -0.02 },
+  const vt = lt + (S.vt0 || 0), fl = clamp((vt - 0.9) / 0.5), lit = 1 - fl * (fl < 1 ? 0.7 + 0.3 * (rnd(Math.floor(vt * 30)) > 0.5 ? 1 : 0) : 1);   // lights flicker out, then stay off
+  scene3d(S, Math.max(0, vt), { e0: [0, 1.75, -6.0], t0: [0, 2.6, 6], e1: [0.6, 4.2, -9.6], t1: [0, 2.2, 6], fov: 64, fov1: 68, hand: 0.6, d: 3.0, lin: true, roll0: 0.04, roll1: -0.02 },
     lit > 0.5 ? HALLLIT : HALLNIGHT, HALLSKY, () => {
       hallShell(t, { lit }); if (lit < 0.9) moonBeams(1 - lit);
       for (const Sx of HALL.seats) { seatAt(Sx); if (S.dim) { const a = clamp((vt + 0.85 - Sx.row * 0.025 - rnd(Sx.k * 7) * 0.2) / 0.25); if (a > 0) { GALPHA = a; seatedFigure(Sx, t, Sx.k, { near: 6.5 }); GALPHA = 1; } continue; } const dly = (S.dim ? -10 : 0.05) + Sx.row * 0.09 + rnd(Sx.k * 7) * 0.35, u = (vt - dly) / 0.45;
