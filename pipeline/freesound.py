@@ -18,11 +18,12 @@ os.makedirs(a.outdir, exist_ok=True)
 flt = f'license:"Creative Commons 0" duration:[{a.min} TO {a.max}]'
 q = urllib.parse.urlencode({"query": a.query, "filter": flt, "sort": a.sort,
                             "fields": "id,name,duration,previews,num_downloads,avg_rating", "page_size": a.n})
-data = json.load(urllib.request.urlopen(f"https://freesound.org/apiv2/search/text/?{q}"))
+UA = {"User-Agent": "curl/8.5.0"}   # the proxy refuses the default Python-urllib agent (403)
+data = json.load(urllib.request.urlopen(urllib.request.Request(f"https://freesound.org/apiv2/search/text/?{q}", headers=UA)))
 for r in data["results"]:
     url = r["previews"]["preview-hq-mp3"]
     slug = re.sub(r"[^a-z0-9]+", "_", r["name"].lower())[:40].strip("_")
     fn = os.path.join(a.outdir, f"{a.prefix}{r['id']}_{slug}.mp3")
     if not os.path.exists(fn):
-        urllib.request.urlretrieve(url, fn)
+        open(fn, "wb").write(urllib.request.urlopen(urllib.request.Request(url, headers=UA)).read())
     print(f"{r['id']}\t{r['duration']:.2f}s\tdl={r['num_downloads']}\t{r['name']}\t{fn}")

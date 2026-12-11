@@ -144,3 +144,11 @@ videos/33_unsterblich/work/voice/*.take*
 videos/33_unsterblich/assets/audio/voice_eq.wav
 videos/33_unsterblich/assets/audio/voice_raw.wav
 videos/33_unsterblich/assets/audio/mix.wav
+# Folge 34 (videos/34_eis): first-person ice story in the cruise-ship reference format; scene source in work/, generated mix stays local
+!videos/34_eis/work/
+videos/34_eis/work/*
+!videos/34_eis/work/_engine.js
+!videos/34_eis/work/_people.js
+!videos/34_eis/work/_world.js
+!videos/34_eis/work/_ice.js
+videos/34_eis/assets/audio/mix.wav
