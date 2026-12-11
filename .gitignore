@@ -168,3 +168,11 @@ videos/36_auto/work/*
 !videos/36_auto/work/_world.js
 !videos/36_auto/work/_auto.js
 videos/36_auto/assets/audio/mix.wav
+# Folge 37 (videos/37_bunker_teil4): Bunker Teil 4 in the first-person format; scene source in work/, generated mix stays local
+!videos/37_bunker_teil4/work/
+videos/37_bunker_teil4/work/*
+!videos/37_bunker_teil4/work/_engine.js
+!videos/37_bunker_teil4/work/_people.js
+!videos/37_bunker_teil4/work/_world.js
+!videos/37_bunker_teil4/work/_bunker4.js
+videos/37_bunker_teil4/assets/audio/mix.wav
