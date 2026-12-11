@@ -152,3 +152,11 @@ videos/34_eis/work/*
 !videos/34_eis/work/_world.js
 !videos/34_eis/work/_ice.js
 videos/34_eis/assets/audio/mix.wav
+# Folge 35 (videos/35_lawine): avalanche episode in the same format; scene source in work/, generated mix stays local
+!videos/35_lawine/work/
+videos/35_lawine/work/*
+!videos/35_lawine/work/_engine.js
+!videos/35_lawine/work/_people.js
+!videos/35_lawine/work/_world.js
+!videos/35_lawine/work/_lawine.js
+videos/35_lawine/assets/audio/mix.wav
