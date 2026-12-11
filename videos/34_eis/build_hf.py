@@ -2,7 +2,7 @@
 strict first-person low-poly 3D at night, hands with red sleeves, a small serif sentence in the lower middle with one red word, a HEART RATE block at the left
 that climbs with the drama, no narrator (only atmosphere, actions and a heartbeat), a DRAMATIZATION end card, loop back to frame 0.
 New story: you follow your dog onto a frozen lake, break through and get yourself out (real self-rescue steps, 1-10-1 rule). Facts and sources: POST.md.
-Run:  PYTHONPATH=../../pipeline python3 build_hf.py [--no-audio] [--cover]
+Run:  PYTHONPATH=../../pipeline python3 build_hf.py [--de] [--no-audio] [--cover]   (--de: German text, everything else identical)
 """
 import math, os, subprocess, sys
 import numpy as np
@@ -26,6 +26,28 @@ CAPS = [("gasp", "The cold hits like a wall. You can't stop gasping.", "cold", "
         ("roll", "Roll until the cracking stops.", "stops.", "ROLLING"),
         ("light", "A flashlight on the shore. Someone heard the barking.", "flashlight", "SOMEONE IS COMING"),
         ("dog2", "Your dog never fell in. It's lighter than you.", "lighter", "SAFE")]
+TXT = dict(hr="HEART RATE", t1=["What if you fell", ""], t2=["through the ice?", "ice?"], dram="DRAMATIZATION", e1="FALLING THROUGH", e2="THE ICE",
+           fact="Experts call it 1-10-1: one minute to control your breathing, ten minutes to move, about an hour before you pass out.",
+           q=["Would you go out on the ice for your dog?", "dog?"])
+DE = "--de" in sys.argv   # German version: same pictures, sound and timing, German text (key word must match the sentence's tokens exactly)
+if DE:
+    CAPS = [("gasp", "Die Kälte trifft dich wie eine Wand. Du kannst nur noch keuchen.", "Kälte", "DURCHS EIS GEBROCHEN"),
+            ("breathe", "Nicht dagegen ankämpfen. Gib ihr eine Minute. Atme.", "Atme.", "KÄLTESCHOCK"),
+            ("turn", "Dreh dich um. Wo du hergelaufen bist, hat das Eis gehalten.", "Dreh dich um.", "DER WEG ZURÜCK"),
+            ("snap", "Du greifst nach der Kante. Sie bricht ab.", "bricht ab.", "DIE KANTE BRICHT"),
+            ("heavy", "Deine Stiefel laufen voll. Sie ziehen dich nach unten.", "nach unten.", "DU SINKST"),
+            ("dog", "Dein Hund ist noch da draußen. Er bellt.", "Hund", "ALLEIN AUF DEM EIS"),
+            ("minutes", "Etwa zehn Minuten. Dann machen deine Arme schlapp.", "zehn Minuten.", "DIE ZEIT LÄUFT AB"),
+            ("kick", "Nicht ziehen. Arme flach. Strampeln wie beim Schwimmen.", "Strampeln", "STRAMPELN"),
+            ("slide", "Du rutschst raus. Zentimeter für Zentimeter.", "raus.", "RAUS AUS DEM WASSER"),
+            ("crack", "Steh nicht auf. Roll dich weg.", "Roll", "DAS EIS KNACKT"),
+            ("roll", "Roll weiter, bis es nicht mehr knackt.", "nicht mehr", "ROLLEN"),
+            ("light", "Eine Taschenlampe am Ufer. Jemand hat das Bellen gehört.", "Taschenlampe", "HILFE KOMMT"),
+            ("dog2", "Dein Hund ist nie eingebrochen. Er ist leichter als du.", "leichter", "IN SICHERHEIT")]
+    TXT = dict(hr="HERZFREQUENZ", t1=["Was, wenn du", ""], t2=["durchs Eis brichst?", "Eis"], dram="DRAMATISIERUNG", e1="DURCHS EIS", e2="GEBROCHEN",
+               fact="Experten nennen es 1-10-1: eine Minute, um die Atmung zu kontrollieren, zehn Minuten zum Bewegen, etwa eine Stunde bis zur Bewusstlosigkeit.",
+               q=["Würdest du für deinen Hund aufs Eis gehen?", "Hund"])
+for c in CAPS: assert c[2] in c[1], c
 STEP = 4.55
 t = 5.8
 for sid, *_ in CAPS: SC.append((sid, round(t, 3))); t += STEP
@@ -38,7 +60,7 @@ BPM = [[5.8, 112], [S["breathe"], 134], [S["breathe"] + 3.6, 127], [S["turn"] + 
 
 class Spot0:   # what SL.world_file / SL.index_file need (no voice in this format)
     def __init__(self):
-        self.here = HERE; self.title = "What if you fell through the ice? (Folge 34)"; self.dur = DUR; self.last = END0; self.cover_t = 0.4; self.cover = []
+        self.here = HERE; self.title = ("Was, wenn du durchs Eis brichst? (Folge 34)" if DE else "What if you fell through the ice? (Folge 34)"); self.dur = DUR; self.last = END0; self.cover_t = 0.4; self.cover = []
         self.scenes, self.ovl, self.quakes, self.punch, self.flashes, self.sfx, self.syn = [], [], [], [], [], [], []
     def captions(self): return []
 
@@ -52,7 +74,7 @@ for i, (sid, s) in enumerate(SC):
 sp.scenes[-1]["vt0"] = -0.5
 DUNKS = [[KEY["snap"] + 0.22, KEY["snap"] + 0.95], [S["heavy"] + 2.55, S["heavy"] + 3.3]]
 SPLASH = [2.5, 5.8, KEY["snap"] + 0.05]
-sp.consts = dict(cap={c[0]: [c[1], c[2]] for c in CAPS}, st={c[0]: c[3] for c in CAPS}, bpm=BPM, hud0=5.8, end0=END0, loop0=LOOP0, title1=2.45, dunks=DUNKS, splash=SPLASH, cover="--cover" in sys.argv)
+sp.consts = dict(cap={c[0]: [c[1], c[2]] for c in CAPS}, st={c[0]: c[3] for c in CAPS}, txt=TXT, bpm=BPM, hud0=5.8, end0=END0, loop0=LOOP0, title1=2.45, dunks=DUNKS, splash=SPLASH, cover="--cover" in sys.argv)
 for q in [(2.2, 0.35, 0.4), (2.55, 1.0, 0.6), (5.8, 0.7, 0.5), (KEY["snap"], 1.0, 0.6), (S["heavy"] + 2.55, 0.5, 0.4), (KEY["crack"], 1.0, 0.7), (S["roll"] + 0.1, 0.3, 0.4)]: sp.quakes.append([round(q[0], 3), q[1], q[2]])
 for sid, *_ in CAPS: sp.punch.append(round(S[sid] + 0.55, 3))
 sp.flashes += [[2.62, 0.7, "rgba(235,248,255,A)"], [5.8, 0.5, "rgba(235,248,255,A)"], [KEY["crack"], 0.45, "rgba(235,248,255,A)"]]

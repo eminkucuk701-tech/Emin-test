@@ -1,4 +1,6 @@
-# Folge 34 – What if you fell through the ice?
+# Folge 34 – Was, wenn du durchs Eis brichst? / What if you fell through the ice?
+
+**Zwei Fassungen** mit gleichem Bild, Ton und Timing: `out/34_eis_de.mp4` (Deutsch, zum Posten empfohlen) und `out/34_eis_final.mp4` (Englisch). Gebaut mit `build_hf.py --de` bzw. ohne Schalter.
 
 Ich-Perspektive, 9:16, 1080×1920, 30 fps, 69,95 s, englische Texte, kein Sprecher (wie die Referenz). Nachbau des Formats der Nutzer-Referenz „What if you fell off a cruise ship?“ (@simulator_universe). Die Geschichte ist neu: ein zugefrorener See bei Nacht, dein Hund, Selbstrettung aus dem Eisloch. Referenzanalyse und Storyboard stehen in `STORYBOARD.md`.
 
@@ -10,7 +12,21 @@ Ich-Perspektive, 9:16, 1080×1920, 30 fps, 69,95 s, englische Texte, kein Sprech
 - **Herzfrequenz-Anzeige** links: 112 → 192 BPM (Höhepunkt beim Knacken), dann sinkt sie mit der Rettung auf 152. Der Herzschlag im Ton läuft genau im angezeigten Takt.
 - **Ende:** „Your dog never fell in. It's lighter than you.“ Danach die DRAMATIZATION-Karte mit der 1-10-1-Regel und „Would you go out on the ice for your dog?“. Das letzte Bild ist wieder Bild 0 (Loop).
 
-## Posten
+## Posten (deutsche Fassung)
+
+**Titel (TikTok):** Was, wenn du durchs Eis brichst?
+
+**Caption:**
+Dein Hund rennt auf den zugefrorenen See. Du rennst hinterher. Dann knackt das Eis … 🧊
+Würdest du für deinen Hund aufs Eis gehen? JA oder NEIN 👇
+
+#waswärewenn #eis #zugefrorenersee #überleben #pov #simulation #animation #hund #winter #fyp
+
+**Angepinnter Kommentar:**
+📌 Würdest du für deinen Hund aufs Eis gehen? JA oder NEIN 👇
+Merk dir 1-10-1: 1 Minute atmen, 10 Minuten zum Rauskommen. 🧊
+
+## Posten (englische Fassung)
 
 **Caption:**
 Your dog runs onto the frozen lake. You follow. Then the ice sings… 🧊

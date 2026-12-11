@@ -312,12 +312,13 @@ DRAW.dog2 = (t, lt, S) => {
 DRAW.end = (t, lt, S) => { DRAW.dog2(t, lt + 3, S); };
 
 // ---------------------------------------------------------------- text + HUD (reference: small serif sentence lower middle, HEART RATE block left, red key word)
-const CAP = SPOTK.cap, BPM = SPOTK.bpm, STATUS = SPOTK.st;
+const CAP = SPOTK.cap, BPM = SPOTK.bpm, STATUS = SPOTK.st, TX = SPOTK.txt;   // TX: every other on-screen text (English or German, set by build_hf.py)
 function bpmAt(t) { if (t <= BPM[0][0]) return BPM[0][1]; for (let i = 0; i + 1 < BPM.length; i++) { const [a, va] = BPM[i], [b, vb] = BPM[i + 1]; if (t < b) return va + (vb - va) * eio((t - a) / (b - a)); } return BPM[BPM.length - 1][1]; }
 function wrapWords(words, size, maxW) { ctx.font = SERIF(size, 600); const sp = ctx.measureText(" ").width, lines = []; let cur = [], w = 0; for (const wd of words) { const ww = ctx.measureText(wd.s).width; if (cur.length && w + sp + ww > maxW) { lines.push({ ws: cur, w }); cur = []; w = 0; } w += (cur.length ? sp : 0) + ww; cur.push({ ...wd, w: ww }); } if (cur.length) lines.push({ ws: cur, w }); return { lines, sp }; }
 function richText(text, key, cx, cy, size, a, maxW = 820, lh = 1.25, o = {}) {   // white serif with one red key phrase, centred lines
   const kw = key ? key.split(" ") : [], toks = text.split(" "); let ki = -1; for (let i = 0; i + kw.length <= toks.length && kw.length; i++) if (kw.every((k, j) => toks[i + j] === k)) { ki = i; break; }
-  const words = toks.map((s, i) => ({ s, red: ki >= 0 && i >= ki && i < ki + kw.length })), L = wrapWords(words, size, maxW);
+  const words = toks.map((s, i) => ({ s, red: ki >= 0 && i >= ki && i < ki + kw.length })); let L = wrapWords(words, size, maxW);
+  if (L.lines.length > 1) { let lo = maxW * 0.4, hi = maxW; for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (wrapWords(words, size, m).lines.length > L.lines.length) lo = m; else hi = m; } L = wrapWords(words, size, hi + 1); }   // balanced lines: no lone last word
   ctx.save(); ctx.globalAlpha = a; ctx.font = SERIF(size, o.weight || 600); ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = o.blur ?? 14;
   const y0 = cy - (L.lines.length - 1) * size * lh / 2;
   L.lines.forEach((ln, r) => { let x = cx - ln.w / 2; for (const w of ln.ws) { ctx.fillStyle = w.red ? RD : WH; ctx.fillText(w.s, x, y0 + r * size * lh); x += w.w + L.sp; } });
@@ -332,7 +333,7 @@ function caption(t) {
 function hud(t) {
   if (t < SPOTK.hud0 || t > SPOTK.end0 - 0.1) return; const a = clamp((t - SPOTK.hud0) / 0.3) * clamp((SPOTK.end0 - 0.1 - t) / 0.25), x = 96, y = 752, S = SCENES[sceneAt(t)];
   ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 14;
-  ctx.font = SERIF(24, 700); ctx.letterSpacing = "4px"; ctx.fillStyle = wa(0.92); ctx.fillText("HEART RATE", x, y); ctx.letterSpacing = "0px";
+  ctx.font = SERIF(24, 700); ctx.letterSpacing = "4px"; ctx.fillStyle = wa(0.92); ctx.fillText(TX.hr, x, y); ctx.letterSpacing = "0px";
   const v = Math.round(bpmAt(t)), beatK = (() => { const ph = ((t * v / 60) % 1); return ph < 0.12 ? 1 + 0.04 * (1 - ph / 0.12) : 1; })();
   ctx.save(); ctx.translate(x - 2, y + 70); ctx.scale(beatK, beatK); ctx.font = SERIF(80, 600); ctx.fillStyle = WH; ctx.fillText(v + " BPM", 0, 0); ctx.restore();
   const st = STATUS[S.id] || ""; ctx.font = SERIF(22, 700); ctx.letterSpacing = "3px"; ctx.fillStyle = wa(0.8); ctx.globalAlpha = a * clamp((t - S.s) / 0.25 + 0.2); ctx.fillText(st, x, y + 108); ctx.letterSpacing = "0px";
@@ -341,16 +342,16 @@ function hud(t) {
 function titleCard(t) {   // frame 0: the question, white with the red key word (like the reference's opening)
   const a = t > SPOTK.loop0 ? clamp((t - SPOTK.loop0 - 0.15) / 0.3) : clamp((SPOTK.title1 - t) / 0.3); if (a <= 0) return;
   ctx.save(); const g = ctx.createLinearGradient(0, 300, 0, 900); g.addColorStop(0, "rgba(4,10,20,0)"); g.addColorStop(0.5, `rgba(4,10,20,${0.35 * a})`); g.addColorStop(1, "rgba(4,10,20,0)"); ctx.fillStyle = g; ctx.fillRect(0, 300, W, 600); ctx.restore();
-  richText("What if you fell", "", 540, 548, 86, a, 1000, 1.15, { weight: 600 }); richText("through the ice?", "ice?", 540, 650, 86, a, 1000, 1.15, { weight: 600 });
+  richText(TX.t1[0], TX.t1[1], 540, 548, 86, a, 1000, 1.15, { weight: 600 }); richText(TX.t2[0], TX.t2[1], 540, 650, 86, a, 1000, 1.15, { weight: 600 });
 }
 function endCard(t) {
   if (t < SPOTK.end0 || t > SPOTK.loop0) return; const lt = t - SPOTK.end0, a = clamp(lt / 0.4) * clamp((SPOTK.loop0 - t) / 0.15);
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = "rgba(4,9,18,.55)"; ctx.fillRect(0, 0, W, H); ctx.restore();
   ctx.save(); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 12;
-  ctx.font = SERIF(24, 700); ctx.letterSpacing = "6px"; ctx.fillStyle = wa(0.85); ctx.fillText("DRAMATIZATION", 540, 700); ctx.letterSpacing = "0px";
-  ctx.font = SERIF(76, 600); ctx.fillStyle = WH; ctx.fillText("FALLING THROUGH", 540, 790); ctx.fillText("THE ICE", 540, 872); ctx.restore();
-  richText("Experts call it 1-10-1: one minute to control your breathing, ten minutes to move, about an hour before you pass out.", "", 540, 1010, 38, a * clamp((lt - 0.3) / 0.4), 860, 1.3);
-  richText("Would you go out on the ice for your dog?", "dog?", 540, 1170, 46, a * clamp((lt - 0.8) / 0.4), 860, 1.25);
+  ctx.font = SERIF(24, 700); ctx.letterSpacing = "6px"; ctx.fillStyle = wa(0.85); ctx.fillText(TX.dram, 540, 700); ctx.letterSpacing = "0px";
+  ctx.font = SERIF(76, 600); ctx.fillStyle = WH; ctx.fillText(TX.e1, 540, 790); ctx.fillText(TX.e2, 540, 872); ctx.restore();
+  richText(TX.fact, "", 540, 1010, 38, a * clamp((lt - 0.3) / 0.4), 860, 1.3);
+  richText(TX.q[0], TX.q[1], 540, 1170, 46, a * clamp((lt - 0.8) / 0.4), 860, 1.25);
   ctx.save(); ctx.globalAlpha = a * clamp((lt - 1.1) / 0.4); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = MS(24, 800); ctx.letterSpacing = "6px"; ctx.fillStyle = WH; ctx.fillText("DENK.NACH", 556, 1290); ctx.letterSpacing = "0px"; ctx.fillStyle = RD; ctx.fillRect(400, 1282, 14, 14); ctx.restore();
 }
 // ---- per-scene screen FX: snow, breath, under-water, splash, lens water, bloom, night grade
