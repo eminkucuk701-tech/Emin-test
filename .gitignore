@@ -160,3 +160,11 @@ videos/35_lawine/work/*
 !videos/35_lawine/work/_world.js
 !videos/35_lawine/work/_lawine.js
 videos/35_lawine/assets/audio/mix.wav
+# Folge 36 (videos/36_auto): car-into-water episode in the same format; scene source in work/, generated mix stays local
+!videos/36_auto/work/
+videos/36_auto/work/*
+!videos/36_auto/work/_engine.js
+!videos/36_auto/work/_people.js
+!videos/36_auto/work/_world.js
+!videos/36_auto/work/_auto.js
+videos/36_auto/assets/audio/mix.wav
