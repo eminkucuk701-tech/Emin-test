@@ -1,0 +1,27 @@
+{
+ "pA": {
+  "text": "Drei Uhr nachts. [shouts] Deine Katze schlägt dir ins Gesicht! [pause] Mio macht das nie. Aber jetzt faucht sie die Tür an. [pause] Du riechst nichts. Denn im Schlaf riecht niemand Rauch.",
+  "heard": "Drei Uhr nachts, deine Katze schlägt dir ins Gesicht. Mio macht das nie, aber jetzt faucht sie die Tür an. Du riechst nichts, denn im Schlaf riecht niemand Rauch.",
+  "sim": 1.0
+ },
+ "pB": {
+  "text": "Dann siehst du es: [gasps] Unter der Tür quillt grauer Rauch herein. Und der Rauchmelder an der Decke? [pause] Stumm. Die Batterie liegt seit Monaten in der Schublade.",
+  "heard": "Dann siehst du es, unter der Tür quillt grauer Rauch herein. Und der Rauchmelder an der Decke? Stumm, die Batterie liegt seit Monaten in der Schublade.",
+  "sim": 1.0
+ },
+ "pC": {
+  "text": "Du legst den Handrücken an die Tür. [gasps] Sie ist heiß! Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu. Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+  "heard": "Du legst den Handrücken an die Tür. Sie ist heiß! Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu. Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+  "sim": 1.0
+ },
+ "pD": {
+  "text": "Fenster auf. Du willst raus. [pause] Aber Mio ist weg! Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper. Du ziehst sie raus, lehnst dich aus dem Fenster und schreist: [shouts] Feuer!",
+  "heard": "Fenster auf. Du willst raus. Aber Mio ist weg. Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper. Du ziehst sie raus, lehnst dich aus dem Fenster und schreist Feuer!",
+  "sim": 1.0
+ },
+ "pE": {
+  "text": "Blaulicht! Eine Leiter schiebt sich zu dir hoch. Hinter dir glüht der Türspalt. Aber ihr zwei seid schon draußen. [pause] Rund siebzig Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+  "heard": "Blaulicht! Eine Leiter schiebt sich zu dir hoch, hinter dir glüht der Türspalt, aber ihr zwei seid schon draußen. Rund 70 Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+  "sim": 0.978
+ }
+}

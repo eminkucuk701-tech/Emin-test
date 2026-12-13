@@ -176,3 +176,13 @@ videos/37_bunker_teil4/work/*
 !videos/37_bunker_teil4/work/_world.js
 !videos/37_bunker_teil4/work/_bunker4.js
 videos/37_bunker_teil4/assets/audio/mix.wav
+# Folge 38 (videos/38_katze): cat-hero fire episode with narrator; scene source and voice takes in work/, generated mix stays local
+!videos/38_katze/work/
+videos/38_katze/work/*
+!videos/38_katze/work/_engine.js
+!videos/38_katze/work/_people.js
+!videos/38_katze/work/_world.js
+!videos/38_katze/work/_katze.js
+!videos/38_katze/work/voice/
+videos/38_katze/assets/audio/mix.wav
+videos/38_katze/assets/audio/voice_eq.wav

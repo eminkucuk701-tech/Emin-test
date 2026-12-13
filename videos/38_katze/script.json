@@ -1,0 +1,103 @@
+{
+ "title": "Was, wenn deine Katze dich um 3 Uhr weckt?",
+ "lines": [
+  {
+   "id": "s01",
+   "text": "Drei Uhr nachts. Deine Katze schlägt dir ins Gesicht.",
+   "keys": [
+    "Katze"
+   ]
+  },
+  {
+   "id": "s02",
+   "text": "Mio macht das nie. Aber jetzt faucht sie die Tür an.",
+   "keys": [
+    "faucht"
+   ]
+  },
+  {
+   "id": "s03",
+   "text": "Du riechst nichts. Denn im Schlaf riecht niemand Rauch.",
+   "keys": [
+    "Schlaf"
+   ]
+  },
+  {
+   "id": "s04",
+   "text": "Dann siehst du es: Unter der Tür quillt grauer Rauch herein.",
+   "keys": [
+    "Rauch"
+   ]
+  },
+  {
+   "id": "s05",
+   "text": "Und der Rauchmelder an der Decke? Stumm. Die Batterie liegt seit Monaten in der Schublade.",
+   "keys": [
+    "Stumm."
+   ]
+  },
+  {
+   "id": "s06",
+   "text": "Du legst den Handrücken an die Tür. Sie ist heiß.",
+   "keys": [
+    "heiß."
+   ]
+  },
+  {
+   "id": "s07",
+   "text": "Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu.",
+   "keys": [
+    "Feuer"
+   ]
+  },
+  {
+   "id": "s08",
+   "text": "Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+   "keys": [
+    "Atemzug"
+   ]
+  },
+  {
+   "id": "s09",
+   "text": "Fenster auf. Du willst raus. Aber Mio ist weg.",
+   "keys": [
+    "weg."
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper.",
+   "keys": [
+    "Augen."
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Du ziehst sie raus, lehnst dich aus dem Fenster und schreist: Feuer!",
+   "keys": [
+    "Feuer!"
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Blaulicht. Eine Leiter schiebt sich zu dir hoch.",
+   "keys": [
+    "Leiter"
+   ]
+  },
+  {
+   "id": "s13",
+   "text": "Hinter dir glüht der Türspalt. Aber ihr zwei seid schon draußen.",
+   "keys": [
+    "draußen."
+   ]
+  },
+  {
+   "id": "s14",
+   "text": "Rund siebzig Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+   "keys": [
+    "Rauchmelder?"
+   ]
+  }
+ ]
+}

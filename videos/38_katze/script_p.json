@@ -1,0 +1,98 @@
+{
+ "title": "Was, wenn deine Katze dich um 3 Uhr weckt?",
+ "lines": [
+  {
+   "id": "pA",
+   "text": "Drei Uhr nachts. Deine Katze schlägt dir ins Gesicht. Mio macht das nie. Aber jetzt faucht sie die Tür an. Du riechst nichts. Denn im Schlaf riecht niemand Rauch.",
+   "keys": [
+    "Katze",
+    "faucht",
+    "Schlaf"
+   ],
+   "gap": 0.3,
+   "members": [
+    "s01",
+    "s02",
+    "s03"
+   ],
+   "voice": "A",
+   "el_text": "Drei Uhr nachts. [shouts] Deine Katze schlägt dir ins Gesicht! [pause] Mio macht das nie. Aber jetzt faucht sie die Tür an. [pause] Du riechst nichts. Denn im Schlaf riecht niemand Rauch.",
+   "check": "Drei Uhr nachts. Deine Katze schlägt dir ins Gesicht. Mio macht das nie. Aber jetzt faucht sie die Tür an. Du riechst nichts. Denn im Schlaf riecht niemand Rauch.",
+   "maxpause": 0.5
+  },
+  {
+   "id": "pB",
+   "text": "Dann siehst du es: Unter der Tür quillt grauer Rauch herein. Und der Rauchmelder an der Decke? Stumm. Die Batterie liegt seit Monaten in der Schublade.",
+   "keys": [
+    "Rauch",
+    "Stumm."
+   ],
+   "gap": 0.3,
+   "members": [
+    "s04",
+    "s05"
+   ],
+   "voice": "A",
+   "el_text": "Dann siehst du es: [gasps] Unter der Tür quillt grauer Rauch herein. Und der Rauchmelder an der Decke? [pause] Stumm. Die Batterie liegt seit Monaten in der Schublade.",
+   "check": "Dann siehst du es: Unter der Tür quillt grauer Rauch herein. Und der Rauchmelder an der Decke? Stumm. Die Batterie liegt seit Monaten in der Schublade.",
+   "maxpause": 0.5
+  },
+  {
+   "id": "pC",
+   "text": "Du legst den Handrücken an die Tür. Sie ist heiß. Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu. Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+   "keys": [
+    "heiß.",
+    "Feuer",
+    "Atemzug"
+   ],
+   "gap": 0.3,
+   "members": [
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "voice": "A",
+   "el_text": "Du legst den Handrücken an die Tür. [gasps] Sie ist heiß! Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu. Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+   "check": "Du legst den Handrücken an die Tür. Sie ist heiß. Wenn du jetzt öffnest, schlägt dir das Feuer entgegen. Also bleibt sie zu. Du stopfst die Decke in den Spalt. Ein einziger Atemzug Brandrauch kann reichen.",
+   "maxpause": 0.5
+  },
+  {
+   "id": "pD",
+   "text": "Fenster auf. Du willst raus. Aber Mio ist weg. Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper. Du ziehst sie raus, lehnst dich aus dem Fenster und schreist: Feuer!",
+   "keys": [
+    "weg.",
+    "Augen.",
+    "Feuer!"
+   ],
+   "gap": 0.3,
+   "members": [
+    "s09",
+    "s10",
+    "s11"
+   ],
+   "voice": "A",
+   "el_text": "Fenster auf. Du willst raus. [pause] Aber Mio ist weg! Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper. Du ziehst sie raus, lehnst dich aus dem Fenster und schreist: [shouts] Feuer!",
+   "check": "Fenster auf. Du willst raus. Aber Mio ist weg. Unter dem Bett leuchten zwei Augen. Sie zittert am ganzen Körper. Du ziehst sie raus, lehnst dich aus dem Fenster und schreist: Feuer!",
+   "maxpause": 0.5
+  },
+  {
+   "id": "pE",
+   "text": "Blaulicht. Eine Leiter schiebt sich zu dir hoch. Hinter dir glüht der Türspalt. Aber ihr zwei seid schon draußen. Rund siebzig Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+   "keys": [
+    "Leiter",
+    "draußen.",
+    "Rauchmelder?"
+   ],
+   "gap": 0.3,
+   "members": [
+    "s12",
+    "s13",
+    "s14"
+   ],
+   "voice": "A",
+   "el_text": "Blaulicht! Eine Leiter schiebt sich zu dir hoch. Hinter dir glüht der Türspalt. Aber ihr zwei seid schon draußen. [pause] Rund siebzig Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+   "check": "Blaulicht. Eine Leiter schiebt sich zu dir hoch. Hinter dir glüht der Türspalt. Aber ihr zwei seid schon draußen. Rund siebzig Prozent der Brandopfer werden nachts im Schlaf überrascht. Hängt bei dir ein Rauchmelder?",
+   "maxpause": 0.5
+  }
+ ]
+}
