@@ -1,6 +1,6 @@
 # Folge 38 – Was, wenn deine Katze dich nachts weckt?
 
-`out/38_katze_final.mp4`: Ich-Perspektive, 9:16, 1080×1920, 30 fps, ca. 62 s, deutsche Texte **mit Sprecher** (ElevenLabs „Chris“, eleven_v3). Gleiches Format wie Folge 34–36 (Low-Poly-3D, kleine Serifenschrift mit rotem Schlüsselwort, Herzfrequenz-Anzeige, DRAMATISIERUNG-Endkarte, Loop). Neu: die Nische mit den meisten Aufrufen 2026 – ein Tier-Held (orangene Katze „Mio“) als Retter.
+`out/38_katze_final.mp4`: Ich-Perspektive, 9:16, 1080×1920, 30 fps, 62,0 s, deutsche Texte **mit Sprecher** (ElevenLabs „Chris“, eleven_v3). Gleiches Format wie Folge 34–36 (Low-Poly-3D, kleine Serifenschrift mit rotem Schlüsselwort, Herzfrequenz-Anzeige, DRAMATISIERUNG-Endkarte, Loop). Neu: die Nische mit den meisten Aufrufen 2026 – ein Tier-Held (orangene Katze „Mio“) als Retter.
 
 ## Aufbau
 
