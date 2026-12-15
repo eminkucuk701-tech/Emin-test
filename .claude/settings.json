@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__OpusClip__opusclip_list_projects",
+      "mcp__OpusClip__opusclip_list_clips",
+      "mcp__OpusClip__opusclip_describe_clip",
+      "mcp__OpusClip__opusclip_get_transcript",
+      "mcp__OpusClip__opusclip_export_clip",
+      "mcp__OpusClip__opusclip_list_social_accounts",
+      "mcp__OpusClip__opusclip_list_scheduled_posts",
+      "mcp__Metricool_Social_Media_Management__getBrandSettings",
+      "mcp__Metricool_Social_Media_Management__getBestTimeToPostByNetwork",
+      "mcp__Metricool_Social_Media_Management__getScheduledPosts",
+      "mcp__Metricool_Social_Media_Management__getAnalyticsAvailableMetrics",
+      "mcp__Metricool_Social_Media_Management__getAnalyticsDataByMetrics",
+      "mcp__Metricool_Social_Media_Management__createScheduledPost",
+      "mcp__Metricool_Social_Media_Management__updateScheduledPost"
+    ]
+  }
+}
