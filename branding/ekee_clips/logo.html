@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: M; src: url(Montserrat.ttf); font-weight: 100 900; }
+body { margin: 0; background: #222; display: flex; flex-wrap: wrap; gap: 20px; }
+.logo { width: 1080px; height: 1080px; position: relative; overflow: hidden; font-family: M; }
+.c { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+
+/* A – Schnitt: Schrift diagonal durchgeschnitten, gelb auf schwarz */
+#a { background: radial-gradient(circle at 50% 45%, #1d1d22 0%, #0a0a0c 70%); }
+#a .word { font-weight: 900; font-size: 320px; letter-spacing: -8px; line-height: 1; color: #fff; white-space: nowrap; }
+#a .half { position: absolute; left: 50%; top: 330px; transform: translateX(-50%); }
+#a .top { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 66%); transform: translate(calc(-50% - 26px), -22px); }
+#a .bot { clip-path: polygon(0 66%, 100% 38%, 100% 100%, 0 100%); transform: translate(calc(-50% + 26px), 22px); color: #FFE14D; }
+#a .cut { position: absolute; left: 60px; width: 960px; top: 486px; height: 5px; background: #fff; transform: rotate(-6.5deg); box-shadow: 0 0 22px #fff; opacity: 0.9; }
+#a .pill { position: absolute; left: 50%; top: 690px; transform: translateX(-50%); background: #FF2E4D; color: #fff; font-weight: 900; font-size: 92px; letter-spacing: 14px; padding: 14px 34px 14px 48px; border-radius: 22px; display: flex; align-items: center; gap: 22px; }
+#a .tri { width: 0; height: 0; border-left: 52px solid #fff; border-top: 32px solid transparent; border-bottom: 32px solid transparent; }
+
+/* B – Monogramm im Play-Button */
+#b { background: linear-gradient(145deg, #FFE14D 0%, #FFB800 100%); }
+#b .play { width: 640px; height: 640px; background: #111; border-radius: 170px; position: absolute; left: 220px; top: 170px; box-shadow: 0 30px 0 #00000030; }
+#b .mono { position: absolute; left: 50%; top: 455px; transform: translate(-50%, -50%); font-weight: 900; font-size: 360px; letter-spacing: -14px; color: #FFE14D; line-height: 1; }
+#b .tri { position: absolute; left: 50%; top: 655px; transform: translateX(-30%); width: 0; height: 0; border-left: 120px solid #fff; border-top: 72px solid transparent; border-bottom: 72px solid transparent; }
+#b .lbl { position: absolute; left: 0; right: 0; top: 860px; text-align: center; font-weight: 900; font-size: 84px; letter-spacing: 10px; color: #111; }
+
+/* C – Neon-Rahmen, wie ein Clip-Ausschnitt */
+#c { background: radial-gradient(circle at 50% 40%, #2a1060 0%, #0b0618 75%); }
+#c .frame { position: absolute; left: 210px; top: 250px; width: 660px; height: 460px; }
+#c .corner { position: absolute; width: 120px; height: 120px; border: 18px solid #3CF2FF; filter: drop-shadow(0 0 18px #3CF2FF); }
+#c .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; border-radius: 36px 0 0 0; }
+#c .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; border-radius: 0 36px 0 0; }
+#c .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 36px; border-color: #FF3DA6; filter: drop-shadow(0 0 18px #FF3DA6); }
+#c .br { right: 0; bottom: 0; border-left: 0; border-top: 0; border-radius: 0 0 36px 0; border-color: #FF3DA6; filter: drop-shadow(0 0 18px #FF3DA6); }
+#c .word { position: absolute; left: 50%; top: 480px; transform: translate(-50%, -50%); font-weight: 900; font-size: 250px; letter-spacing: -6px; color: #fff; line-height: 1; text-shadow: 0 0 40px #8a5cff; }
+#c .lbl { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-weight: 800; font-size: 80px; letter-spacing: 26px; color: #3CF2FF; text-shadow: 0 0 22px #3CF2FF; padding-left: 26px; }
+#c .rec { position: absolute; left: 270px; top: 305px; width: 34px; height: 34px; border-radius: 50%; background: #FF3B3B; box-shadow: 0 0 20px #FF3B3B; }
+</style></head><body>
+
+<div class="logo" id="a">
+  <div class="half word top">EKEE</div>
+  <div class="half word bot">EKEE</div>
+  <div class="cut"></div>
+  <div class="pill"><div class="tri"></div>CLIPS</div>
+</div>
+
+<div class="logo" id="b">
+  <div class="play"></div>
+  <div class="mono">EK</div>
+  <div class="tri"></div>
+  <div class="lbl">EKEE CLIPS</div>
+</div>
+
+<div class="logo" id="c">
+  <div class="frame"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div></div>
+  <div class="rec"></div>
+  <div class="word">EKEE</div>
+  <div class="lbl">CLIPS</div>
+</div>
+</body></html>
