@@ -1,6 +1,6 @@
 # TikTok-Postplan @zummitdenken (15.–20.12.2026)
 
-Gepostet über Opus Clip. Alles muss einmal im Freigabe-Link der Opus-Clip-App bestätigt werden.
+Eingeplant über Metricool (automatische Veröffentlichung, öffentlich). Clips in HD aus Opus Clip exportiert. Die Opus-Clip-Freigabe-Links NICHT bestätigen, sonst doppelte Posts.
 Uhrzeiten nach Metricool-Daten für diesen Account (Europe/Berlin). Credit: Arda = @ardasaatci, Onurcan = @Onurcan.
 
 | Tag | Uhrzeit | Clip | Creator |
