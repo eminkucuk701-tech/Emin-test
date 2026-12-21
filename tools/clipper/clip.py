@@ -94,6 +94,11 @@ def load_audio(path):
 
 def trim_pauses(words, audio, hop=0.05):
     """Whisper dehnt Wörter über Sprechpausen; solche Wörter auf den gesprochenen Teil kürzen."""
+    for x, y in zip(words, words[1:] + [None]):     # manche Wörter kommen mit Länge 0 zurück
+        if x["e"] - x["s"] < 0.06:
+            x["e"] = round(x["s"] + 0.06, 2)
+            if y and y["s"] < x["e"]:
+                y["s"] = x["e"]; y["e"] = max(y["e"], round(y["s"] + 0.06, 2))
     n = int(hop * 16000)
     f = audio[:len(audio) // n * n].reshape(-1, n)
     db = 20 * np.log10(np.sqrt((f ** 2).mean(1)) + 1e-6)
