@@ -1,0 +1,3 @@
+- `lr_asd.onnx`: LR-ASD (Junhua Liao et al.), Gewichte `finetuning_TalkSet.model`, nach ONNX umgewandelt, MIT (LICENSE-LR-ASD.txt)
+- `yunet.onnx`: OpenCV YuNet Gesichtserkennung (2023mar), MIT, https://huggingface.co/opencv/face_detection_yunet
+- `Poppins-ExtraBold.ttf`: Google Fonts, SIL Open Font License (LICENSE-Poppins-OFL.txt)

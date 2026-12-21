@@ -12,36 +12,35 @@ Bestätigte Creator und ihre Handles stehen in den Speichernotizen (OpusClip/Tik
 `curl "https://www.youtube.com/oembed?url=<URL>&format=json"` nachsehen. Ist der Creator nicht bestätigt, einmal nach der
 Erlaubnis fragen, bevor etwas gepostet wird.
 
-## 2. Weg wählen
-- **YouTube-, Twitch-, Vimeo-Link: Opus Clip.** `opusclip_submit_project` mit `videoUrl`, `clipDurationsSec: [[30,60]]`,
-  `aspectRatio: "portrait"`, `sourceLang` und einem `customPrompt` (starker erster Satz, abgeschlossene Pointe, keine
-  Beleidigungen). Kostet etwa 1 Guthaben pro Videominute, deshalb vorher `opusclip_get_usage` ansehen. Danach
-  `opusclip_list_clips`, `opusclip_describe_clip`, `opusclip_export_clip`. YouTube-Videos nicht selbst herunterladen.
-- **Datei, Google-Drive-, Dropbox- oder direkter Link, oder kein Opus-Guthaben: eigenes Werkzeug** (kostenlos), Schritt 3.
+## 2. Video holen
+Arbeitsordner und OUTPUT ins Scratchpad legen (`CLIP_WORK`, `CLIP_OUTPUT`), Videos nie committen: das Repo ist öffentlich.
+```
+pip install -q -r clipmaschine/requirements.txt          # einmal pro Sitzung
+```
+- **YouTube-, Twitch-, Vimeo-Link:** nicht selbst herunterladen. Mit dem Opus-Connector importieren: `opusclip_get_usage`
+  ansehen (etwa 1 Guthaben pro Videominute, mindestens 10), dann `opusclip_submit_project` mit `skipCurate: true`, `aspectRatio: "landscape"`,
+  `enableCaption: false`, bei langen Videos mit Zeitbereich. `opusclip_list_clips`, bis `stage` COMPLETE ist, dann
+  `opusclip_export_clip` und die Datei laden. Wird nur ein Bereich importiert, die Startzeit für die Zeitstempel merken.
+- **Datei, Google Drive, Dropbox, Direktlink:** direkt als Quelle angeben.
 
-## 3. Eigenes Werkzeug
+## 3. Clips machen
 ```
-pip install -q -r tools/clipper/requirements.txt          # einmal pro Sitzung
-python3 tools/clipper/clip.py prep "<Link oder Datei>" <Arbeitsordner> --lang de
+python3 -m clipmaschine transkript "<Datei oder Link>" --rechte --sprache de --titel "<Titel>" --credit "@creator" --clips 5
 ```
-Lange Videos im Hintergrund laufen lassen. Arbeitsordner ins Scratchpad legen, Videos nicht committen (das Repo ist öffentlich).
+`--rechte` nur setzen, wenn die Erlaubnis nach Schritt 1 klar ist. Dann `work/<Auftrag>/transcript.txt` **ganz** lesen
+(`Zeile|Start-Ende*| Text`, `*` = laut) und selbst die Analyse als JSON schreiben. Aufbau: Klasse `Analysis` in
+`clipmaschine/analyze.py`, Regeln für gute Momente und Texte: `SYSTEM` in derselben Datei. Streng bewerten, Hörfehler in
+`korrekturen` eintragen, ein paar Momente mehr als gebraucht liefern (Reserve für die Qualitätskontrolle). Danach:
+```
+python3 -m clipmaschine weiter <Auftrag> --analyse analyse.json      # im Hintergrund, etwa 1-2 Minuten pro Clip
+```
+Ist `ANTHROPIC_API_KEY` gesetzt, geht auch alles in einem Schritt mit `run`.
 
-`transcript.txt` ganz lesen und die Momente selbst auswählen (`*` = auffällig laut, oft Lachen). Gut ist ein Moment, wenn er:
-- im ersten Satz packt (Behauptung, Frage, Konflikt, Zahl) und ohne Vorwissen verständlich ist,
-- eine Pointe oder Auflösung hat und direkt danach endet,
-- 30-60 s lang ist, keine Beleidigungen oder sexuellen Sprüche enthält und sich nicht mit anderen Clips überschneidet.
-
-Lieber 5 starke als 15 mittlere. Dann `<Arbeitsordner>/clips.json` schreiben:
-```json
-[{"name": "01-hook", "start": 141.0, "end": 181.2, "hook": "Kurzer Text für die ersten 3,5 s",
-  "fixes": {"Beatseps": "Bizeps"}}]
-```
-`fixes` korrigiert falsch erkannte Wörter in den Untertiteln; Namen und Slang immer durchsehen.
-```
-python3 tools/clipper/clip.py render <Arbeitsordner>
-```
-Von jedem Clip ein paar Bilder ansehen (Gesicht im Bild, Untertitel lesbar), bevor du ihn schickst.
+Von jedem Clip ein paar Bilder ansehen (Person im Bild, Untertitel richtig), bevor du ihn schickst. Messwerte und Gründe
+für aussortierte Clips stehen in `clip_metadata.json`.
 
 ## 4. Abliefern
-Clips mit `SendUserFile` schicken, dazu je Clip ein Codeblock zum Kopieren: Hook, Frage, `🎥 @creator`, 6-7 Hashtags.
-"Am viralsten" ist eine Einschätzung, keine Garantie; das so sagen. Posten nur, wenn der Nutzer es möchte.
+Clips mit `SendUserFile` schicken, dazu je Clip ein Codeblock mit Caption, `🎥 @creator` und Hashtags zum Kopieren.
+Der Score ist eine Einschätzung, keine Garantie; das so sagen. Posten nur, wenn der Nutzer es möchte.
+
+Die Weboberfläche (`python -m clipmaschine`) läuft nur auf dem Computer des Nutzers, nicht aus dieser Umgebung heraus.

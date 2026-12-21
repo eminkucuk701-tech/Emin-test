@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clip-Maschine</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Clip-Maschine</h1><p id="setup" hidden></p></header>
+<main>
+<form id="new">
+  <label class="main" for="url">Füge deinen YouTube-Link hier ein</label>
+  <div class="row">
+    <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…">
+    <button id="go" type="submit">VIDEO ANALYSIEREN &amp; CLIPS ERSTELLEN</button>
+  </div>
+  <p class="alt">Google-Drive-, Dropbox- und direkte Videolinks gehen auch. Oder
+    <label class="file"><input id="file" type="file" accept="video/*,.mkv"><span id="fname">Videodatei auswählen</span></label></p>
+  <label class="check"><input id="rights" type="checkbox"> Ich habe die Rechte oder die Erlaubnis des Creators für dieses Video.</label>
+  <details><summary>Einstellungen</summary>
+    <div class="opts">
+      <label>Creator markieren<input id="credit" placeholder="@name" autocomplete="off"></label>
+      <label>Höchstens so viele Clips<input id="count" type="number" min="1" max="15" value="5"></label>
+      <label>Sprache<select id="lang"><option value="">automatisch</option><option value="de">Deutsch</option><option value="en">Englisch</option><option value="tr">Türkisch</option></select></label>
+      <label>Nur von (min:sek)<input id="from" placeholder="0:00"></label>
+      <label>bis (min:sek)<input id="to" placeholder="Ende"></label>
+    </div>
+  </details>
+  <p id="err" role="alert" hidden></p>
+</form>
+<section id="current" aria-live="polite"></section>
+<section id="history"></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
