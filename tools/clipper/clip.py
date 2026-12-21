@@ -132,8 +132,13 @@ def cmd_prep(a):
     model = BatchedInferencePipeline(WhisperModel(a.model, device="cpu", compute_type="int8",
                                                   cpu_threads=os.cpu_count()))
     segs, info = model.transcribe(audio, language=a.lang, word_timestamps=True, batch_size=8, beam_size=1)
-    words = [{"w": x.word.strip(), "s": round(float(x.start), 2), "e": round(float(x.end), 2)}
-             for s in segs for x in (s.words or []) if x.word.strip()]
+    words = []
+    for x in (x for s in segs for x in (s.words or []) if x.word.strip()):
+        if words and not x.word.startswith(" ") and abs(x.start - words[-1]["e"]) < 0.3:
+            words[-1]["w"] += x.word.strip()        # Teilstück wie "-Schenkel" gehört zum Wort davor
+            words[-1]["e"] = round(float(x.end), 2)
+        else:
+            words.append({"w": x.word.strip(), "s": round(float(x.start), 2), "e": round(float(x.end), 2)})
     if not words:
         sys.exit("Keine Sprache erkannt")
     words.sort(key=lambda x: x["s"])
