@@ -10,6 +10,8 @@ from .faces import FPS
 SWITCH_COST = 45.0       # so viel "Sprech-Vorsprung" (Score x Bilder) braucht ein Wechsel -> keine Hektik
 RELEVANT = 0.07          # Gesichter unter 7 % Bildhöhe steuern die Kamera nicht
 FACE_Y = 0.36            # Augenhöhe im Ausschnitt
+LOW = 0.62               # reicht das Gesicht meist tiefer, ist darunter kein Platz für Untertitel
+LOW_PIC = 0.70           # dann füllt das Kamerabild nur den oberen Teil und läuft unten weich aus
 
 
 @dataclass
@@ -19,6 +21,7 @@ class Seg:
     mode: str                       # face | both | split | fit
     ids: tuple = ()
     path: list = field(default_factory=list)   # je Teilbild (n, 3): Mitte x, Mitte y, Höhe des Ausschnitts (relativ)
+    pic: int = 0                    # Bildhöhe in Pixeln, wenn unten Platz für Untertitel bleibt (0 = ganzes Format)
 
 
 def _smooth(x, sigma):
@@ -99,7 +102,24 @@ def plan(vis, sw, sh, emphasis=(), out_w=W, out_h=H):
     zoom = _emphasis_curve(vis.n, emphasis)
     for s in segs:
         _camera(s, vis, sw, sh, cw, zoom, out_w, out_h)
+    if _sits_low(vis, segs, sw, sh, out_w, out_h):      # für den ganzen Clip gleich, damit das Layout nicht springt
+        for s in segs:
+            if s.mode in ("face", "both", "still"):
+                s.pic, s.path = round(out_h * LOW_PIC / 2) * 2, []
+                _camera(s, vis, sw, sh, cw, zoom, out_w, out_h)
     return segs
+
+
+def _sits_low(vis, segs, sw, sh, out_w, out_h):
+    """Typisch für Streamer-Kameras: Die Person sitzt tief, Untertitel würden Mund und Kinn verdecken."""
+    low = []
+    for s in segs:
+        if s.mode in ("face", "both"):
+            for i in range(s.a, s.b, 5):
+                f = faces_out(vis, segs, (i + .5) / FPS, sw, sh, out_w, out_h)
+                if f:
+                    low.append(max(r[3] for r in f))
+    return len(low) > 3 and float(np.percentile(low, 60)) > LOW * out_h
 
 
 def _close(t1, t2, p, q, cw):
@@ -194,7 +214,7 @@ def _camera(s, vis, sw, sh, cw, zoom, out_w, out_h):
         s.path = [np.stack([np.full(n, .5), np.full(n, .5), np.ones(n)], 1)]
         return
     if s.mode == "still":
-        hh = min(1.0, 1 / cw)
+        hh = min(1.0, 1 / cw) * (.92 if s.pic else 1)
         s.path = [np.stack([np.full(n, .5), np.full(n, .5), np.full(n, hh)], 1)]
         return
     boxes = [_boxes(vis, k, s.a, s.b) for k in s.ids]
@@ -204,7 +224,7 @@ def _camera(s, vis, sw, sh, cw, zoom, out_w, out_h):
         t = np.minimum(*[x[:, 1] - x[:, 3] / 2 for x in boxes])
         d = np.maximum(*[x[:, 1] + x[:, 3] / 2 for x in boxes])
         boxes = [np.stack([(l + r) / 2, (t + d) / 2, r - l, d - t], 1)]
-    part_h = out_h / 2 if s.mode == "split" else out_h
+    part_h = out_h / 2 if s.mode == "split" else s.pic or out_h
     for x in boxes:
         fh = float(np.median(x[:, 3]))
         if s.mode == "split":
@@ -213,6 +233,8 @@ def _camera(s, vis, sw, sh, cw, zoom, out_w, out_h):
             hh = np.clip(float(np.percentile(x[:, 2], 90)) * 1.25 / cw, 1 / zmax, 1.0)
         else:
             hh = np.clip(fh / 0.21, 1 / zmax, 1.0)
+        if s.pic:                                        # oberen Rand weglassen, dort liegen oft Stream-Banner
+            hh = min(hh, .92)
         hh = np.full(n, hh) / z
         ratio = out_w / part_h * sh / sw                 # Breite des Ausschnitts = hh * ratio
         hh = np.minimum(hh, 1 / ratio)
@@ -242,7 +264,7 @@ def _views(s, t, out_h=H):
     p = np.clip(t * FPS - s.a, 0, s.b - s.a - 1)
     i = int(p)
     f = p - i
-    ph = out_h // len(s.path)
+    ph = s.pic or out_h // len(s.path)
     out = []
     for k, path in enumerate(s.path):
         v = path[i] * (1 - f) + path[min(i + 1, len(path) - 1)] * f
@@ -281,9 +303,27 @@ def compose(f, segs, t, out_w=W, out_h=H):
         k = ph / (hh * sh)
         m = np.array([[k, 0, out_w / 2 - cx * sw * k], [0, k, ph / 2 - cy * sh * k]])
         out[y0:y0 + ph] = cv2.warpAffine(f, m, (out_w, ph), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    if s.pic:
+        _fade_out(out, s.pic)
     if s.mode == "split":
         out[out_h // 2 - 3:out_h // 2 + 3] = 255
     return out
+
+
+def _fade_out(out, y, blend=150):
+    """Unter dem Bild weich weiterlaufen lassen: unterster Streifen gedehnt, stark unscharf, nach unten dunkler."""
+    h, w = out.shape[:2]
+    rest = h - y
+    small = cv2.resize(out[y - 110:y], (w // 12, (rest + blend) // 12), interpolation=cv2.INTER_AREA)
+    small = cv2.GaussianBlur(small, (0, 0), 7)
+    soft = cv2.resize(small, (w, rest + blend), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    k = np.linspace(1, .5, rest + blend, dtype=np.float32)[:, None, None]
+    soft = soft * k + 14 * (1 - k)
+    a = np.clip(np.arange(rest + blend, dtype=np.float32) / blend, 0, 1)[:, None, None]
+    a = a * a * (3 - 2 * a)
+    pic = out[y - blend:].astype(np.float32)
+    pic[blend:] = soft[blend:]
+    out[y - blend:] = np.clip(pic * (1 - a) + soft * a, 0, 255).astype(np.uint8)
 
 
 def faces_out(vis, segs, t, sw, sh, out_w=W, out_h=H):

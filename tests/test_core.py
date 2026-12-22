@@ -224,3 +224,18 @@ def test_letterbox_and_quality_see_black_edges(folders, bar):
     x, y, w, h = media.letterbox(f, media.probe(f), 4)
     assert l <= x <= l + 4 and t <= y <= t + 4 and 1280 - r - 4 <= x + w <= 1280 - r and 720 - b - 4 <= y + h <= 720 - b
     assert quality._borders(f, 2)[0] == any(bar)
+
+
+def _sitting(y, h=.3, n=200):
+    box = np.tile(np.array([.45, y, h * .45, h]), (n, 1))
+    return Vision(n, [(0, n)], [Track(0, box, np.ones(n))])
+
+
+def test_low_sitting_streamer_leaves_room_for_captions():
+    low, ok = (reframe.plan(_sitting(y), 1920, 1080) for y in (.68, .38))
+    assert low[0].pic and not ok[0].pic
+    x0, y0, x1, y1 = reframe.faces_out(_sitting(.68), low, 2, 1920, 1080)[0]
+    assert y1 < 1260 and x0 > 0 and x1 < 1080
+    f = np.full((1080, 1920, 3), 90, np.uint8)
+    out = reframe.compose(f, low, 2)
+    assert out.shape == (1920, 1080, 3) and out.min() > 20 and abs(int(out[1300, 500, 0]) - 90) < 6

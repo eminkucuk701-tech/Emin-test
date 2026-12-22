@@ -36,6 +36,10 @@ python3 -m clipmaschine weiter <Auftrag> --analyse analyse.json      # im Hinter
 ```
 Ist `ANTHROPIC_API_KEY` gesetzt, geht auch alles in einem Schritt mit `run`.
 
+**Reaction-Videos:** Die Erlaubnis des Streamers gilt nicht für fremdes Material, das er zeigt (Dokus, Spiele, andere Kanäle).
+Nur Stellen nehmen, an denen die Kamera des Streamers groß im Bild ist. Bei langen Videos reicht es, diesen Teil
+herauszuschneiden und nur ihn mitschreiben zu lassen; die Zeitstempel danach auf das Original umrechnen.
+
 Von jedem Clip ein paar Bilder ansehen (Person im Bild, Untertitel richtig), bevor du ihn schickst. Messwerte und Gründe
 für aussortierte Clips stehen in `clip_metadata.json`.
 
