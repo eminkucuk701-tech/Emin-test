@@ -45,15 +45,15 @@ def _opus(method, path, key, body=None):
     for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+                return json.loads(r.read() or b"{}")
         except urllib.error.HTTPError as e:
             text = e.read().decode(errors="ignore")[:300]
             if e.code == 401:
-                raise ClipError("Opus Clip lehnt den API-Schlüssel ab. Bitte OPUS_API_KEY in der .env prüfen.") from None
+                raise ClipError("Opus Clip lehnt den API-Schlüssel ab. Bitte OPUS_API_KEY in der .env prüfen.", e.code) from None
             if e.code == 403:
-                raise ClipError(f"Opus Clip erlaubt den Import nicht (Guthaben oder Monatslimit aufgebraucht?): {text}") from None
+                raise ClipError(f"Opus Clip erlaubt das nicht (Guthaben oder Limit aufgebraucht?): {text}", e.code) from None
             if e.code != 429 and e.code < 500 or attempt == 4 or (method == "POST" and e.code != 429):
-                raise ClipError(f"Opus Clip meldet Fehler {e.code}: {text}") from None
+                raise ClipError(f"Opus Clip meldet Fehler {e.code}: {text}", e.code) from None
         except (urllib.error.URLError, TimeoutError) as e:
             # ein POST könnte trotz Abbruch angekommen sein und Guthaben gekostet haben: nicht wiederholen
             if attempt == 4 or method == "POST":

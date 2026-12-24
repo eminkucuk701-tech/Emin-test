@@ -33,4 +33,8 @@ FONT = ASSETS / "Poppins-ExtraBold.ttf"
 
 
 class ClipError(Exception):
-    """Fehler, dessen Text der Nutzer direkt sehen soll."""
+    """Fehler, dessen Text der Nutzer direkt sehen soll. code: HTTP-Status, falls ein Server geantwortet hat."""
+
+    def __init__(self, text, code=None):
+        super().__init__(text)
+        self.code = code

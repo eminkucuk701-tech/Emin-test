@@ -7,7 +7,7 @@ import sys
 import webbrowser
 from threading import Timer
 
-from . import pipeline
+from . import pipeline, posten
 from .config import ClipError
 
 
@@ -40,6 +40,7 @@ def main(argv=None):
     w = sub.add_parser("weiter", help="unterbrochenen Auftrag fortsetzen")
     w.add_argument("id")
     w.add_argument("--analyse")
+    posten.arguments(sub.add_parser("posten", help="fertige Opus-Clips mit Caption direkt auf TikTok einplanen"))
     sub.add_parser("check", help="Einrichtung prüfen")
     a = p.parse_args(argv)
     if a.cmd in ("run", "transkript", "weiter"):
@@ -50,6 +51,8 @@ def main(argv=None):
         if j["status"] == "fehler":
             raise ClipError(f"{j['error']}\nFortsetzen: python -m clipmaschine weiter {jid}")
         print(j["output"] or pipeline.WORK / jid / "transcript.txt")
+    elif a.cmd == "posten":
+        posten.run(a)
     elif a.cmd == "check":
         check()
     else:

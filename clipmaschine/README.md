@@ -75,3 +75,13 @@ kosten. `work/` darfst du löschen, wenn du die Clips hast.
 - Dreht sich jemand weg oder verdeckt den Mund, kann die Sprechererkennung danebenliegen.
 
 Tests: `pip install pytest httpx` und `python -m pytest tests`. Lizenzen der Modelle und der Schrift: `assets/HERKUNFT.md`.
+
+## Opus-Clips direkt auf TikTok einplanen
+Für Clips, die Opus Clip geschnitten hat. Captions und Hashtags stehen in `videos/captions/<Projekt-ID>.md`.
+```
+python -m clipmaschine posten P3122400BZ0X                  # zeigt nur den Plan
+python -m clipmaschine posten P3122400BZ0X --rechte --ja    # plant alle gezeigten Clips ein
+python -m clipmaschine posten P3122400BZ0X --absagen        # sagt alle offenen Posts wieder ab
+```
+Das nutzt die offizielle Opus-Clip-API mit deinem `OPUS_API_KEY` (Tarif Pro, Max oder Business). TikTok muss in Opus Clip
+verbunden sein. Standard sind 4 Posts am Tag um 10, 12, 16 und 18 Uhr, möglich sind höchstens 15. Jeder Clip geht nur einmal raus.
