@@ -28,7 +28,8 @@ def arguments(p):
     p.add_argument("--nur", type=numbers, help="nur diese Nummern, z. B. 1-5,8")
     p.add_argument("--ohne", type=numbers, default=set(), help="diese Nummern weglassen")
     p.add_argument("--pro-tag", type=int, help="Posts pro Tag, höchstens 15 (Standard 4, bei --sofort 12)")
-    p.add_argument("--sofort", action="store_true", help="gleich anfangen, alle 15 Minuten ein Clip")
+    p.add_argument("--sofort", action="store_true", help="gleich anfangen, in kurzem Abstand")
+    p.add_argument("--abstand", type=int, default=15, help="Minuten zwischen zwei Clips bei --sofort (mindestens 1, Standard 15)")
     p.add_argument("--status", action="store_true", help="nur den gespeicherten Stand zeigen")
     p.add_argument("--absagen", action="store_true", help="alle noch nicht geposteten Clips dieses Projekts absagen")
 
@@ -83,18 +84,18 @@ def booked():
     return out
 
 
-def slots(count, per_day, now, taken, at_once=False):
+def slots(count, per_day, now, taken, at_once=False, gap=15):
     """Freie Zeiten: nie zwei Posts gleichzeitig, in keinem 24-Stunden-Fenster mehr als per_day."""
     if at_once:
         start = now.replace(second=0, microsecond=0) + LEAD + timedelta(minutes=1)
-        cand = (start + timedelta(minutes=15 * i) for i in range(100000))
+        cand = (start + timedelta(minutes=gap * i) for i in range(100000))
     else:
         times = BEST[:per_day] if per_day <= len(BEST) else [
             f"{m // 60:02d}:{m % 60:02d}" for m in (9 * 60 + round(i * 13 * 60 / (per_day - 1)) for i in range(per_day))]
         day = now.astimezone(TZ).date()
         cand = (datetime.combine(day + timedelta(days=d), datetime.strptime(t, "%H:%M").time(), TZ).astimezone(timezone.utc)
                 for d in range(3650) for t in sorted(times))
-    used, out, near, full = list(taken), [], timedelta(minutes=10), timedelta(hours=24)
+    used, out, near, full = list(taken), [], timedelta(minutes=min(10, gap) if at_once else 10), timedelta(hours=24, minutes=30 if at_once else 0)
     for t in cand:
         if len(out) == count:
             break
@@ -182,7 +183,7 @@ def run(a, now=None):
     if not open_:
         print("Alles schon eingeplant, nichts zu tun.")
         return
-    plan = list(zip(open_, slots(len(open_), per_day, now, booked(), a.sofort)))
+    plan = list(zip(open_, slots(len(open_), per_day, now, booked(), a.sofort, max(1, a.abstand))))
     if not a.ja:
         for c, t in plan:
             print(f"{show(t.isoformat())}  {c['n']}. {c['titel']}")

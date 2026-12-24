@@ -95,3 +95,9 @@ def test_best_times_in_berlin():
 def test_real_caption_files_are_readable():
     n = len(posten.read_captions("P3122400BZ0X"))
     assert n == 32
+
+
+def test_short_gap_fills_the_day_limit_first():
+    got = posten.slots(31, 15, NOW, [NOW], True, 2)
+    assert got[13] - got[0] == timedelta(minutes=26) and got[14] - NOW > timedelta(hours=24)
+    assert max(sum(a <= b < a + timedelta(hours=24) for b in [NOW, *got]) for a in [NOW, *got]) == 15

@@ -55,7 +55,7 @@ python3 -m clipmaschine posten <Projekt-ID> --rechte --ja         # plant alle C
 ```
 - `--ja` erst, wenn der Nutzer in diesem Chat genau diesen Schwung freigegeben hat. Eine Freigabe gilt für alle gezeigten Clips.
   `--rechte` nur, wenn der Creator zugestimmt hat. Vorher auf TikTok nachsehen, was schon gepostet ist, und es mit `--ohne` weglassen.
-- Weitere Schalter: `--credit @name`, `--nur 1-5`, `--ohne 26,27`, `--pro-tag 4`, `--sofort`, `--status`, `--absagen`.
+- Weitere Schalter: `--credit @name`, `--nur 1-5`, `--ohne 26,27`, `--pro-tag 4`, `--sofort --abstand 2`, `--status`, `--absagen`.
 - TikTok nimmt über Opus Clip höchstens 15 Posts pro Tag an. Von Hand gepostete Videos kennt das Programm nicht.
 - Der Schlüssel für `api.opus.pro` liegt als Netzwerk-Geheimnis in der Umgebung, nie im Chat oder im Repo.
 - Danach `videos/posts/<Projekt-ID>.json` committen und pushen, sonst weiß die nächste Sitzung nichts von den Posts.
