@@ -31,7 +31,7 @@ Entfernt (vom Nutzer schon selbst gepostet, in Metricool auf Entwurf gesetzt): B
 
 ## Neue Streamer (Erlaubnis vom Nutzer bestätigt, 15.12.)
 
-Credits: Rohat = @rohatce (Video mit AbuGoku = @abugoku9999), coachlim = @coachlimtwitch.
+Credits: Rohat = @rohatce (Video mit AbuGoku = @abugoku9999), coachlim = @coachlimy (alter Account @coachlimtwitch ist nicht mehr erreichbar).
 Zusätzliche Slots 14:00, 20:00 (und 16:00 Di/Fr), damit pro Tag 5 bis 6 Posts kommen.
 
 | Tag | Zeit | Clip | Credit |

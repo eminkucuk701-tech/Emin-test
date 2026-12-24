@@ -156,7 +156,7 @@ def send(pid, plan, state, pause=1.2):
 def cancel(pid, state, now, pause=1.2):
     n = 0
     for e in state.values():
-        if e["status"] == "geplant" and datetime.fromisoformat(e["zeit"]) > now:
+        if e["status"] == "geplant" and datetime.fromisoformat(e["zeit"]) > now + LEAD:   # Opus sendet schon Minuten vorher
             _opus("DELETE", f"/api/publish-schedules/{e['id']}", key())
             e["status"] = "abgesagt"
             save(pid, state)
